@@ -9,6 +9,7 @@ const doc = getBswDoc('page', 'setup')
 export const metadata: Metadata = {
   title: doc?.title ?? 'BSW Setup Guide',
   description: doc?.description ?? 'Provider swap-in recipes for the Boulder Startup Week lab.',
+  alternates: { canonical: '/bsw/setup' },
 }
 
 export default function BswSetupPage() {

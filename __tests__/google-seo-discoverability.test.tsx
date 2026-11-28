@@ -80,10 +80,28 @@ describe('Google Discoverability, Technical SEO & Exact-Match Brand Authority', 
       ['personal-ai-agent-weekend', '/blog/instinct-ai-vs-tab-review'],
       ['boulders-ai-frontier', '/blog/ai-chief-of-staff'],
       ['self-hosting-ai-stack-hetzner', '/blog/autonomous-ai-rig-tailscale-guide'],
+      ['hackathon-demo-failure', '/blog/eval-harness-catches-regressions'],
+      ['marathon-month-recap', '/blog/ai-chief-of-staff'],
+      ['pre-release-vs-prod-doc-agent', '/blog/document-pipeline-agent'],
+      ['self-fixing-docs-agent', '/blog/document-pipeline-agent'],
+      ['seven-conversations', '/blog/hire-ai-agency-vs-in-house'],
+      ['three-things-i-got-wrong', '/blog/loop-engineering'],
     ]) {
       const rule = redirects.find(r => r.source === `/blog/${oldSlug}`)
       expect(rule?.permanent, `${oldSlug} 308 redirect`).toBe(true)
       expect(rule?.destination).toBe(newDest)
+    }
+
+    for (const [oldAsset, dest] of [
+      ['/book', '/work-with-me'],
+      ['/library', '/courses'],
+      ['/favicon.ico', '/icon.svg'],
+      ['/downloads/icp-and-offer-positioning.md', '/starter-kit'],
+      ['/downloads/voice-md-brand-brain-template.md', '/starter-kit'],
+    ]) {
+      const rule = redirects.find(r => r.source === oldAsset)
+      expect(rule?.permanent, `${oldAsset} 308 redirect`).toBe(true)
+      expect(rule?.destination).toBe(dest)
     }
   })
 
@@ -109,7 +127,8 @@ describe('Google Discoverability, Technical SEO & Exact-Match Brand Authority', 
     )
   })
 
-  it('declares canonical URLs across homepage, blog hub, blog posts, and pillar page', async () => {
+  it('declares canonical URLs across homepage, blog hub, blog posts, and pillar page without root canonical override', async () => {
+    expect(rootMetadata.alternates?.canonical).toBeUndefined()
     expect(homeMetadata.alternates?.canonical).toBe('https://agenticarchitect.ai')
     expect(blogMetadata.alternates?.canonical).toBe('/blog')
     expect(pillarMetadata.alternates?.canonical).toBe(

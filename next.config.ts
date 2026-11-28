@@ -38,6 +38,12 @@ const RENAMED_SLUGS: Array<[string, string]> = [
   ['swarm-vs-monolith', 'multi-agent-orchestration-frontier'],
   ['reasoning-loops', 'loop-engineering'],
   ['agent-experience', 'mcp-101'],
+  ['hackathon-demo-failure', 'eval-harness-catches-regressions'],
+  ['marathon-month-recap', 'ai-chief-of-staff'],
+  ['pre-release-vs-prod-doc-agent', 'document-pipeline-agent'],
+  ['self-fixing-docs-agent', 'document-pipeline-agent'],
+  ['seven-conversations', 'hire-ai-agency-vs-in-house'],
+  ['three-things-i-got-wrong', 'loop-engineering'],
 ]
 
 const nextConfig: NextConfig = {
@@ -83,6 +89,31 @@ const nextConfig: NextConfig = {
       {
         source: '/vault/:token*',
         destination: '/courses',
+        permanent: true,
+      },
+      {
+        source: '/book',
+        destination: '/work-with-me',
+        permanent: true,
+      },
+      {
+        source: '/library',
+        destination: '/courses',
+        permanent: true,
+      },
+      {
+        source: '/favicon.ico',
+        destination: '/icon.svg',
+        permanent: true,
+      },
+      {
+        source: '/downloads/icp-and-offer-positioning.md',
+        destination: '/starter-kit',
+        permanent: true,
+      },
+      {
+        source: '/downloads/voice-md-brand-brain-template.md',
+        destination: '/starter-kit',
         permanent: true,
       },
       {

@@ -36,7 +36,6 @@ export const metadata: Metadata = {
     'Essays on AI systems architecture and executive strategy, weekly field notes on Substack, hands-on courses inside the Agentic Architect Lab, and bespoke advisory by Sophia Stein.',
   metadataBase: new URL(SITE_CONFIG.siteUrl),
   alternates: {
-    canonical: '/',
     types: {
       'application/atom+xml': `${SITE_CONFIG.siteUrl}/rss.xml`,
     },

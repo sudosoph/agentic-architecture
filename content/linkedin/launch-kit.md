@@ -4,7 +4,7 @@
 - **Option A (Recommended Editorial + Practice):** What Frontier AI Makes Possible, What It Changes for Organizations & How to Build Reliable Systems | Founder, Agentic Architect
 - **Option B (Advisory & Teaching Forward):** AI Systems Architect, Educator & Advisor | Essays, Agentic Architect Lab, Speaking & Fractional CAIO / CTO
 
-## 2. Banner Copy (1584 x 396 · Warm Editorial Monograph)
+## 2. Banner Copy (1584 x 396 · Swiss Studio Grid)
 - **Title:** `Agentic Architect · Sophia Stein`
 - **Subtitle:** `Essays on AI Architecture · Weekly Substack Field Notes · Hands-On Lab & Executive Advisory`
 - **URL:** `agenticarchitect.ai`

@@ -13,9 +13,10 @@ Sophia Stein is an AI Systems Architect, Educator, and Advisor based in Boulder,
 
 ## Key Pages & Unlocked Resources
 
-- / : Editorial Monograph hub & recent writing
+- / : Swiss Studio Grid hub, category explorer, and "Where are you right now?" orientation
 - /about : Biography, operating principles, and how the three surfaces fit together
-- /blog : Curated essays across Strategy & Operations, Models & Infrastructure, and Systems Architecture
+- /blog : 35 curated essays across Strategy & Operations, Models & Infrastructure, and Systems Architecture
+- /blog/which-ai-to-use-right-now : Flagship 45-minute routing guide mapping six core business jobs across four model & workspace lanes
 - /courses : The Agentic Architect Lab (3 Skool tracks + 20-module syllabus + Founding Waitlist)
 - /courses/1-1-2026-ai-landscape-model-matrix : Unlocked Lesson 1.1 on frontier vs. open-weight model routing and Cowork workspaces
 - /courses/2-1-vertical-ai-build-vs-buy-framework : Unlocked Lesson 2.1 on Buy vs. Build-With vs. Compose In-House across business functions

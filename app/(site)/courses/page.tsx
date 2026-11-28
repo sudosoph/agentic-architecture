@@ -104,8 +104,8 @@ export default function CoursesPage() {
               Inspect the full curriculum and start reading free
             </h2>
           </div>
-          <Link href="/academy" className="text-xs font-medium text-muted hover:text-fg">
-            View Foundations track overview
+          <Link href="/starter-kit" className="text-xs font-medium text-muted hover:text-fg">
+            Score a workflow first with the 20/80 Kit →
           </Link>
         </div>
 

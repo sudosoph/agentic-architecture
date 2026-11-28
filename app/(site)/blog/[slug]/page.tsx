@@ -5,6 +5,7 @@ import { getAllPosts, getPost, type BlogTrack } from '@/lib/mdx'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { NewsletterSignup } from '@/components/site/newsletter-signup'
+import { ArticleShareBar } from '@/components/site/article-share-bar'
 import { SITE_CONFIG } from '@/lib/site-config'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -177,6 +178,46 @@ export default async function BlogPostPage({ params }: Props) {
 
           {/* Calm 65ch Prose Body */}
           <div className="prose mt-10" dangerouslySetInnerHTML={{ __html: post.html }} />
+
+          {/* Share & Cross-Surface Reference Strip */}
+          <div className="mt-10">
+            <ArticleShareBar slug={slug} title={post.frontmatter.title} />
+          </div>
+
+          {/* 3-Surface Author & Substack Coherence Card */}
+          <div className="mt-6 rounded-md border border-border bg-bg p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1 max-w-xl">
+              <p className="font-display text-sm font-semibold text-fg">
+                Written by {SITE_CONFIG.authorName} · {SITE_CONFIG.location}
+              </p>
+              <p className="text-xs text-muted leading-relaxed">
+                AI systems architect, educator, and advisor (300+ founders and operators trained live
+                at Boulder Startup Week). Read weekly capability synthesis on{' '}
+                <a
+                  href={SITE_CONFIG.substackUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-fg font-medium underline underline-offset-3 decoration-border hover:decoration-fg"
+                >
+                  Substack
+                </a>{' '}
+                or explore hands-on courses inside{' '}
+                <Link
+                  href="/courses"
+                  className="text-fg font-medium underline underline-offset-3 decoration-border hover:decoration-fg"
+                >
+                  The Agentic Architect Lab
+                </Link>
+                .
+              </p>
+            </div>
+            <Link
+              href="/about"
+              className="text-xs font-semibold text-fg hover:text-accent shrink-0"
+            >
+              About the 3 surfaces →
+            </Link>
+          </div>
 
           {/* Quiet Track-Aware Practice Bridge */}
           <Card className="mt-14 p-6 md:p-8 space-y-4">

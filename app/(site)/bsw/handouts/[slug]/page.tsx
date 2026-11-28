@@ -17,6 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: doc.title,
     description: doc.description,
+    alternates: { canonical: `/bsw/handouts/${slug}` },
   }
 }
 

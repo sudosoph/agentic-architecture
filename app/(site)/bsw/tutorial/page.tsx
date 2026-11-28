@@ -9,6 +9,7 @@ const doc = getBswDoc('page', 'tutorial')
 export const metadata: Metadata = {
   title: doc?.title ?? 'BSW Tutorial',
   description: doc?.description ?? 'Build the founder discovery workflow live in 90 minutes.',
+  alternates: { canonical: '/bsw/tutorial' },
 }
 
 export default function BswTutorialPage() {

@@ -65,24 +65,27 @@ const HOME_ENTITY_GRAPH_LD = {
 
 const HERO_SURFACES = [
   {
-    index: '01',
-    meta: 'Writing & Monograph',
-    title: 'Essays, Benchmarks & Sovereign Stack',
-    body: 'Architecture essays across Strategy & Operations, Models & Infrastructure, and Systems Architecture.',
-    href: '/blog',
-  },
-  {
-    index: '02',
-    meta: 'Courses & Skool Community',
+    index: '01 · Operators & Founders',
+    meta: 'Hands-On Upskilling',
     title: 'The Agentic Architect Lab',
-    body: 'Hands-on tracks: Claude Superuser & Cowork OS, replacing bloated AI subscription stacks, and becoming an AI Architect.',
+    body: 'Move past browser chat tabs: Claude Superuser & Cowork OS, replacing $200/mo wrapper stacks with smart routing, and becoming an AI Architect.',
+    cta: 'Start free Lesson 1.1 →',
     href: '/courses',
   },
   {
-    index: '03',
-    meta: 'Advisory & Workshops',
-    title: 'Bespoke Systems & Teaching',
-    body: 'Architecture sprints, Fractional CAIO / AI CTO oversight, executive workshops, and applied university syllabi.',
+    index: '02 · Leaders & Builders',
+    meta: '35 Essays + Monograph',
+    title: 'Reference Guides & Benchmarks',
+    body: 'Start with our 45-minute AI routing guide, department build-vs-buy matrices, evaluation harnesses, and the 12-chapter Sovereign Stack.',
+    cta: 'Read the routing guide →',
+    href: '/blog/which-ai-to-use-right-now',
+  },
+  {
+    index: '03 · Organizations & Teams',
+    meta: 'Advisory & Enablement',
+    title: 'Diagnostics, Sprints & Workshops',
+    body: 'Past the demo and stuck before production? Scope a build-vs-buy diagnostic, Forward Deployed workflow sprint, Fractional CAIO/CTO, or team lab.',
+    cta: 'Book 20-min scoping →',
     href: '/work-with-me',
   },
 ]
@@ -143,13 +146,16 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Right-hand 3-Surface Architectural Stack */}
+          {/* Right-hand "Where Are You Right Now?" 3-Path Architectural Stack */}
           <div className="lg:col-span-4 divide-y divide-border border-t lg:border-t-0 border-border flex flex-col justify-between bg-surface reveal-up reveal-delay-1">
+            <div className="px-6 sm:px-7 py-2.5 bg-bg font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-muted">
+              Where are you right now?
+            </div>
             {HERO_SURFACES.map(surface => (
               <Link
                 key={surface.index}
                 href={surface.href}
-                className="swiss-cell p-6 sm:px-7 sm:py-6 flex-1 flex flex-col justify-between gap-2 group"
+                className="swiss-cell p-6 sm:px-7 sm:py-5 flex-1 flex flex-col justify-between gap-2 group"
               >
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between font-mono text-[11px] text-muted tabular-nums">
@@ -164,7 +170,7 @@ export default function HomePage() {
                   </p>
                 </div>
                 <span className="text-xs font-medium text-fg group-hover:text-accent transition-colors pt-1">
-                  Explore →
+                  {surface.cta}
                 </span>
               </Link>
             ))}

@@ -44,8 +44,8 @@ const ENGAGEMENT_PATHS = [
       'A focused teardown of your current software stack, manual bottlenecks, data privacy boundaries, and model routing options, delivered with a written implementation charter.',
     standard:
       'Deliverable: Recorded architecture review, prioritized build-vs-buy matrix, and 90-day execution roadmap.',
-    href: SITE_CONFIG.cal.audit,
-    cta: 'Schedule Diagnostic Call',
+    href: SITE_CONFIG.cal.scoping,
+    cta: 'Schedule Scoping Call',
   },
   {
     tag: 'Forward Deployed Engineering',

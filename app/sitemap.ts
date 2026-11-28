@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import { getAllPosts } from '@/lib/mdx'
 import { getAllGuides } from '@/lib/guides'
 import { getAllCurriculumModules } from '@/lib/curriculum'
+import { getBswHandouts } from '@/lib/bsw-manifest.generated'
 import { SITE_CONFIG } from '@/lib/site-config'
 
 const BASE = SITE_CONFIG.siteUrl
@@ -10,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts()
   const guides = getAllGuides()
   const unlockedModules = getAllCurriculumModules().filter(m => m.frontmatter.unlocked)
+  const bswHandouts = getBswHandouts()
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: BASE, lastModified: new Date(), changeFrequency: 'weekly', priority: 1 },
@@ -69,5 +71,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.88,
   }))
 
-  return [...staticRoutes, ...curriculumRoutes, ...postRoutes, ...guideRoutes]
+  const handoutRoutes: MetadataRoute.Sitemap = bswHandouts.map(handout => ({
+    url: `${BASE}/bsw/handouts/${handout.slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly',
+    priority: 0.62,
+  }))
+
+  return [...staticRoutes, ...curriculumRoutes, ...postRoutes, ...guideRoutes, ...handoutRoutes]
 }

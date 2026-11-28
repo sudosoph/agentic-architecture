@@ -1,0 +1,104 @@
+---
+title: "Which AI and Workspace Setup to Use Right Now: The 45-Minute Routing Guide"
+slug: which-ai-to-use-right-now
+publishedDate: "2026-11-26"
+description: "Stop forcing one browser chat tab to handle strategy, diligence, spreadsheets, and private data: route six recurring business jobs across four tiers in 45 minutes."
+briefing:
+  - "Teams paying $200+ per month for overlapping AI seats still stall when every employee pastes twelve-word prompts into one generalist browser tab."
+  - "High-output operators split work across four clear lanes: Frontier Reasoning, Folder & Skill Workhorses, Citation-Locked Research, and Zero-Retention / Open Weights."
+  - "Wiring one shared folder of operating rules plus Draft-First human review gates takes 45 minutes and cuts monthly model spend by 70% to 84%."
+track: "small-business"
+tags: ["workflows", "operations", "cost", "context-engineering", "hitl"]
+---
+
+Most organizations do not have an AI intelligence problem; they have a workspace routing problem. Walk through almost any ten-to-two-hundred-person company today and you will see two expensive failure modes happening side by side: finance is paying over $200 per person each month in overlapping AI wrappers, while operators still type twelve-word prompts into a single browser chat tab, get generic filler back, and spend twenty minutes rewriting it by hand.
+
+Fixing both problems takes forty-five minutes and zero custom software engineering. Instead of asking *"Which single chatbot is smartest this month?"*, assign your recurring work across four distinct architectural tiers based on context size, citation risk, data sensitivity, and cost per verified task.
+
+<figure class="editorial-figure">
+  <svg viewBox="0 0 720 228" role="img" aria-label="Four-tier AI job routing architecture from messy business inputs to verified draft outputs">
+    <rect x="14" y="16" width="156" height="196" rx="5" fill="#F7F8FA" stroke="#DCE0E6" />
+    <text x="28" y="42" fill="#15181E" font-size="12" font-weight="600">01. Shared Context</text>
+    <text x="28" y="64" fill="#5D6472" font-size="11">Plain local folder:</text>
+    <text x="28" y="84" fill="#5D6472" font-size="11">- Operating SOPs</text>
+    <text x="28" y="102" fill="#5D6472" font-size="11">- Qualification rules</text>
+    <text x="28" y="120" fill="#5D6472" font-size="11">- 5 gold examples</text>
+    <text x="28" y="138" fill="#5D6472" font-size="11">- Reusable SKILL.md</text>
+    <text x="28" y="172" fill="#106952" font-size="10.5" font-weight="600">Written once, reused</text>
+    <text x="28" y="188" fill="#106952" font-size="10.5" font-weight="600">across every tool</text>
+    <line x1="170" y1="114" x2="202" y2="114" stroke="#15181E" stroke-width="1.4" />
+    <rect x="202" y="16" width="314" height="44" rx="5" fill="#FFFFFF" stroke="#106952" stroke-width="1.5" />
+    <text x="218" y="35" fill="#106952" font-size="11.5" font-weight="600">Lane A · Folder &amp; Skill Workhorse (80% of Volume)</text>
+    <text x="218" y="51" fill="#5D6472" font-size="10.5">Inbox triage, meeting prep, SOP drafts, CSV cleanup</text>
+    <rect x="202" y="67" width="314" height="44" rx="5" fill="#F7F8FA" stroke="#DCE0E6" />
+    <text x="218" y="86" fill="#15181E" font-size="11.5" font-weight="600">Lane B · Frontier Deep Reasoning (10% Hard Decisions)</text>
+    <text x="218" y="102" fill="#5D6472" font-size="10.5">Pricing wargames, contract redlines, system architecture</text>
+    <rect x="202" y="118" width="314" height="44" rx="5" fill="#F7F8FA" stroke="#DCE0E6" />
+    <text x="218" y="137" fill="#15181E" font-size="11.5" font-weight="600">Lane C · Citation-Locked Deep Research (5% External)</text>
+    <text x="218" y="153" fill="#5D6472" font-size="10.5">Prospect dossiers, M&amp;A diligence, regulatory synthesis</text>
+    <rect x="202" y="169" width="314" height="44" rx="5" fill="#F7F8FA" stroke="#DCE0E6" />
+    <text x="218" y="188" fill="#15181E" font-size="11.5" font-weight="600">Lane D · Zero-Retention &amp; Open Weights (5% Sensitive)</text>
+    <text x="218" y="204" fill="#5D6472" font-size="10.5">Board financials, legal discovery, private batch extraction</text>
+    <line x1="516" y1="114" x2="548" y2="114" stroke="#15181E" stroke-width="1.4" />
+    <rect x="548" y="16" width="158" height="196" rx="5" fill="#FFFFFF" stroke="#15181E" />
+    <text x="562" y="42" fill="#15181E" font-size="12" font-weight="600">03. Rung-2 Gate</text>
+    <text x="562" y="66" fill="#5D6472" font-size="11">Staged in Drafts:</text>
+    <text x="562" y="88" fill="#5D6472" font-size="11">- Schema verified</text>
+    <text x="562" y="106" fill="#5D6472" font-size="11">- Source links intact</text>
+    <text x="562" y="124" fill="#5D6472" font-size="11">- Budget ceiling met</text>
+    <text x="562" y="166" fill="#15181E" font-size="11" font-weight="600">10-second human</text>
+    <text x="562" y="182" fill="#15181E" font-size="11" font-weight="600">sign-off to ship</text>
+  </svg>
+  <figcaption>Figure 1: Routing recurring business work across four specialized execution lanes while keeping operating rules in one portable folder and external actions behind a Rung-2 approval gate.</figcaption>
+</figure>
+
+## The six-job routing matrix
+
+When a model fails on real operational work, it is almost always because a team forced a fast conversational model to guess unstated company rules, or asked an ungrounded reasoning model to invent web citations from memory. Match each recurring job to the lane engineered for its exact constraint:
+
+| Recurring Business Job | Winning Setup Right Now | Where One-Tab Prompting Breaks | Target Monthly Cost |
+| :--- | :--- | :--- | :--- |
+| **1. Daily Ops, Pre-Call Briefs &amp; Inbox Triage** | Folder-connected workspace (Claude Desktop / Cowork or local folder harness) reading your `SKILL.md` rules and staging Gmail/Calendar drafts | Browser chat tabs forget your pricing boundaries, tone, and qualification rules every new session | **$20/mo** core workspace seat |
+| **2. Competitive Strategy, Pricing &amp; Architecture** | Frontier extended-reasoning tier pointed at 3 rival pricing pages, win/loss notes, and unit-economics spreadsheets | Fast default chat models average out contrarian trade-offs into polite, generic consulting cliches | Included in core seat or **$3 to $8/mo** metered API |
+| **3. Account Dossiers, Market &amp; M&amp;A Diligence** | Citation-locked deep-research workflow (search connector + verbatim source table) before any synthesis step | Unconnected LLMs fabricate plausible competitor metrics and stale pricing tiers | **$0 to $10/mo** pay-as-you-go search API |
+| **4. Spreadsheets, Cohort Retention &amp; RevOps Cleanup** | Sandboxed code-execution workspace reading raw CSV exports and outputting auditable formulas, never pasted screenshots | Asking a text model to do mental arithmetic across 4,000 rows silently corrupts totals | **$0** local script or built-in sandbox |
+| **5. Internal Tools, Dashboards &amp; Client Prototypes** | Terminal/folder agent harness with deterministic schema and test checks ([loop engineering](/blog/loop-engineering)) | Copy-pasting snippets out of browser windows loses file state after three edits | **$8 to $15/mo** metered workhorse tokens |
+| **6. Regulated Legal, Clinical &amp; Board Financials** | Zero-data-retention API endpoints or private unified-memory open-weight nodes over encrypted Tailscale ([The Sovereign Stack](/sovereign-stack)) | Consumer chat plans and thin third-party SaaS wrappers expand compliance and vendor blast radius | **$0 marginal** local or metered ZDR API |
+
+Notice the math in the right-hand column. A single operator or twenty-person department does not need five $30-to-$60/month single-purpose wrappers stacked on top of two $200/month max-tier subscriptions. One $20 workspace seat paired with $8 to $25 of metered workhorse and search APIs handles higher volume with tighter data boundaries.
+
+## Why folder workspaces beat chat windows
+
+The biggest productivity divide in 2026 is no longer between engineers and non-engineers; it is between **browser-tab prompters** and **folder-first operators**.
+
+In a browser tab, context evaporates the moment you open a new thread. Every Monday morning, each PM, marketer, recruiter, or chief of staff re-explains who your company sells to, which promises are off-limits, and what a crisp executive memo looks like.
+
+In a folder-connected workspace, your team maintains four plain Markdown files that any non-technical operator can read and edit in five minutes:
+
+1. **`operating-rules.md`**: Plain-spoken product boundaries, turnaround commitments, and phrases never to send a prospect.
+2. **`qualification-rubric.md`**: Clear Green/Amber/Red fit signals so automated triage never treats spam and enterprise buyers identically.
+3. **`examples/`**: Three real sent proposals, pre-call agendas, or board updates that set the exact bar for structure and brevity.
+4. **`SKILL.md` intake checklist**: An instruction telling the model to ask three clarifying questions whenever an input is ambiguous, rather than hallucinating missing numbers.
+
+We walk through this exact folder setup step by step in [How to Build a Folder-Based AI Chief of Staff](/blog/ai-chief-of-staff) and inside Unlocked Module 1.1 of [The Agentic Architect Lab](/courses/1-1-2026-ai-landscape-model-matrix).
+
+## The forty-five-minute Monday setup
+
+Before buying another department AI tool or upgrading every employee to a max-tier plan, run this forty-five-minute audit on one real bottleneck:
+
+1. **Minutes 00 to 15 (Score one recurring chore):** Open the [20/80 Task Readiness Kit](/starter-kit) and score three weekly tasks on volume, structured signal, and error cost. Pick the highest-scoring workflow (usually pre-call account prep, inbound triage, or weekly KPI synthesis) and leave the fragile edge cases manual.
+2. **Minutes 15 to 30 (Move context out of your head into a folder):** Create one shared project folder containing your qualification rubric and three real gold-standard outputs. Delete vague adjectives like *"write professionally"* and replace them with concrete structural rules (*"keep customer replies under 140 words; end with one scheduling question"*).
+3. **Minutes 30 to 45 (Enforce a Rung-2 Draft Gate):** Connect read-only context inputs first and stage every outbound email, calendar invite, or CRM update in Drafts ([The HITL Standard](/blog/the-hitl-standard)). Ten minutes of blank-page writing drops to ten seconds of human review, with zero chance of an unverified claim reaching a client.
+
+## What this changes for leadership and teams
+
+When an organization standardizes on portable context folders and four-lane model routing, two second-order shifts happen fast:
+
+- **SaaS wrapper sprawl collapses:** CFOs and COOs can evaluate vertical AI vendors cleanly using our [Vertical AI vs. Bespoke API Harnesses](/blog/vertical-ai-vs-bespoke-api-harnesses) rubric, keeping platforms that own proprietary external datasets or regulatory liability while retiring thin single-prompt wrappers.
+- **Individual wins compound into institutional IP:** Instead of your sharpest operator hoarding private prompt threads, every improvement to a shared `SKILL.md` file upgrades the entire department that same afternoon.
+
+## Next steps
+
+- **Start hands-on for free:** Read Unlocked Lesson 1.1 in [The Agentic Architect Lab](/courses/1-1-2026-ai-landscape-model-matrix) or explore all three practical tracks on [/courses](/courses).
+- **Benchmark your subscription &amp; hardware math:** Run the interactive cost sizer inside [The Sovereign Stack](/sovereign-stack).
+- **Scope a team workshop or bespoke workflow sprint:** Bringing governed workflows to your leadership, GTM, or operations team? Inquire on [/work-with-me](/work-with-me) or review our workshops on [/teaching](/teaching).

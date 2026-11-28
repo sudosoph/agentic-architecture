@@ -146,12 +146,15 @@ export default async function BlogPage({
     track?: string | string[]
     theme?: string | string[]
     tag?: string | string[]
+    q?: string | string[]
   }>
 }) {
   const rawParams = await searchParams
   const trackParam = firstParam(rawParams.track)
   const themeSlug = firstParam(rawParams.theme)
   const tag = firstParam(rawParams.tag)
+  const rawQuery = (firstParam(rawParams.q) ?? '').trim()
+  const queryLower = rawQuery.toLowerCase()
   const allPosts = getAllPosts()
 
   const activeTheme = LEGACY_THEMES.find(t => t.slug === themeSlug) ?? null
@@ -168,6 +171,10 @@ export default async function BlogPage({
     if (effectiveTrack !== 'all' && post.track !== effectiveTrack) return false
     if (tag && !post.tags.includes(tag)) return false
     if (activeTheme && !postMatchesTheme(post.tags, activeTheme)) return false
+    if (queryLower) {
+      const haystack = `${post.title} ${post.description} ${post.tags.join(' ')} ${(post.briefing ?? []).join(' ')}`.toLowerCase()
+      if (!haystack.includes(queryLower)) return false
+    }
     return true
   })
 
@@ -201,41 +208,113 @@ export default async function BlogPage({
       </header>
 
       {/* Two-Tier Swiss Category & Topic Filter Matrix */}
-      <div className="bg-bg px-6 sm:px-8 py-5 space-y-3.5">
-        <div className="flex flex-wrap items-center gap-1.5">
-          {[
-            { key: 'all', label: `All Writing (${allPosts.length})`, href: '/blog' },
-            {
-              key: 'small-business',
-              label: `Strategy & Operations (${ownerCount})`,
-              href: '/blog?track=small-business',
-            },
-            {
-              key: 'models-rigs',
-              label: `Models & Infrastructure (${modelsCount})`,
-              href: '/blog?track=models-rigs',
-            },
-            {
-              key: 'engineering',
-              label: `Systems Architecture (${engCount})`,
-              href: '/blog?track=engineering',
-            },
-          ].map(tab => {
-            const active = effectiveTrack === tab.key && !activeTheme && !tag
-            return (
+      {effectiveTrack === 'all' && !activeTheme && !tag && !rawQuery && (
+        <section aria-label="Start here essential guides" className="bg-surface">
+          <div className="px-6 sm:px-8 py-3 bg-bg border-b border-border flex items-center justify-between text-xs">
+            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-accent">
+              Start Here · Essential Reference Franchises
+            </span>
+            <span className="text-muted hidden sm:inline">Updated as frontier capabilities shift</span>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border">
+            {[
+              {
+                badge: '01 · Quarterly Stack Guide',
+                title: 'Which AI and Workspace Setup to Use Right Now',
+                desc: 'The 45-minute routing guide mapping six core business jobs across frontier reasoning, folder skills, and open weights.',
+                href: '/blog/which-ai-to-use-right-now',
+              },
+              {
+                badge: '02 · Cornerstone Architecture',
+                title: 'What Is an Agentic Architect? The 4-Layer Stack',
+                desc: 'Why portable SOP folders, scoped MCP permissions, deterministic checks, and draft gates beat ad-hoc chat tabs.',
+                href: '/what-is-an-agentic-architect',
+              },
+              {
+                badge: '03 · Operator Blueprint',
+                title: 'How to Build a Folder-Based AI Chief of Staff',
+                desc: 'Set up recurring research, pre-call dossiers, and Rung-2 inbox drafts inside workspaces your team owns.',
+                href: '/blog/ai-chief-of-staff',
+              },
+            ].map(guide => (
               <Link
-                key={tab.key}
-                href={tab.href}
-                className={`press-scale rounded px-3.5 py-1.5 text-xs font-medium border tabular-nums ${
-                  active
-                    ? 'bg-fg text-bg border-fg'
-                    : 'bg-surface text-muted border-border hover:border-fg/40 hover:text-fg'
-                }`}
+                key={guide.href}
+                href={guide.href}
+                className="swiss-cell p-6 flex flex-col justify-between gap-3 group"
               >
-                {tab.label}
+                <div className="space-y-1.5">
+                  <span className="font-mono text-[11px] text-accent font-medium">{guide.badge}</span>
+                  <h2 className="font-display text-base font-semibold tracking-[-0.02em] text-fg group-hover:text-accent transition-colors leading-snug">
+                    {guide.title}
+                  </h2>
+                  <p className="text-xs text-muted leading-relaxed">{guide.desc}</p>
+                </div>
+                <span className="text-xs font-medium text-fg group-hover:text-accent transition-colors">
+                  Read guide →
+                </span>
               </Link>
-            )
-          })}
+            ))}
+          </div>
+        </section>
+      )}
+
+      <div className="bg-bg px-6 sm:px-8 py-5 space-y-3.5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {[
+              { key: 'all', label: `All Writing (${allPosts.length})`, href: '/blog' },
+              {
+                key: 'small-business',
+                label: `Strategy & Operations (${ownerCount})`,
+                href: '/blog?track=small-business',
+              },
+              {
+                key: 'models-rigs',
+                label: `Models & Infrastructure (${modelsCount})`,
+                href: '/blog?track=models-rigs',
+              },
+              {
+                key: 'engineering',
+                label: `Systems Architecture (${engCount})`,
+                href: '/blog?track=engineering',
+              },
+            ].map(tab => {
+              const active = effectiveTrack === tab.key && !activeTheme && !tag && !rawQuery
+              return (
+                <Link
+                  key={tab.key}
+                  href={tab.href}
+                  className={`press-scale rounded px-3.5 py-1.5 text-xs font-medium border tabular-nums ${
+                    active
+                      ? 'bg-fg text-bg border-fg'
+                      : 'bg-surface text-muted border-border hover:border-fg/40 hover:text-fg'
+                  }`}
+                >
+                  {tab.label}
+                </Link>
+              )
+            })}
+          </div>
+
+          <form action="/blog" method="get" role="search" className="flex items-center gap-1.5">
+            {effectiveTrack !== 'all' && (
+              <input type="hidden" name="track" value={effectiveTrack} />
+            )}
+            <input
+              type="search"
+              name="q"
+              defaultValue={rawQuery}
+              aria-label="Search essays"
+              placeholder="Search 35 essays (MCP, Tailscale, CFO...)"
+              className="w-full md:w-64 rounded border border-border bg-surface px-3 py-1.5 text-xs text-fg placeholder:text-muted/70 focus:outline-none focus:border-fg"
+            />
+            <button
+              type="submit"
+              className="press-scale rounded border border-border bg-surface px-2.5 py-1.5 text-xs font-medium text-fg hover:border-fg/40 cursor-pointer shrink-0"
+            >
+              Find
+            </button>
+          </form>
         </div>
 
         {/* Topic Clusters Bar */}
@@ -259,9 +338,15 @@ export default async function BlogPage({
           })}
         </div>
 
-        {(activeTheme || tag || effectiveTrack !== 'all') && (
+        {(activeTheme || tag || effectiveTrack !== 'all' || rawQuery) && (
           <p className="text-xs text-muted tabular-nums pt-0.5">
             Showing {posts.length} of {allPosts.length} essays
+            {rawQuery && (
+              <>
+                {' '}
+                matching <span className="font-mono text-fg font-medium">&ldquo;{rawQuery}&rdquo;</span>
+              </>
+            )}
             {effectiveTrack !== 'all' && (
               <>
                 {' '}

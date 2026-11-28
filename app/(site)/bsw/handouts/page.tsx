@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: 'Workshop Handouts · Boulder Startup Week',
   description:
     'Printable templates and reference worksheets from the Boulder Startup Week workshop: the 20/80 worksheet, operating rules, qualification criteria, JSON schemas, and OSS growth playbook.',
+  alternates: { canonical: '/bsw/handouts' },
 }
 
 const ORDER = [

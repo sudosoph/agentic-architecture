@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: 'n8n Workflow Templates',
   description:
     'Importable n8n workflow JSONs from the Boulder Startup Week workshop: full version with Claude + Firecrawl, or free-tier lite version with Groq + Jina.',
+  alternates: { canonical: '/bsw/templates' },
 }
 
 type Template = {

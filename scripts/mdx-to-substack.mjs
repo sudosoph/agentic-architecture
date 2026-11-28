@@ -263,7 +263,7 @@ function buildFunnelFooterBlocks(slug) {
     {
       type: 'heading',
       attrs: { level: 3 },
-      content: [{ type: 'text', text: 'Put This Playbook Into Practice' }],
+      content: [{ type: 'text', text: 'Go Deeper Across the Ecosystem' }],
     },
     {
       type: 'bullet_list',
@@ -274,11 +274,25 @@ function buildFunnelFooterBlocks(slug) {
             {
               type: 'paragraph',
               content: [
-                { type: 'text', text: 'Free 20-Minute Bottleneck Scorecard & SOP Kit: ', marks: [{ type: 'strong' }] },
                 {
                   type: 'text',
-                  text: 'Score your #1 workflow and download the operating templates',
-                  marks: [{ type: 'link', attrs: { href: `${SITE_URL}/starter-kit`, target: '_blank', rel: 'noopener noreferrer nofollow', class: null } }],
+                  text: 'The Agentic Architect Lab (Hands-On Courses & Free Unlocked Lessons): ',
+                  marks: [{ type: 'strong' }],
+                },
+                {
+                  type: 'text',
+                  text: 'Explore Claude Superuser OS, Kill the $200/mo AI Stack, and Become an AI Architect',
+                  marks: [
+                    {
+                      type: 'link',
+                      attrs: {
+                        href: `${SITE_URL}/courses`,
+                        target: '_blank',
+                        rel: 'noopener noreferrer nofollow',
+                        class: null,
+                      },
+                    },
+                  ],
                 },
               ],
             },
@@ -290,11 +304,25 @@ function buildFunnelFooterBlocks(slug) {
             {
               type: 'paragraph',
               content: [
-                { type: 'text', text: 'Free Live 60-Min Business Automation Build: ', marks: [{ type: 'strong' }] },
                 {
                   type: 'text',
-                  text: 'Save your seat on Cal.com',
-                  marks: [{ type: 'link', attrs: { href: `${CAL_URL}/masterclass`, target: '_blank', rel: 'noopener noreferrer nofollow', class: null } }],
+                  text: 'Free 20/80 Task Readiness Kit: ',
+                  marks: [{ type: 'strong' }],
+                },
+                {
+                  type: 'text',
+                  text: 'Score your highest-leverage recurring workflow in ten minutes',
+                  marks: [
+                    {
+                      type: 'link',
+                      attrs: {
+                        href: `${SITE_URL}/starter-kit`,
+                        target: '_blank',
+                        rel: 'noopener noreferrer nofollow',
+                        class: null,
+                      },
+                    },
+                  ],
                 },
               ],
             },
@@ -306,11 +334,25 @@ function buildFunnelFooterBlocks(slug) {
             {
               type: 'paragraph',
               content: [
-                { type: 'text', text: 'Work With Sophia (Courses, Custom Sprints, Fractional CAIO/CTO & Corporate Training): ', marks: [{ type: 'strong' }] },
                 {
                   type: 'text',
-                  text: 'Explore tracks for business owners and executive teams',
-                  marks: [{ type: 'link', attrs: { href: `${SITE_URL}/work-with-me`, target: '_blank', rel: 'noopener noreferrer nofollow', class: null } }],
+                  text: 'Bespoke Systems, Workshops & Fractional CAIO / AI CTO: ',
+                  marks: [{ type: 'strong' }],
+                },
+                {
+                  type: 'text',
+                  text: 'Inquire about architecture diagnostics, team training, or custom builds',
+                  marks: [
+                    {
+                      type: 'link',
+                      attrs: {
+                        href: `${SITE_URL}/work-with-me`,
+                        target: '_blank',
+                        rel: 'noopener noreferrer nofollow',
+                        class: null,
+                      },
+                    },
+                  ],
                 },
               ],
             },
@@ -321,13 +363,21 @@ function buildFunnelFooterBlocks(slug) {
     {
       type: 'paragraph',
       content: [
-        { type: 'text', text: 'Originally published at ', marks: [{ type: 'em' }] },
+        { type: 'text', text: 'Canonical reference edition at ', marks: [{ type: 'em' }] },
         {
           type: 'text',
           text: canonicalUrl,
           marks: [
             { type: 'em' },
-            { type: 'link', attrs: { href: canonicalUrl, target: '_blank', rel: 'noopener noreferrer nofollow', class: null } },
+            {
+              type: 'link',
+              attrs: {
+                href: canonicalUrl,
+                target: '_blank',
+                rel: 'noopener noreferrer nofollow',
+                class: null,
+              },
+            },
           ],
         },
         {
