@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-25T22:24:17.487Z",
+  "generatedAt": "2026-11-28T23:00:54.064Z",
   "picks": {
     "non-technical-owners": [
       {
@@ -49,9 +49,9 @@
         "author": "Luca Rossi",
         "audience": "fractional-caio-cto",
         "readerProfile": "VPs of Engineering and startup/mid-market CTOs",
-        "latestTitle": "Durable execution for AI agents",
-        "latestUrl": "https://refactoring.fm/p/durable-execution-for-agents",
-        "pubDate": "Wed, 25 Nov 2026 11:04:04 GMT",
+        "latestTitle": "Microservices are your last resort – with Sam Newman",
+        "latestUrl": "https://refactoring.fm/p/microservices-should-be-your-last",
+        "pubDate": "Fri, 27 Nov 2026 11:01:32 GMT",
         "practitionerAngle": "Bridge engineering architecture with commercial OpEx discipline when moving teams past AI demos into governed production."
       },
       {

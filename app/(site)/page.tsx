@@ -74,7 +74,7 @@ const HERO_SURFACES = [
   },
   {
     index: '02 · Leaders & Builders',
-    meta: '35 Essays + Monograph',
+    meta: '36 Essays + Monograph',
     title: 'Reference Guides & Benchmarks',
     body: 'Start with our 45-minute AI routing guide, department build-vs-buy matrices, evaluation harnesses, and the 12-chapter Sovereign Stack.',
     cta: 'Read the routing guide →',

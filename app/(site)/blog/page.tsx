@@ -305,7 +305,7 @@ export default async function BlogPage({
               name="q"
               defaultValue={rawQuery}
               aria-label="Search essays"
-              placeholder="Search 35 essays (MCP, Tailscale, CFO...)"
+              placeholder="Search 36 essays (MCP, Tailscale, SaaS, CFO...)"
               className="w-full md:w-64 rounded border border-border bg-surface px-3 py-1.5 text-xs text-fg placeholder:text-muted/70 focus:outline-none focus:border-fg"
             />
             <button
