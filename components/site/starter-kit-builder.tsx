@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
+import { NewsletterSignup } from '@/components/site/newsletter-signup'
 
 const SOP_TEMPLATE = `# Company Operating & Communication Rules
 
@@ -22,6 +23,13 @@ const SOP_TEMPLATE = `# Company Operating & Communication Rules
 3. [Paste a clear internal handoff summary]`
 
 const DOWNLOADS = [
+  {
+    title: 'Claude Project & SKILL.md Cowork Starter Pack',
+    meta: 'Zero-Code Markdown Pack · Start Here',
+    desc: 'Turn a shared Claude Project folder into a reliable draft-first workflow with built-in assumption checks.',
+    href: '/downloads/claude-project-skill-starter-pack.md',
+    cta: 'Download Claude Starter Pack',
+  },
   {
     title: 'Company Operating & Communication Rules',
     meta: 'SOP Template · 10-Min Setup',
@@ -44,9 +52,9 @@ const DOWNLOADS = [
     cta: 'Download Scorecard CSV',
   },
   {
-    title: 'Pre-Call Lead Dossier Workflow',
-    meta: 'Importable n8n JSON Blueprint',
-    desc: 'Turns incoming Cal.com bookings into a company brief and human-reviewed Gmail draft.',
+    title: 'Pre-Call Lead Dossier Workflow (n8n)',
+    meta: 'Optional Importable n8n JSON',
+    desc: 'For technical builders: turns incoming Cal.com bookings into a company brief and Gmail draft.',
     href: '/downloads/pre-call-lead-dossier-n8n.json',
     cta: 'Download n8n JSON',
   },
@@ -253,19 +261,31 @@ export function StarterKitBuilder() {
               {verdict.advice}
             </p>
 
-            <div className="pt-3 border-t border-border flex flex-wrap gap-2.5">
-              <a
-                href="https://cal.com/sophia-stein/scoping"
-                className="rounded-md bg-fg px-3.5 py-2 text-xs font-medium text-bg hover:opacity-90"
-              >
-                Scope This Workflow (20-Min Call)
-              </a>
-              <a
-                href="/courses/1-1-2026-ai-landscape-model-matrix"
-                className="rounded-md border border-border bg-surface px-3.5 py-2 text-xs font-medium text-fg hover:border-fg/45"
-              >
-                Build It Solo in Lesson 1.1 →
-              </a>
+            <div className="pt-3 border-t border-border space-y-3">
+              <p className="text-xs font-medium text-fg">
+                Send me the 5-day workflow primer for this {score}/25 score:
+              </p>
+              <NewsletterSignup
+                source={`starter-kit-${score}-${taskName.slice(0, 32)}`}
+                variant="inline"
+                buttonLabel="Send Action Plan"
+                placeholder="Work email..."
+                successMessage="Sent! Check your inbox for Day 1 of the workflow primer."
+              />
+              <div className="flex flex-wrap gap-2.5 pt-1">
+                <a
+                  href="https://cal.com/sophia-stein/scoping"
+                  className="rounded-md bg-fg px-3.5 py-2 text-xs font-medium text-bg hover:opacity-90"
+                >
+                  Scope This Workflow (20-Min Call)
+                </a>
+                <a
+                  href="/courses/1-1-2026-ai-landscape-model-matrix"
+                  className="rounded-md border border-border bg-surface px-3.5 py-2 text-xs font-medium text-fg hover:border-fg/45"
+                >
+                  Build It Solo in Lesson 1.1 →
+                </a>
+              </div>
             </div>
           </Card>
         </div>

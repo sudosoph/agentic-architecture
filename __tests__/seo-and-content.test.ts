@@ -40,20 +40,21 @@ const KNOWN_STATIC_PATHS = new Set([
   '/rss.xml',
 ])
 
-describe('36-Essay Flagship Archive & SEO / GEO Assets', () => {
-  it('places flagship governance, routing guide, Bespoke API, FDE, and Chief of Staff essays at the top of the 36-post archive', () => {
+describe('37-Essay Flagship Archive & SEO / GEO Assets', () => {
+  it('places flagship governance, training, routing guide, Bespoke API, FDE, and Chief of Staff essays at the top of the 37-post archive', () => {
     const posts = getAllPosts()
-    expect(posts).toHaveLength(36)
-    const topEightSlugs = new Set(posts.slice(0, 8).map(p => p.slug))
+    expect(posts).toHaveLength(37)
+    const topNineSlugs = new Set(posts.slice(0, 9).map(p => p.slug))
     for (const slug of [
       'ai-vendor-data-liability-and-seat-compression',
+      'why-team-ai-trainings-fail-and-what-sticks',
       'which-ai-to-use-right-now',
       'vertical-ai-vs-bespoke-api-harnesses',
       'forward-deployed-ai-engineering',
       'ai-back-office',
       'ai-chief-of-staff',
     ]) {
-      expect(topEightSlugs.has(slug), `missing ${slug} in top 8`).toBe(true)
+      expect(topNineSlugs.has(slug), `missing ${slug} in top 9`).toBe(true)
     }
   })
 
@@ -150,13 +151,13 @@ describe('36-Essay Flagship Archive & SEO / GEO Assets', () => {
     expect(indexNowUrls.has('https://agenticarchitect.ai/research')).toBe(true)
   })
 
-  it('serves updated Atom feed at /rss.xml with Agentic Architect branding and 36 entries', async () => {
+  it('serves updated Atom feed at /rss.xml with Agentic Architect branding and 37 entries', async () => {
     const res = await getRss()
     const xml = await res.text()
     expect(xml).toContain('<title>Agentic Architect</title>')
     expect(xml).not.toContain('Local-First AI')
     expect(xml).not.toContain('\u2014')
-    expect((xml.match(/<entry>/g) ?? []).length).toBe(36)
+    expect((xml.match(/<entry>/g) ?? []).length).toBe(37)
   })
 
   it('keeps all guides free of retired localfirstai Substack branding', () => {

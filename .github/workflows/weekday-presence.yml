@@ -1,0 +1,39 @@
+name: Weekday Substack & LinkedIn Presence Queue
+
+on:
+  schedule:
+    # Runs Monday through Friday at 14:15 UTC (7:15 AM Mountain Time)
+    - cron: '15 14 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  presence-queue:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Build 10-minute weekday Substack & peer engagement pack
+        run: node scripts/weekday-presence-queue.mjs
+
+      - name: Verify Brand & Human Voice Quality Gate
+        run: npm run qc
+
+      - name: Commit updated daily presence queue
+        run: |
+          if [ -z "$(git status --porcelain content/queue/daily-presence.json)" ]; then
+            echo "No presence queue changes."
+            exit 0
+          fi
+          git config user.name "Agentic Architect Presence Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add content/queue/daily-presence.json
+          git commit -m "chore(presence): refresh weekday Substack Note and peer engagement queue"
+          git push origin HEAD:main

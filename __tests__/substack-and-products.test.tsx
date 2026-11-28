@@ -70,7 +70,8 @@ describe('MDX-to-Substack converter, Downloadable Products, and Interactive Lead
     const downloadLinks = Array.from(container.querySelectorAll('a[download]')).map(a =>
       a.getAttribute('href'),
     )
-    expect(downloadLinks).toHaveLength(4)
+    expect(downloadLinks).toHaveLength(5)
+    expect(downloadLinks).toContain('/downloads/claude-project-skill-starter-pack.md')
     expect(downloadLinks).toContain('/downloads/company-operating-rules-template.md')
     expect(downloadLinks).toContain('/downloads/buyer-qualification-criteria.md')
     expect(downloadLinks).not.toContain('/downloads/voice-md-brand-brain-template.md')

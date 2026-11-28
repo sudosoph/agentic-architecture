@@ -26,8 +26,12 @@ function isAllowedOrigin(request: Request) {
   return origin === 'https://agenticarchitect.ai'
 }
 
-const GITHUB_REPO = getWorkerEnv('GITHUB_REPO') || 'agenticarchitect/agentic-architecture'
-const GITHUB_API = `https://api.github.com/repos/${GITHUB_REPO}`
+const CONFIGURED_GITHUB_REPO =
+  getWorkerEnv('GITHUB_REPO') || 'agenticarchitect/agentic-architecture'
+
+function ghRepoApi(repoFullName: string) {
+  return `https://api.github.com/repos/${repoFullName}`
+}
 
 function safeEqual(a: string, b: string) {
   const aBuf = Buffer.from(a)
@@ -63,6 +67,7 @@ function ghHeaders(pat: string) {
 async function resolveAuth(request: Request): Promise<{
   authorized: boolean
   githubPat: string | null
+  repoFullName: string
   mode: 'local' | 'studio_token' | 'github_pat' | 'unauthorized'
 }> {
   const headerPat = request.headers.get('x-github-pat')?.trim() || ''
@@ -74,6 +79,7 @@ async function resolveAuth(request: Request): Promise<{
     return {
       authorized: true,
       githubPat: headerPat || envPat || null,
+      repoFullName: CONFIGURED_GITHUB_REPO,
       mode: 'local',
     }
   }
@@ -82,43 +88,81 @@ async function resolveAuth(request: Request): Promise<{
     return {
       authorized: true,
       githubPat: headerPat || envPat || null,
+      repoFullName: CONFIGURED_GITHUB_REPO,
       mode: 'studio_token',
     }
   }
 
   if (headerPat) {
-    const check = await fetch(GITHUB_API, { headers: ghHeaders(headerPat) })
-    if (check.ok) {
-      const repoInfo = (await check.json()) as { permissions?: { push?: boolean } }
+    // 1. Check explicit GITHUB_REPO if configured
+    const directCheck = await fetch(ghRepoApi(CONFIGURED_GITHUB_REPO), {
+      headers: ghHeaders(headerPat),
+    })
+    if (directCheck.ok) {
+      const repoInfo = (await directCheck.json()) as {
+        full_name?: string
+        permissions?: { push?: boolean }
+      }
       if (repoInfo.permissions?.push) {
         return {
           authorized: true,
           githubPat: headerPat,
+          repoFullName: repoInfo.full_name || CONFIGURED_GITHUB_REPO,
+          mode: 'github_pat',
+        }
+      }
+    }
+
+    // 2. Auto-discover owner's agentic-architecture repository via GitHub PAT
+    const ownedRes = await fetch(
+      'https://api.github.com/user/repos?affiliation=owner&per_page=100',
+      { headers: ghHeaders(headerPat) },
+    )
+    if (ownedRes.ok) {
+      const repos = (await ownedRes.json()) as Array<{
+        name?: string
+        full_name?: string
+        permissions?: { push?: boolean }
+      }>
+      const match = repos.find(r => r.name === 'agentic-architecture' && r.permissions?.push)
+      if (match?.full_name) {
+        return {
+          authorized: true,
+          githubPat: headerPat,
+          repoFullName: match.full_name,
           mode: 'github_pat',
         }
       }
     }
   }
 
-  return { authorized: false, githubPat: null, mode: 'unauthorized' }
+  return {
+    authorized: false,
+    githubPat: null,
+    repoFullName: CONFIGURED_GITHUB_REPO,
+    mode: 'unauthorized',
+  }
 }
 
 async function upsertGitHubFile({
   pat,
+  repoFullName,
   filePath,
   content,
   message,
   branch = 'main',
 }: {
   pat: string
+  repoFullName: string
   filePath: string
   content: string
   message: string
   branch?: string
 }) {
+  const apiBase = ghRepoApi(repoFullName)
   let sha: string | undefined
   const existing = await fetch(
-    `${GITHUB_API}/contents/${filePath}?ref=${encodeURIComponent(branch)}`,
+    `${apiBase}/contents/${filePath}?ref=${encodeURIComponent(branch)}`,
     { headers: ghHeaders(pat) },
   )
   if (existing.ok) {
@@ -126,7 +170,7 @@ async function upsertGitHubFile({
     sha = json.sha
   }
 
-  const putRes = await fetch(`${GITHUB_API}/contents/${filePath}`, {
+  const putRes = await fetch(`${apiBase}/contents/${filePath}`, {
     method: 'PUT',
     headers: ghHeaders(pat),
     body: JSON.stringify({
@@ -241,6 +285,7 @@ export async function POST(request: Request) {
     } else if (auth.githubPat && body.commitToGitHub) {
       await upsertGitHubFile({
         pat: auth.githubPat,
+        repoFullName: auth.repoFullName,
         filePath: 'content/queue/radar-latest.json',
         content: `${JSON.stringify(payload, null, 2)}\n`,
         message: 'chore(radar): refresh live trend signals from browser studio',
@@ -283,6 +328,7 @@ type ReplyQueueItem = {
     if (auth.githubPat) {
       await upsertGitHubFile({
         pat: auth.githubPat,
+        repoFullName: auth.repoFullName,
         filePath: 'content/queue/pending-replies.json',
         content: `${JSON.stringify(updated, null, 2)}\n`,
         message: `chore(replies): mark reply ${body.id} ${body.status || 'approved'}`,
@@ -350,6 +396,7 @@ type ReplyQueueItem = {
     if (publishMode === 'main') {
       await upsertGitHubFile({
         pat: auth.githubPat,
+        repoFullName: auth.repoFullName,
         filePath: relPath,
         content: mdxFile,
         message: `feat(blog): publish ${slug} via browser studio`,
@@ -362,8 +409,10 @@ type ReplyQueueItem = {
       })
     }
 
+    const repoApi = ghRepoApi(auth.repoFullName)
+
     // Create branch + PR for 1-click browser review
-    const refRes = await fetch(`${GITHUB_API}/git/ref/heads/main`, {
+    const refRes = await fetch(`${repoApi}/git/ref/heads/main`, {
       headers: ghHeaders(auth.githubPat),
     })
     if (!refRes.ok) {
@@ -372,7 +421,7 @@ type ReplyQueueItem = {
     const refJson = (await refRes.json()) as { object: { sha: string } }
     const branchName = `post/${slug}-${Date.now().toString(36)}`
 
-    const createRef = await fetch(`${GITHUB_API}/git/refs`, {
+    const createRef = await fetch(`${repoApi}/git/refs`, {
       method: 'POST',
       headers: ghHeaders(auth.githubPat),
       body: JSON.stringify({
@@ -386,13 +435,14 @@ type ReplyQueueItem = {
 
     await upsertGitHubFile({
       pat: auth.githubPat,
+      repoFullName: auth.repoFullName,
       filePath: relPath,
       content: mdxFile,
       message: `feat(blog): draft ${slug} via browser studio`,
       branch: branchName,
     })
 
-    const prRes = await fetch(`${GITHUB_API}/pulls`, {
+    const prRes = await fetch(`${repoApi}/pulls`, {
       method: 'POST',
       headers: ghHeaders(auth.githubPat),
       body: JSON.stringify({
@@ -406,7 +456,7 @@ type ReplyQueueItem = {
     const prJson = (await prRes.json()) as { html_url?: string }
     return NextResponse.json({
       ok: true,
-      prUrl: prJson.html_url || `https://github.com/${GITHUB_REPO}/pulls`,
+      prUrl: prJson.html_url || `https://github.com/${auth.repoFullName}/pulls`,
     })
   }
 
@@ -418,7 +468,7 @@ type ReplyQueueItem = {
       )
     }
     const dispatch = await fetch(
-      `${GITHUB_API}/actions/workflows/weekly-radar.yml/dispatches`,
+      `${ghRepoApi(auth.repoFullName)}/actions/workflows/weekly-radar.yml/dispatches`,
       {
         method: 'POST',
         headers: ghHeaders(auth.githubPat),
@@ -437,7 +487,7 @@ type ReplyQueueItem = {
     }
     return NextResponse.json({
       ok: true,
-      actionsUrl: `https://github.com/${GITHUB_REPO}/actions/workflows/weekly-radar.yml`,
+      actionsUrl: `https://github.com/${auth.repoFullName}/actions/workflows/weekly-radar.yml`,
     })
   }
 
@@ -453,7 +503,7 @@ type ReplyQueueItem = {
       return NextResponse.json({ error: 'Provide a published post slug to syndicate.' }, { status: 400 })
     }
     const dispatch = await fetch(
-      `${GITHUB_API}/actions/workflows/crosspost-on-publish.yml/dispatches`,
+      `${ghRepoApi(auth.repoFullName)}/actions/workflows/crosspost-on-publish.yml/dispatches`,
       {
         method: 'POST',
         headers: ghHeaders(auth.githubPat),
@@ -476,7 +526,7 @@ type ReplyQueueItem = {
     }
     return NextResponse.json({
       ok: true,
-      actionsUrl: `https://github.com/${GITHUB_REPO}/actions/workflows/crosspost-on-publish.yml`,
+      actionsUrl: `https://github.com/${auth.repoFullName}/actions/workflows/crosspost-on-publish.yml`,
     })
   }
 

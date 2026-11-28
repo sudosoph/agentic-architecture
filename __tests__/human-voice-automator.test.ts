@@ -11,7 +11,8 @@ import {
   draftWarmScopingFollowup,
   runSituationalAutomator,
 } from '../scripts/human-editorial-automator.mjs'
-import { POST as postStudio } from '@/app/api/studio/route'
+import { POST as postStudio, GET as getStudio } from '@/app/api/studio/route'
+import { buildDailyPresencePack } from '../scripts/weekday-presence-queue.mjs'
 
 describe('Human Editorial Automator & Non-Robotic Comment Copilot', () => {
   it('generates three non-robotic peer reply options without sycophantic openers or em-dashes', () => {
@@ -101,5 +102,35 @@ describe('Human Editorial Automator & Non-Robotic Comment Copilot', () => {
     const json = await studioRes.json()
     expect(json.ok).toBe(true)
     expect(json.draft.options.optionA).toContain('Joshua')
+
+    // Verify /api/studio strictly rejects unauthenticated visitors in production
+    const prevNodeEnv = process.env.NODE_ENV
+    ;(process.env as Record<string, string | undefined>).NODE_ENV = 'production'
+    try {
+      const unauthGet = await getStudio(new Request('https://agenticarchitect.ai/api/studio'))
+      expect(unauthGet.status).toBe(401)
+      const unauthPost = await postStudio(
+        new Request('https://agenticarchitect.ai/api/studio', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', origin: 'https://agenticarchitect.ai' },
+          body: JSON.stringify({ action: 'verify-auth' }),
+        }),
+      )
+      expect(unauthPost.status).toBe(401)
+    } finally {
+      ;(process.env as Record<string, string | undefined>).NODE_ENV = prevNodeEnv
+    }
+
+    // Verify weekday presence pack builds clean non-robotic peer engagement + Substack Note
+    const presence = await buildDailyPresencePack({
+      fetchImpl: async () =>
+        new Response(
+          '<rss><channel><item><title>Why AI Pilots Stall Without Shared Workflows</title><link>https://example.com/post</link></item></channel></rss>',
+          { status: 200 },
+        ),
+    })
+    expect(presence.peerThreads.length).toBeGreaterThan(0)
+    expect(checkHumanVoice(presence.todayDrafts.substackNote).ok).toBe(true)
+    expect(checkHumanVoice(presence.peerThreads[0].suggestedComments.optionA).ok).toBe(true)
   })
 })

@@ -17,6 +17,7 @@
     "newsroom": "node scripts/editorial-newsroom.mjs",
     "comments": "node scripts/comment-copilot.mjs",
     "draft:auto": "node scripts/human-editorial-automator.mjs",
+    "presence": "node scripts/weekday-presence-queue.mjs",
     "book:build": "node scripts/compile-book-and-freebies.mjs",
     "record:deck": "node scripts/record-linux-walkthrough.mjs",
     "deploy": "opennextjs-cloudflare deploy",
