@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "id": "substack-226474342-joshua-miller",
+    "channel": "Substack",
+    "postId": "226474342",
+    "postTitle": "The 5 Levels of AI Autonomy: How Smart Teams Scale Without Losing Control",
+    "postUrl": "https://agenticarchitectai.substack.com/p/the-5-levels-of-ai-autonomy-how-smart/comment/396541631",
+    "authorName": "Joshua Miller",
+    "authorHandle": "@joshhmiller",
+    "authorContext": "Substack reader and practitioner commenting on Rung 2 approval fatigue",
+    "commentBody": "Interesting that organizations put checkpoints back after removing them. People stop reading what they approve when volume is high. Rung 2, 'AI drafts, human approves,' needs a practice behind it: approvers write their own view first, then compare.",
+    "selectedOption": "A",
+    "status": "approved",
+    "draftReply": "That distinction matters a lot. For high-stakes calls like a strategy memo or a tricky client negotiation, jotting down your own read before looking at the draft is the only way not to get anchored by fluent prose.\n\nOn high-volume ops where writing first would eat the whole time savings, the best substitute I've seen is forcing the draft to put its two shakiest assumptions at the very top before the email text, so the reviewer has to make an actual judgment call instead of skimming.",
+    "updatedAt": "2026-11-28T23:26:30.000Z"
+  }
+]

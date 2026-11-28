@@ -252,6 +252,21 @@ export function StarterKitBuilder() {
             <p className="text-sm text-fg leading-relaxed pt-2 border-t border-border">
               {verdict.advice}
             </p>
+
+            <div className="pt-3 border-t border-border flex flex-wrap gap-2.5">
+              <a
+                href="https://cal.com/sophia-stein/scoping"
+                className="rounded-md bg-fg px-3.5 py-2 text-xs font-medium text-bg hover:opacity-90"
+              >
+                Scope This Workflow (20-Min Call)
+              </a>
+              <a
+                href="/courses/1-1-2026-ai-landscape-model-matrix"
+                className="rounded-md border border-border bg-surface px-3.5 py-2 text-xs font-medium text-fg hover:border-fg/45"
+              >
+                Build It Solo in Lesson 1.1 →
+              </a>
+            </div>
           </Card>
         </div>
       </section>

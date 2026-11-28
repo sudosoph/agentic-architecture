@@ -9,28 +9,28 @@ import { SITE_CONFIG } from '@/lib/site-config'
 export const metadata: Metadata = {
   title: 'Speaking, Corporate Workshops & University Teaching',
   description:
-    'Keynotes, executive AI workshops, and applied university curricula taught by Sophia Stein. 300+ founders and operators trained live at Boulder Startup Week, Women Who Code speaker.',
+    'Keynotes, corporate AI workshops, and university courses led by Sophia Stein: internal AI trainings and workshops at Google, enterprise software consulting at McKinsey, CS at Columbia, and 300+ trained live at Boulder Startup Week.',
   alternates: { canonical: '/teaching' },
 }
 
 const KEYNOTES = [
   {
-    audience: 'Conferences, Offsites & Cross-Functional Leadership',
-    title: 'From Chat Windows to Operating Systems: How High-Output Teams Actually Work With AI',
+    audience: 'Conferences, Offsites & Leadership Teams',
+    title: 'From Chat Tabs to Shared Workspaces: How High-Output Teams Actually Use AI',
     takeaway:
-      'Why one-line prompts manufacture generic output, and how portable folder context, structured intake skills, and draft-first review loops turn AI into dependable operational leverage.',
+      'Why one-line prompts produce generic filler, and how shared context folders, reusable skills, and draft-first review habits turn AI into calm daily leverage.',
   },
   {
-    audience: 'Executives, COOs, CMOs, CFOs & General Counsel',
-    title: 'Vertical AI vs. Connected Harnesses: Build-vs-Buy Across Marketing, Finance, Legal & Ops',
+    audience: 'Executives, COOs, CMOs, CFOs & Legal Leads',
+    title: 'What to Buy vs. Build Across Marketing, Finance, Legal & Operations',
     takeaway:
-      'A vendor-neutral framework separating category-defining vertical platforms worth buying from thin SaaS wrappers your organization should replace with lightweight, owned primitives.',
+      'A practical guide for separating software platforms worth buying from thin AI wrappers your team can replace with simple tools you own.',
   },
   {
-    audience: 'CTOs, Regulated Practices & Engineering Organizations',
-    title: 'Smart Model Routing, Private Open-Weights & Deterministic Verification',
+    audience: 'CTOs, Technical Leads & Regulated Teams',
+    title: 'Smart Model Routing, Private Open-Weights & Practical Quality Checks',
     takeaway:
-      'How technical and regulated teams combine zero-retention frontier APIs, open-weight workhorses, 25-case evaluation suites, and scoped MCP tool permissions without vendor lock-in.',
+      'How technical and privacy-conscious teams pair frontier APIs with fast open-weight models, simple test suites, and safe tool permissions.',
   },
 ]
 
@@ -67,27 +67,39 @@ export default function TeachingPage() {
   return (
     <div className="space-y-16">
       <PageHeader
-        meta="Keynotes · Corporate Enablement · University Curricula"
+        meta="Keynotes · Corporate Team Workshops · University Curricula"
         title="Speaking & Teaching"
-        description="Clear, practical keynotes, hands-on leadership intensives, and university courses built for executives, operators, and technical builders."
+        description="Practical keynotes, corporate workshops, and university courses led by an AI architect specializing in workflow automation and AI engineering, backed by internal AI trainings and workshops at Google, enterprise software consulting at McKinsey, and Computer Science at Columbia."
       />
 
-      {/* Clean Community & Classroom Highlights */}
+      {/* Clean Community & Enterprise Training Highlights */}
       <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Card className="p-5 space-y-1">
-          <p className="font-serif text-2xl text-fg tabular-nums">300+ Trained Live</p>
-          <p className="text-xs font-medium text-fg">Boulder Startup Week</p>
-          <p className="text-xs text-muted">Standing-room hands-on workflow build lab</p>
+          <p className="font-display text-xl font-semibold tracking-[-0.02em] text-fg">
+            Google &amp; McKinsey
+          </p>
+          <p className="text-xs font-medium text-fg">Internal Trainings &amp; Enterprise Advisory</p>
+          <p className="text-xs text-muted">
+            Led internal AI workshops at Google and enterprise software consulting at McKinsey
+          </p>
         </Card>
         <Card className="p-5 space-y-1">
-          <p className="font-serif text-2xl text-fg">Women Who Code</p>
-          <p className="text-xs font-medium text-fg">Featured Technical Speaker</p>
-          <p className="text-xs text-muted">Practical systems engineering &amp; applied AI talks</p>
+          <p className="font-display text-xl font-semibold tracking-[-0.02em] text-fg tabular-nums">
+            300+ Trained Live
+          </p>
+          <p className="text-xs font-medium text-fg">Boulder Startup Week &amp; Women Who Code</p>
+          <p className="text-xs text-muted">
+            Standing-room hands-on workflow labs and featured Women Who Code speaker
+          </p>
         </Card>
         <Card className="p-5 space-y-1">
-          <p className="font-serif text-2xl text-fg">Open Lab Syllabi</p>
-          <p className="text-xs font-medium text-fg">Executive Education &amp; Campus Studios</p>
-          <p className="text-xs text-muted">Reproducible decks, handouts, and benchmark suites</p>
+          <p className="font-display text-xl font-semibold tracking-[-0.02em] text-fg">
+            Columbia CS &amp; Campus
+          </p>
+          <p className="text-xs font-medium text-fg">Executive Education &amp; Studio Syllabi</p>
+          <p className="text-xs text-muted">
+            Computer Science at Columbia foundation with open-source decks and handouts
+          </p>
         </Card>
       </section>
 

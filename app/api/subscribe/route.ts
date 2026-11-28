@@ -8,7 +8,8 @@ const SUBSTACK_PUBLICATION_HOME = `https://${SUBSTACK_PUBLICATION}.substack.com/
 const NOTIFY_FROM = 'Agentic Architect <hello@agenticarchitect.ai>'
 const LESSON_FROM = 'Sophia Stein <sophia@agenticarchitect.ai>'
 const NOTIFY_TO = ['sophia@agenticarchitect.ai', 'sophiasteinco@gmail.com']
-const DAY_MS = 24 * 60 * 60 * 1000
+// Keep all 5 primer emails strictly inside Resend's 72-hour scheduled_at window (0h, 17h, 34h, 51h, 68h)
+const PRIMER_STEP_MS = 17 * 60 * 60 * 1000
 
 function cleanAttrField(val: unknown, fallback = ''): string {
   return typeof val === 'string' && val.trim() ? val.trim().slice(0, 160) : fallback
@@ -127,7 +128,9 @@ export async function POST(request: Request) {
       },
       ...fiveDayLessons.map(lesson => {
         const scheduledIso =
-          lesson.day > 1 ? new Date(now + (lesson.day - 1) * DAY_MS).toISOString() : undefined
+          lesson.day > 1
+            ? new Date(now + (lesson.day - 1) * PRIMER_STEP_MS).toISOString()
+            : undefined
         return {
           from: LESSON_FROM,
           to: [email],

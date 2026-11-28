@@ -5,7 +5,6 @@ import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { NewsletterSignup } from '@/components/site/newsletter-signup'
-import { BespokeStackSelector } from '@/components/site/bespoke-stack-selector'
 import {
   CURRICULA,
   SKOOL_LAB_TRACKS,
@@ -16,30 +15,30 @@ import fiveDayChallenge from '@/content/courses/five-day-prompt-to-system.json'
 export const metadata: Metadata = {
   title: 'Courses & The Agentic Architect Lab',
   description:
-    'Hands-on AI courses and Skool community tracks for non-technical operators, founders, and builders: Claude Superuser & Cowork OS, Kill the $200/mo AI Stack, and Become an AI Architect.',
+    'Hands-on AI courses and Skool community tracks for operators, founders, and builders: Claude Superuser & Cowork OS, Kill the $200/mo AI Stack, and Become an AI Architect.',
   alternates: { canonical: '/courses' },
 }
 
 export default function CoursesPage() {
   return (
-    <div className="space-y-16">
+    <div className="space-y-14">
       <PageHeader
-        meta="The Agentic Architect Lab · Hands-On Courses, Unlocked Modules & Live Builds"
-        title="Upskill from chat user to AI systems builder."
-        description="Practical courses and community labs designed for non-technical operators, founders, and builders who want working workflows, lower subscription bills, and durable architectural judgment."
+        meta="The Agentic Architect Lab · Self-Paced Lessons & Live Community Builds"
+        title="Go from casual chat user to confident workflow builder."
+        description="Practical courses designed for founders, operators, and builders who want working workflows, lower monthly AI bills, and clear judgment without wading through hype."
       />
 
       {/* 3 Flagship Skool Lab Tracks */}
       <section className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
-            <p className="text-xs font-medium text-muted">Core Learning Paths (Skool Lab)</p>
-            <h2 className="font-serif text-3xl font-normal tracking-[-0.02em] text-fg mt-1">
-              Three practical tracks built around real outcomes
+            <p className="text-xs font-medium text-muted">Start With a Track</p>
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg mt-1">
+              Three practical tracks built around real work
             </h2>
           </div>
           <a href="#waitlist" className="text-xs font-medium text-fg hover:text-accent">
-            Join the Founding Lab Waitlist
+            Join the Founding Lab Waitlist →
           </a>
         </div>
 
@@ -51,9 +50,9 @@ export default function CoursesPage() {
                   <span className="text-xs font-medium text-muted tabular-nums">
                     {track.number}
                   </span>
-                  <Badge variant="tag">Skool Track</Badge>
+                  <Badge variant="tag">Lab Track</Badge>
                 </div>
-                <h3 className="font-serif text-2xl font-normal text-fg leading-snug">
+                <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-fg leading-snug">
                   {track.title}
                 </h3>
                 <p className="text-xs font-medium text-fg/80">{track.audience}</p>
@@ -86,168 +85,180 @@ export default function CoursesPage() {
         <NewsletterSignup
           source="skool-waitlist"
           headline="Join the Founding Lab Waitlist"
-          sub="Receive founding cohort invitations when the Agentic Architect Lab opens on Skool, plus immediate inbox delivery of the free 5-day applied architecture primer."
+          sub="Get first-wave invites when the Agentic Architect Lab opens on Skool, plus Day 1 of my free 5-day workflow primer right away."
           buttonLabel="Join Founding Waitlist"
           placeholder="Enter your email for Founding Lab invites..."
-          successMessage="You are on the Founding Lab Waitlist. Check your inbox for Day 1 of the architecture primer."
+          successMessage="You are on the Founding Lab Waitlist. Check your inbox for Day 1 of the workflow primer."
         />
       </div>
 
-      {/* Full 20-Module Reference Syllabus + 4 Unlocked Cornerstone Lessons */}
-      <section id="syllabus" className="space-y-6 scroll-mt-24">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-          <div>
-            <p className="text-xs font-medium text-muted">
-              20 Modules · Lesson x.1 Unlocked Free in Every Syllabus
-            </p>
-            <h2 className="font-serif text-3xl font-normal tracking-[-0.02em] text-fg mt-1">
-              Inspect the full curriculum and start reading free
-            </h2>
-          </div>
-          <Link href="/starter-kit" className="text-xs font-medium text-muted hover:text-fg">
-            Score a workflow first with the 20/80 Kit →
-          </Link>
-        </div>
+      {/* Clean Expandable 20-Module Syllabus + 5-Day Primer (Uncluttered by Default, 100% Crawlable) */}
+      <section id="syllabus" className="space-y-4 scroll-mt-24">
+        <details open className="group rounded-lg border border-border bg-surface p-6 md:p-8">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4">
+            <div>
+              <p className="text-xs font-medium text-muted">
+                Full 20-Module Syllabus · Lesson x.1 Unlocked Free in Every Track
+              </p>
+              <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-fg mt-1">
+                Browse all 20 lessons and start reading free
+              </h2>
+            </div>
+            <span className="font-mono text-xs text-muted group-open:rotate-180 transition-transform">
+              ▼
+            </span>
+          </summary>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {CURRICULA.map(curr => {
-            const modules = getModulesByCurriculum(curr.id)
-            const freeMod = modules[0]
-            return (
-              <Card key={curr.id} className="p-6 flex flex-col justify-between space-y-5">
-                <div className="space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
-                    <span className="font-medium text-fg">{curr.number}</span>
-                    <span>{curr.audience}</span>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 pt-6 mt-6 border-t border-border">
+            {CURRICULA.map(curr => {
+              const modules = getModulesByCurriculum(curr.id)
+              const freeMod = modules[0]
+              return (
+                <div
+                  key={curr.id}
+                  className="rounded-md border border-border bg-bg p-5 flex flex-col justify-between space-y-4"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2 text-xs text-muted">
+                      <span className="font-mono font-medium text-fg">{curr.number}</span>
+                      <span>{curr.audience}</span>
+                    </div>
+                    <div>
+                      <h3 className="font-display text-lg font-semibold tracking-[-0.018em] text-fg leading-snug">
+                        {curr.title}
+                      </h3>
+                      <p className="text-xs text-muted leading-relaxed mt-1">{curr.subtitle}</p>
+                    </div>
+
+                    <ul className="divide-y divide-border border-t border-b border-border bg-surface rounded px-3">
+                      {modules.map(m => (
+                        <li key={m.slug} className="py-2 flex items-center justify-between gap-3">
+                          <Link
+                            href={`/courses/${m.slug}`}
+                            className="text-xs font-medium text-fg hover:text-accent transition-colors"
+                          >
+                            <span className="font-mono text-muted mr-2 tabular-nums">
+                              {m.frontmatter.moduleCode}
+                            </span>
+                            {m.frontmatter.title}
+                          </Link>
+                          <Link
+                            href={`/courses/${m.slug}`}
+                            className={`text-[11px] shrink-0 ${
+                              m.frontmatter.unlocked
+                                ? 'text-accent font-semibold hover:underline'
+                                : 'text-muted hover:text-fg'
+                            }`}
+                          >
+                            {m.frontmatter.unlocked ? 'Read Free' : 'Outline'}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
 
-                  <div>
-                    <h3 className="font-serif text-2xl font-normal text-fg leading-snug">
-                      {curr.title}
-                    </h3>
-                    <p className="text-sm text-muted leading-relaxed mt-1.5">{curr.subtitle}</p>
-                  </div>
-
-                  <ul className="divide-y divide-border border-t border-b border-border">
-                    {modules.map(m => (
-                      <li key={m.slug} className="py-2.5 flex items-center justify-between gap-3">
-                        <Link
-                          href={`/courses/${m.slug}`}
-                          className="text-xs font-medium text-fg hover:text-accent transition-colors"
-                        >
-                          <span className="font-mono text-muted mr-2 tabular-nums">
-                            {m.frontmatter.moduleCode}
-                          </span>
-                          {m.frontmatter.title}
-                        </Link>
-                        <Link
-                          href={`/courses/${m.slug}`}
-                          className={`text-[11px] shrink-0 ${
-                            m.frontmatter.unlocked
-                              ? 'text-accent font-semibold hover:underline'
-                              : 'text-muted hover:text-fg'
-                          }`}
-                        >
-                          {m.frontmatter.unlocked ? 'Unlocked Free' : 'Outline'}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="flex flex-wrap gap-2.5">
-                  {freeMod && (
-                    <Button variant="primary" size="sm" href={`/courses/${freeMod.slug}`}>
-                      Read Module {freeMod.frontmatter.moduleCode} Free
+                  <div className="flex flex-wrap gap-2.5">
+                    {freeMod && (
+                      <Button variant="primary" size="sm" href={`/courses/${freeMod.slug}`}>
+                        Read {freeMod.frontmatter.moduleCode} Free
+                      </Button>
+                    )}
+                    <Button variant="outline" size="sm" href={curr.upsellHref}>
+                      {curr.upsellLabel}
                     </Button>
-                  )}
-                  <Button variant="outline" size="sm" href={curr.upsellHref}>
-                    {curr.upsellLabel}
-                  </Button>
+                  </div>
                 </div>
-              </Card>
-            )
-          })}
-        </div>
-      </section>
-
-      {/* Interactive Department Build-vs-Buy Matrix */}
-      <BespokeStackSelector />
-
-      {/* 5-Day Free Email Primer */}
-      <section className="rounded-lg border border-border bg-surface p-6 md:p-8 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-          <div className="space-y-1">
-            <p className="text-xs font-medium text-muted">
-              Free 5-Day Email Primer · Sent Automatically on Signup
-            </p>
-            <h2 className="font-serif text-2xl sm:text-3xl font-normal text-fg">
-              Inside the 5-day applied AI architecture primer
-            </h2>
+              )
+            })}
           </div>
-          <Button variant="outline" size="sm" href="/masterclass">
-            Free 60-Min Live Briefing
-          </Button>
-        </div>
+        </details>
 
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
-          {fiveDayChallenge.map(lesson => (
-            <Card key={lesson.day} className="p-4 flex flex-col justify-between space-y-3 bg-bg">
-              <div className="space-y-1.5">
-                <span className="text-xs font-medium text-muted tabular-nums">
-                  Day 0{lesson.day}
-                </span>
-                <h3 className="text-sm font-semibold text-fg leading-snug">{lesson.subject}</h3>
-                <p className="text-xs text-muted leading-relaxed">{lesson.goal}</p>
-              </div>
-              <Link
-                href={lesson.ctaUrl.replace('https://agenticarchitect.ai', '') || '/'}
-                className="text-xs font-medium text-fg hover:text-accent transition-colors"
-              >
-                Open Day {lesson.day} resource
-              </Link>
-            </Card>
-          ))}
-        </div>
+        {/* Compact Expandable 5-Day Email Primer Preview */}
+        <details className="group rounded-lg border border-border bg-surface p-6 md:p-8">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4">
+            <div>
+              <p className="text-xs font-medium text-muted">
+                Included Free With Signup · 5 Short Daily Emails
+              </p>
+              <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-fg mt-1">
+                See what arrives in the 5-day workflow primer
+              </h2>
+            </div>
+            <span className="font-mono text-xs text-muted group-open:rotate-180 transition-transform">
+              ▼
+            </span>
+          </summary>
+
+          <div className="pt-5 mt-5 border-t border-border space-y-4">
+            <div className="divide-y divide-border border border-border rounded-md bg-bg">
+              {fiveDayChallenge.map(lesson => (
+                <div
+                  key={lesson.day}
+                  className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                >
+                  <div className="space-y-0.5">
+                    <p className="text-xs font-semibold text-fg">
+                      <span className="font-mono text-muted mr-2 tabular-nums">
+                        Day 0{lesson.day}
+                      </span>
+                      {lesson.subject}
+                    </p>
+                    <p className="text-xs text-muted">{lesson.goal}</p>
+                  </div>
+                  <Link
+                    href={lesson.ctaUrl.replace('https://agenticarchitect.ai', '') || '/'}
+                    className="text-xs font-medium text-fg hover:text-accent shrink-0"
+                  >
+                    Open Day {lesson.day} →
+                  </Link>
+                </div>
+              ))}
+            </div>
+            <div className="flex justify-end">
+              <Button variant="outline" size="sm" href="/masterclass">
+                Prefer Live? Join the Free 60-Min Briefing
+              </Button>
+            </div>
+          </div>
+        </details>
       </section>
 
-      {/* Corporate Training & Open Monograph Bridge */}
+      {/* Calm Team Workshop & Open Book Bridge */}
       <section id="book" className="grid grid-cols-1 lg:grid-cols-2 gap-6 scroll-mt-24">
-        <Card className="p-6 md:p-8 space-y-4">
-          <p className="text-xs font-medium text-muted">Organizations &amp; Leadership Teams</p>
-          <h2 className="font-serif text-2xl font-normal text-fg">
-            Bringing hands-on AI training or custom workflows to your team?
+        <Card className="p-6 md:p-7 space-y-3">
+          <p className="text-xs font-medium text-muted">For Companies &amp; Teams</p>
+          <h2 className="font-display text-xl font-semibold tracking-[-0.02em] text-fg">
+            Want live training or a custom workflow for your team?
           </h2>
           <p className="text-sm text-muted leading-relaxed">
-            We run tailored corporate department intensives across Marketing, Finance, Legal, and
-            Operations, alongside embedded architecture sprints where your staff keeps every SOP and
-            configuration.
+            I run practical workshops for Marketing, Finance, Legal, and Operations teams, plus
+            focused implementation sprints where your staff keeps every playbook and login.
           </p>
           <div className="flex flex-wrap gap-3 pt-1">
-            <Button variant="primary" size="md" href="/teaching">
-              Corporate Workshops &amp; Keynotes
+            <Button variant="primary" size="sm" href="/teaching">
+              Team Workshops &amp; Speaking
             </Button>
-            <Button variant="outline" size="md" href="/work-with-me">
-              Bespoke Systems &amp; Advisory
+            <Button variant="outline" size="sm" href="/work-with-me">
+              Work With Me
             </Button>
           </div>
         </Card>
 
-        <Card className="p-6 md:p-8 space-y-4">
-          <p className="text-xs font-medium text-muted">Open Technical Monograph</p>
-          <h2 className="font-serif text-2xl font-normal text-fg">
-            The Sovereign Stack: Hardware Physics, Routing &amp; Field Manuals
+        <Card className="p-6 md:p-7 space-y-3">
+          <p className="text-xs font-medium text-muted">Free Online Book</p>
+          <h2 className="font-display text-xl font-semibold tracking-[-0.02em] text-fg">
+            The Sovereign Stack: Open-Weights &amp; Private Hardware
           </h2>
           <p className="text-sm text-muted leading-relaxed">
-            Read our compiled engineering chapters free online, run the interactive unified-memory
-            hardware sizer, and download three copy-paste Markdown field manuals.
+            Read my 12-chapter guide free online, test the unified-memory workstation sizer, and
+            grab three copy-paste Markdown field checklists.
           </p>
           <div className="flex flex-wrap gap-3 pt-1">
-            <Button variant="outline" size="md" href="/sovereign-stack">
-              Open Sovereign Stack Monograph
+            <Button variant="outline" size="sm" href="/sovereign-stack">
+              Read The Sovereign Stack
             </Button>
-            <Button variant="ghost" size="md" href="/bsw">
-              BSW Open Lab Archive
+            <Button variant="ghost" size="sm" href="/bsw">
+              BSW Workshop Archive
             </Button>
           </div>
         </Card>

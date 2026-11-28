@@ -1,0 +1,105 @@
+import { describe, it, expect } from 'vitest'
+import {
+  checkHumanVoice,
+  draftHumanReply,
+  draftSituationalReplyOptions,
+  loadReplyQueue,
+} from '../scripts/comment-copilot.mjs'
+import {
+  auditSiteHumanCopy,
+  draftNewsReaction,
+  draftWarmScopingFollowup,
+  runSituationalAutomator,
+} from '../scripts/human-editorial-automator.mjs'
+import { POST as postStudio } from '@/app/api/studio/route'
+
+describe('Human Editorial Automator & Non-Robotic Comment Copilot', () => {
+  it('generates three non-robotic peer reply options without sycophantic openers or em-dashes', () => {
+    const options = draftSituationalReplyOptions({
+      commenterName: 'Joshua Miller',
+      commentBody:
+        "People stop reading what they approve when volume is high. Rung 2, 'AI drafts, human approves,' needs a practice behind it: approvers write their own view first, then compare.",
+    })
+
+    for (const [key, text] of Object.entries(options)) {
+      const check = checkHumanVoice(text)
+      expect(check.ok, `${key} failed human voice check: ${check.issues.join(', ')}`).toBe(true)
+      expect(text.toLowerCase()).not.toContain('spot on')
+      expect(text.toLowerCase()).not.toContain('great point')
+      expect(text).toContain('Joshua')
+    }
+
+    const defaultReply = draftHumanReply({
+      commenterName: 'Joshua Miller',
+      commentBody: 'People stop reading what they approve when volume is high.',
+    })
+    expect(checkHumanVoice(defaultReply).ok).toBe(true)
+  })
+
+  it('tracks Joshua Miller Option A reply cleanly in content/queue/pending-replies.json', () => {
+    const queue = loadReplyQueue() as Array<{
+      authorHandle: string
+      selectedOption: string
+      status: string
+      draftReply: string
+    }>
+    const joshua = queue.find(item => item.authorHandle === '@joshhmiller')
+    expect(joshua).toBeTruthy()
+    expect(joshua!.selectedOption).toBe('A')
+    expect(joshua!.status).toBe('approved')
+    expect(joshua!.draftReply).toContain('That distinction matters a lot.')
+    expect(joshua!.draftReply).toContain('two shakiest assumptions')
+    expect(checkHumanVoice(joshua!.draftReply).ok).toBe(true)
+  })
+
+  it('automates news hot-takes and warm 20-min scoping follow-ups in human first-person voice', () => {
+    const news = draftNewsReaction({
+      headline: 'Anthropic Enterprise Seat Compression vs Usage Routing',
+      source: 'Field benchmark',
+    })
+    expect(checkHumanVoice(news.substackNote).ok).toBe(true)
+    expect(checkHumanVoice(news.newsletterColdOpen).ok).toBe(true)
+    expect(checkHumanVoice(news.linkedinPost).ok).toBe(true)
+
+    const followup = draftWarmScopingFollowup({
+      name: 'Claire Rivera',
+      company: 'Northstar Ops',
+      bottleneck: 'automating client onboarding briefs without losing accuracy',
+    })
+    expect(followup.subject).toContain('Northstar Ops')
+    expect(followup.body).toContain('Hi Claire,')
+    expect(followup.body).toContain('Warmly,\nSophia')
+    expect(checkHumanVoice(followup.body).ok).toBe(true)
+
+    const dispatched = runSituationalAutomator({
+      situation: 'reply',
+      name: 'Alex Chen',
+      comment: 'Seat cost gets out of hand fast across 40 people.',
+    }) as { situation: string; options: { optionA: string } }
+    expect(dispatched.situation).toBe('reply')
+    expect(checkHumanVoice(dispatched.options.optionA).ok).toBe(true)
+  })
+
+  it('verifies core buyer-facing pages stay warm, first-person, and free of corporate "We" drift', async () => {
+    const report = auditSiteHumanCopy()
+    expect(report.issues).toEqual([])
+    expect(report.ok).toBe(true)
+
+    const studioRes = await postStudio(
+      new Request('http://localhost:3000/api/studio', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'draft-situation',
+          situation: 'reply',
+          name: 'Joshua Miller',
+          comment: 'People stop reading what they approve when volume is high.',
+        }),
+      }),
+    )
+    expect(studioRes.status).toBe(200)
+    const json = await studioRes.json()
+    expect(json.ok).toBe(true)
+    expect(json.draft.options.optionA).toContain('Joshua')
+  })
+})

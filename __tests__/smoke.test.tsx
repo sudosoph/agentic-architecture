@@ -22,8 +22,12 @@ describe('HomePage & AboutPage (Option B Swiss Studio Grid)', () => {
     expect(modelsTab.getAttribute('aria-selected')).toBe('true')
     expect(container.textContent).toContain('Browse all')
 
-    expect(text.toLowerCase()).not.toContain('columbia')
-    expect(text.toLowerCase()).not.toContain('mckinsey')
+    expect(text).toContain('workflow automation')
+    expect(text).toContain('Columbia')
+    expect(text).toContain('McKinsey')
+    expect(text).toContain('Google')
+    expect(text.toLowerCase()).not.toContain('79 nps')
+    expect(text.toLowerCase()).not.toContain('$70m')
     expect(text.toLowerCase()).not.toContain('sudosoph')
     expect(text.toLowerCase()).not.toContain('zero dropped leads')
     expect(text.toLowerCase()).not.toContain('ai org chart')
@@ -32,7 +36,7 @@ describe('HomePage & AboutPage (Option B Swiss Studio Grid)', () => {
     expect(text).not.toContain('\u2014')
   })
 
-  it('renders AboutPage 3-surface narrative, Boulder Startup Week, Women Who Code, and zero CV/employer disclaimers', () => {
+  it('renders AboutPage 3-surface narrative, Boulder Startup Week, Women Who Code, and concise Columbia/McKinsey/Google anchors without resume minutiae', () => {
     const { container } = render(<AboutPage />)
     const text = container.textContent ?? ''
     expect(screen.getByRole('heading', { level: 1, name: /Sophia Stein/i })).toBeTruthy()
@@ -40,8 +44,11 @@ describe('HomePage & AboutPage (Option B Swiss Studio Grid)', () => {
     expect(text).toContain('Two tracks, one quality bar')
     expect(text).toContain('Boulder Startup Week')
     expect(text).toContain('Women Who Code')
-    expect(text.toLowerCase()).not.toContain('columbia')
-    expect(text.toLowerCase()).not.toContain('mckinsey')
+    expect(text).toContain('Columbia')
+    expect(text).toContain('McKinsey')
+    expect(text).toContain('Google')
+    expect(text.toLowerCase()).not.toContain('79 nps')
+    expect(text.toLowerCase()).not.toContain('$70m')
     expect(text.toLowerCase()).not.toContain('personal capacity')
     expect(text.toLowerCase()).not.toContain('patent-pending')
     expect(text).not.toContain('Lesbians Who Tech')

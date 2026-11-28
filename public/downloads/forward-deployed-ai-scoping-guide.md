@@ -1,22 +1,22 @@
-# Forward Deployed AI Engineering & Bespoke System Builds · Scoping Guide
+# Forward Deployed AI Engineering & Workflow Automation · Scoping Guide
 # Agentic Architecture LLC · Sophia Stein
 # Schedule a 20-Minute Scoping Call: https://cal.com/sophia-stein/scoping
 
-## Why Forward Deployed AI Beats Slide-Deck Consulting & SaaS Sprawl
+## Why Forward Deployed Workflow Engineering Beats Slide Decks & Tool Sprawl
 
-Traditional strategy firms deliver 80-slide use-case matrices nobody in engineering can verify; off-the-shelf SaaS wrappers charge recurring per-seat markups while trapping organizational context inside disconnected silos.
+Traditional consultancies hand over 80-slide use-case decks nobody in engineering can run, while off-the-shelf AI wrappers add recurring seat costs and trap your company knowledge inside another vendor silo.
 
-Our **Forward Deployed AI** engagements embed production systems architecture and commercial discipline directly alongside your functional leads to ship workflows **100% owned inside your own cloud, repositories, and workspace accounts**.
+I am an AI architect specializing in workflow automation and AI engineering, bringing experience across Computer Science at Columbia, enterprise software consulting at McKinsey, and leading internal AI trainings and workshops at Google. My **Forward Deployed** sprints pair practical business judgment with hands-on AI engineering so every workflow ships **100% owned inside your own cloud, repos, and workspace accounts**.
 
-## What We Architect & Build Inside Your Stack
+## What We Build Inside Your Accounts
 
-1. **Structured `SKILL.md` & Intake Harnesses:** Reusable intake skills and MCP `Elicitation` gates that capture unwritten edge cases across Legal, Finance, Marketing, Sales, and Operations before any draft is staged.
-2. **Best-of-Breed API Pipelines:** Connecting live search/grounding (`Tavily`, `Exa`, `Firecrawl`), layout-aware table/contract OCR (`Reducto`, vision schemas), meeting/voice intelligence (`Deepgram`, `Recall.ai`), code sandboxes (`E2B`), and canonical Postgres/CRM webhooks.
-3. **3-Tier Multi-Model & Sovereign Open-Weight Routing:** Cutting inference and wrapper spend across Zero-Data-Retention (`ZDR`) APIs, 3P cloud VPCs (`Bedrock`, `Vertex`, `Foundry`), and private Tailscale open-weight nodes (`vLLM`, `llama.cpp`).
-4. **25-Case Binary Golden Evals & Champion Handoff:** Every workflow ships with deterministic schema/citation verifiers, a 25-case regression suite, 4-legged OAuth boundaries, and hands-on training for your internal champions.
+1. **Shared Context Folders & Reusable Skills (`SKILL.md`):** Plain-English operating rules, intake prompts, and checklists across Legal, Finance, Marketing, Sales, and Operations so teammates stop starting from blank chat windows.
+2. **Connected Workflow Automation:** Wiring search, document reading, meeting notes, calendar, and CRM tools together with clear permissions and human draft-first approvals.
+3. **Smart Multi-Model & Private Open-Weight Routing:** Keeping monthly inference bills predictable across zero-data-retention APIs, cloud VPCs, and private Tailscale open-weight setups.
+4. **Practical Test Checks & Team Handoff:** Every workflow ships with real pass/fail test cases, clear documentation, and live training so your own team can run and adapt it confidently.
 
-## How Engagements Begin
+## How Working Together Starts
 
-- **Option 1: Architecture & Build-vs-Buy Diagnostic:** Focused stack and subscription teardown delivered with a written 90-day implementation charter. Schedule at https://cal.com/sophia-stein/audit
-- **Option 2: Focused Pilot Sprint:** Shadow one high-friction workflow on real data and ship a working human-gated harness + Golden Eval rubric inside your accounts.
-- **Option 3: Cross-Department Build or Fractional CAIO / AI CTO:** End-to-end integration across departments paired with internal champion enablement. Scope at https://cal.com/sophia-stein/scoping
+- **Option 1: Stack & Build-vs-Buy Review:** A candid teardown of your current software bills, manual bottlenecks, and privacy rules, delivered with a written 90-day plan. Book at https://cal.com/sophia-stein/scoping
+- **Option 2: Focused Workflow Sprint:** Take one high-friction recurring process and ship a working, human-approved workflow inside your own accounts.
+- **Option 3: Multi-Team Rollout or Fractional CAIO / AI CTO:** Ongoing architecture leadership paired with hands-on workshops for your functional leads. Book at https://cal.com/sophia-stein/scoping

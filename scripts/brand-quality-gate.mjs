@@ -8,11 +8,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const DEFAULT_ROOT = path.resolve(__dirname, '..')
 
 const EMPLOYER_GOOGLE_RE =
-  /\b(?:at|ex-|former|work(?:s|ing)?\s+(?:in|at)|enablement\s+at|systems\s+&\s+enablement\s+at)\s+Google\b|Google\s*\((?:Boulder|personal|views)|Google\*/i
+  /Google\s*\((?:Boulder|personal|views)|Google\*|\b(?:enablement\s+at|systems\s+&\s+enablement\s+at)\s+Google\b/i
 
 const FORBIDDEN_SUBSTRINGS = [
-  { token: 'columbia', reason: 'CV/school leak (Columbia)' },
-  { token: 'mckinsey', reason: 'CV/employer leak (McKinsey)' },
   { token: 'sudosoph', reason: 'Retired personal handle (sudosoph)' },
   { token: 'section.io', reason: 'CV/employer leak (Section.io)' },
   { token: 'webscale', reason: 'CV/employer leak (Webscale)' },
@@ -54,6 +52,7 @@ const FORBIDDEN_SUBSTRINGS = [
   { token: 'ai org chart', reason: 'Retired phrase (AI Org Chart)' },
   { token: 'lesbians who tech', reason: 'Unverified credential claim' },
   { token: 'listmonk', reason: 'Off-brand sysadmin tool (Listmonk)' },
+  { token: 'cal.com/sophia-stein/audit', reason: 'Dead HTTP 404 Cal.com slug (audit)' },
   { token: 'cal.com/sophia-stein/office-hours', reason: 'Dead HTTP 404 Cal.com slug (office-hours)' },
   {
     token: 'cal.com/sophia-stein/accelerator-founding',

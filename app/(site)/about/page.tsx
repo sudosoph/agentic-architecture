@@ -9,7 +9,7 @@ import { SITE_CONFIG } from '@/lib/site-config'
 export const metadata: Metadata = {
   title: 'About Sophia Stein',
   description:
-    'AI systems architect, educator, and advisor in Boulder, CO writing executive architecture essays, weekly Substack field notes, and hands-on courses inside the Agentic Architect Lab.',
+    'AI architect specializing in workflow automation and AI engineering in Boulder, CO. Background in Computer Science at Columbia, enterprise software consulting at McKinsey, and leading internal AI trainings and workshops at Google.',
   alternates: {
     canonical: '/about',
   },
@@ -17,47 +17,47 @@ export const metadata: Metadata = {
 
 const THREE_SURFACES = [
   {
-    number: '01 · Monograph & Benchmarks',
+    number: '01 · Guides & Benchmarks',
     title: 'Agentic Architect (This Site)',
     detail:
-      'Long-form architecture notes, vendor-neutral model and hardware benchmarks, university syllabi, and advisory blueprints for executives, COOs, CTOs, and technical builders.',
+      'Long-form guides, model and hardware benchmarks, university syllabi, and reference playbooks for founders, executives, and technical leads.',
     href: '/blog',
-    linkLabel: 'Browse essays & research',
+    linkLabel: 'Browse essays & guides →',
   },
   {
-    number: '02 · Weekly Synthesis',
-    title: 'Substack Dispatch',
+    number: '02 · Weekly Dispatch',
+    title: 'Substack Newsletter',
     detail:
-      'A clear weekly briefing translating frontier model releases, capability shifts, and real workflow experiments into plain-spoken implications for your work and organization.',
+      'One calm weekly read translating new model releases and real workflow tests into plain-English decisions for your work and team.',
     href: SITE_CONFIG.substackUrl,
-    linkLabel: 'Read on Substack',
+    linkLabel: 'Read on Substack →',
     external: true,
   },
   {
-    number: '03 · Hands-On Upskilling',
+    number: '03 · Hands-On Courses',
     title: 'The Agentic Architect Lab',
     detail:
-      'Practical courses and community labs built for non-technical operators, founders, and aspiring AI architects mastering Claude workspaces, smart open-weight routing, and durable workflows.',
+      'Practical courses and live labs for operators, founders, and builders setting up Claude workspaces, smart model routing, and reliable workflows.',
     href: '/courses',
-    linkLabel: 'Explore the Lab tracks',
+    linkLabel: 'Explore the Lab tracks →',
   },
 ]
 
 const PRINCIPLES = [
   {
-    title: 'Systems over prompt tricks',
+    title: 'Workflows over prompt tricks',
     detail:
-      'One-line chat prompts force models to guess your business context. Reliable results come from versioned operating rules, structured inputs, scoped tool permissions, and explicit human review gates.',
+      'Clever one-line prompts still force AI to guess how your business runs. Dependable results come from shared context folders, clear examples, and a quick human check before anything ships.',
   },
   {
-    title: 'Vendor-neutral unit economics',
+    title: 'Clear unit economics',
     detail:
-      'Most teams overpay for overlapping SaaS wrappers while under-investing in evaluation. Routing routine work to fast workhorse or open-weight models keeps margins predictable and portable.',
+      'Most teams overpay for overlapping AI seats while skipping quality checks. Routing routine tasks to fast, affordable models keeps bills low and portable.',
   },
   {
-    title: 'Capability transfer, never lock-in',
+    title: 'Owned by your team, never locked in',
     detail:
-      'Whether in a self-paced course, a university seminar, or an embedded advisory sprint, every workflow is built inside accounts and plain-text documentation your own team can inspect and evolve.',
+      'Whether we work together in a course, a workshop, or a workflow build, everything lives in plain-English docs and accounts your own team can run and adapt.',
   },
 ]
 
@@ -65,35 +65,36 @@ export default function AboutPage() {
   return (
     <div className="space-y-14">
       <PageHeader
-        meta="Boulder, Colorado · Essays, Courses & Systems Advisory"
+        meta="Boulder, Colorado · Workflow Automation, AI Engineering & Courses"
         title="Sophia Stein"
-        description="I study what new AI capabilities actually unlock, design reliable workflow systems that organizations own, and teach both non-technical operators and technical teams how to build with rigor."
+        description="I'm an AI architect specializing in workflow automation and AI engineering, helping founders, operators, and leadership teams turn new AI capabilities into calm, dependable workflows they actually own."
       />
 
       {/* Editorial Narrative */}
       <section className="max-w-2xl space-y-5 text-base text-muted leading-relaxed">
         <p className="text-fg text-lg leading-relaxed">
-          Every major model release creates the same gap inside organizations: leadership knows the
-          ground is shifting, teams collect scattered chat subscriptions, and very few workflows
-          ever become dependable enough to trust on real client or operational work.
+          Whenever a major model drops, I see the same pattern play out inside organizations:
+          leadership knows the ground is shifting, teammates sign up for five different chat tools,
+          and very few workflows ever become reliable enough to trust on real client work.
         </p>
         <p>
-          <strong>Agentic Architect</strong> exists to close that gap without hype or vendor
-          lock-in. My work sits at the intersection of systems architecture, unit economics, and
-          hands-on teaching: stress-testing frontier models and open-weight stacks the week they
-          ship, documenting what breaks under real load, and distilling repeatable patterns anyone
-          willing to think clearly can apply.
+          I started <strong>Agentic Architect</strong> to close that gap without hype or vendor
+          lock-in. Each week I test new frontier and open-weight models against real operational
+          tasks, write down what breaks, and share repeatable patterns that both non-technical
+          operators and engineering teams can put to work right away.
         </p>
         <p>
-          Based in Boulder, Colorado, I have trained more than 300 founders and operators live at{' '}
+          My background combines Computer Science at Columbia, enterprise software consulting at
+          McKinsey, and leading internal AI trainings and workshops at Google. Based in Boulder,
+          Colorado, I have also trained more than 300 founders and operators live at{' '}
           <Link href="/bsw" className="text-fg underline underline-offset-3 decoration-border hover:decoration-fg">
             Boulder Startup Week
           </Link>
-          , spoken for Women Who Code, developed applied business and studio syllabi on{' '}
+          , spoken for Women Who Code, designed applied business and studio courses on{' '}
           <Link href="/teaching" className="text-fg underline underline-offset-3 decoration-border hover:decoration-fg">
             Speaking &amp; Teaching
           </Link>
-          , and compiled our open hardware and loop-verification benchmarks in{' '}
+          , and compiled my open-weight and hardware benchmarks in{' '}
           <Link href="/sovereign-stack" className="text-fg underline underline-offset-3 decoration-border hover:decoration-fg">
             The Sovereign Stack
           </Link>
@@ -104,8 +105,8 @@ export default function AboutPage() {
       {/* How the Three Surfaces Fit Together */}
       <section className="space-y-5 pt-4 border-t border-border">
         <div>
-          <p className="text-xs font-medium text-muted">How to Read &amp; Participate</p>
-          <h2 className="font-serif text-3xl font-normal tracking-[-0.02em] text-fg mt-1">
+          <p className="text-xs font-medium text-muted">Where to Start</p>
+          <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg mt-1">
             Three surfaces, one coherent point of view
           </h2>
         </div>
@@ -115,7 +116,9 @@ export default function AboutPage() {
             <Card key={surface.title} className="p-6 flex flex-col justify-between space-y-4">
               <div className="space-y-2">
                 <p className="text-xs font-medium text-muted tabular-nums">{surface.number}</p>
-                <h3 className="font-serif text-xl font-normal text-fg">{surface.title}</h3>
+                <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-fg">
+                  {surface.title}
+                </h3>
                 <p className="text-sm text-muted leading-relaxed">{surface.detail}</p>
               </div>
               <div className="pt-3 border-t border-border">
@@ -145,8 +148,8 @@ export default function AboutPage() {
       {/* Operating Principles */}
       <section className="space-y-5 pt-4 border-t border-border">
         <div>
-          <p className="text-xs font-medium text-muted">Methodology</p>
-          <h2 className="font-serif text-3xl font-normal tracking-[-0.02em] text-fg mt-1">
+          <p className="text-xs font-medium text-muted">How I Work</p>
+          <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg mt-1">
             Two tracks, one quality bar
           </h2>
         </div>
@@ -164,19 +167,19 @@ export default function AboutPage() {
       {/* Inquiry Bridge */}
       <section className="rounded-lg border border-border bg-surface p-6 md:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div className="space-y-1 max-w-xl">
-          <h2 className="font-serif text-2xl font-normal text-fg">
-            Exploring courses, speaking, or bespoke advisory?
+          <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-fg">
+            Want to learn hands-on or talk through a project?
           </h2>
           <p className="text-sm text-muted leading-relaxed">
-            Start with unlocked lessons in{' '}
+            Start with a free lesson in{' '}
             <Link href="/courses" className="text-fg underline underline-offset-3 decoration-border">
               Courses
             </Link>
-            , review workshop and university topics on{' '}
+            , browse talk and workshop topics on{' '}
             <Link href="/teaching" className="text-fg underline underline-offset-3 decoration-border">
               Speaking &amp; Teaching
             </Link>
-            , or inquire directly about an architecture engagement.
+            , or book a 20-minute call to look at a workflow together.
           </p>
         </div>
         <div className="flex flex-wrap gap-3 shrink-0">

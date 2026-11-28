@@ -2,29 +2,23 @@ import Link from 'next/link'
 import { SITE_CONFIG } from '@/lib/site-config'
 
 const WRITING_LINKS = [
-  { href: '/blog', label: 'Essays & Architecture Notes' },
+  { href: '/blog', label: 'Essays & Playbooks' },
   { href: '/what-is-an-agentic-architect', label: 'What Is an Agentic Architect?' },
-  { href: '/sovereign-stack', label: 'The Sovereign Stack (Field Monograph)' },
-  { href: '/research', label: 'Systems Benchmarks & Syllabi' },
-  { href: '/starter-kit', label: '20/80 Task Readiness Kit' },
-  { href: '/stack', label: 'Reference Stack & Private Rigs' },
+  { href: '/sovereign-stack', label: 'The Sovereign Stack' },
+  { href: '/starter-kit', label: '20/80 Workflow Starter Kit' },
 ]
 
 const PRACTICE_LINKS = [
   { href: '/about', label: 'About Sophia' },
-  { href: '/courses', label: 'Agentic Architect Lab (Courses)' },
-  { href: '/work-with-me', label: 'Bespoke Systems & Advisory' },
-  { href: '/fractional-ai-cto', label: 'Fractional CAIO & AI CTO' },
-  { href: '/teaching', label: 'Speaking & University Teaching' },
-  { href: '/boulder', label: 'Boulder & Denver Workshops' },
+  { href: '/courses', label: 'Courses & Skool Lab' },
+  { href: '/work-with-me', label: 'Work With Me' },
+  { href: '/teaching', label: 'Speaking & Teaching' },
 ]
 
 const CONNECT_LINKS = [
   { href: SITE_CONFIG.substackUrl, label: 'Substack Dispatch', external: true },
   { href: SITE_CONFIG.linkedinUrl, label: 'LinkedIn', external: true },
   { href: '/contact', label: 'Contact', external: false },
-  { href: '/sponsor', label: 'Sponsorships', external: false },
-  { href: '/now', label: 'Now', external: false },
   { href: '/rss.xml', label: 'RSS Feed', external: false },
 ]
 

@@ -5,7 +5,7 @@ export const SITE_CONFIG = {
   location: 'Boulder, CO',
   siteUrl: 'https://agenticarchitect.ai',
   tagline:
-    'What frontier AI makes possible, what it changes for organizations, and how to build reliable systems you own.',
+    'AI architect specializing in workflow automation and AI engineering. Practical guides, hands-on courses, and custom systems you own.',
   newsletterName: 'Agentic Architect',
   substackUrl: 'https://agenticarchitectai.substack.com',
   linkedinUrl: 'https://www.linkedin.com/in/sophiastein',
@@ -14,7 +14,7 @@ export const SITE_CONFIG = {
     hub: 'https://cal.com/sophia-stein',
     masterclass: 'https://cal.com/sophia-stein/masterclass',
     academy: 'https://cal.com/sophia-stein/academy',
-    audit: 'https://cal.com/sophia-stein/audit',
+    audit: 'https://cal.com/sophia-stein/scoping',
     accelerator: 'https://cal.com/sophia-stein/accelerator',
     cohortKickoff: 'https://cal.com/sophia-stein/cohort-kickoff',
     speaking: 'https://cal.com/sophia-stein/speaking',

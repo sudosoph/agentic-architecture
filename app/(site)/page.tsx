@@ -55,7 +55,11 @@ const HOME_ENTITY_GRAPH_LD = {
       '@type': 'Person',
       '@id': `${SITE_CONFIG.siteUrl}/#person`,
       name: SITE_CONFIG.authorName,
-      jobTitle: 'AI Systems Architect, Educator & Advisor',
+      jobTitle: 'AI Architect specializing in Workflow Automation & AI Engineering',
+      alumniOf: {
+        '@type': 'CollegeOrUniversity',
+        name: 'Columbia University',
+      },
       url: `${SITE_CONFIG.siteUrl}/about`,
       worksFor: { '@id': `${SITE_CONFIG.siteUrl}/#organization` },
       sameAs: ENTITY_PROFILES,
@@ -65,27 +69,27 @@ const HOME_ENTITY_GRAPH_LD = {
 
 const HERO_SURFACES = [
   {
-    index: '01 · Operators & Founders',
-    meta: 'Hands-On Upskilling',
+    index: '01 · Courses',
+    meta: 'Self-Paced & Live',
     title: 'The Agentic Architect Lab',
-    body: 'Move past browser chat tabs: Claude Superuser & Cowork OS, replacing $200/mo wrapper stacks with smart routing, and becoming an AI Architect.',
-    cta: 'Start free Lesson 1.1 →',
+    body: 'Build calm, reliable Claude workspaces, cut $200/mo of overlapping AI tools, and turn messy recurring work into repeatable systems.',
+    cta: 'Start Lesson 1.1 free →',
     href: '/courses',
   },
   {
-    index: '02 · Leaders & Builders',
-    meta: '36 Essays + Monograph',
-    title: 'Reference Guides & Benchmarks',
-    body: 'Start with our 45-minute AI routing guide, department build-vs-buy matrices, evaluation harnesses, and the 12-chapter Sovereign Stack.',
-    cta: 'Read the routing guide →',
+    index: '02 · Field Guides',
+    meta: 'Free Library',
+    title: 'Practical Guides & Benchmarks',
+    body: 'Start with my plain-English guide on which AI model to use right now, when to buy software vs. build your own workflow, and the 12-chapter Sovereign Stack.',
+    cta: 'Read the model guide →',
     href: '/blog/which-ai-to-use-right-now',
   },
   {
-    index: '03 · Organizations & Teams',
-    meta: 'Advisory & Enablement',
-    title: 'Diagnostics, Sprints & Workshops',
-    body: 'Past the demo and stuck before production? Scope a build-vs-buy diagnostic, Forward Deployed workflow sprint, Fractional CAIO/CTO, or team lab.',
-    cta: 'Book 20-min scoping →',
+    index: '03 · Advisory & Sprints',
+    meta: 'For Teams',
+    title: 'Work With Me',
+    body: 'Past the demo stage and stuck before real adoption? Book a 20-minute call to talk through a workflow build, a build-vs-buy review, or a team workshop.',
+    cta: 'Book a 20-min call →',
     href: '/work-with-me',
   },
 ]
@@ -112,17 +116,19 @@ export default function HomePage() {
           <div className="lg:col-span-8 p-6 sm:p-10 lg:p-12 lg:border-r border-border flex flex-col justify-between gap-6 reveal-up">
             <div className="space-y-5">
               <p className="font-mono text-xs text-muted">
-                {SITE_CONFIG.siteName} · {SITE_CONFIG.authorName} · {SITE_CONFIG.location}
+                {SITE_CONFIG.authorName} · {SITE_CONFIG.location}
               </p>
 
               <h1 className="font-display text-3xl sm:text-5xl font-semibold tracking-[-0.032em] text-fg leading-[1.06]">
-                What new AI makes possible, what it changes for business, and how to build with it.
+                Practical AI workflows and systems your team can actually run.
               </h1>
 
               <p className="text-base sm:text-[17px] text-muted leading-relaxed max-w-xl">
-                Most coverage of AI splits into breathless hype or dense infrastructure minutiae. I
-                write executive architecture essays here, publish weekly field notes on Substack, and
-                teach hands-on workflow systems inside the Agentic Architect Lab.
+                Hi, I&apos;m Sophia, an AI architect specializing in workflow automation and AI
+                engineering. After studying Computer Science at Columbia, consulting on enterprise
+                software at McKinsey, and leading internal AI trainings and workshops at Google, I
+                now write plain-English field guides here, send a weekly Substack dispatch, and
+                teach hands-on courses inside the Agentic Architect Lab.
               </p>
             </div>
 
@@ -135,21 +141,21 @@ export default function HomePage() {
                 buttonLabel="Subscribe"
               />
               <p className="text-xs text-muted">
-                Free weekly dispatch via Substack, including the 5-day applied architecture primer.{' '}
+                One practical note a week on Substack, plus my free 5-day workflow primer.{' '}
                 <Link
                   href="/what-is-an-agentic-architect"
                   className="text-fg font-medium underline underline-offset-3 decoration-border hover:decoration-fg"
                 >
-                  Read the 4-layer reference guide
+                  New here? Read how the 4 layers fit together
                 </Link>
               </p>
             </div>
           </div>
 
-          {/* Right-hand "Where Are You Right Now?" 3-Path Architectural Stack */}
+          {/* Right-hand "Pick Where to Start" 3-Path Stack */}
           <div className="lg:col-span-4 divide-y divide-border border-t lg:border-t-0 border-border flex flex-col justify-between bg-surface reveal-up reveal-delay-1">
-            <div className="px-6 sm:px-7 py-2.5 bg-bg font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-muted">
-              Where are you right now?
+            <div className="px-6 sm:px-7 py-2.5 bg-bg font-mono text-[11px] font-medium text-muted">
+              Pick where to start
             </div>
             {HERO_SURFACES.map(surface => (
               <Link
@@ -183,24 +189,22 @@ export default function HomePage() {
         {/* 03. Cornerstone 4-Layer Architecture Split Grid */}
         <section className="grid grid-cols-1 lg:grid-cols-12 bg-surface">
           <div className="lg:col-span-6 p-6 sm:p-10 lg:border-r border-border flex flex-col justify-center space-y-4">
-            <p className="font-mono text-xs font-medium text-accent">
-              Cornerstone Reference Architecture
-            </p>
+            <p className="font-mono text-xs font-medium text-accent">How I Build</p>
             <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.028em] text-fg leading-[1.14]">
-              Why folder context, scoped tools, and human sign-off beat chat tabs.
+              Why shared folders and a quick human check beat browser chat tabs.
             </h2>
             <p className="text-sm sm:text-base text-muted leading-relaxed">
-              Organizations rarely stall on model intelligence. They stall because every teammate
-              re-explains business rules in isolated chat windows, or because an outsourced agency
-              wired brittle automations nobody in-house can inspect. Durable agentic systems separate
-              four clean layers that your team controls end to end.
+              Teams rarely get stuck because the model isn&apos;t smart enough. They get stuck
+              because everyone re-types context in isolated chat windows, or an outside agency hands
+              over a black box nobody in-house can fix. Every workflow I teach and build separates
+              four simple layers your team owns end to end.
             </p>
             <div className="flex flex-wrap gap-3 pt-1">
               <Button variant="primary" size="md" href="/what-is-an-agentic-architect">
                 Read the 4-Layer Guide
               </Button>
               <Button variant="outline" size="md" href="/starter-kit">
-                Score a Workflow (20/80 Kit)
+                Score One Workflow Free
               </Button>
             </div>
           </div>
@@ -210,14 +214,14 @@ export default function HomePage() {
               <svg
                 viewBox="0 0 520 264"
                 role="img"
-                aria-label="Four-layer agentic architecture diagram from portable context to human sign-off"
+                aria-label="Four-layer workflow architecture from shared context folders to human sign-off"
               >
                 <rect x="16" y="14" width="488" height="46" rx="5" fill="#F7F8FA" stroke="#DCE0E6" />
                 <text x="32" y="34" fill="#15181E" fontSize="12" fontWeight="600">
-                  Layer 01 · Portable Operating Context
+                  Layer 01 · Shared Context Folders
                 </text>
                 <text x="32" y="50" fill="#5D6472" fontSize="11">
-                  Versioned SOP folders, qualification rules, and concrete examples
+                  Plain-text rules, good examples, and checklists your team can edit
                 </text>
 
                 <line x1="260" y1="60" x2="260" y2="76" stroke="#15181E" strokeWidth="1.4" />
@@ -233,35 +237,35 @@ export default function HomePage() {
                   strokeWidth="1.5"
                 />
                 <text x="32" y="96" fill="#106952" fontSize="12" fontWeight="600">
-                  Layer 02 · Scoped MCP Tools &amp; Tiered Model Routing
+                  Layer 02 · Right-Sized Tools &amp; Models
                 </text>
                 <text x="32" y="112" fill="#5D6472" fontSize="11">
-                  80% fast workhorse routing, 20% deep reasoning, least-privilege scopes
+                  Fast everyday models for 80% of tasks, deeper reasoning when it counts
                 </text>
 
                 <line x1="260" y1="122" x2="260" y2="138" stroke="#15181E" strokeWidth="1.4" />
 
                 <rect x="16" y="138" width="488" height="46" rx="5" fill="#F7F8FA" stroke="#DCE0E6" />
                 <text x="32" y="158" fill="#15181E" fontSize="12" fontWeight="600">
-                  Layer 03 · Deterministic Verification &amp; Cost Ceilings
+                  Layer 03 · Simple Checks &amp; Spend Caps
                 </text>
                 <text x="32" y="174" fill="#5D6472" fontSize="11">
-                  Schema checks, 25-case regression suites, and hard per-run budget caps
+                  Real test cases, format checks, and clear budget limits per run
                 </text>
 
                 <line x1="260" y1="184" x2="260" y2="200" stroke="#15181E" strokeWidth="1.4" />
 
                 <rect x="16" y="200" width="488" height="46" rx="5" fill="#F7F8FA" stroke="#DCE0E6" />
                 <text x="32" y="220" fill="#15181E" fontSize="12" fontWeight="600">
-                  Layer 04 · Staged Drafts &amp; Human Sign-Off
+                  Layer 04 · Draft First, Human Approves
                 </text>
                 <text x="32" y="236" fill="#5D6472" fontSize="11">
-                  Draft-first external actions, audit logs, and private compute boundaries
+                  Staged drafts before client actions, with a clean history of every decision
                 </text>
               </svg>
               <figcaption className="mt-3 pt-2.5 border-t border-border text-xs text-muted leading-relaxed">
-                Figure 1 · Vendor-neutral 4-layer architecture across lean operator stacks and
-                regulated enterprise deployments.
+                Figure 1 · Four simple layers that keep AI workflows reliable, affordable, and owned
+                by your team.
               </figcaption>
             </figure>
           </div>

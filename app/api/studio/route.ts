@@ -4,7 +4,13 @@ import path from 'node:path'
 import { NextResponse } from 'next/server'
 import { getWorkerEnv } from '@/lib/cloudflare-env'
 import { fetchLiveRadarItems } from '@/scripts/brand-radar.mjs'
-import { loadReplyQueue, updateReplyStatus } from '@/scripts/comment-copilot.mjs'
+import {
+  draftNewsReaction,
+  draftSituationalReplyOptions,
+  draftWarmScopingFollowup,
+  loadReplyQueue,
+  updateReplyStatus,
+} from '@/scripts/comment-copilot.mjs'
 import pendingRepliesData from '@/content/queue/pending-replies.json'
 import radarLatestData from '@/content/queue/radar-latest.json'
 
@@ -199,6 +205,31 @@ export async function POST(request: Request) {
     )
   }
 
+  if (body.action === 'draft-situation') {
+    const situation = String(body.situation || 'reply')
+    const draft =
+      situation === 'news'
+        ? draftNewsReaction({
+            headline: body.headline,
+            source: body.source,
+            take: body.take,
+          })
+        : situation === 'inquiry'
+          ? draftWarmScopingFollowup({
+              name: body.name,
+              company: body.company,
+              bottleneck: body.bottleneck,
+            })
+          : {
+              situation: 'reply',
+              options: draftSituationalReplyOptions({
+                commenterName: body.name || 'Reader',
+                commentBody: body.comment || '',
+              }),
+            }
+    return NextResponse.json({ ok: true, draft }, { headers: PRIVATE_HEADERS })
+  }
+
   if (body.action === 'refresh-radar') {
     const items = await fetchLiveRadarItems()
     const payload = { updatedAt: new Date().toISOString(), items }
@@ -279,16 +310,19 @@ type ReplyQueueItem = {
     }
 
     const today = new Date().toISOString().slice(0, 10)
+    const cleanDesc = description.replace(/"/g, "'")
     const mdxFile = [
       '---',
       `title: "${title.replace(/"/g, "'")}"`,
       `slug: ${slug}`,
       `publishedDate: "${today}"`,
-      `description: "${description.replace(/"/g, "'")}"`,
+      `description: "${cleanDesc}"`,
+      'briefing:',
+      `  - "${cleanDesc}"`,
+      '  - "Separates everyday model routing from steps that still need a clear human sign-off."',
+      '  - "Includes practical checks and ownership boundaries your own team can run."',
       `track: "${track}"`,
-      'tags: ["architecture", "loop-engineering", "economics"]',
-      'kind: deep-dive',
-      'draft: false',
+      'tags: ["workflows", "architecture", "operations"]',
       '---',
       '',
       rawBody,

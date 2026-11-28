@@ -141,7 +141,7 @@ export default function FractionalAiCtoPage() {
 
           <PageHeader
             title="Fractional Chief AI Officer & Fractional AI CTO"
-            description="Commercial governance and production systems architecture in one seat: helping organizations move past scattered AI pilots into secure, measurable operations."
+            description="Part-time executive AI leadership and hands-on workflow engineering in one seat: backed by Computer Science at Columbia, enterprise software consulting at McKinsey, and leading internal AI trainings and workshops at Google."
           />
 
           <div className="flex flex-wrap gap-3 pt-1">

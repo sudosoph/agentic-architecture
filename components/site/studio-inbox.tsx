@@ -122,6 +122,19 @@ export function StudioInbox({
   const [crosspostSlug, setCrosspostSlug] = useState('ai-back-office')
   const [crosspostLive, setCrosspostLive] = useState(false)
 
+  // Situational Human-Voice Drafting Desk state
+  const [sitMode, setSitMode] = useState<'reply' | 'news' | 'inquiry'>('reply')
+  const [sitName, setSitName] = useState('Joshua Miller')
+  const [sitComment, setSitComment] = useState(
+    'People stop reading what they approve when volume is high. Rung 2 needs a practice behind it.',
+  )
+  const [sitHeadline, setSitHeadline] = useState('Enterprise AI Seat Compression vs Smart Routing')
+  const [sitTake, setSitTake] = useState('')
+  const [sitCompany, setSitCompany] = useState('Northstar Ops')
+  const [sitBottleneck, setSitBottleneck] = useState('turning manual client prep into a draft-first workflow')
+  const [sitOutput, setSitOutput] = useState<Record<string, unknown> | null>(null)
+  const [sitLoading, setSitLoading] = useState(false)
+
   function buildAuthHeaders(): Record<string, string> {
     const headers: Record<string, string> = { 'Content-Type': 'application/json' }
     if (studioToken.trim()) headers['x-studio-token'] = studioToken.trim()
@@ -279,6 +292,30 @@ export function StudioInbox({
       `## Context & What We Tested\n\nWrite your measured notes on **${item.seoBlogTitle}** here.\n\n| Dimension | Measured Result | Notes |\n|---|---|---|\n| Setup Time | 15 mins | Plain markdown + scoped config |\n| Monthly Run-Rate | $0 to $20/mo | Compared at 1,000 runs |\n| Security / Data Boundary | Scoped | Zero raw credentials in prompt |\n| Verdict | Production-ready | Gate behind deterministic verifier |\n`,
     )
     window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  async function handleGenerateSituation() {
+    setSitLoading(true)
+    try {
+      const res = await fetch('/api/studio', {
+        method: 'POST',
+        headers: buildAuthHeaders(),
+        body: JSON.stringify({
+          action: 'draft-situation',
+          situation: sitMode,
+          name: sitName,
+          comment: sitComment,
+          headline: sitHeadline,
+          take: sitTake,
+          company: sitCompany,
+          bottleneck: sitBottleneck,
+        }),
+      })
+      const data = await res.json()
+      if (data.draft) setSitOutput(data.draft)
+    } finally {
+      setSitLoading(false)
+    }
   }
 
   function updateDraftText(id: string, value: string) {
@@ -541,6 +578,220 @@ export function StudioInbox({
               </p>
             )}
           </form>
+        </Card>
+      </section>
+
+      {/* 0B. Situational Human-Voice Drafting & Substack Presence Desk */}
+      <section className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
+              0B. Situational Drafting Desk (Zero Robotic Openers)
+            </p>
+            <h2 className="text-xl font-bold text-fg">
+              Draft Peer Replies, Substack Notes &amp; Warm Scoping Follow-Ups
+            </h2>
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {(
+              [
+                ['reply', '1. Reader Reply (Options A/B/C)'],
+                ['news', '2. News -> Note + Cold Open + LI'],
+                ['inquiry', '3. Warm 20-Min Scoping Note'],
+              ] as const
+            ).map(([key, label]) => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => {
+                  setSitMode(key)
+                  setSitOutput(null)
+                }}
+                className={`rounded-md px-3 py-1.5 text-xs font-medium border cursor-pointer ${
+                  sitMode === key
+                    ? 'bg-fg text-bg border-fg'
+                    : 'bg-white text-muted border-border hover:text-fg'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <Card className="p-6 space-y-4">
+          {sitMode === 'reply' && (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="space-y-1">
+                <label className="font-mono text-xs font-semibold text-fg block">
+                  Commenter Name
+                </label>
+                <input
+                  type="text"
+                  value={sitName}
+                  onChange={e => setSitName(e.target.value)}
+                  className="w-full rounded-lg border border-border bg-white px-3 py-2 text-sm text-fg"
+                />
+              </div>
+              <div className="md:col-span-2 space-y-1">
+                <label className="font-mono text-xs font-semibold text-fg block">
+                  Reader Comment (Substack or LinkedIn)
+                </label>
+                <input
+                  type="text"
+                  value={sitComment}
+                  onChange={e => setSitComment(e.target.value)}
+                  className="w-full rounded-lg border border-border bg-white px-3 py-2 text-sm text-fg"
+                />
+              </div>
+            </div>
+          )}
+
+          {sitMode === 'news' && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="space-y-1">
+                <label className="font-mono text-xs font-semibold text-fg block">
+                  News / Model Release Headline
+                </label>
+                <input
+                  type="text"
+                  value={sitHeadline}
+                  onChange={e => setSitHeadline(e.target.value)}
+                  className="w-full rounded-lg border border-border bg-white px-3 py-2 text-sm text-fg"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="font-mono text-xs font-semibold text-fg block">
+                  Optional 1-Sentence Take
+                </label>
+                <input
+                  type="text"
+                  value={sitTake}
+                  onChange={e => setSitTake(e.target.value)}
+                  placeholder="Leave blank for default workflow unit-economics angle..."
+                  className="w-full rounded-lg border border-border bg-white px-3 py-2 text-sm text-fg"
+                />
+              </div>
+            </div>
+          )}
+
+          {sitMode === 'inquiry' && (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="space-y-1">
+                <label className="font-mono text-xs font-semibold text-fg block">Name</label>
+                <input
+                  type="text"
+                  value={sitName}
+                  onChange={e => setSitName(e.target.value)}
+                  className="w-full rounded-lg border border-border bg-white px-3 py-2 text-sm text-fg"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="font-mono text-xs font-semibold text-fg block">Company</label>
+                <input
+                  type="text"
+                  value={sitCompany}
+                  onChange={e => setSitCompany(e.target.value)}
+                  className="w-full rounded-lg border border-border bg-white px-3 py-2 text-sm text-fg"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="font-mono text-xs font-semibold text-fg block">Bottleneck</label>
+                <input
+                  type="text"
+                  value={sitBottleneck}
+                  onChange={e => setSitBottleneck(e.target.value)}
+                  className="w-full rounded-lg border border-border bg-white px-3 py-2 text-sm text-fg"
+                />
+              </div>
+            </div>
+          )}
+
+          <div>
+            <button
+              type="button"
+              onClick={handleGenerateSituation}
+              disabled={sitLoading}
+              className="rounded-md bg-accent px-4 py-2 text-xs font-semibold text-white hover:opacity-95 cursor-pointer"
+            >
+              {sitLoading ? 'Drafting in Human Voice...' : 'Generate Human-Voice Drafts →'}
+            </button>
+          </div>
+
+          {sitOutput && sitOutput.situation === 'reply' && Boolean(sitOutput.options) && (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
+              {Object.entries(sitOutput.options as Record<string, string>).map(([k, val]) => (
+                <div
+                  key={k}
+                  className="rounded-lg border border-border bg-surface p-3.5 flex flex-col justify-between gap-3"
+                >
+                  <div className="space-y-1.5">
+                    <p className="font-mono text-[11px] font-semibold uppercase text-accent">{k}</p>
+                    <p className="text-xs text-fg whitespace-pre-line leading-relaxed">{val}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => copyText(`sit-${k}`, val)}
+                    className="rounded border border-border bg-white px-2.5 py-1 text-xs font-medium text-fg hover:border-fg/40 cursor-pointer"
+                  >
+                    {copiedId === `sit-${k}` ? 'Copied!' : `Copy ${k}`}
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {sitOutput && sitOutput.situation === 'news' && (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
+              {(
+                [
+                  ['substackNote', 'Substack Note'],
+                  ['newsletterColdOpen', 'Issue Cold Open'],
+                  ['linkedinPost', 'LinkedIn Post'],
+                ] as const
+              ).map(([field, label]) => {
+                const text = String(sitOutput[field] || '')
+                return (
+                  <div
+                    key={field}
+                    className="rounded-lg border border-border bg-surface p-3.5 flex flex-col justify-between gap-3"
+                  >
+                    <div className="space-y-1.5">
+                      <p className="font-mono text-[11px] font-semibold uppercase text-accent">
+                        {label}
+                      </p>
+                      <p className="text-xs text-fg whitespace-pre-line leading-relaxed">{text}</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => copyText(`sit-${field}`, text)}
+                      className="rounded border border-border bg-white px-2.5 py-1 text-xs font-medium text-fg hover:border-fg/40 cursor-pointer"
+                    >
+                      {copiedId === `sit-${field}` ? 'Copied!' : `Copy ${label}`}
+                    </button>
+                  </div>
+                )
+              })}
+            </div>
+          )}
+
+          {sitOutput && sitOutput.situation === 'inquiry' && (
+            <div className="rounded-lg border border-border bg-surface p-4 space-y-2">
+              <p className="font-mono text-xs font-semibold text-fg">
+                Subject: {String(sitOutput.subject || '')}
+              </p>
+              <p className="text-xs text-fg whitespace-pre-line leading-relaxed">
+                {String(sitOutput.body || '')}
+              </p>
+              <button
+                type="button"
+                onClick={() => copyText('sit-inquiry', String(sitOutput.body || ''))}
+                className="rounded border border-border bg-white px-3 py-1.5 text-xs font-medium text-fg hover:border-fg/40 cursor-pointer"
+              >
+                {copiedId === 'sit-inquiry' ? 'Copied Email Body!' : 'Copy Follow-Up Email'}
+              </button>
+            </div>
+          )}
         </Card>
       </section>
 

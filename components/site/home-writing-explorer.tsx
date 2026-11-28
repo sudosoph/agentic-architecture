@@ -15,8 +15,6 @@ const TOPIC_CLUSTERS = [
   { label: 'Agent architecture', href: '/blog?theme=agent-architecture' },
   { label: 'Local models', href: '/blog?theme=local-models' },
   { label: 'Production & Evals', href: '/blog?theme=production' },
-  { label: 'Identity & compliance', href: '/blog?theme=identity-compliance' },
-  { label: 'Culture', href: '/blog?theme=culture' },
 ]
 
 function formatUtcDate(dateStr: string): string {
@@ -108,17 +106,16 @@ export function HomeWritingExplorer({ posts }: { posts: PostMeta[] }) {
           })}
         </div>
 
-        {/* Topic Clusters Quick Links */}
-        <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-          <span className="font-mono text-[11px] text-muted mr-1">Topics:</span>
-          {TOPIC_CLUSTERS.map(cluster => (
-            <Link
-              key={cluster.href}
-              href={cluster.href}
-              className="rounded border border-border bg-surface px-2.5 py-0.5 text-[11px] font-medium text-muted hover:text-fg hover:border-fg/40 transition-colors"
-            >
-              {cluster.label}
-            </Link>
+        {/* Quiet Inline Topic Links (Zero Pill Clutter) */}
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 pt-0.5 text-xs text-muted">
+          <span className="font-mono text-[11px] text-muted">Topics:</span>
+          {TOPIC_CLUSTERS.map((cluster, idx) => (
+            <span key={cluster.href} className="inline-flex items-center gap-2">
+              {idx > 0 && <span className="text-border">·</span>}
+              <Link href={cluster.href} className="hover:text-fg transition-colors">
+                {cluster.label}
+              </Link>
+            </span>
           ))}
         </div>
       </div>
@@ -157,20 +154,15 @@ export function HomeWritingExplorer({ posts }: { posts: PostMeta[] }) {
                 </p>
               </div>
 
-              <div className="pt-3.5 border-t border-border/70 flex items-center justify-between gap-2">
-                <div className="flex flex-wrap gap-1">
-                  {post.tags.slice(0, 2).map(tag => (
-                    <Link
-                      key={tag}
-                      href={`/blog?tag=${encodeURIComponent(tag)}`}
-                      className="rounded bg-bg border border-border px-1.5 py-0.5 font-mono text-[10px] text-muted hover:text-fg transition-colors"
-                    >
-                      #{tag}
-                    </Link>
-                  ))}
-                </div>
+              <div className="pt-3.5 border-t border-border/70 flex items-center justify-between gap-2 text-xs">
+                <Link
+                  href={`/blog/${post.slug}`}
+                  className="font-medium text-fg hover:text-accent transition-colors"
+                >
+                  Read essay →
+                </Link>
                 <span className="font-mono text-[11px] text-muted tabular-nums shrink-0">
-                  {post.readingMinutes ?? 6} min
+                  {post.readingMinutes ?? 6} min read
                 </span>
               </div>
             </article>
@@ -196,20 +188,12 @@ export function HomeWritingExplorer({ posts }: { posts: PostMeta[] }) {
                   {date}
                 </time>
 
-                <div className="md:col-span-7 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                <div className="md:col-span-7">
                   <Link href={`/blog/${post.slug}`} className="group">
                     <h3 className="font-display text-[15px] sm:text-base font-semibold tracking-[-0.018em] text-fg group-hover:text-accent transition-colors leading-snug">
                       {post.title}
                     </h3>
                   </Link>
-                  {post.tags[0] && (
-                    <Link
-                      href={`/blog?tag=${encodeURIComponent(post.tags[0])}`}
-                      className="hidden sm:inline font-mono text-[11px] text-muted hover:text-fg"
-                    >
-                      #{post.tags[0]}
-                    </Link>
-                  )}
                 </div>
 
                 <div className="md:col-span-3 md:text-right text-xs text-muted tabular-nums">
