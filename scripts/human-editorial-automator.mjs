@@ -20,6 +20,11 @@ const CORE_HUMAN_COPY_FILES = [
   'app/(site)/courses/page.tsx',
   'app/(site)/work-with-me/page.tsx',
   'app/(site)/teaching/page.tsx',
+  'app/(site)/what-is-an-agentic-architect/page.tsx',
+  'app/(site)/masterclass/page.tsx',
+  'app/(site)/research/page.tsx',
+  'app/(site)/boulder/page.tsx',
+  'app/(site)/fractional-ai-cto/page.tsx',
   'lib/curriculum.ts',
 ]
 

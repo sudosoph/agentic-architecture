@@ -2,7 +2,8 @@
 
 /* TEAM */
 
-Founder · AI Systems Architect · Educator: Sophia Stein
+Founder · AI Architect (Workflow Automation & AI Engineering): Sophia Stein
+Background: Computer Science at Columbia · Enterprise software consulting at McKinsey · Internal AI trainings & workshops at Google
 Site: https://agenticarchitect.ai
 Newsletter: https://agenticarchitectai.substack.com
 LinkedIn: https://www.linkedin.com/in/sophiastein
@@ -17,6 +18,6 @@ The open-source maintainers behind Cal.com, n8n, llama.cpp, Tailscale, Next.js, 
 
 /* SITE */
 
-Last update: 2026-11-26
+Last update: 2026-11-28
 Built with: Next.js 16, React 19, Tailwind CSS v4, MDX, Cloudflare Workers (via OpenNext)
 Standards: Semantic HTML5, OKLCH accessible contrast, portable Markdown

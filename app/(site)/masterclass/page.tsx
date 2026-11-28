@@ -106,15 +106,15 @@ export default function MasterclassPage() {
               Free 60-Min Live Briefing + 5-Day Primer · Zero Coding Required
             </p>
 
-            <h1 className="font-serif text-3xl sm:text-5xl font-normal tracking-[-0.02em] text-fg leading-[1.1]">
-              Beyond browser chat tabs: building durable AI workflows you own.
+            <h1 className="font-display text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-fg leading-[1.08]">
+              Beyond browser chat tabs: building calm AI workflows you actually own.
             </h1>
 
             <p className="text-base sm:text-lg text-muted leading-relaxed">
-              Most teams collect chat subscriptions and stall before dependable operational impact.
-              In 60 minutes, walk through our model and privacy matrix, see how structured intake
-              skills prevent generic output, and learn when to buy vertical software versus wiring a
-              clean workflow in-house.
+              Most teams collect chat subscriptions and stall before anything sticks in daily work.
+              In 60 minutes live with me, walk through my practical model and privacy guide, see how
+              shared folder skills stop generic filler, and learn when to buy software versus wiring
+              a simple workflow in-house.
             </p>
 
             <div className="flex flex-wrap gap-3 pt-1">

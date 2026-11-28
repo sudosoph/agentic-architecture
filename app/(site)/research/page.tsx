@@ -24,7 +24,7 @@ const PILLARS = [
   {
     badge: 'University Syllabi + Keynotes',
     title: 'University Teaching, Speaking & Open Labs',
-    body: 'Applied graduate and undergraduate syllabi (Leeds School of Business & ATLAS Institute), Women Who Code talks, and our open-source 300+ attendee Boulder Startup Week lab.',
+    body: 'Applied graduate and undergraduate syllabi (Leeds School of Business & ATLAS Institute), internal AI workshop patterns from Google, Women Who Code talks, and my open-source 300+ attendee Boulder Startup Week lab.',
     href: '/teaching',
     cta: 'View Syllabi & Speaking',
   },
@@ -54,7 +54,7 @@ export default function ResearchPage() {
         </div>
         <PageHeader
           title="Systems Research, Monograph & University Teaching"
-          description="Our engineering benchmarks, open-source labs, and university course syllabi live together here so CTOs, builders, and academic committees can inspect the underlying architecture."
+          description="My engineering benchmarks, open-source labs, and university course syllabi live together here so CTOs, builders, and academic committees can inspect the work firsthand."
         />
       </div>
 

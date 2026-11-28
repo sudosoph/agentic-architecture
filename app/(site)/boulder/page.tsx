@@ -64,7 +64,7 @@ export default function BoulderPage() {
         <PageHeader
           meta="Based in Boulder, CO · Serving Denver & the Colorado Front Range"
           title="Boulder & Denver Corporate AI Training, Workshops & Advisory"
-          description="Practical, in-person AI enablement and architecture advisory for Colorado leadership teams, regulated groups, founders, and university programs."
+          description="In-person AI workshops and workflow automation sprints for Colorado teams, led by an AI architect with experience running internal AI trainings at Google, enterprise software consulting at McKinsey, and Computer Science at Columbia."
         />
         <div className="flex flex-wrap gap-3 pt-1">
           <Button variant="primary" size="lg" href={SITE_CONFIG.cal.speaking}>
@@ -121,8 +121,8 @@ export default function BoulderPage() {
       {/* Local Links */}
       <section className="rounded-lg border border-border bg-surface p-6 md:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div className="space-y-1 max-w-xl">
-          <h2 className="font-serif text-2xl font-normal text-fg">
-            Inspect our Boulder Startup Week lab or university syllabi
+          <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-fg">
+            Inspect my Boulder Startup Week lab or university syllabi
           </h2>
           <p className="text-sm text-muted leading-relaxed">
             Browse the open-source slides and 17-step build from Boulder Startup Week at{' '}

@@ -1,42 +1,43 @@
 # Agentic Architect · Sophia Stein
 # https://llmstxt.org
 
-> Essays on AI systems architecture and executive strategy, weekly field notes on Substack, hands-on courses inside the Agentic Architect Lab, and bespoke advisory by Sophia Stein. Based in Boulder, Colorado.
+> Practical AI workflow automation, AI engineering, weekly Substack field notes, hands-on courses inside the Agentic Architect Lab, and custom systems advisory by Sophia Stein. Based in Boulder, Colorado.
 
-Sophia Stein is an AI Systems Architect, Educator, and Advisor based in Boulder, Colorado. She writes executive architecture essays and open hardware/model benchmarks on Agentic Architect, publishes weekly field notes on Substack, leads hands-on courses inside the Agentic Architect Lab, and advises organizations on governed AI workflows and Fractional CAIO / AI CTO strategy. She has trained 300+ founders and operators live at Boulder Startup Week and spoken for Women Who Code.
+Sophia Stein is an AI architect specializing in workflow automation and AI engineering, based in Boulder, Colorado. Her background combines Computer Science at Columbia, enterprise software consulting at McKinsey, and leading internal AI trainings and workshops at Google. She writes practical field guides and open-weight/hardware benchmarks on Agentic Architect, sends a weekly dispatch on Substack, teaches hands-on courses inside the Agentic Architect Lab, and partners with organizations on Forward Deployed workflow sprints, corporate team workshops, and Fractional CAIO / AI CTO leadership. She has trained 300+ founders and operators live at Boulder Startup Week and spoken for Women Who Code.
 
 ## Three Core Surfaces
 
-1. Essays & Research Monograph (https://agenticarchitect.ai/blog, https://agenticarchitect.ai/research): Vendor-neutral systems architecture, department build-vs-buy matrices, tiered model routing, MCP security audits, and The Sovereign Stack 12-chapter monograph.
-2. Weekly Substack Dispatch (https://agenticarchitectai.substack.com): Concise weekly synthesis translating frontier AI capabilities, workflow stress tests, and business implications.
-3. The Agentic Architect Lab (https://agenticarchitect.ai/courses): Hands-on upskilling tracks covering (01) Claude Superuser & Cowork OS, (02) Kill the $200/mo AI Subscription Stack (Open-Weight & Smart Routing), and (03) Become an AI Architect, with free unlocked cornerstone modules.
+1. Guides & Benchmarks (https://agenticarchitect.ai/blog, https://agenticarchitect.ai/research): Practical workflow architecture, department build-vs-buy scorecards, smart model routing, MCP security audits, and The Sovereign Stack 12-chapter guide.
+2. Weekly Substack Dispatch (https://agenticarchitectai.substack.com): One clear weekly read translating new model releases and real workflow tests into plain-English decisions for work and business.
+3. The Agentic Architect Lab (https://agenticarchitect.ai/courses): Hands-on courses covering (01) Claude Superuser & Cowork OS, (02) Kill the $200/mo AI Subscription Stack, and (03) Become an AI Architect, with free unlocked Lesson x.1 modules.
 
 ## Key Pages & Unlocked Resources
 
-- / : Swiss Studio Grid hub, category explorer, and "Where are you right now?" orientation
-- /about : Biography, operating principles, and how the three surfaces fit together
-- /blog : 36 curated essays across Strategy & Operations, Models & Infrastructure, and Systems Architecture
-- /blog/ai-vendor-data-liability-and-seat-compression : Q1 governance guide on vendor chat-history liability, hybrid SaaS seat compression, and Green/Amber/Red data tiers
-- /blog/which-ai-to-use-right-now : Flagship 45-minute routing guide mapping six core business jobs across four model & workspace lanes
-- /courses : The Agentic Architect Lab (3 Skool tracks + 20-module syllabus + Founding Waitlist)
+- / : Homepage hub, category explorer, and 3-path orientation
+- /about : Sophia Stein biography, background (Columbia CS, McKinsey, Google internal AI trainings), and operating principles
+- /blog : 37 essays across Strategy & Operations, Models & Infrastructure, and Systems Architecture
+- /blog/why-team-ai-trainings-fail-and-what-sticks : Flagship corporate AI workshop guide drawing on internal AI trainings at Google, McKinsey consulting, and 300+ trained at Boulder Startup Week
+- /blog/ai-vendor-data-liability-and-seat-compression : Executive guide to vendor chat-history liability, SaaS seat compression, and Green/Amber/Red data tiers
+- /blog/which-ai-to-use-right-now : Plain-English model routing guide mapping six core business jobs across four model lanes
+- /courses : The Agentic Architect Lab (3 tracks + 20-module syllabus + Founding Waitlist)
 - /courses/1-1-2026-ai-landscape-model-matrix : Unlocked Lesson 1.1 on frontier vs. open-weight model routing and Cowork workspaces
 - /courses/2-1-vertical-ai-build-vs-buy-framework : Unlocked Lesson 2.1 on Buy vs. Build-With vs. Compose In-House across business functions
-- /courses/3-1-production-harnesses-multi-model-routing : Unlocked Lesson 3.1 on harness state machines and multi-model routing
-- /courses/4-1-open-weights-vs-frontier-economics : Unlocked Lesson 4.1 on unified-memory physics and open-weight break-even math
-- /academy : Claude Superuser & AI-Native Work Foundations track overview
-- /teaching : Signature keynotes, corporate department workshops, and CU Boulder syllabi
-- /work-with-me : Architecture diagnostics, Forward Deployed workflow builds, and advisory inquiries
-- /fractional-ai-cto : Fractional Chief AI Officer (CAIO) and Fractional AI CTO mandates
-- /what-is-an-agentic-architect : Definitive vendor-neutral guide to the Agentic Architect role and 4-layer stack
-- /sovereign-stack : 12-chapter Sovereign Stack monograph, 512GB/128GB hardware sizer, and 3 Markdown field manuals
-- /starter-kit : Free 20/80 Bottleneck Readiness Calculator and downloadable SOP templates
-- /masterclass : Free 60-Min Live Briefing & 5-Day Applied AI Architecture Primer
-- /bsw : Open-source Boulder Startup Week workshop slides, n8n templates, and 17-step lab
-- /rss.xml : Atom feed of all essays
+- /courses/3-1-production-harnesses-multi-model-routing : Unlocked Lesson 3.1 on connected workflow harnesses and multi-model routing
+- /courses/4-1-open-weights-vs-frontier-economics : Unlocked Lesson 4.1 on unified-memory sizing and open-weight unit economics
+- /teaching : Keynotes, corporate team workshops, and CU Boulder syllabi
+- /boulder : In-person Boulder, Denver, and Colorado Front Range corporate AI workshops and diagnostics
+- /work-with-me : 20-minute scoping calls, stack diagnostics, Forward Deployed workflow sprints, and team training
+- /fractional-ai-cto : Fractional Chief AI Officer (CAIO) and Fractional AI CTO partnerships
+- /what-is-an-agentic-architect : Reference guide to the Agentic Architect role and 4-layer workflow stack
+- /sovereign-stack : 12-chapter Sovereign Stack book, 512GB/128GB workstation sizer, and 3 Markdown checklists
+- /starter-kit : Free 20/80 Bottleneck Readiness Calculator and 5 downloadable starter files (including the zero-code Claude Project & SKILL.md pack)
+- /masterclass : Free 60-Min Live Briefing & 5-Day Workflow Primer
+- /bsw : Open-source Boulder Startup Week workshop slides, templates, and 17-step lab
+- /rss.xml : Atom feed of all 37 essays
 
 ## Newsletter & Contact
 
 - Newsletter: https://agenticarchitectai.substack.com
 - LinkedIn: https://www.linkedin.com/in/sophiastein
 - Email: sophia@agenticarchitect.ai
-- Inquiries & Advisory: https://agenticarchitect.ai/work-with-me
+- Inquiries & Scoping: https://agenticarchitect.ai/work-with-me

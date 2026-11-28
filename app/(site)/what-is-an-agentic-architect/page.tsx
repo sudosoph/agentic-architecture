@@ -171,9 +171,9 @@ export default function WhatIsAgenticArchitectPage() {
 
       <div className="space-y-16">
         <PageHeader
-          meta="Cornerstone Reference Guide · By Sophia Stein"
+          meta="Cornerstone Guide · By Sophia Stein"
           title="What Is an Agentic Architect? The Role, 4-Layer Stack, and Practical Playbook"
-          description="An Agentic Architect designs reliable systems where AI models reason over structured context, invoke scoped tools, and collaborate with humans under clear cost, privacy, and verification guardrails."
+          description="I work as an AI architect specializing in workflow automation and AI engineering. Here is how the role bridges raw models and dependable daily operations across four simple layers your team owns."
         />
 
         {/* Definition Briefing */}
@@ -289,13 +289,14 @@ export default function WhatIsAgenticArchitectPage() {
 
           <Card className="p-6 md:p-7 space-y-4">
             <Badge variant="tag">Track 02 · Executives, CTOs &amp; Organizations</Badge>
-            <h2 className="font-serif text-2xl font-normal text-fg">
+            <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-fg">
               Fractional CAIO / AI CTO, Governance &amp; Team Labs
             </h2>
             <p className="text-sm text-muted leading-relaxed">
-              For multi-department, regulated, and technical organizations, we partner on
-              architecture diagnostics, Fractional Chief AI Officer or AI CTO oversight, evaluation
-              harnesses, and department workshops.
+              For multi-department, regulated, and technical teams, I draw on Computer Science at
+              Columbia, enterprise software consulting at McKinsey, and leading internal AI
+              workshops at Google to partner on workflow sprints, Fractional CAIO/CTO oversight, and
+              live training.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <Button variant="primary" size="sm" href="/fractional-ai-cto">
