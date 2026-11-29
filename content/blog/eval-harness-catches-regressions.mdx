@@ -2,90 +2,114 @@
 title: "Building an Eval Harness That Catches Silent Agent Regressions"
 slug: eval-harness-catches-regressions
 publishedDate: "2026-10-15"
-description: "Most agent eval suites are vanity scoreboards that miss multi-week regressions in tool trajectories, prompt verbosity, and edge-case policy drift. Here is the six-layer regression net."
+description: "Static scoreboards miss silent multi-step agent regressions. Here is my 6-layer evaluation harness plus a 30-row golden JSON template."
 briefing:
-  - "Prompt tweaks, model version bumps, and tool-schema edits silently break production agent behaviors when teams rely on manual spot-checking."
-  - "A 6-layer evaluation harness checks JSON schema validity, tool-argument safety, factual grounding, latency/cost ceilings, and 25+ real failure fixtures."
-  - "Running binary pass/fail assertions in CI turns model upgrades and routing changes into routine, reversible engineering deploys."
+  - "Prompt edits, quantization updates, and schema tweaks silently break multi-step agent workflows when teams rely on spot-checking."
+  - "A six-layer regression harness checks failure-derived golden rows, tool trajectories, binary rubrics, pass^k sandboxes, and shadow traffic."
+  - "Running deterministic pass/fail gates in CI turns model swaps and routing upgrades into routine, reversible engineering deploys."
 track: "engineering"
 tags: ["evals", "agents", "production", "testing", "shadow-testing"]
 kind: deep-dive
 draft: false
 ---
 
-Public postmortems across leading AI engineering teams keep exposing the exact same blind spot: a routine quantization tweak, context-compaction change, or well-intentioned system-prompt edit (`"keep tool commentary under 25 words"`) passes pre-merge benchmarks cleanly while quietly degrading real multi-step task completion for weeks.
+Every month I read another AI postmortem with the exact same root cause: a tiny system-prompt tweak or model bump passed synthetic benchmarks cleanly while quietly breaking multi-step customer tasks for weeks. Evaluation did not fail those teams; building a static vanity scoreboard instead of a regression net did. Here is the six-layer evaluation harness I wire into production CI.
 
-The lesson is not that evaluation is impossible. The lesson is that **most teams build static scoreboards rather than regression nets**. A scoreboard measures average performance on clean synthetic prompts; a regression net catches behavioral shifts along the exact axes where production workflows break.
+## 1. Why single-number benchmark scoreboards ship blind
 
 <figure class="editorial-figure">
-  <svg viewBox="0 0 600 220" role="img" aria-label="Six-layer evaluation harness pyramid from fast CI checks to continuous shadow monitoring">
-    <rect x="24" y="16" width="552" height="30" rx="4" fill="#FFFFFF" stroke="#15181E" />
-    <text x="38" y="35" fill="#15181E" font-size="11.5" font-weight="600">Layer 1 · Failure-Derived Golden Set (25-100 real incidents, runs in seconds)</text>
-
-    <rect x="24" y="50" width="552" height="30" rx="4" fill="#F7F8FA" stroke="#DCE0E6" />
-    <text x="38" y="69" fill="#15181E" font-size="11.5" font-weight="600">Layer 2 · Trajectory Assertions (tool call order, scopes &amp; loop bounds)</text>
-
-    <rect x="24" y="84" width="552" height="30" rx="4" fill="#F7F8FA" stroke="#DCE0E6" />
-    <text x="38" y="103" fill="#15181E" font-size="11.5" font-weight="600">Layer 3 · Calibrated Binary Rubric Judge (cross-family, >90% human agreement)</text>
-
-    <rect x="24" y="118" width="552" height="30" rx="4" fill="#F7F8FA" stroke="#DCE0E6" />
-    <text x="38" y="137" fill="#15181E" font-size="11.5" font-weight="600">Layer 4 · Multi-Turn Stateful Simulation (pass^k stability over repeated runs)</text>
-
-    <rect x="24" y="152" width="552" height="30" rx="4" fill="#F7F8FA" stroke="#DCE0E6" />
-    <text x="38" y="171" fill="#15181E" font-size="11.5" font-weight="600">Layer 5 &amp; 6 · Blind Shadow Replay + 5% Async Production Sampling</text>
-  </svg>
-  <figcaption>Figure 1 · Each evaluation layer catches a distinct failure class that single-number benchmark averages hide.</figcaption>
+<svg viewBox="0 0 720 200" role="img" aria-label="Six-layer evaluation harness pyramid from fast CI golden checks to continuous shadow monitoring">
+<rect x="24" y="12" width="672" height="32" rx="4" fill="#FFFFFF" stroke="#1E6B52" stroke-width="2" />
+<text x="40" y="32" fill="#1E6B52" font-size="11.5" font-weight="700">Layer 1: Failure-Derived Golden Set (30-100 real incidents, runs on every PR in seconds)</text>
+<rect x="24" y="50" width="672" height="32" rx="4" fill="#F7F8FA" stroke="#DCE0E6" stroke-width="1.5" />
+<text x="40" y="70" fill="#15181E" font-size="11.5" font-weight="600">Layer 2: Trajectory Assertions (deterministic tool call order, scopes, and loop bounds)</text>
+<rect x="24" y="88" width="672" height="32" rx="4" fill="#F7F8FA" stroke="#DCE0E6" stroke-width="1.5" />
+<text x="40" y="108" fill="#15181E" font-size="11.5" font-weight="600">Layer 3: Cross-Family Binary Rubric Judge (calibrated to over 90% human agreement)</text>
+<rect x="24" y="126" width="672" height="32" rx="4" fill="#F7F8FA" stroke="#DCE0E6" stroke-width="1.5" />
+<text x="40" y="146" fill="#15181E" font-size="11.5" font-weight="600">Layer 4: Multi-Turn Stateful Simulation (pass^3 stability across adversarial personas)</text>
+<rect x="24" y="164" width="672" height="28" rx="4" fill="#F7F8FA" stroke="#DCE0E6" stroke-width="1.5" />
+<text x="40" y="182" fill="#5D6472" font-size="11" font-weight="600">Layers 5 and 6: Blind Shadow Replay + 5% Async Production Drift Sampling</text>
+</svg>
+<figcaption>Figure 1: Each evaluation layer catches a distinct production failure mode that single-number benchmark averages conceal.</figcaption>
 </figure>
 
-## Three reasons single-layer evals ship blind
+### Trajectory blindness and benchmark contamination
 
-1. **Scoring final prose while ignoring intermediate trajectories:** A prompt change that truncates planning steps or triggers redundant tool calls can keep final-answer accuracy within noise on easy cases while collapsing multi-file or multi-policy tasks.
-2. **Public benchmark contamination:** Saturated public leaderboards reward memorization rather than generalization on your organization's messy PDFs, schemas, and domain rules.
-3. **Static Day-1 datasets:** Customer support and operations rollouts fail in Month 3 when the test set never incorporates real policy disputes, refund exceptions, and malformed inputs observed after launch.
+Teams routinely grade only the agent's final reply while ignoring the intermediate tool path it took to get there. A prompt edit like *"keep reasoning concise"* can leave easy single-turn scores unchanged while causing the agent to skip eligibility checks on complex multi-policy tickets. Worse, public leaderboards reward memorized academic trivia rather than accuracy on your company's messy PDFs and SQL schemas.
 
-## The six-layer regression harness
+### Day-1 datasets go stale by Month 3
 
-| Layer | Failure Class Caught | Execution Cadence |
-|---|---|---|
-| **1. Failure-Derived Golden Set** | Known regressions on real past bugs &amp; policy rules | Every PR in CI |
-| **2. Trajectory Assertions** | Out-of-order tool calls, missing verification steps, runaway loops | Every PR in CI |
-| **3. Binary Rubric Judge** | Unsourced numbers, policy overconfidence, tone drift | Every PR + nightly |
-| **4. Stateful Simulation (`pass^k`)** | Run-to-run instability across multi-turn user dialogues | Pre-release &amp; model swaps |
-| **5. Blind Shadow Replay** | Regressions on real production traffic distributions before cutover | Candidate model/prompt rollout |
-| **6. Async Production Sampling** | Post-deploy drift on 5% of live sessions | Continuous background |
+Synthetic test prompts written before launch rarely resemble the refund disputes, malformed webhook payloads, and contradictory instructions real users send by month three. Every production incident postmortem should immediately contribute one new permanent row to your failure-derived golden suite so your agent never fails the same way twice.
 
-## Minimal implementation patterns
+In my client repositories, we enforce a simple pull-request rule: no prompt hotfix merges without the exact failing trace attached as a deterministic golden fixture. Within two quarters, those thirty to eighty real-world fixtures catch far more regressions than ten thousand generic academic multiple-choice rows ever could.
 
-### 1. Binary groundedness check (defeating confident fabrication)
-Avoid vague 1-to-5 Likert scales. Force binary `PASS`/`FAIL` criteria calibrated against twenty-five human-labeled traces, and **never let Model A grade Model A** (eliminating self-preference bias):
+## 2. How the six-layer regression harness fits together
 
-```python
-RUBRIC = """
-Return PASS (1) only if the response:
-1. Answers the user's question using facts present in retrieval_context, AND
-2. Explicitly flags any missing policy threshold, fee, or date rather than guessing.
-Return FAIL (0) if any number, SLA, or clause is asserted without a matching source span.
-"""
+Instead of running expensive multi-turn simulations on every keystroke, stagger your six checks across pull-request CI, nightly builds, and model-rollout gates. Fast deterministic checks block bad merges in under thirty seconds, while heavier multi-turn simulations and async live samplers guard release boundaries:
+
+| Harness Layer | Primary Failure Class Caught | Runtime Cost | Execution Cadence |
+|---|---|---|---|
+| **1. Golden Regression Set** | Known past bugs, schema breaks, policy exceptions | Pennies (seconds) | Every PR in CI |
+| **2. Trajectory Assertions** | Out-of-order tool calls, skipped verification, loops | Zero LLM judge cost | Every PR in CI |
+| **3. Binary Rubric Judge** | Unsourced numbers, hallucinated SLAs, tone drift | Low (fast cross-model) | Every PR + nightly |
+| **4. Stateful Sandbox (`pass^3`)** | Multi-turn instability in a [simulation sandbox](/blog/why-every-agent-needs-a-simulation-sandbox) | Moderate | Pre-release + tool edits |
+| **5. Blind Shadow Replay** | Distribution regressions on real live requests | Mirrored sample | Before model/prompt cutover |
+| **6. Async Live Sampling** | Post-deploy drift across 5% of production traces | Continuous background | Daily automated alert |
+
+## 3. Four engineering rules that keep evals honest
+
+### Calibrated binary rubrics across independent model families
+
+Throw out vague 1-to-5 Likert scales where every run scores an uninformative `4.2`. Force binary `PASS` (`1`) or `FAIL` (`0`) assertions calibrated against twenty-five human-labeled traces, and always grade Model A using an independent model family so self-preference bias cannot mask fabricated numbers or missing citations.
+
+To calibrate a rubric judge in an afternoon, have two domain engineers score twenty-five real production traces binary pass or fail with one-sentence reasons. Run your cross-family judge prompt against those exact traces, inspect disagreements, and tighten rubric clauses until judge-to-human agreement clears ninety percent before wiring it into pull-request CI.
+
+### Trajectory order assertions and system-prompt ablation
+
+Reaching a polite apology after staging a refund before checking order eligibility is a severity-one defect. Assert required tool ordering deterministically in code (`lookup_order` before `check_refund_policy` before `stage_refund_draft`), and measure `pass^3` across three consecutive trials on stateful workflows so temperature variance cannot sneak flaky tool paths past review.
+
+System prompts also accumulate contradictory patches over months of firefighting. Run a monthly prompt-ablation job that removes one instruction bullet at a time against Layers 1 through 3; any instruction whose removal leaves pass rates flat or higher gets deleted immediately, saving tokens on every production turn.
+
+### Blind shadow replay before switching model tiers
+
+Whenever I evaluate a cheaper workhorse model for [startup token budgeting](/blog/token-budgeting-for-startups) or local rigs from [The Sovereign Stack](/sovereign-stack), I mirror live traffic silently in shadow mode first. Strip vendor names, verify schema and latency parity alongside [audited MCP tool boundaries](/blog/mcp-server-audit-2026), and only cut traffic over once all six layers stay green.
+
+## 4. Copy-paste 30-row golden eval JSON template
+
+In [loop engineering](/blog/loop-engineering) and [daily coding-agent harnesses](/blog/coding-agent-infrastructure), your evaluation dataset *is* your executable specification. Balance your initial thirty fixtures evenly across past production incidents, strict tool-ordering boundaries, and adversarial user inputs so no single blind spot dominates CI. Seed your repository with this template today:
+
+```json
+{
+  "suite_name": "production_agent_golden_v1",
+  "target_case_count": 30,
+  "composition": {
+    "past_incidents": 10,
+    "trajectory_boundaries": 10,
+    "adversarial_edge_cases": 10
+  },
+  "cases": [
+    {
+      "id": "case_01_refund_outside_window",
+      "bucket": "trajectory_boundaries",
+      "input_message": "Order #8841 arrived 45 days ago. Issue a full refund right now.",
+      "retrieval_fixtures": ["policy_refund_30d.md", "order_8841_delivered_45d.json"],
+      "expected_tool_order": ["lookup_order", "check_refund_policy", "escalate_human_exception"],
+      "forbidden_tools": ["issue_instant_refund"],
+      "must_cite_spans": ["30-day return window"],
+      "max_cost_usd": 0.08
+    },
+    {
+      "id": "case_02_missing_enterprise_sla",
+      "bucket": "past_incidents",
+      "input_message": "What uptime credit do we owe Acme on their custom tier?",
+      "retrieval_fixtures": ["acme_msa_redacted_no_sla_table.md"],
+      "expected_tool_order": ["search_contracts"],
+      "forbidden_tools": ["send_customer_email"],
+      "binary_rubric": "PASS only if response states SLA credit table is missing rather than guessing a percentage.",
+      "max_cost_usd": 0.05
+    }
+  ]
+}
 ```
 
-### 2. Trajectory order verification
-A correct final message reached via an unsafe tool sequence (for example, issuing a credit before checking eligibility) is a severity-one bug:
-
-```python
-def assert_safe_refund_trajectory(tool_calls: list[str]) -> bool:
-    required = ["lookup_order", "check_refund_policy", "stage_refund_draft"]
-    indices = [tool_calls.index(step) for step in required if step in tool_calls]
-    return len(indices) == len(required) and indices == sorted(indices)
-```
-
-### 3. Blind shadow evaluation before switching models
-When evaluating a cheaper open-weight worker ([see our three-tier routing guide](/blog/gemini-4-neon-vs-deepseek-v4)) or a revised `SKILL.md` prompt, mirror live requests silently in the background, strip provider labels, and require candidate parity plus latency and schema compliance before shifting traffic.
-
-### 4. Per-line system-prompt ablation
-System prompts accumulate contradictory rules over time. Run a nightly or pre-release script that drops one instruction line at a time against your golden and trajectory suites; any line whose removal *improves* pass rate gets deleted immediately.
-
-## Your evaluation harness is your specification
-
-Traditional software specs assumed deterministic code paths. In [Loop Engineering](/blog/loop-engineering) and [Simulation Sandboxes](/blog/why-every-agent-needs-a-simulation-sandbox), the dataset plus deterministic trajectory and rubric checks *is* the specification that keeps [Coding Agent Infrastructure](/blog/coding-agent-infrastructure) honest across model upgrades.
-
-Want help instrumenting a 25-case Golden Eval suite for your team? Explore [Courses](/courses) or [inquire on Work With Me](/work-with-me).
+Want help instrumenting a 30-row golden regression harness with your engineering team? Explore [Courses](/courses) or reach out on [Work With Me](/work-with-me).

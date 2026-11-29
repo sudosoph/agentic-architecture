@@ -124,10 +124,10 @@ p, li {
 
 /* Swiss Studio Read-Mode Prose (65ch measure, Plus Jakarta Sans display heads, crisp SVG schematics) */
 .prose {
-  color: oklch(0.22 0.012 255);
+  color: oklch(0.205 0.012 255);
   max-width: 65ch;
-  font-size: 1.03125rem;
-  line-height: 1.74;
+  font-size: 1.05rem;
+  line-height: 1.78;
 }
 .prose h1,
 .prose h2 {
@@ -135,13 +135,20 @@ p, li {
   font-family: var(--font-display);
   font-weight: 600;
   letter-spacing: -0.026em;
-  margin-top: 2.4rem;
-  margin-bottom: 0.8rem;
-  line-height: 1.2;
+  margin-top: 2.75rem;
+  margin-bottom: 0.9rem;
+  line-height: 1.22;
   scroll-margin-top: 5.5rem;
 }
 .prose h2 {
   font-size: 1.5rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--color-border);
+}
+.prose > h2:first-child {
+  padding-top: 0;
+  border-top: 0;
+  margin-top: 1.5rem;
 }
 .prose h3,
 .prose h4 {
@@ -149,16 +156,16 @@ p, li {
   font-family: var(--font-display);
   font-weight: 600;
   letter-spacing: -0.018em;
-  margin-top: 1.9rem;
-  margin-bottom: 0.6rem;
-  line-height: 1.3;
+  margin-top: 1.85rem;
+  margin-bottom: 0.55rem;
+  line-height: 1.32;
   scroll-margin-top: 5.5rem;
 }
 .prose h3 {
   font-size: 1.15rem;
 }
 .prose p {
-  margin-bottom: 1.3rem;
+  margin-bottom: 1.25rem;
 }
 .prose a {
   color: var(--color-accent);

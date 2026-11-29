@@ -1,184 +1,116 @@
 ---
-title: "How to Find the 20% of Your Work AI Should Actually Handle (In 90 Minutes)"
+title: "How to Find the 20% of Work AI Should Handle in 90 Minutes"
 slug: agent-ready-tasks
 publishedDate: "2026-09-05"
-description: "A framework for finding which 20% of your tasks are agent-ready before you write a line of code."
+description: "A 90-minute, four-axis scoring audit to identify which recurring team tasks are ready for AI workflows before you write a line of code."
 briefing:
-  - "Most small-team automations fail because operators automate high-variance judgment work instead of bounded, repetitive handoffs."
-  - "The 20/80 Task Readiness Scorecard weights weekly volume (2x), bounded variability, consequence safety, and structured trigger signal out of 25 points."
-  - "Workflows scoring 18+ ship safely in an afternoon with Draft-First human gates; workflows scoring 12 to 17 split cleanly into read-prep plus human review."
+  - "Most teams waste months automating high-judgment edge cases instead of bounded, high-frequency handoffs."
+  - "A 25-point readiness formula weights weekly volume double alongside bounded variability, error safety, and structured inputs."
+  - "Splitting borderline workflows into internal prep plus human approval turns risky ideas into safe Monday deployments."
 track: "small-business"
 tags: ["smb", "agents", "audit", "automation", "framework"]
 draft: false
 ---
 
-Most companies trying to add agents lose the first six months building agents for tasks that should not have been automated. The fastest 30% of business value in 2026 comes from finding the *right* tasks before writing any code. This post is a four-axis scoring framework, a 90-minute process to run it, and the buckets the scores produce. It is the same framework Anthropic recommends in their "Building Effective Agents" guide, simplified to fit one page and one sitting.
+Most companies lose their first six months with AI by automating tasks that were never ready for software. Operators pick an exciting, high-stakes workflow, wire up a brittle prompt, watch it misfire on a live client edge case, and abandon the project. A structured 90-minute task readiness audit fixes that upstream mistake before anyone writes code.
 
-## The expensive lesson everyone learns
+## Why most AI projects fail before anyone writes code
 
-G2's 2026 trust paradox survey ([report summary](https://www.g2.com/reports/agentic-ai-trust-2026)) found that the majority of enterprise buyers needed *more* human oversight than vendors promised, and 9 of 10 of those same buyers planned to expand agent autonomy in the next year if they could. Both findings come from the same root cause: companies are building agents for the wrong tasks because they never decided which tasks were ready.
+G2's 2026 enterprise survey ([report summary](https://www.g2.com/reports/agentic-ai-trust-2026)) highlighted a sharp operational paradox. Most buyers needed more human oversight than vendors promised, yet nine out of ten still planned to expand workflow automation over the next year. Both reactions trace back to jumping into tool selection without scoring which tasks belonged in an automated queue.
 
-Anthropic's "Building Effective Agents" post ([anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)) makes the same point in different words: simple, composable patterns beat complex frameworks, and the upstream decision (what to automate) matters more than the downstream decision (which framework to use). Eugene Yan's [Patterns for Building LLM-based Systems](https://eugeneyan.com/writing/llm-patterns/) lands on the same conclusion from a different angle, and his [Product Evals in Three Simple Steps](https://eugeneyan.com/writing/product-evals/) is the right companion for actually measuring whether the agent is working once it ships.
+Anthropic's guide on [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) and Eugene Yan's [Patterns for Building LLM-based Systems](https://eugeneyan.com/writing/llm-patterns/) reach the same practical conclusion. Simple, composable workflows consistently outperform sprawling autonomous frameworks, and choosing the right task matters far more than picking a model.
 
-The audit fixes the upstream decision. It does not need an LLM. It does not need a tool. It needs an honest 90 minutes with the people who do the actual work.
+Fixing task selection requires neither a new SaaS subscription nor an executive offsite. It takes 90 honest minutes with the people who run your weekly queues, using the worksheet in my [20/80 Task Readiness Kit](/starter-kit).
 
-## The flow
+<figure class="editorial-figure">
+<svg viewBox="0 0 720 200" role="img" aria-label="90-minute task readiness audit flow across four stages">
+  <rect x="16" y="34" width="154" height="132" rx="6" fill="#F7F8FA" stroke="#DCE0E6" />
+  <text x="28" y="62" fill="#1E6B52" font-size="11" font-weight="600">PHASE 1 (30 MIN)</text>
+  <text x="28" y="84" fill="#15181E" font-size="13" font-weight="600">List 30-50 Tasks</text>
+  <text x="28" y="108" fill="#5D6472" font-size="11">Capture specific actions</text>
+  <text x="28" y="126" fill="#5D6472" font-size="11">not broad departments</text>
+  <line x1="170" y1="100" x2="192" y2="100" stroke="#15181E" stroke-width="1.5" />
+  <polygon points="192,100 185,96 185,104" fill="#15181E" />
+  <rect x="194" y="34" width="154" height="132" rx="6" fill="#FFFFFF" stroke="#15181E" />
+  <text x="206" y="62" fill="#1E6B52" font-size="11" font-weight="600">PHASE 2 (40 MIN)</text>
+  <text x="206" y="84" fill="#15181E" font-size="13" font-weight="600">Score 4 Axes</text>
+  <text x="206" y="108" fill="#5D6472" font-size="11">(Volume x 2) + Pattern</text>
+  <text x="206" y="126" fill="#5D6472" font-size="11">+ Safety + Clean Input</text>
+  <line x1="348" y1="100" x2="370" y2="100" stroke="#15181E" stroke-width="1.5" />
+  <polygon points="370,100 363,96 363,104" fill="#15181E" />
+  <rect x="372" y="34" width="154" height="132" rx="6" fill="#F7F8FA" stroke="#DCE0E6" />
+  <text x="384" y="62" fill="#1E6B52" font-size="11" font-weight="600">PHASE 3 (20 MIN)</text>
+  <text x="384" y="84" fill="#15181E" font-size="13" font-weight="600">Split 8-13 Scores</text>
+  <text x="384" y="108" fill="#5D6472" font-size="11">Separate safe prep work</text>
+  <text x="384" y="126" fill="#5D6472" font-size="11">from risky final actions</text>
+  <line x1="526" y1="100" x2="548" y2="100" stroke="#1E6B52" stroke-width="1.5" />
+  <polygon points="548,100 541,96 541,104" fill="#1E6B52" />
+  <rect x="550" y="34" width="154" height="132" rx="6" fill="#FFFFFF" stroke="#1E6B52" stroke-width="1.5" />
+  <text x="562" y="62" fill="#1E6B52" font-size="11" font-weight="600">AUDIT OUTPUT</text>
+  <text x="562" y="84" fill="#15181E" font-size="13" font-weight="600">Top 3-5 Workflows</text>
+  <text x="562" y="108" fill="#5D6472" font-size="11">Ranked roadmap with</text>
+  <text x="562" y="126" fill="#5D6472" font-size="11">explicit human gates</text>
+</svg>
+<figcaption>Figure 1: Three time-boxed audit phases turn an unstructured wish list into three to five safe, high-return workflows.</figcaption>
+</figure>
 
+## How the 25-point task readiness scorecard works
+
+Every recurring operational task sits on four measurable scales from 1 to 5. Because weekly frequency dominates financial payback, volume counts double in the formula `agent_readiness = (volume x 2) + variability + consequence + structured_signal`, yielding a score from 5 to 25.
+
+| Axis | Weight | Score 1 (Low Readiness) | Score 3 (Moderate) | Score 5 (High Readiness) |
+|---|---|---|---|---|
+| **1. Weekly Volume** | `2x` | Quarterly or rare run | Several times a week | Dozens of times daily |
+| **2. Bounded Variability** | `1x` | Novel judgment every time | Repeatable with edge cases | Same shape every run |
+| **3. Error Safety** | `1x` | Catastrophic legal or cash risk | Visible but recoverable | Internal draft only |
+| **4. Structured Signal** | `1x` | Scattered messy free text | Semi-structured emails | Clean API or form row |
+
+Consequence is scored positively for safety: `1` means catastrophic exposure, while `5` means an error stays internal until reviewed. Each scored task maps directly to one of four action buckets aligned with my [5 Levels of AI Autonomy](/blog/the-hitl-standard):
+
+| Score Range | Bucket | Operating Rule | Typical Example |
+|---|---|---|---|
+| **20 to 25** | **Ship Now** | Build first; highest return and lowest risk | Pre-call brief, receipt OCR tagging |
+| **14 to 19** | **Ship With HITL** | Stage output behind a 10-second human check | Support reply drafts, CRM updates |
+| **8 to 13** | **Re-frame & Split** | Extract internal prep from final sign-off | Payroll hours check vs. release |
+| **5 to 7** | **Keep Manual** | Too rare or brittle to automate | Board memo, executive hiring |
+
+### Why task decomposition rescues borderline scores
+
+The `8 to 13` bucket hides huge value. Having a controller sign off on payroll is consequence 1 (catastrophic), so full automation is reckless. Having a workflow compare time-clock exports against PTO logs *before* the controller signs is consequence 4 and structured signal 4, creating an instant weekly time-saver.
+
+## Two worked examples from real back-office queues
+
+### Example 1: Customer support ticket triage
+
+Suppose your team routes hundreds of daily support emails (`volume 5`) across predictable categories (`variability 3`). A wrong route is visible to customers (`consequence 2`), while subject lines and account IDs provide clean inputs (`structured signal 4`).
+
+That totals `(5 x 2) + 3 + 2 + 4 = 19`, landing cleanly in **Ship With HITL**. The workflow classifies tickets while an operator approves borderline routes until accuracy is proven.
+
+### Example 2: Decomposing outbound sales
+
+Scored as a single end-to-end bot, [outbound sales sequencing](/blog/cold-email-agent) looks mediocre: volume 4, variability 2, consequence 3, and scattered bio signal 2, totaling `(4 x 2) + 2 + 3 + 2 = 15`. Now split that job into **Prospect Research Dossier** and **Outbound Send**.
+
+Scored on its own, the **Prospect Research Dossier** step has volume 4, bounded variability 4 (repeatable five-field snapshot), consequence 5 (internal brief only, zero external risk), and structured signal 2: `(4 x 2) + 4 + 5 + 2 = 19`. Decomposition lifts research from `15` to `19` (**Ship With HITL**), while a human clicks send.
+
+## How to run the 90-minute audit with your team
+
+Book 90 minutes with one hands-on operator per team and paste this scorecard into a shared doc:
+
+```markdown
+# 90-Minute Task Readiness Audit
+Formula: Score = (Volume * 2) + Variability + Safety + Signal (Max 25)
+
+1. Task Name (verb + specific object): ___________________________
+   - Weekly Volume (1=rare, 3=weekly, 5=daily+):        [  ] x 2 = __
+   - Bounded Variability (1=novel, 3=patterns, 5=same): [  ]     = __
+   - Error Safety (1=legal/cash risk, 5=internal draft):[  ]     = __
+   - Structured Signal (1=free text, 5=API/form row):   [  ]     = __
+   - TOTAL READINESS SCORE:                                      = __
+   - Bucket (20-25 Ship | 14-19 HITL | 8-13 Split | 5-7 Manual): ____
 ```
-   ┌─────────────────────┐
-   │  List all recurring │
-   │  tasks (30 min)     │
-   └──────────┬──────────┘
-              ↓
-   ┌─────────────────────┐
-   │  Score each task    │
-   │  on 4 axes (40 min) │
-   └──────────┬──────────┘
-              ↓
-   ┌─────────────────────┐
-   │  Sort by score,     │
-   │  re-frame middle    │
-   │  bucket (20 min)    │
-   └──────────┬──────────┘
-              ↓
-   ┌─────────────────────┐
-   │  3-5 ranked tasks   │
-   │  to build first     │
-   └─────────────────────┘
-```
 
-Three phases, ninety minutes, one ranked list at the end.
+### Three traps to avoid during scoring
 
-## The four axes
+Capture concrete actions ("reconcile Stripe payouts against QuickBooks") rather than vague departments ("finance"), and cap scoring at two minutes per row. Remember that readiness scores rank business return rather than integration effort, so verify API access before committing a sprint.
 
-Every task in a business sits at coordinates on four scales. Score each from 1 to 5.
-
-**1. Task volume.** How many times per week does this happen?
-
-| Score | Frequency                     |
-|-------|-------------------------------|
-| 1     | Quarterly or less             |
-| 3     | Several times a week          |
-| 5     | Many times a day              |
-
-Volume drives ROI. An agent that runs once a quarter is rarely worth building. An agent that runs 200 times a day pays back fast.
-
-**2. Variability.** Does the task look the same every time?
-
-| Score | Pattern                                    |
-|-------|--------------------------------------------|
-| 1     | Wild variation, every instance is different |
-| 3     | Predictable patterns with edge cases       |
-| 5     | Same shape every time                      |
-
-High variability is where naive automation fails and where LLM-driven agents earn the bill. Very low variability is a deterministic-script job and does not need an LLM at all.
-
-**3. Consequence of error.** What happens if the agent gets it wrong?
-
-| Score | Stakes                                              |
-|-------|------------------------------------------------------|
-| 1     | Catastrophic (money moves, regulated decision, legal exposure) |
-| 3     | Visible but recoverable                             |
-| 5     | Nobody notices                                      |
-
-The consequence axis controls the autonomy ceiling. High-consequence tasks need shadow testing, validators, and human-in-the-loop checkpoints. Low-consequence tasks can ship straight to production.
-
-**4. Existing structured signal.** Is the input data already structured?
-
-| Score | Input shape                                         |
-|-------|------------------------------------------------------|
-| 1     | Unstructured free-text from anywhere                |
-| 3     | Mostly structured with extraction needed            |
-| 5     | Clean API or database row in, clean output out      |
-
-Structured input is the cheapest agent to build. Unstructured input is where the modern multimodal stack earns its keep, but it costs more to ship and validate.
-
-## The score
-
-The formula is weighted to match what actually predicts success in production:
-
-```
-agent_readiness = (volume × 2) + variability + consequence + structured_signal
-```
-
-A few notes:
-- Volume counts double. ROI is dominated by frequency.
-- Consequence is scored for safety (`1` = catastrophic if wrong, `5` = internal draft / nobody notices), so lower-risk tasks earn higher readiness points directly.
-- Variability and structured signal contribute equally.
-
-Maximum score: 25. Minimum: 5.
-
-## What the score means
-
-Tasks land in four buckets:
-
-| Score range | Bucket              | Action                                   |
-|-------------|---------------------|------------------------------------------|
-| 20-25       | **Ship now**        | Build first. Highest ROI / lowest risk.   |
-| 14-19       | **Ship with HITL**  | Build but require human approval per run. |
-| 8-13        | **Re-frame**        | Decompose. Usually a high-consequence task with a low-consequence subtask hiding inside. |
-| 5-7         | **Don't automate**  | Either too rare or too brittle.           |
-
-The Re-frame bucket is the part most teams skip. A senior accountant signing off on payroll is consequence-1 (catastrophic). The accountant *checking* employee hours against time-clock data before signing is consequence-4 and structured-signal-4. The first task is not agent-ready. The second is. **Decomposition unlocks tasks the original framing buried.**
-
-## Running the audit
-
-**Phase 1: list tasks (30 min).** With one operator from the team, list every recurring task. Not categories. Not departments. Tasks. "Reply to inbound vendor follow-up." "Triage support tickets to the right queue." "Reconcile the bank statement against the QuickBooks export." Aim for 30 to 50 tasks. Most companies underestimate by half on the first pass.
-
-**Phase 2: score (40 min).** Score each task across the four axes. Do this fast. Two-minute averages, not deep analysis. Individual scores will be wrong; the aggregate ranking converges to the right answer.
-
-**Phase 3: rank and re-frame (20 min).** Sort by score. Look at the top 10 and the middle bucket (scores 8-13). The top 10 are the candidates. The middle bucket is the second pass: pick three, decompose them into subtasks, score the subtasks. Any sub-task that scores above 14 moves into the Ship-with-HITL pile.
-
-You leave the audit with a ranked list of 3 to 5 workflows that should ship first.
-
-## Two worked examples
-
-**Customer-service ticket triage.**
-
-| Axis              | Score | Reasoning                                  |
-|-------------------|-------|---------------------------------------------|
-| Volume            | 5     | Hundreds per day                           |
-| Variability       | 3     | Predictable categories, edge cases exist   |
-| Consequence       | 2     | Wrong route is visible to customer, recoverable |
-| Structured signal | 4     | Subject line + body + customer ID         |
-
-Total: `(5 × 2) + 3 + 2 + 4 = 19`. Ship with HITL. The agent classifies; the human approves the route on borderline cases until the model has been calibrated against the historical distribution.
-
-**Outbound sales sequencing.**
-
-| Axis              | Score | Reasoning                                  |
-|-------------------|-------|---------------------------------------------|
-| Volume            | 4     | Dozens per day                              |
-| Variability       | 2     | Each prospect is different                  |
-| Consequence       | 3     | Wrong send damages a relationship          |
-| Structured signal | 2     | Free-text bio + scattered intent signals  |
-
-Total: `(4 × 2) + 2 + 3 + 2 = 15`. Borderline as a single end-to-end agent.
-
-Now decompose that workflow into two separate steps: **Prospect Research Dossier** and **Outbound Send**. Scored on its own, the **Prospect Research Dossier** step has volume 4, bounded variability 4 (repeatable five-field company snapshot), consequence 5 (internal brief only, zero external relationship risk), and structured signal 2: `(4 × 2) + 4 + 5 + 2 = 19`. Decomposing moves the research step cleanly from `15` (Borderline) to `19` (**Ship with HITL**). Automate the research dossier today, and keep a human click on the send.
-
-The lesson: high-consequence tasks often hide low-consequence research and analysis subtasks that are absolutely agent-ready. Pull them out and ship them separately.
-
-## What this audit does not do
-
-Honest about scope.
-
-**It does not pick a model.** Model choice is downstream. After the audit gives you the list, you pick the right tool for each item.
-
-**It does not estimate effort.** A task scoring 23 might take a week to build or a quarter, depending on integration complexity. The audit ranks ROI, not delivery time.
-
-**It does not catch second-order effects.** Some tasks are individually high-ROI but interact badly with each other. A separate workflow-mapping pass after the audit catches these.
-
-**It does not replace customer development.** If your team is uncertain about *what the customer values*, an agent built on the wrong task is still the wrong task. The audit assumes the team already knows what is valuable; it just helps them pick which valuable things to automate.
-
-## Doing the audit on your own business
-
-The framework is short enough to fit on one page. The four axes, the formula, the four buckets, the three-phase process. Print it. Run it on your own business this week with one operator from each team. The work it saves is months.
-
-The most common surprise: the team identifies a task that has been quietly costing 10-15 hours per week, has volume-5, variability-3, consequence-4, structured-signal-4 (score 21, Ship Now), and that nobody had ever thought to automate because it was nobody's primary job. Almost every audit I have seen surfaces one of these. Finding it is what justifies the ninety minutes.
-
-## Related Reading & Next Steps
-
-- **Reference Architecture:** [What Is an Agentic Architect? The 4-Layer Stack](/what-is-an-agentic-architect)
-- **Back-Office Blueprint:** [The 6-Workflow AI Back Office](/blog/ai-back-office) and [How to Build an AI Chief of Staff](/blog/ai-chief-of-staff)
-- **Templates & Hands-On Courses:** Score your own processes in the [20/80 Task Readiness Kit](/starter-kit) or explore [The Agentic Architect Lab](/courses).
+Once your top three tasks emerge, wire them using the patterns in [The 6-Workflow AI Back Office](/blog/ai-back-office) or build them step by step inside [The Agentic Architect Lab](/courses).

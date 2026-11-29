@@ -1,143 +1,93 @@
 ---
-title: "Three Ways to Run Open Weights for Pennies"
+title: "Three Ways to Host Open-Weight AI Models (With Real Monthly Costs)"
 slug: three-ways-to-run-open-weight-models
 publishedDate: "2026-07-17"
-description: "Local hardware vs rented GPUs vs serverless OSS APIs. Real prices, real benchmarks, and the workload-shape question that decides which path is right."
+description: "Serverless open-weight APIs vs. rented cloud GPUs vs. owned unified-memory hardware: real 2026 monthly bills and how to pick the right host."
 briefing:
-  - "Teams adopting open-weight models choose among three distinct deployment modes: zero-retention serverless APIs, dedicated cloud GPUs, and local unified-memory hardware."
-  - "Serverless endpoints win below ~20M daily tokens; dedicated or local nodes win when sustained volume or strict data residency dominates."
-  - "Keeping prompts, schemas, and evaluation suites runtime-agnostic lets you shift workloads across all three modes without rewriting application code."
+  - "Open-weight models (`Qwen 3.8`, `Gemma 4`, `DeepSeek V4.1`, `Kimi`) deploy three ways: serverless APIs, rented hourly GPUs, or owned unified memory."
+  - "Serverless endpoints win below ~20M daily tokens; rented spot GPUs fit bursty custom weights; owned hardware wins on sustained volume and privacy."
+  - "Standardizing on one OpenAI-compatible interface lets you prototype on serverless in ten minutes and graduate heavy loops to owned silicon later."
 track: "models-rigs"
 tags: ["local-models", "open-weights", "cloud", "benchmarks", "cost"]
 draft: false
 ---
 
-Open-weight models in 2026 (Qwen 3.6 27B, Gemma 4 31B, Kimi K2.6, DeepSeek V4) have closed enough of the quality gap with frontier proprietary models that the question is no longer *should I run open*. It is *which deployment path*. There are three: own the hardware, rent the GPU, pay per token to a managed serverless host. Each has different unit economics, latency, sovereignty, and setup complexity. This post is the actual numbers from 2026, the tradeoff matrix, and the workload-shape questions that decide which path is right for you.
+Open-weight checkpoints (`Qwen 3.6/3.8-27B`, `Gemma 4-31B`, `Kimi K2.6/K3.1`, `DeepSeek V4.1`) now sit within single-digit percentage points of proprietary flagships on coding, extraction, and math benchmarks. Because of that, founders rarely ask me *whether* to adopt open weights anymore.
 
-## The three paths
+Instead, they ask *where* to host them without burning engineering weeks or overpaying on cloud margin. Every deployment comes down to three hosting paths: serverless per-token APIs, rented hourly GPUs, or owned unified-memory hardware.
 
-| Path                   | Example                              | Cost shape           | Setup time |
-|------------------------|--------------------------------------|----------------------|------------|
-| **Own hardware**       | Framework 16, Strix Halo, Mac Studio | Capex + electricity  | A weekend  |
-| **Rent the GPU**       | RunPod, Modal, Lambda Labs           | Per hour ($1-$3 H100)| An afternoon |
-| **Serverless OSS API** | Together AI, Fireworks, Replicate    | Per token ($0.10-$3/M)| 10 minutes |
+## 1. One comparison matrix across all three hosting paths
 
-Each one solves a different problem. Picking the wrong one is the most common mistake I see at the start of a project.
+Picking the wrong infrastructure mode on day one is the most common mistake I audit. Here is how all three paths compare across real 2026 unit costs, setup effort, and data custody:
 
-## Path 1: Own hardware
+| Hosting Path | Representative Providers or Hardware | Billing and Real Monthly Cost | Time to First Call | Data Custody | Ideal Workload Shape |
+|---|---|---|---|---|---|
+| **1. Serverless OSS API** | Together AI, Fireworks, DeepInfra | `$0.14 to $0.90` per 1M tokens (`$10 to $180/mo` light-to-medium) | `10 minutes` | Third-party API (verify ZDR terms carefully) | Prototyping, spiky product traffic, under `20M` tokens/day |
+| **2. Rented Cloud GPU** | RunPod, Modal, Lambda (`80GB H100`) | `$1.49/hr` spot to `$2.99/hr` on-demand (`$360/mo` @ 8h/day spot) | `1 afternoon` | Dedicated container inside GPU cloud VPC | Scale-to-zero custom weights, LoRA jobs, bursty batch runs |
+| **3. Owned Unified Memory** | [Framework 16 (96GB), Ryzen Halo (128GB), Mac Studio](/blog/mac-studio-512gb-vs-dgx-spark) | `$2,000 to $8,500` capex + `~$5 to $12/mo` electricity | `1 weekend` | **100% sovereign** inside your home or office | Regulated PII, 24/7 cron loops, heavy parallel agent fan-out |
 
-What you buy: a workstation or laptop with enough unified memory to hold the model. The serious 2026 options:
+<figure class="editorial-figure">
+  <svg viewBox="0 0 720 200" role="img" aria-label="Decision tree for hosting open-weight AI models">
+    <rect x="8" y="8" width="704" height="184" rx="8" fill="#F7F8FA" stroke="#DCE0E6" />
+    <rect x="24" y="64" width="156" height="72" rx="6" fill="#FFFFFF" stroke="#15181E" />
+    <text x="38" y="92" fill="#15181E" font-size="11" font-weight="600">Workload Check</text>
+    <text x="38" y="110" fill="#5D6472" font-size="10">Sensitivity, daily tokens,</text>
+    <text x="38" y="124" fill="#5D6472" font-size="10">and burstiness profile</text>
+    <line x1="180" y1="78" x2="226" y2="48" stroke="#1E6B52" stroke-width="2" />
+    <line x1="180" y1="100" x2="226" y2="100" stroke="#1E6B52" stroke-width="2" />
+    <line x1="180" y1="122" x2="226" y2="152" stroke="#1E6B52" stroke-width="2" />
+    <rect x="228" y="22" width="466" height="46" rx="6" fill="#FFFFFF" stroke="#DCE0E6" />
+    <text x="244" y="42" fill="#15181E" font-size="11" font-weight="600">Under 20M tok/day + non-regulated: Path 1 (Serverless OSS API)</text>
+    <text x="244" y="58" fill="#5D6472" font-size="10">Together / Fireworks ($0.14-$0.60/M) · Ship by Friday with zero DevOps</text>
+    <rect x="228" y="77" width="466" height="46" rx="6" fill="#FFFFFF" stroke="#DCE0E6" />
+    <text x="244" y="97" fill="#15181E" font-size="11" font-weight="600">Custom weights or spiky GPU batch: Path 2 (Rented Spot / Modal GPU)</text>
+    <text x="244" y="113" fill="#5D6472" font-size="10">Modal / RunPod ($1.49-$2.49/hr H100) · Scales to zero between batch windows</text>
+    <rect x="228" y="132" width="466" height="46" rx="6" fill="#FFFFFF" stroke="#1E6B52" stroke-width="1.5" />
+    <text x="244" y="152" fill="#1E6B52" font-size="11" font-weight="600">Regulated data or 24/7 steady loops: Path 3 (Owned Unified Memory)</text>
+    <text x="244" y="168" fill="#15181E" font-size="10">96GB-512GB rig over Tailscale · Pays back in 4 to 10 months above $300/mo API</text>
+  </svg>
+  <figcaption>Figure 1: Start on serverless APIs to validate model quality in minutes, then move sustained or regulated traffic onto dedicated GPUs or owned silicon.</figcaption>
+</figure>
 
-- **Framework 16 with Strix Point + 96GB DDR5** (~$3,200). Ceiling: 27B Dense at Q5_K_M. The everyday option, fully repairable.
-- **Framework Desktop with Strix Halo + 128GB LPDDR5X** (~$2,000 base). Ceiling: 70B-class at heavier quantization. Better bandwidth at ~256 GB/s.
-- **Mac Studio M3 Ultra + 96GB-512GB unified** ($4,800-$10k+). MLX support is excellent. Pricing is roughly 2x equivalent AMD.
+Notice also that no single open checkpoint wins every task: `Qwen 3.6/3.8-27B` leads local coding and vision parsing, `Gemma 4-31B` punches high on quantitative math, and `DeepSeek V4.1` dominates long-context batch cost. Keeping your host portable lets you pick per job.
 
-**What it costs to run.** Electricity. ~65W under sustained load at $0.13/kWh = three cents per active hour. Annualized at 4 hours/day: under $50/year of variable cost.
+## 2. Where each hosting path wins and breaks in practice
 
-**What it costs to *not* run it well.** Setup time: a weekend if you have done it before, longer if not. ROCm 7.3, GART config, llama.cpp HIP build, model download. The full path is in [The 96GB RAM Thesis](/blog/mac-studio-512gb-vs-dgx-spark) and [Why I Bet on a Framework Laptop in 2026](/blog/mac-studio-512gb-vs-dgx-spark).
+Each hosting mode eliminates one operational headache while introducing a predictable ceiling as usage grows.
 
-**Where it wins.** Privacy-sensitive workloads. Long-running unattended loops. High fan-out research agents. Anything that compounds because retries and parallel runs are free. The behavioral consequence is bigger than the cost number: you stop rationing.
+### Serverless OSS APIs: ten-minute launch, third-party custody
 
-**Where it loses.** Bursty workloads (the hardware sits idle). Frontier-grade reasoning (Opus 4.x and GPT-5 still beat anything that fits on a laptop on the hardest 5% of turns). Teams without an engineer who wants to own the stack.
+When you want to verify whether `Qwen 3.8-27B` or `DeepSeek V4.1 Flash` passes your extraction tests before Friday afternoon, put ten dollars on Fireworks or Together AI first. A heavy multi-step coding session (`6.5M` input and `430K` output tokens) runs roughly one dollar on `DeepSeek V4.1 Flash` versus twenty-plus dollars on flagship proprietary tiers, and the host handles `vLLM` tuning for you.
 
-## Path 2: Rent the GPU
+Where serverless loses is data custody. Regulated clinical notes, unredacted legal discovery, and M&A deal rooms cannot traverse third-party multi-tenant endpoints unless your legal team has signed explicit zero-data-retention agreements.
 
-What you buy: hourly access to a GPU instance running your choice of model. The serious 2026 providers:
+### Rented GPUs vs. owned unified memory: the 12-month crossover
 
-| Provider     | H100 on-demand | H100 spot  | Notes                        |
-|--------------|----------------|------------|------------------------------|
-| RunPod       | $2.49/hr       | $1.49/hr   | Cheapest serious option      |
-| Lambda Labs  | $2.99/hr       | varies     | Strong reliability story     |
-| Modal        | varies         | $1.50-$2/hr| Serverless-flavored, scales to zero |
-| Together AI  | $1.95/hr (rsv) | n/a        | Available via dedicated endpoints |
+Renting a single `80GB H100` on Modal or RunPod fits `Qwen 27B` in FP16 or `DeepSeek V4.1 Flash` quantized cleanly. That shines when you need custom LoRA adapters, specialized checkpoints missing from serverless catalogs, or batch workers that scale down to zero overnight.
 
-(Sources: [RunPod pricing](https://www.runpod.io/pricing), [Lambda Labs](https://lambdalabs.com/), comparison aggregator [getdeploying.com/gpus/nvidia-h100](https://getdeploying.com/gpus/nvidia-h100).)
+Watch the calendar math closely, though. Leaving a single on-demand cloud GPU running 24/7 burns more than $2,100 per month, meaning twelve months of continuous rental costs far more than owning a silent 128GB desk box served privately over [zero-port Tailscale](/blog/autonomous-ai-rig-tailscale-guide).
 
-**What it costs to run.** A single H100 spot instance at $1.49/hr running 8 hours a day = $360/month. Same instance running 24/7 at on-demand rates = ~workstation-grade/month. Multiply by the number of GPUs you need for the model.
+## 3. A real $670/month hybrid bill for an AI-native startup
 
-**Model fit on a single H100 (80GB):** Qwen 3.6 27B Dense at FP16 fits comfortably. Gemma 4 31B Dense fits with care. DeepSeek V4 Flash (284B / 13B active) fits at INT4. DeepSeek V4 Pro (1.6T) needs multi-GPU.
+Production teams rarely choose one path exclusively; they combine all three around workload shape. Consider a two-engineer AI-native startup running 10M monthly dev tokens per builder, two million short customer-facing API calls daily, and continuous internal ticket triage:
 
-**Where it wins.** Workloads that need a specific model not available on serverless. Bursty workloads where scale-to-zero matters (Modal). Teams with engineers but without the patience for hardware procurement. Compliance scenarios where you need control over the runtime but cannot justify capex.
+1. **Owned local laptops for inner-loop coding:** Two 96GB Framework 16 workstations (~$110/month amortized over five years) replace $800+ per month in metered dev tokens and eliminate retry rationing.
+2. **Serverless OSS API for spiky customer traffic:** Hosted `8B` to `27B` endpoints absorb unpredictable daytime product spikes for roughly $200/month with zero autoscaling pager duty.
+3. **Spot GPU container for batch pipelines:** Scheduled triage and OCR workers run on RunPod or Modal spot GPUs for ~$360/month, bringing the **entire company AI stack to ~$670/month** versus $1,600+ on unrouted proprietary SaaS ([pair with my 3-tier routing guide](/blog/mixing-and-matching-open-weight-models)).
 
-**Where it loses.** Per-token cost economics. By the time you are running 24/7 at on-demand rates, you have spent more in twelve months than a Strix Halo desktop would have cost. Cold-start latency on serverless GPU. The operational tax of managing inference servers (vLLM tuning, batching, autoscaling).
+The dollar savings look great on a P&L, yet the compounding effect on engineering velocity matters even more. Once inner-loop iterations run on electricity and batch spikes sit on cheap spot instances, builders run wider evaluations and ship sturdier features without waiting on procurement sign-off.
 
-## Path 3: Serverless OSS API
+## 4. Copy-paste open-weight hosting checklist
 
-What you buy: per-token access to open-weight models hosted by someone else. The serious 2026 providers:
+Run through this five-step sequence whenever you stand up a new open-weight workflow:
 
-| Model              | Together AI ($/M in/out) | Fireworks ($/M in/out) | DeepInfra ($/M) |
-|--------------------|--------------------------|-------------------------|-----------------|
-| Llama 3.3 70B      | $0.88 / $0.88            | $0.90 / $0.90          | comparable      |
-| Qwen 3.6 27B       | ~$0.30 / $0.60           | ~$0.30 / $0.60         | comparable      |
-| Gemma 4 26B MoE    | $0.90 / $0.90            | $0.90 / $0.90          | comparable      |
-| DeepSeek V4 Flash  | $0.14 / $0.28            | $0.14 / $0.28          | comparable      |
-| Llama 3.1 8B       | $0.18 / $0.18            | $0.20 / $0.20          | comparable      |
+```markdown
+# Open-Weight Hosting Selection Checklist
+- [ ] Step 1 (Day 1): Validate accuracy on a $10 zero-retention Serverless OSS API account using 25 real tasks.
+- [ ] Step 2 (Privacy): Route HIPAA, SOC 2 restricted, or client-contract data strictly to owned hardware or private VPC.
+- [ ] Step 3 (Portability): Point application code at a single `OPENAI_BASE_URL` env var so hosts swap in 60 seconds.
+- [ ] Step 4 (Crossover): When steady serverless or GPU rental crosses $300/mo, price a 128GB unified-memory node.
+- [ ] Step 5 (Guardrails): Enforce constrained JSON schema decoding and max_tokens ceilings across every host.
+```
 
-(Sources: [Together AI pricing](https://www.together.ai/pricing), [Fireworks](https://fireworks.ai/pricing), comparison [pricepertoken.com](https://pricepertoken.com/endpoints/compare/fireworks-vs-together).)
-
-**What it costs to run.** A heavy agentic dev loop that runs ~6.5M input + 432K output tokens per session costs roughly $1.03 on DeepSeek V4 Flash (versus $26 on Sonnet 4.5). Lighter classification + routing workloads stay under $10/month for most teams.
-
-**Where it wins.** You want to try a specific open-weight model without buying anything. Variable workload where capex makes no sense. Fast time-to-first-call (10 minutes vs a weekend). Latency is good (the providers have done the vLLM tuning).
-
-**Where it loses.** Sovereignty. The provider sees every prompt and response. Some have data-retention policies you may not love (read them). For regulated workloads that cannot send data to third parties, this path is a non-starter regardless of price.
-
-## The actual benchmarks (2026)
-
-Pricing is half the question. The other half is whether the model is good enough to do the job. The current open-weight frontier:
-
-| Model              | SWE-bench Verified | AIME 2026 (math) | GPQA  | Context |
-|--------------------|--------------------|------------------|-------|---------|
-| Qwen 3.6 27B Dense | **77.2%**          | 81.4%            | 87.8% | 262K    |
-| Gemma 4 31B Dense  | ~75%               | **89.2%**        | 84.3% | 256K    |
-| Kimi K2.6 (1T MoE) | 80.2%              | 88.5%            | high  | 262K    |
-| DeepSeek V4 Pro    | high (Codeforces 3,206) | high        | high  | 1M      |
-| Claude Opus 4.6    | 80.8%              | 85+%             | high  | 200K    |
-
-(Source: [Qwen 3.6 review](https://www.buildfastwithai.com/blogs/qwen3-6-27b-review-2026), [model comparisons on benchlm.ai](https://benchlm.ai/compare/gemma-4-31b-vs-qwen3-6-27b), [Kimi K2.6 launch coverage](https://www.kimi.com/ai-models/kimi-k2-6).)
-
-Two things to notice. **The 27B Dense Qwen 3.6 is within four points of Claude Opus on coding.** Five years ago that would have been a research milestone. In 2026 it is a model you can download for free. Second: **the model that wins on coding (Qwen 3.6) loses on math (Gemma 4 wins).** There is no single best open model. You pick by workload.
-
-## The matrix
-
-The decision is rarely "one path." Most production teams use a hybrid. The matrix that helps decide:
-
-| Question                                     | Answer favors             |
-|----------------------------------------------|----------------------------|
-| Is the data sensitive?                       | Own hardware              |
-| Is the workload bursty?                      | Serverless API or rented spot |
-| Is monthly volume above 50M tokens?          | Own hardware or rented    |
-| Is monthly volume below 5M tokens?           | Serverless API            |
-| Do you have an engineer who likes hardware?  | Own hardware              |
-| Do you need it working by Friday?            | Serverless API            |
-| Are you fan-out heavy (many parallel agents)?| Own hardware              |
-| Are you single-user, low-latency?            | Serverless API            |
-
-There is no clean answer. Most production teams I work with split the workload. Sensitive and high-volume goes local. Bursty and experimental goes serverless. Specialized models that need specific tuning go on rented GPUs.
-
-## A worked example
-
-A two-person AI-native startup running 10M tokens/month/engineer of dev work, ~2M customer-facing API calls/day at ~500 tokens each, plus 24/7 internal triage at ~500 calls/hr.
-
-The right split:
-
-- **Local** for dev work. Two Framework 16 laptops. Replaces $400-600/month each on metered API.
-- **Serverless** (Fireworks Llama 3.1 8B at $0.20/M) for the customer-facing product. ~$200/month.
-- **Rented spot GPU** for the 24/7 triage. ~$360/month at RunPod spot rates, scales down off-peak.
-
-Total monthly variable: ~$560. Capex: ~$6,400 amortized over 5 years = ~$110/month. **Total ~$670/month for the entire stack.** A pure-SaaS equivalent runs $1,500-custom-scoped/month at this volume.
-
-The savings are real. The bigger effect is behavioral: when the dev loop is electricity and the burst loop is spot pricing, you stop rationing retries. The teams that ship in 2026 run experiments without scheduling budget meetings first.
-
-## How to actually decide
-
-Pick by workload, not by ideology.
-
-Spin up a Fireworks or Together account this afternoon, run your workload through Qwen 3.6 27B for $5. If quality is there and the cost makes sense, you have your answer. If cost is going to scale into real money, evaluate whether you have an engineer who would enjoy owning the hardware. Break-even is usually around $200-300/month of cloud spend.
-
-Pure local is a tax on optionality. Pure cloud is a tax on margin. Hybrid is what production looks like.
-
-## Related Reading & Next Steps
-
-- **Model Routing Matrix:** [Frontier Planners vs. Open-Weight Workhorses](/blog/gemini-4-neon-vs-deepseek-v4) and [Six Open-Weight Routing Recipes](/blog/mixing-and-matching-open-weight-models)
-- **Hardware & Mesh Physics:** [512GB M5 Ultra vs. DGX Spark vs. Ryzen AI Halo](/blog/mac-studio-512gb-vs-dgx-spark) and [Zero-Port Tailscale Rigs](/blog/autonomous-ai-rig-tailscale-guide)
-- **Interactive Sizer:** Run your token and hardware numbers in [The Sovereign Stack](/sovereign-stack) or explore [Courses](/courses).
+Compare how frontier planners pair with these open-weight hosts in [Gemini 4 Neon vs. DeepSeek V4.1](/blog/gemini-4-neon-vs-deepseek-v4), run your exact monthly volume in [The Sovereign Stack](/sovereign-stack), or explore hands-on deployment modules in [Courses](/courses).

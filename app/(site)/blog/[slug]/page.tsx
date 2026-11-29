@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { EditorialPlate, getPlateForPost } from '@/components/ui/editorial-plate'
 import { NewsletterSignup } from '@/components/site/newsletter-signup'
 import { ArticleShareBar } from '@/components/site/article-share-bar'
+import { ReadingProgress } from '@/components/site/reading-progress'
 import { SITE_CONFIG } from '@/lib/site-config'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -86,6 +87,7 @@ export default async function BlogPostPage({ params }: Props) {
 
   return (
     <>
+      <ReadingProgress />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -280,21 +282,37 @@ export default async function BlogPostPage({ params }: Props) {
                 </Link>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {relatedPosts.map(rel => (
-                  <Link key={rel.slug} href={`/blog/${rel.slug}`} className="block group">
-                    <Card
-                      interactive
-                      className="p-4 h-full flex flex-col justify-between space-y-2"
-                    >
-                      <h3 className="text-sm font-medium text-fg group-hover:text-accent transition-colors leading-snug">
-                        {rel.title}
-                      </h3>
-                      <span className="text-xs text-muted tabular-nums">
-                        {rel.readingMinutes ?? 6} min read
-                      </span>
-                    </Card>
-                  </Link>
-                ))}
+                {relatedPosts.map(rel => {
+                  const relPlate = getPlateForPost(rel.slug, rel.track ?? trackKey)
+                  return (
+                    <Link key={rel.slug} href={`/blog/${rel.slug}`} className="block group">
+                      <Card
+                        interactive
+                        className="overflow-hidden h-full flex flex-col justify-between"
+                      >
+                        <div className="space-y-3">
+                          <div className="aspect-[16/9] w-full overflow-hidden border-b border-border bg-bg">
+                            <img
+                              src={relPlate.src}
+                              alt={relPlate.alt}
+                              loading="lazy"
+                              decoding="async"
+                              className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
+                            />
+                          </div>
+                          <div className="px-4 space-y-1.5">
+                            <h3 className="text-sm font-semibold text-fg group-hover:text-accent transition-colors leading-snug">
+                              {rel.title}
+                            </h3>
+                          </div>
+                        </div>
+                        <span className="px-4 pb-4 pt-2 text-xs text-muted tabular-nums">
+                          {rel.readingMinutes ?? 5} min read →
+                        </span>
+                      </Card>
+                    </Link>
+                  )
+                })}
               </div>
             </section>
           )}

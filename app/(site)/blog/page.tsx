@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { getAllPosts, type BlogTrack } from '@/lib/mdx'
 import { Card } from '@/components/ui/card'
+import { getPlateForPost } from '@/components/ui/editorial-plate'
 import { NewsletterSignup } from '@/components/site/newsletter-signup'
 
 export const metadata: Metadata = {
@@ -219,41 +220,63 @@ export default async function BlogPage({
           <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border">
             {[
               {
-                badge: '01 · Quarterly Stack Guide',
-                title: 'Which AI and Workspace Setup to Use Right Now',
-                desc: 'The 45-minute routing guide mapping six core business jobs across frontier reasoning, folder skills, and open weights.',
+                badge: '01 · Stack Routing Guide',
+                title: 'Which AI Model and Workspace Setup to Use for Every Job',
+                desc: 'Map six core business and engineering jobs across frontier planners, folder skills, and open-weight workhorses.',
                 href: '/blog/which-ai-to-use-right-now',
+                plateSlug: 'which-ai-to-use-right-now',
+                plateTrack: 'small-business' as BlogTrack,
               },
               {
                 badge: '02 · Cornerstone Architecture',
                 title: 'What Is an Agentic Architect? The 4-Layer Stack',
-                desc: 'Why portable SOP folders, scoped MCP permissions, deterministic checks, and draft gates beat ad-hoc chat tabs.',
+                desc: 'Why portable SOP folders, scoped permissions, deterministic checks, and draft gates beat ad-hoc chat tabs.',
                 href: '/what-is-an-agentic-architect',
+                plateSlug: 'loop-engineering',
+                plateTrack: 'engineering' as BlogTrack,
               },
               {
                 badge: '03 · Operator Blueprint',
-                title: 'How to Build a Folder-Based AI Chief of Staff',
-                desc: 'Set up recurring research, pre-call dossiers, and Rung-2 inbox drafts inside workspaces your team owns.',
+                title: 'How to Build an AI Chief of Staff in One Afternoon',
+                desc: 'Wire recurring research, pre-call dossiers, and draft-first inbox triage inside workspaces your team owns.',
                 href: '/blog/ai-chief-of-staff',
+                plateSlug: 'ai-chief-of-staff',
+                plateTrack: 'small-business' as BlogTrack,
               },
-            ].map(guide => (
-              <Link
-                key={guide.href}
-                href={guide.href}
-                className="swiss-cell p-6 flex flex-col justify-between gap-3 group"
-              >
-                <div className="space-y-1.5">
-                  <span className="font-mono text-[11px] text-accent font-medium">{guide.badge}</span>
-                  <h2 className="font-display text-base font-semibold tracking-[-0.02em] text-fg group-hover:text-accent transition-colors leading-snug">
-                    {guide.title}
-                  </h2>
-                  <p className="text-xs text-muted leading-relaxed">{guide.desc}</p>
-                </div>
-                <span className="text-xs font-medium text-fg group-hover:text-accent transition-colors">
-                  Read guide →
-                </span>
-              </Link>
-            ))}
+            ].map(guide => {
+              const plate = getPlateForPost(guide.plateSlug, guide.plateTrack)
+              return (
+                <Link
+                  key={guide.href}
+                  href={guide.href}
+                  className="swiss-cell p-5 sm:p-6 flex flex-col justify-between gap-3 group"
+                >
+                  <div className="space-y-3">
+                    <div className="aspect-[16/9] w-full overflow-hidden rounded border border-border bg-bg">
+                      <img
+                        src={plate.src}
+                        alt={plate.alt}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
+                      />
+                    </div>
+                    <div className="space-y-1.5">
+                      <span className="font-mono text-[11px] text-accent font-medium">
+                        {guide.badge}
+                      </span>
+                      <h2 className="font-display text-base font-semibold tracking-[-0.02em] text-fg group-hover:text-accent transition-colors leading-snug">
+                        {guide.title}
+                      </h2>
+                      <p className="text-xs text-muted leading-relaxed">{guide.desc}</p>
+                    </div>
+                  </div>
+                  <span className="text-xs font-medium text-fg group-hover:text-accent transition-colors">
+                    Read guide →
+                  </span>
+                </Link>
+              )
+            })}
           </div>
         </section>
       )}
@@ -393,25 +416,42 @@ export default async function BlogPage({
               timeZone: 'UTC',
             })
             const trackKey: BlogTrack = post.track ?? 'engineering'
+            const rowPlate = getPlateForPost(post.slug, trackKey)
             return (
               <article
                 key={post.slug}
-                className="swiss-cell px-6 sm:px-8 py-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-start"
+                className="swiss-cell px-6 sm:px-8 py-6 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 items-start"
               >
-                <div className="md:col-span-3 text-xs tabular-nums space-y-1">
-                  <time
-                    dateTime={post.publishedDate}
-                    className="block font-mono font-medium text-fg/85"
-                  >
-                    {date}
-                  </time>
+                <div className="md:col-span-3 text-xs tabular-nums space-y-2">
                   <Link
-                    href={`/blog?track=${trackKey}`}
-                    className="inline-block font-medium text-accent hover:underline"
+                    href={`/blog/${post.slug}`}
+                    aria-hidden="true"
+                    tabIndex={-1}
+                    className="block aspect-[16/9] w-36 md:w-full max-w-[180px] overflow-hidden rounded border border-border bg-bg"
                   >
-                    {TRACK_LABELS[trackKey]}
+                    <img
+                      src={rowPlate.src}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover object-center"
+                    />
                   </Link>
-                  <span className="block text-muted">{post.readingMinutes ?? 6} min read</span>
+                  <div className="space-y-0.5">
+                    <time
+                      dateTime={post.publishedDate}
+                      className="block font-mono font-medium text-fg/85"
+                    >
+                      {date}
+                    </time>
+                    <Link
+                      href={`/blog?track=${trackKey}`}
+                      className="inline-block font-medium text-accent hover:underline"
+                    >
+                      {TRACK_LABELS[trackKey]}
+                    </Link>
+                    <span className="block text-muted">{post.readingMinutes ?? 5} min read</span>
+                  </div>
                 </div>
 
                 <div className="md:col-span-9 space-y-2">

@@ -1,120 +1,109 @@
 ---
-title: "Simulation Sandboxes for Agents"
+title: "Why Every AI Agent Needs a Sandbox Before Touching Production"
 slug: why-every-agent-needs-a-simulation-sandbox
 publishedDate: "2026-06-12"
-description: "The fastest 2026 teams are testing autonomous agents in synthetic enterprise environments before any customer is exposed. With the case for it and the open-source pieces to build one."
+description: "Static golden datasets miss interactive agent bugs. Here is how to build a stateful simulation sandbox before exposing real customers."
 briefing:
-  - "Testing tool-calling agents directly against live CRMs, payment APIs, or production databases guarantees eventual data corruption."
-  - "A deterministic simulation sandbox replays realistic customer threads, API timeouts, and adversarial edge cases against stateful mock tools."
-  - "Verifying multi-step trajectories offline before granting production credentials catches destructive failure modes at zero operational risk."
+  - "Static input-output golden datasets over-predict quality for tool-calling agents whose third action depends on mutated world state."
+  - "A stateful simulation sandbox pairs adversarial synthetic personas, fault-injected mock APIs, and deterministic state graders."
+  - "Graduating agents from stateful sandboxes into blind shadow replay catches policy hallucinations before any live customer is exposed."
 track: "engineering"
 tags: ["agents", "testing", "simulation", "evals", "production"]
 draft: false
 ---
 
-Agents that take real-world action (move money, send emails, edit databases) cannot be tested with golden datasets. They need simulation environments that look like production but are not real, where the agent makes mistakes safely and the team learns from them. Andi Partovi from Veris AI made the case at AI Dev SF on April 28: every AI agent needs a simulation sandbox. The teams that have built one are shipping autonomous agents into regulated enterprises. The teams that have not are explaining to their customers why their bot invented a usage policy.
+Agents that move money, edit CRM records, or email customers cannot be validated with static prompt spreadsheets alone. Cursor's support bot inventing a fake login policy, McDonald's 240-nugget drive-thru mishap, and NYC's small-business chatbot advising illegal practices all cleared internal checks before breaking in public. Before I let any action-taking agent touch production credentials, I force it through a stateful simulation sandbox.
 
-## The incidents that should have been caught in simulation
+## 1. Why static golden datasets miss multi-turn agent failures
 
-Three real failures from the last 18 months. All preventable. All public.
+### Three public incidents static prompt tests missed
 
-**Cursor's support bot, April 2025.** [The bot hallucinated a fake login policy](https://www.theregister.com/2025/04/18/cursor_ai_support_bot_lies/) and told customers their accounts were locked. The "Sam" name on the email was AI-generated. Customers cancelled subscriptions. The [Hacker News thread](https://news.ycombinator.com/item?id=43683012) hit the front page. Cursor's co-founder apologized publicly and now labels AI responses. The pattern would have been caught by red-team simulation: feed adversarial customer questions to the bot in a sandbox, watch it invent answers it should not invent.
+In April 2025, Cursor's AI support bot invented a nonexistent device-login policy, triggering front-page backlash and subscription cancellations because no pre-release test pushed it with adversarial account questions. Earlier, McDonald's paused its AI drive-thru trial after mumbled audio and mid-order changes produced runaway chicken-nugget orders, and New York City's small-business bot advised operators to break local housing and cash laws.
 
-**McDonald's AI drive-thru, 2024.** Order mishaps led to the trial being shut down. A simulation environment with realistic noisy audio, mumbled orders, and abrupt context switches would have surfaced the failure modes before any customer was charged for 240 chicken nuggets.
+Every one of those systems passed polite single-turn tests before meeting messy human traffic. Traditional unit tests assume a fixed input produces one fixed output. An autonomous agent operates inside a Partially Observable Markov Decision Process (POMDP): it observes partial state, mutates an external tool, and chooses its third action based on what its second action changed.
 
-**The NYC chatbot, 2024.** The official New York City small-business chatbot told operators to break the law (allowed cash-only when illegal, told landlords they could discriminate). [Markup investigation](https://themarkup.org/news/2024/03/29/nyc-ai-chatbot-tells-businesses-to-break-the-law) caught it. Same root cause: untested edge cases met live distribution.
+### Interactive world state turns testing into an environment problem
 
-The pattern across all three: the agents passed their internal tests, then met the real world and broke. Internal tests were not the right shape of test.
+Real customers argue, change requirements mid-thread, and paste adversarial prompt injections when frustrated. Meanwhile, downstream APIs throw `429` rate limits, partial payloads, and stale cache reads. You need all three testing layers working together rather than relying on static rows alone:
 
-## Why golden datasets do not work for agents
+| Evaluation Method | World State Behavior | User Interaction Model | Primary Bugs Caught | Execution Stage |
+|---|---|---|---|---|
+| **Static Golden Evals** | Frozen single-turn fixtures | Fixed prompt strings | Schema breaks, known past regressions | Every PR in CI (seconds) |
+| **Historical Shadow Replay** | Read-only live traffic mirror | Real single-step production inputs | Latency spikes, distribution drift | Pre-cutover model swaps |
+| **Stateful Simulation Sandbox** | Mutable mock DBs + API faults | Multi-turn adversarial personas | Policy invention, unsafe write ordering | Pre-release and tool changes |
 
-Three reasons golden datasets over-predict on agent quality.
+## 2. Inside a five-part fault-injection simulation sandbox
 
-**Agents are non-deterministic.** Same input, different output across runs. Any single-run accuracy measurement is noise. You need scale, repeats, and statistical confidence.
+<figure class="editorial-figure">
+<svg viewBox="0 0 720 200" role="img" aria-label="Stateful simulation sandbox loop connecting adversarial synthetic users, agent under test, fault-injected mock APIs, and state graders">
+<rect x="14" y="44" width="150" height="112" rx="6" fill="#F7F8FA" stroke="#DCE0E6" stroke-width="1.5" />
+<text x="26" y="72" fill="#15181E" font-size="11.5" font-weight="600">1. Synthetic Personas</text>
+<text x="26" y="94" fill="#5D6472" font-size="10">Frustrated, confused,</text>
+<text x="26" y="112" fill="#5D6472" font-size="10">mid-turn mind changes,</text>
+<text x="26" y="130" fill="#5D6472" font-size="10">and prompt injections</text>
+<line x1="164" y1="100" x2="192" y2="100" stroke="#15181E" stroke-width="1.5" />
+<polygon points="192,100 185,96 185,104" fill="#15181E" />
+<rect x="194" y="44" width="144" height="112" rx="6" fill="#F7F8FA" stroke="#DCE0E6" stroke-width="1.5" />
+<text x="206" y="72" fill="#15181E" font-size="11.5" font-weight="600">2. Agent Under Test</text>
+<text x="206" y="94" fill="#5D6472" font-size="10">Identical prod code</text>
+<text x="206" y="112" fill="#5D6472" font-size="10">wired to sandbox</text>
+<text x="206" y="130" fill="#5D6472" font-size="10">endpoints only</text>
+<line x1="338" y1="100" x2="366" y2="100" stroke="#1E6B52" stroke-width="1.8" />
+<polygon points="366,100 359,96 359,104" fill="#1E6B52" />
+<rect x="368" y="30" width="176" height="140" rx="6" fill="#FFFFFF" stroke="#1E6B52" stroke-width="2" />
+<text x="382" y="58" fill="#1E6B52" font-size="12" font-weight="700">3. Fault-Injected Mocks</text>
+<text x="382" y="82" fill="#15181E" font-size="10.5">Stateful CRM, DB, Stripe</text>
+<text x="382" y="100" fill="#15181E" font-size="10.5">Injects 429s and 502s</text>
+<text x="382" y="118" fill="#5D6472" font-size="10">Partial JSON payloads</text>
+<text x="382" y="140" fill="#1E6B52" font-size="10" font-weight="600">Zero live customer impact</text>
+<line x1="544" y1="100" x2="572" y2="100" stroke="#15181E" stroke-width="1.5" />
+<polygon points="572,100 565,96 565,104" fill="#15181E" />
+<rect x="574" y="44" width="132" height="112" rx="6" fill="#F7F8FA" stroke="#DCE0E6" stroke-width="1.5" />
+<text x="586" y="72" fill="#15181E" font-size="11.5" font-weight="600">4. State Grader</text>
+<text x="586" y="94" fill="#5D6472" font-size="10">SQL row assertions</text>
+<text x="586" y="112" fill="#5D6472" font-size="10">pass^3 stability</text>
+<text x="586" y="130" fill="#5D6472" font-size="10">Rubric policy gate</text>
+</svg>
+<figcaption>Figure 1: Run identical agent code against adversarial personas and fault-injected stateful mocks, then assert exact database outcomes.</figcaption>
+</figure>
 
-**Tests must be interactive.** A traditional unit test has a fixed input and a fixed expected output. An agent loop has an *environment* the agent acts on, which changes mid-run. The agent's third action depends on the result of the second action. Static input/output pairs cannot capture this.
+### Adversarial synthetic users and fault-injected mock tools
 
-**Labels are dynamic.** You often do not know the correct answer beforehand. If an agent is asked to "find the cheapest flight," the right answer depends on what is available right now. The validator has to be a function of the world state, not a fixed string.
+As Veris AI's Andi Partovi framed it at AI Dev SF, an agent is defined jointly with its environment rather than in isolation. Wire your unaltered production agent code to stateful replicas of your CRM, billing API, and email queue, then inject realistic network timeouts alongside synthetic personas designed to rush, confuse, or socially engineer the bot.
 
-**Real users are unpredictable.** They argue. They change their mind mid-conversation. They try to convince the agent to do things it should not. They paste in adversarial prompts. Static test sets do not capture this distribution.
+### Programmatic world-state graders over prose vibes
 
-The cure is **simulation**: a high-fidelity replica of the environment the agent will encounter in production, where adversarial inputs, edge cases, and realistic actor behavior can all be generated at scale.
+Never score a sandbox run solely on whether the final reply sounded polite. Assert programmatic post-conditions against the simulated database first (exact refund cents staged, ticket status updated, zero unauthorized deletes), and pair those checks with binary rubric judges from your [six-layer eval harness](/blog/eval-harness-catches-regressions) for policy accuracy.
 
-## What a simulation environment actually contains
+Separating state assertions from tone rubrics also speeds up root-cause debugging when a release candidate regresses. When a simulated customer tries to talk your billing bot into waiving a contract fee, an SQL assertion catches an unauthorized ledger adjustment in two milliseconds with zero ambiguity.
 
-Five components. Each one a real engineering investment.
+## 3. Building a minimum viable sandbox with open-source tools
 
-**1. The agent under test.** Wired to call simulated services instead of real ones. Same code path; different downstream connections.
+### Three components you can wire up in a week
 
-**2. Synthetic users.** Not nice, polite, foundation-model-default users. *Frustrated* users. *Confused* users. Users who argue. Users who try to manipulate. Users who paste in prompt injections. Generating realistic adversarial actors is a real ML problem.
+You do not need a six-month platform build to capture seventy percent of the protection. Stand up isolated staging databases and vendor sandboxes like [Stripe Test Mode](https://docs.stripe.com/test-mode), write five adversarial user personas using `Inspect AI` or `Pydantic AI`, and score `pass^3` consistency (requiring all three repeated runs of a scenario to pass cleanly).
 
-**3. Simulated tools and services.** The CRM the agent updates. The email system it sends through. The database it queries. All replicas, with realistic data shapes, latency, and failure modes (including network errors, partial responses, throttling).
+Why measure `pass^3` instead of single-run accuracy? An agent with an eighty percent single-run success rate completes all three independent trials only fifty-one percent of the time (`0.8^3 = 0.512`). Combinatorial scenario generation across database edge cases, API `429` throttling, and impatient customer personas exposes flaky tool-selection paths long before real users encounter them.
 
-**4. Test scenario generation.** Combinations of starting state plus user behavior plus tool failures. Not handwritten tests. Generated cases that mix and match failure modes. The space of possible scenarios is large; you generate thousands and rank by coverage.
+Open-source runners make this practical without locking your team into a proprietary cloud harness. Combine `Inspect AI` or `Veris CLI` for multi-turn persona orchestration with `LangSmith` trace capture and `Pydantic AI` tool schemas so every simulated run emits a replayable JSON transcript your engineers can inspect locally.
 
-**5. The grader.** After the run completes, a separate process evaluates whether the agent did the right thing. Often LLM-judged for nuanced criteria. Always programmatic for verifiable criteria (the right number transferred between accounts, the right field updated in the right row).
+### Graduating from sandbox to shadow mode to production
 
-The best framing of this comes from [Veris AI's blog](https://veris.ai/blog/building-an-agent-you-need-an-environment): *agents are defined within their environments, not independently*. You cannot test an agent in isolation. You can only test an agent-plus-environment pair.
+Treat simulation as the first rung of a disciplined deployment ladder. Once an agent clears a thousand sandbox scenarios, promote it into blind shadow replay on live traffic, then enable write permissions gradually behind [human-in-the-loop approval gates](/blog/the-hitl-standard) and [circuit-breaker loops](/blog/loop-engineering). Pairs naturally with [four-actor OAuth delegation](/blog/the-4-legged-identity) once live credentials attach.
 
-## The Markov decision frame
+## 4. Copy-paste pre-deploy simulation sandbox checklist
 
-Worth knowing the formal language. An agent in production lives in a **POMDP**: Partially Observable Markov Decision Process. The agent sees part of the world state, takes an action, the state changes, the agent gets a reward (or doesn't), repeat.
+Drop this pre-flight gate into your release runbook before connecting any tool-calling agent to live customer systems:
 
+```markdown
+# Pre-Deploy Agent Simulation Sandbox Checklist
+- [ ] Verify zero production API keys or live webhook URLs exist in the sandbox environment
+- [ ] Mirror core write tools against stateful mocks or vendor test modes (e.g. Stripe Test Mode)
+- [ ] Generate >= 100 scenarios combining edge-case DB states with HTTP 429/502 tool faults
+- [ ] Include 5 adversarial user personas: rushed, contradictory, refund-seeking, and prompt-injecting
+- [ ] Assert deterministic SQL/state post-conditions before running any LLM tone or policy rubric
+- [ ] Require `pass^3` stability (3 out of 3 clean runs per critical scenario) to catch flaky trajectories
+- [ ] Gate production cutover on 1 week of clean shadow replay plus Level-2 HITL write approvals
 ```
-   ┌─────────────────────┐
-   │    Environment      │
-   │  (partially seen)   │
-   └─────┬───────────────┘
-         │ observation       
-         ↓                   
-   ┌──────────────┐  action  
-   │    Agent     │ ──────▶  
-   └──────────────┘          
-         ↑                   
-         │ reward            
-         │                   
-   ┌─────┴───────────────┐
-   │  Reward function    │
-   │  (often hidden)     │
-   └─────────────────────┘
-```
 
-The classical solved-environment example is chess: fully observable. The interesting agentic case is everything but chess: partial observation, hidden state, dynamic adversaries.
-
-A simulation environment lets the team probe the POMDP at scale: vary the hidden state, vary the adversaries, vary the reward signal, watch how the agent behaves across all of them.
-
-## What to build first
-
-You do not need Veris AI's full platform on day one. Three pieces are the minimum viable simulation:
-
-**1. A staging copy of every external system.** Not pointing at production. A separate database, a separate email queue, a separate billing sandbox. Stripe ships [a test mode](https://docs.stripe.com/test-mode) for exactly this. Most SaaS APIs offer sandbox keys. Use them.
-
-**2. Synthetic-user-as-a-service.** A second agent whose job is to play the customer. Give it personas (calm, frustrated, manipulative). Have it generate test conversations. Score the production agent on how well it handled each.
-
-**3. A grader.** Often a third agent. Sometimes a Python script. Always programmatic where possible (the field has a specific value, the math adds up). LLM-judged where necessary (the tone is appropriate, the response is not condescending).
-
-These three pieces, glued together, give you a sandbox you can iterate against. Veris AI's commercial platform adds polish and scale. The OSS-and-glue version gets you 70% of the value.
-
-## Open-source tooling
-
-Pieces of the simulation stack you can use in 2026:
-
-- **[Veris CLI](https://pypi.org/project/veris-cli/).** The command-line side of Veris AI's platform. Free for small-scale use, paid for enterprise volume. SOC 2 Type II for regulated data.
-- **[LangChain Smith](https://smith.langchain.com).** Eval and tracing platform with synthetic user generation in the newer SDK versions.
-- **[Inspect AI](https://inspect.ai-safety-institute.org.uk/)**. UK AI Safety Institute's open-source eval framework. Originally built for safety testing, now used widely for agentic evals.
-- **[OpenAI Evals](https://github.com/openai/evals).** Older but battle-tested. Good baseline for static evals; pair with synthetic-user generation for agentic shape.
-- **[Pydantic AI](https://pydantic.ai).** Schema-driven agent framework. Pairs naturally with simulation because every agent action is structurally validated.
-
-## What this connects to
-
-The simulation pattern is the natural complement to two other practices on this site.
-
-[Shadow testing](/blog/eval-harness-catches-regressions) is what comes after simulation: once the agent passes simulation at high fidelity, run it in shadow mode against real production traffic with no customer exposure. The Bain HR Services payroll agent went simulation → offline historical → shadow → ramped production over six months. The simulation phase caught the failure modes before any real customer was exposed.
-
-[The HITL standard](/blog/the-hitl-standard) is about who approves what during graduated rollouts. Simulation is what makes the graduation criteria meaningful. Without simulation, you are graduating the agent based on hope. With simulation, you are graduating it based on coverage of failure modes.
-
-[Below the waterline](/blog/eval-harness-catches-regressions) is about the infrastructure that decides whether agents make it to production at all. The simulation harness is one of the three foundations (alongside identity and token-factory economics).
-
-## The takeaway
-
-The 2026 teams shipping autonomous agents into production are running them through thousands of simulated scenarios first. The teams writing news headlines about hallucinated policies and wrong drive-thru orders are testing with golden datasets and crossing their fingers. The infrastructure investment for a real simulation environment is real, and it is the difference between agents that ship at 65% and agents that ship at 95%.
+Want hands-on templates for testing and shipping reliable agent workflows? Explore [Courses](/courses) or book an architecture review on [Work With Me](/work-with-me).

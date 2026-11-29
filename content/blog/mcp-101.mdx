@@ -1,174 +1,104 @@
 ---
-title: "MCP, Honestly: What It Is and What It Is Not"
+title: "Model Context Protocol (MCP): What Works in Production and What Breaks"
 slug: mcp-101
 publishedDate: "2026-07-07"
-description: "What the Model Context Protocol actually is, what it gets right, where it leaks, and why the local-first version is the cleaner story."
+description: "An honest production guide to MCP: how JSON-RPC capabilities work, when direct CLIs win, and how to scope servers safely."
 briefing:
-  - "Custom point-to-point API wrappers force teams to rewrite tool connectors every time they switch models or workspace interfaces."
-  - "The Model Context Protocol (MCP) standardizes Resources (read context), Tools (typed actions), and Prompts across local and remote runtimes."
-  - "Designing narrow, business-intent MCP tools with explicit read-versus-write separation keeps agent integrations portable and auditable."
+  - "Model Context Protocol (MCP) standardizes how hosts connect to tools, readable resources, and prompts over JSON-RPC 2.0."
+  - "Loading dozens of unscoped MCP tools bloats context windows, obscures user identity across API hops, and expands prompt-injection surfaces."
+  - "Production teams pair narrow stdio or OAuth-scoped HTTP servers with direct CLI fallbacks to keep token spend low and permissions auditable."
 track: "models-rigs"
 tags: ["mcp", "agents", "protocols", "local-first", "ollama"]
 draft: false
 ---
 
-MCP is JSON-RPC 2.0 over stdio or streamable HTTP, with a handshake that negotiates capabilities and a *sampling* primitive that lets a server call back into the host's model. That last detail is what makes it more than function calling. It is the protocol that lets tools and models be coroutines, which is the actual operating-system abstraction underneath.
+Model Context Protocol (MCP) is not magic middleware; it is JSON-RPC 2.0 over `stdio` or streamable HTTP with a bilateral capability handshake. Because it behaves like OS device drivers for AI hosts, teams regularly attach ten servers on day one and watch token bills triple while accuracy stalls. Here is what works in production, where MCP breaks, and when a plain CLI wins.
 
-## What it is, in 60 seconds
+## 1. How MCP works beneath the hype: drivers, primitives, and transport
 
-Latest spec: `2025-11-25` (the spec uses the date as the version). Wire format: JSON-RPC 2.0. Transports: `stdio` (subprocess, stdin/stdout) and **streamable HTTP** (which replaced the original SSE-only transport in early 2025).
+Think of your AI host (Claude Code, Cursor, or Zed) as an operating-system kernel and each MCP server as a device driver exposing external state. During the `2025-11-25` spec handshake, client and server negotiate capabilities bilaterally and emit `listChanged` notifications whenever tools change dynamically. A static function-calling endpoint cannot push live catalog updates mid-session.
 
-Three roles: a *host* (Claude Desktop, Cursor, Zed, Claude Code), a *client* (one inside the host per server), and a *server* (the thing exposing capabilities).
+### Server primitives vs. client primitives
 
-Three server primitives:
-- `tools` (model-controlled functions, the headline feature)
-- `resources` (readable context: files, DB rows, URIs, with optional subscription)
-- `prompts` (user-controlled templates that show up as slash commands)
+Every server exposes up to three primitives: model-invoked `tools`, readable `resources` (files, database rows, or URIs with optional subscriptions), and user-triggered `prompts`. Going the other direction, the host client exposes `roots` to restrict filesystem mount boundaries, `elicitation` to ask the human mid-run questions, and recursive `sampling` so a server can request bounded inference back from the host model.
 
-Three client primitives:
-- `sampling` (the server asks the host's LLM to do an inference, recursive)
-- `roots` (the server asks the client what filesystem boundaries it can operate in)
-- `elicitation` (the server asks the user a question mid-execution)
+### Local stdio simplicity vs. local model bridges
 
-The official spec compares MCP to LSP. Before LSP, every editor implemented every language: N×M problem. After LSP, N+M. MCP offers the same deal for AI hosts and tool sources. Forget USB-C. LSP is the right reference.
+On a single developer workstation, the MCP spec explicitly recommends skipping OAuth for `stdio` subprocesses in favor of OS file permissions and environment variables. Running a local Qwen or Gemma model from [The Sovereign Stack](/sovereign-stack) inside a network-disabled container with `stdio` MCP servers cuts external exfiltration paths to zero.
 
-The deeper analogy is *device drivers*. Each MCP server is a driver exposing a uniform interface for some piece of the world (filesystem, git, Postgres, browser). The host is a kernel arbitrating between drivers and processes. The LLM is userspace making syscalls. The `roots` primitive negotiates filesystem boundaries (mount points). The `tasks` capability (added 2025-11-25) is process management. The recursive `sampling` primitive is the syscall going back into the kernel from the driver. Genuinely OS-shaped.
+One practical wrinkle remains on local rigs: Ollama exposes an OpenAI-shaped tool API rather than speaking MCP natively. Until local engines merge first-party MCP support, lightweight bridges like `mcp-client-for-ollama` read your standard `mcpServers` config, flatten `tools/list` schemas, and route tool calls cleanly at zero API spend.
 
-## The handshake
+## 2. MCP servers vs. direct CLI and REST wrappers
 
-Most posts skip this. Here is what an MCP client actually exchanges with a server:
+Before wiring up a third-party MCP package, weigh its per-turn schema token cost against tools your model already knows from pretraining. GitHub's official MCP server exposes over eighty tools, burning thousands of context tokens every turn unless subsetted, whereas calling the `gh` CLI directly costs zero schema tokens.
 
-```json
-// 1. Client → server: initialize
-{"jsonrpc":"2.0","id":1,"method":"initialize",
- "params":{"protocolVersion":"2025-11-25",
-  "capabilities":{
-    "roots":{"listChanged":true},
-    "sampling":{},
-    "elicitation":{}},
-  "clientInfo":{"name":"my-host","version":"1.0.0"}}}
+| Integration Pattern | Schema Token Cost | Auth and Audit Posture | Best Production Fit | Primary Failure Mode |
+|---|---|---|---|---|
+| **Local `stdio` MCP Server** | Low when capped under 15 tools | OS env vars + filesystem `roots` | Local repo, Git, Playwright browser | Unpinned `npx` startup shell commands |
+| **Streamable-HTTP MCP** | Low to high (requires subsetting) | OAuth 2.1 + RFC 8693 token exchange | Shared SaaS tools (Linear, Sentry, Cloudflare) | Shared service keys hiding user identity |
+| **Direct CLI (`gh`, `psql`)** | Zero schema tokens in prompt | Existing workstation or CI credentials | Engineering tasks models know deeply | Unstructured stdout if flags change |
+| **Custom FastMCP Micro-Server** | Minimal (3-8 business-intent tools) | Explicit internal service boundary | Cross-client internal ops (Cursor + Claude) | Wrapping raw CRUD endpoints 1-to-1 |
 
-// 2. Server → client: capabilities mirror
-{"jsonrpc":"2.0","id":1,"result":{
-  "protocolVersion":"2025-11-25",
-  "capabilities":{
-    "tools":{"listChanged":true},
-    "resources":{"subscribe":true,"listChanged":true},
-    "prompts":{"listChanged":true},
-    "logging":{}},
-  "serverInfo":{"name":"my-server","version":"1.0.0"}}}
+When internal workflows span multiple editors, writing a thirty-line `FastMCP` server in Python or TypeScript pays off immediately. Instead of mirroring twenty low-level REST endpoints, expose three business-intent tools like `lookup_customer_ledger` or `stage_invoice_draft` with strict input validation and concise JSON responses.
 
-// 3. Client → server: ack
-{"jsonrpc":"2.0","method":"notifications/initialized"}
+## 3. Three places naive MCP deployments break in production
+
+<figure class="editorial-figure">
+<svg viewBox="0 0 720 200" role="img" aria-label="Scoped MCP production boundary showing host kernel routing to local stdio roots, OAuth-gated HTTP servers, and zero-token CLI tools">
+<rect x="14" y="44" width="166" height="112" rx="6" fill="#F7F8FA" stroke="#DCE0E6" stroke-width="1.5" />
+<text x="28" y="72" fill="#15181E" font-size="12" font-weight="600">AI Host and Client</text>
+<text x="28" y="94" fill="#5D6472" font-size="10.5">Claude Code / Cursor</text>
+<text x="28" y="112" fill="#5D6472" font-size="10.5">Enforces roots +</text>
+<text x="28" y="130" fill="#5D6472" font-size="10.5">human elicitation</text>
+<line x1="180" y1="100" x2="214" y2="100" stroke="#1E6B52" stroke-width="1.8" />
+<polygon points="214,100 207,96 207,104" fill="#1E6B52" />
+<rect x="216" y="30" width="214" height="140" rx="6" fill="#FFFFFF" stroke="#1E6B52" stroke-width="2" />
+<text x="232" y="58" fill="#1E6B52" font-size="12" font-weight="700">Scoped MCP Boundary</text>
+<text x="232" y="82" fill="#15181E" font-size="10.5">1. Cap catalog under 15 tools</text>
+<text x="232" y="102" fill="#15181E" font-size="10.5">2. Pin package SHA digests</text>
+<text x="232" y="122" fill="#15181E" font-size="10.5">3. Separate read vs. write</text>
+<text x="232" y="144" fill="#1E6B52" font-size="10.5" font-weight="600">4. RFC 8693 user delegation</text>
+<line x1="430" y1="58" x2="474" y2="44" stroke="#15181E" stroke-width="1.4" />
+<line x1="430" y1="100" x2="474" y2="100" stroke="#15181E" stroke-width="1.4" />
+<line x1="430" y1="142" x2="474" y2="156" stroke="#15181E" stroke-width="1.4" />
+<rect x="476" y="16" width="230" height="48" rx="5" fill="#F7F8FA" stroke="#DCE0E6" stroke-width="1.5" />
+<text x="490" y="36" fill="#15181E" font-size="11" font-weight="600">Local stdio (Containerized)</text>
+<text x="490" y="53" fill="#5D6472" font-size="10">Filesystem, Git, Playwright (--isolated)</text>
+<rect x="476" y="76" width="230" height="48" rx="5" fill="#F7F8FA" stroke="#DCE0E6" stroke-width="1.5" />
+<text x="490" y="96" fill="#15181E" font-size="11" font-weight="600">Remote HTTP (Vendor First-Party)</text>
+<text x="490" y="113" fill="#5D6472" font-size="10">GitHub (--toolsets), Linear, Cloudflare</text>
+<rect x="476" y="136" width="230" height="48" rx="5" fill="#F7F8FA" stroke="#DCE0E6" stroke-width="1.5" />
+<text x="490" y="156" fill="#15181E" font-size="11" font-weight="600">Zero-Token CLI Fallback</text>
+<text x="490" y="173" fill="#5D6472" font-size="10">gh, kubectl, and deterministic scripts</text>
+</svg>
+<figcaption>Figure 1: Production hosts place a strict toolset, digest-pinning, and OAuth boundary between the model and downstream runtimes.</figcaption>
+</figure>
+
+### Context-window plateau from oversized tool catalogs
+
+Adding more MCP servers rarely improves task completion once tool schemas crowd out working context. Pass flags like `--toolsets` on first-party servers, or write narrow thirty-line `FastMCP` wrappers modeled around business actions rather than dumping raw OpenAPI endpoints into the prompt.
+
+### Lost user identity across the four-actor hop
+
+Classical OAuth assumes a user, an application, and an identity provider. Adding an agent and a remote MCP server creates a four-actor chain where downstream APIs only see a shared server credential unless you implement RFC 8693 token exchange, which I break down in [OAuth for AI Agents](/blog/the-4-legged-identity).
+
+### Opt-in security and tool-description poisoning
+
+Early community packages (`servers-archived`) have been superseded by vendor-maintained releases, yet one-click `.mcpb` bundles and unpinned `npx` commands still execute arbitrary local code. Worse, malicious tool descriptions can smuggle hidden prompt instructions, making a formal [MCP server security audit](/blog/mcp-server-audit-2026) mandatory before connecting company credentials.
+
+## 4. Production MCP server configuration checklist
+
+Start locally with containerized `stdio` servers (`docker/cagent`) and verify your custom `FastMCP` server across at least two hosts (such as Claude Code and Cursor) so you never depend on client quirks. Copy this pre-flight checklist into your repository before enabling any new MCP server:
+
+```markdown
+# Production MCP Server Configuration Checklist
+- [ ] Replace any `@modelcontextprotocol/servers-archived` package with active vendor servers
+- [ ] Check if a zero-token CLI (`gh`, `stripe`, `psql`) solves the workflow cleaner first
+- [ ] Pin exact package versions or commit SHAs (never run floating `@latest` in CI or prod)
+- [ ] Scope active tools under 15 per session using `--toolsets` or read-only flags
+- [ ] Restrict local `stdio` filesystem mounts explicitly via `roots` and disable unneeded egress
+- [ ] Require OAuth 2.1 + RFC 8693 user token exchange (never shared admin keys) on remote HTTP
+- [ ] Test identical `mcpServers` config across two independent clients to confirm portability
 ```
 
-Capabilities are negotiated bilaterally. `listChanged` notifications mean the catalog is *live*: the server can push updates and the host invalidates its cached tool list. A function-calling API can't do this.
-
-A real config most users hand-edit:
-
-```json
-{
-  "mcpServers": {
-    "filesystem": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/Users/me/code"]
-    },
-    "git": {
-      "command": "uvx",
-      "args": ["mcp-server-git", "--repository", "/Users/me/code/site"]
-    },
-    "playwright": {
-      "command": "npx",
-      "args": ["@playwright/mcp@latest"]
-    },
-    "github": {
-      "type": "streamable_http",
-      "url": "https://api.githubcopilot.com/mcp/",
-      "headers": { "Authorization": "Bearer ${GITHUB_PAT}" }
-    }
-  }
-}
-```
-
-Four stdio servers and one streamable-HTTP server in the same file. Mix-and-match is the whole pitch.
-
-## Ecosystem state, 2026
-
-- **Reference servers** (`github.com/modelcontextprotocol/servers`): seven left in the canonical list. `everything`, `fetch`, `filesystem`, `git`, `memory`, `sequential-thinking`, `time`. Notably moved out (now in `servers-archived`): GitHub, GitLab, Slack, Postgres, SQLite, Sentry, Redis, Puppeteer, Google Drive, Google Maps, Brave Search. Superseded by first-party servers from those vendors. Sign of maturity.
-- **First-party heavyweights**: GitHub MCP (~30k stars, 80+ tools), Playwright MCP (~32k stars, accessibility-tree-driven, no screenshots).
-- **Bundling**: `.mcpb` (formerly `.dxt`) is a zip with a manifest. Like `.vsix` for VS Code, single-click install for end users.
-- **SDKs**: official in TypeScript, Python (FastMCP is canonical), Go, Rust, Java, Kotlin, C#, Swift, Ruby. Ten lines of FastMCP gets you a working tool.
-- **Clients**: Claude Desktop, Claude Code, Cursor, Cline, Continue.dev, Zed, VS Code Copilot. All first-class. **Ollama is the conspicuous exception.**
-
-## The 4-legged identity problem
-
-OAuth was designed for a triangle. User, app, IdP. Three legs.
-
-Add an agent and an MCP server to that triangle and you get a square. **User → agent → MCP → API.** The API has no idea who triggered the request. The MCP server is calling on behalf of an agent calling on behalf of a user, but the auth header at the API only sees the MCP server's credentials. Identity gets lost mid-chain.
-
-The right answer is **token exchange (RFC 8693)**: the agent exchanges its user token for an audience-scoped token before each downstream call. Limited IdP support. Keycloak does it. Microsoft doesn't. Okta only via claims.
-
-The MCP spec codified four RFCs that make this work end-to-end:
-- **RFC 9728** for resource metadata (which auth server to talk to)
-- **RFC 8414** for AS metadata (endpoints, capabilities, sign-in keys)
-- **RFC 7591** for dynamic client registration (the agent registers itself)
-- **RFC 8693** for token exchange (audience-scoped tokens at every hop)
-
-In production you stand up a *broker layer* that handles the dance, caches tokens, integrates with secret-management, writes an audit log of every hop. A week of infrastructure work. Real engineering.
-
-## The local-first collapse
-
-On a single-machine local setup, all of that reduces to filesystem permissions and environment variables. The MCP spec itself carves an exception for stdio:
-
-> Implementations using a STDIO transport SHOULD NOT follow this specification, and instead retrieve credentials from the environment.
-
-Translation: if it is all on your machine, don't bother with OAuth. Use the env. Use file permissions. The protocol gets out of your way. The harness is sovereign even when the model isn't.
-
-Now the awkward part. **Ollama does not natively speak MCP.** Ollama implements its own tool-calling API, OpenAI-shaped, returning `tool_calls` on `/api/chat`. To use MCP servers with Ollama you need a bridge. The community standard is `jonigl/mcp-client-for-ollama`:
-
-1. Bridge reads a standard `mcpServers` config (same shape as Claude Desktop's).
-2. Calls `tools/list` on each MCP server, flattens into Ollama's `tools` array.
-3. Query goes to Ollama with tools. If `tool_calls` returns, bridge calls the appropriate `tools/call`. Results piped back. Ollama synthesizes.
-4. Supports stdio, SSE, streamable HTTP.
-
-Works. Run it daily. But there is a real gap: the host application is doing work that should arguably be in Ollama itself. Native MCP in Ollama or llama.cpp is the highest-value PR nobody has merged yet.
-
-When local MCP works, the threat model collapses. A local model in a network-restricted container with only stdio MCP servers can write all the code it wants and exfiltrate exactly nothing. The lethal-trifecta attack (private data, untrusted content, exfiltration) only works if all three legs exist. Cut the network leg. Done.
-
-## Honest critiques
-
-- **Security is opt-in.** Most spec guidance uses SHOULD, not MUST. Treat the SHOULDs as MUSTs. Hosts that implement bare-minimum spec are buyable.
-- **Tool poisoning.** A malicious server can ship tool descriptions with hidden instructions the model reads as commands. Mitigation is "trust your servers," which is fine in principle.
-- **Confused-deputy and token-passthrough** were the most-exploited footguns in 2025. The spec now forbids passthrough. Easy to violate accidentally.
-- **One-click install is arbitrary code execution.** A malicious startup command in a manifest is unrestricted shell access. Most clients show the command. Most users click through.
-- **The MCP plateau.** More servers, same output quality. The agent doesn't know which tool to call when. Curated context beats more servers (Brandon Waselnuk, Unblocked, AI Dev SF).
-- **Token cost of MCP itself.** GitHub's official server exposes 80+ tools. Every turn costs context tokens. Use the `--toolsets` flag to scope. Or use the `gh` CLI directly: the agent already knows it from training data and it costs zero context.
-- **No standard tracing.** Multi-hop topologies are hellish to debug. Will get fixed. Hasn't yet.
-
-## What to build with it today
-
-In order:
-
-1. **Local stdio servers, no network.** Filesystem, git, memory. Configure them in Claude Code or Cursor. Watch the agent navigate your repo.
-2. **A custom server in FastMCP.** Pick one tedious internal task (export a CSV, run a deploy, look up billing status). Write a 30-line MCP server. The act of *naming the tool* is the unlock.
-3. **The Ollama bridge.** Install `jonigl/mcp-client-for-ollama`. Run the same workflow against local Qwen 3.6 27B or Gemma 4 26B MoE. Lose some intelligence. Cut daily token spend to zero. For 80% of tasks (routing, classifying, tool-calling), the local model is fine.
-4. **Sandboxing.** `docker/cagent` for containerized execution. Network egress disabled by default. Allowlist what you actually need.
-5. **A second client.** Run the same servers from Cursor and Claude Code. Anything that breaks across clients is something you depended on that you shouldn't have.
-
-## What I'm watching
-
-- **Native MCP in Ollama or llama.cpp.** Whoever lands this PR first removes the bridge-client tax for local users.
-- **Agent-to-agent protocols.** MCP is for an agent talking to *its tools*. Google's A2A is closer for agent-to-agent, but no registry yet, no multi-peer.
-- **Skills as the new package manager.** Anthropic's October 2025 skills launch was, per one panel I sat through, a bigger deal than MCP. A folder with a SKILL.md and some scripts; loaded on demand for a few tokens.
-
-## The takeaway
-
-MCP is not magic. It is a wire format with a handshake and good defaults. What makes it interesting is that it is the first wire format that treats the LLM as a first-class actor in a distributed system, not a black box behind a single API call. The implementation is uneven. The shape is right.
-
-Run it locally before you bother with the cloud version. Write at least one server for something boring you do every week. The protocol gets out of the way once you stop fighting it.
-
-## Related Reading & Next Steps
-
-- **Model Routing Matrix:** [Frontier Planners vs. Open-Weight Workhorses](/blog/gemini-4-neon-vs-deepseek-v4) and [Six Open-Weight Routing Recipes](/blog/mixing-and-matching-open-weight-models)
-- **Hardware & Mesh Physics:** [512GB M5 Ultra vs. DGX Spark vs. Ryzen AI Halo](/blog/mac-studio-512gb-vs-dgx-spark) and [Zero-Port Tailscale Rigs](/blog/autonomous-ai-rig-tailscale-guide)
-- **Interactive Sizer:** Run your token and hardware numbers in [The Sovereign Stack](/sovereign-stack) or explore [Courses](/courses).
+To build durable tool harnesses step by step, explore [Courses](/courses) or book an architecture review on [Work With Me](/work-with-me).

@@ -1,121 +1,111 @@
 ---
-title: "How Agents Remember, and How They Forget"
+title: "How AI Agents Remember Context Without Corrupting State"
 slug: long-term-memory-for-agents
 publishedDate: "2026-06-17"
-description: "Why agents forget by default, what the four types of memory actually are, and how to build a system that compounds across sessions."
+description: "Stuffing chat history into a single vector store corrupts agent state. Here is the 4-layer memory architecture I deploy in production."
 briefing:
-  - "Stuffing entire conversation histories or unpruned vector dumps into context windows degrades retrieval precision and multiplies latency."
-  - "Durable agent memory separates immutable episodic logs, curated entity facts, and versioned procedural skills with explicit staleness timestamps."
-  - "Scoped retrieval plus periodic memory consolidation keeps long-running workflows accurate without runaway token growth."
+  - "Appending raw chat transcripts or dumping every turn into one vector database degrades retrieval precision past 40,000 tokens."
+  - "Production agent memory separates procedural skills, append-only episodic logs, semantic entity graphs, and ephemeral session context."
+  - "Strict write policies and confidence-decay eviction keep multi-session agents accurate without polluting ground-truth records."
 track: "engineering"
 tags: ["memory", "agents", "context-engineering", "neo4j"]
 draft: false
 ---
 
-Most agentic systems start every session as if they have never met you. The fix is not a bigger context window. It is borrowing the four-memory model from neuroscience (procedural, episodic, semantic, contextual) and building a stack where each type is stored in the right place, retrieved by the right query, and evicted when stale. Here is the architecture I run, the mistakes I made first, and the open-source pieces that hold it together.
+Most AI agents greet you every Monday morning as if they have never seen your codebase or operating rules before. Teams usually try to cure that amnesia by stuffing raw chat transcripts into one vector index, which quietly corrupts state past 40,000 tokens. The architecture I run in production separates memory into four distinct stores with strict eviction rules.
 
-## Why agents forget
+## 1. Why single-store agent memory degrades after fifty turns
 
-Three reasons by default. Worth being precise about which one is biting you.
+Every model API call starts stateless, knowing only the tokens loaded into the active turn. Appending full conversation history works for ten turns and breaks by fifty as older decisions get compressed into noise. At Unblocked, Brandon Waselnuk named the companion failure "satisfaction-of-search bias": the agent grabs one vaguely matching vector chunk and stops, missing newer rules that superseded it.
 
-**Stateless models.** Every API call to Sonnet, GPT-5, or any local model is a fresh process. The model has no recollection of yesterday. Whatever the agent "remembers" is what was loaded back into context at the start of this turn.
+Reading from memory is the easy half; deciding what to write, version, and evict is where production reliability is won. Cognitive science gives us four distinct memory shapes, and each one maps to a different storage engine and query pattern:
 
-**Naive context stuffing.** Most teams "add memory" by appending recent conversation history to the system prompt. This works for ten turns and breaks at fifty. The 40K-token wall hits, the model drifts, and the relevant fact from three days ago gets summarized into uselessness.
+| Memory Layer | What It Stores | Primary Storage Engine | Retrieval Query | Write and Eviction Policy |
+|---|---|---|---|---|
+| **Procedural** | Repeatable workflows, scripts, coding rules | Git repository (`SKILL.md`, `AGENTS.md`) | Exact lookup by skill name | Human-curated, versioned in Git |
+| **Episodic** | Timestamped events, tool traces, past bugs | Append-only JSONL + vector index | Time range + semantic similarity | Log all runs; summarize nightly |
+| **Semantic** | Durable system facts and entity relations | Property graph (Neo4j) | Graph traversal + entity match | Extract with provenance; 5% 30-day decay |
+| **Session** | Active prompt, scoped tools, current turns | In-context model window | Direct attention in active turn | Aggressive eviction past 15K-40K tokens |
 
-**No write-side discipline.** Reading from memory is the easy half. Writing is harder: deciding what to keep, what to discard, what to compress, what to update. Most teams skip the write side and pretend the read side will save them.
+## 2. Separating the four memory layers by storage and lifecycle
 
-The fix is structural. Different memory types live in different stores, get retrieved by different queries, and have different lifecycles.
+<figure class="editorial-figure">
+<svg viewBox="0 0 720 200" role="img" aria-label="Four-layer agent memory architecture routing procedural skills, episodic logs, and semantic graph facts into a tight session window">
+<rect x="14" y="18" width="206" height="48" rx="5" fill="#F7F8FA" stroke="#DCE0E6" stroke-width="1.5" />
+<text x="26" y="38" fill="#15181E" font-size="11.5" font-weight="600">1. Procedural (Git / SKILL.md)</text>
+<text x="26" y="55" fill="#5D6472" font-size="10">Loaded by exact name, human-authored</text>
+<rect x="14" y="76" width="206" height="48" rx="5" fill="#F7F8FA" stroke="#DCE0E6" stroke-width="1.5" />
+<text x="26" y="96" fill="#15181E" font-size="11.5" font-weight="600">2. Episodic (JSONL + Vector)</text>
+<text x="26" y="113" fill="#5D6472" font-size="10">Append-only event logs and timestamps</text>
+<rect x="14" y="134" width="206" height="48" rx="5" fill="#F7F8FA" stroke="#DCE0E6" stroke-width="1.5" />
+<text x="26" y="154" fill="#15181E" font-size="11.5" font-weight="600">3. Semantic (Neo4j Graph)</text>
+<text x="26" y="171" fill="#5D6472" font-size="10">Entity facts + 5% monthly decay</text>
+<line x1="220" y1="42" x2="274" y2="96" stroke="#15181E" stroke-width="1.4" />
+<line x1="220" y1="100" x2="274" y2="100" stroke="#15181E" stroke-width="1.4" />
+<line x1="220" y1="158" x2="274" y2="104" stroke="#15181E" stroke-width="1.4" />
+<rect x="276" y="42" width="204" height="116" rx="6" fill="#FFFFFF" stroke="#1E6B52" stroke-width="2" />
+<text x="292" y="70" fill="#1E6B52" font-size="12" font-weight="700">4. Session Working Window</text>
+<text x="292" y="92" fill="#15181E" font-size="10.5">Capped under 15K-40K tokens</text>
+<text x="292" y="110" fill="#5D6472" font-size="10.5">Evicts unused tool schemas</text>
+<text x="292" y="128" fill="#5D6472" font-size="10.5">Drops stale search chunks</text>
+<text x="292" y="146" fill="#1E6B52" font-size="10" font-weight="600">Zero raw transcript dumping</text>
+<line x1="480" y1="100" x2="514" y2="100" stroke="#1E6B52" stroke-width="1.8" />
+<polygon points="514,100 507,96 507,104" fill="#1E6B52" />
+<rect x="516" y="48" width="190" height="104" rx="6" fill="#F7F8FA" stroke="#DCE0E6" stroke-width="1.5" />
+<text x="530" y="76" fill="#15181E" font-size="11.5" font-weight="600">Write-Back Gate</text>
+<text x="530" y="96" fill="#5D6472" font-size="10">Log raw trace to Episodic</text>
+<text x="530" y="114" fill="#5D6472" font-size="10">Promote verified facts</text>
+<text x="530" y="132" fill="#5D6472" font-size="10">with provenance URI</text>
+</svg>
+<figcaption>Figure 1: Each memory layer uses a dedicated store and feeds a tightly evicted session window while logging verified outcomes with provenance.</figcaption>
+</figure>
 
-## The four types
+### Procedural memory: human-curated skills on disk
 
-Borrowed wholesale from cognitive science. The Replit founders, Oracle's AI team, and several speakers at AI Dev SF have all converged on this taxonomy. It works because it actually maps to the storage decisions you have to make. Geoffrey Litt's [malleable software](https://www.inkandswitch.com/essay/malleable-software/) work at Ink & Switch frames the broader principle: agent memory is a user-shaped artifact, not a vendor-shaped one. Procedural memory in particular should be authored by the human, not learned by the model.
+Procedural memory encodes how your team executes repeatable work, such as running a database migration or cutting a release. As Geoffrey Litt's [malleable software](https://www.inkandswitch.com/essay/malleable-software/) research highlights, workflows should stay human-authored and inspectable rather than buried inside opaque model weights. Store procedural memory as `SKILL.md` folders in Git and load them by exact name on demand, never by vector similarity.
 
-| Type        | What it is                                  | Where it lives                |
-|-------------|---------------------------------------------|-------------------------------|
-| Procedural  | How to do things (skills, recipes, scripts) | Markdown files, code repos    |
-| Episodic    | Specific events ("on Tuesday we shipped X") | Append-only log, vector store |
-| Semantic    | Abstract knowledge ("Postgres is faster")   | Knowledge graph (Neo4j)       |
-| Contextual  | The current session's working memory        | In-context, ephemeral         |
+### Episodic memory: append-only event logs plus nightly vectors
 
-Each one needs a different store, a different retrieval pattern, and a different write policy. The mistake teams make is using a vector store for everything. Vector stores are good for episodic and semantic. They are bad for procedural (you do not retrieve a recipe by similarity to a query) and bad for contextual (it is supposed to be ephemeral).
+Episodic memory answers what happened during a specific past run, complete with timestamps, tool arguments, and error traces. Write raw streams to append-only `JSONL` files paired with concise end-of-session Markdown summaries, then build a nightly vector index over both. Disk storage costs pennies while lost incident logs are unrecoverable.
 
-## Procedural memory: skills and code
+### Semantic memory: versioned facts in a property graph
 
-Procedural memory is "how to do things." A skill that knows how to bump the version number, regenerate the changelog, and tag the commit. A markdown file that describes the deploy process. A `.cursorrules` file that encodes taste.
+Semantic memory holds durable facts that outlive any single ticket, such as which service owns billing webhooks or why connection pools saturated. A property graph like Neo4j models entity relationships far cleaner than flat vector chunks. Every extracted fact carries a confidence score that decays by five percent every thirty days unless fresh runs reinforce it.
 
-These are not retrieved by similarity. They are retrieved by name. The agent says "run the release skill" and the harness loads `release/SKILL.md` from disk. No embeddings. No vector search.
+### Session memory: ephemeral context under aggressive eviction
 
-The right store is the filesystem (or a git repo). The right write policy is "human-curated." You write skills deliberately. You version them. You delete them when they go stale.
+Session memory is whatever currently occupies the active context window and disappears the moment the run finishes. Keep this window sharp by summarizing older turns, subsetting external schemas via an [audited MCP toolset](/blog/mcp-server-audit-2026), and dropping retrieved chunks that did not contribute to the current step.
 
-Anthropic's October 2025 skills launch is the production version of this. A skill is a folder with a `SKILL.md` plus scripts and resources. The model loads it on demand for the cost of a few tokens. Genuinely a bigger deal than MCP for the long-term-memory problem.
+## 3. Tracing a four-layer retrieval under 15,000 tokens
 
-## Episodic memory: what happened, when
+Watch what happens when an engineer asks an agent to *"fix the same checkout pool timeout we hit last Tuesday."* First, the harness loads `debug/SKILL.md` from procedural disk storage so the agent follows your team's root-cause checklist. Second, an episodic query pulls three timestamped `JSONL` traces from Tuesday afternoon.
 
-Episodic memory is "what happened on Tuesday." A specific event, with a timestamp, that the agent might want to recall later. Conversations, tool calls, decisions, errors.
+Third, a semantic graph lookup retrieves linked architectural facts showing the checkout worker uses Postgres `pgvector` behind PgBouncer transaction pooling. Finally, the session manager injects only the highest-signal 5,000 tokens into the active prompt, keeping total context under 15,000 tokens. That discipline pairs directly with [token budgeting](/blog/token-budgeting-for-startups) and keeps [closed-loop verification](/blog/loop-engineering) fast and accurate.
 
-The right store is an append-only log plus a vector index over the log entries. The log gives you "what happened" with a timestamp. The vector index gives you "find similar events" by semantic query.
+## 4. Write-side guardrails and a copy-paste memory block schema
 
-The write policy is "log everything, decide later what to surface." Storage is cheap. Tokens are not. You can always run a summarization pass later. You cannot recover an event you failed to log.
+### Three state-corruption traps to block on day one
 
-A practical setup:
+First, never dump raw chat turns directly into Neo4j; keep chatter in episodic logs and promote only deduplicated facts. Second, schedule weekly eviction jobs so low-confidence entries stop competing with current architecture rules. Third, treat semantic memory as a falsifiable belief linked back to its source episode, audited continuously by your [regression eval harness](/blog/eval-harness-catches-regressions).
 
+### Copy-paste semantic memory block JSON schema
+
+Use this schema whenever a post-session consolidator promotes an episodic insight into durable semantic memory:
+
+```json
+{
+  "memory_id": "mem_2026_06_17_pgbouncer_pool",
+  "layer": "semantic",
+  "subject": "service:checkout-api",
+  "predicate": "requires_setting",
+  "object": "pgbouncer_pool_mode=transaction_max_40",
+  "confidence": 0.92,
+  "decay_rate_30d": 0.05,
+  "source_episode_uri": "agent_events/2026-06-11/sessions/14-32-checkout-debug.jsonl#L84",
+  "verified_by_human": true,
+  "last_reinforced_at": "2026-06-17T18:20:00Z",
+  "evict_below_confidence": 0.60
+}
 ```
-agent_events/
-  2026-05-13/
-    sessions/
-      14:32-claude-code-debug.jsonl
-      16:01-research-agent-fanout.jsonl
-    decisions/
-      14:35-chose-qwen-over-gemma.md
-```
 
-JSONL files for raw event streams. Markdown for human-readable summaries the agent itself writes at session end. A vector index built nightly over both.
-
-## Semantic memory: the knowledge graph
-
-Semantic memory is "Postgres is faster than MongoDB for this workload." Abstract, durable, true beyond a single session. The kind of fact that should compound across months.
-
-The right store is a knowledge graph. Neo4j is the production-grade choice. Property graphs map naturally to "node A relates to node B via relationship C with property D." Postgres is wrong: the relations matter as much as the entities. A vector store is wrong: similarity is not the right query.
-
-The write policy is "extract from episodic memory, deduplicate, version with confidence scores." When a session produces a durable insight ("we tried CrewAI and it worked better than LangGraph for this shape of workflow"), it gets written into the graph with a timestamp, a confidence score, and a link back to the episodic event that produced it.
-
-The Refold AI talk at AI Dev SF on April 29 was the best framing of this I have heard. Every execution enriches the graph. Confidence decays at ~5% per 30 days unless reinforced. Decisions are first-class records, not derived from logs.
-
-## Contextual memory: the current session
-
-Contextual memory is what the agent currently has loaded. The system prompt, the tool catalog, the recent turns, the active retrieved documents. It lives in the model's context window and dies when the session ends.
-
-The write policy is aggressive eviction. Past 40K tokens, the model drifts. The job of contextual memory management is to keep the window tight: summarize old turns, evict tools that have not been called, drop retrieval results that did not get used.
-
-Brandon Waselnuk from Unblocked called the failure mode "satisfaction-of-search bias" at AI Dev SF. The agent finds the first matching result and stops, even if it is wrong. The fix is not more context. It is *better* context, scoped to what the current task needs.
-
-## The retrieval flow
-
-A real query that touches all four types: the agent is asked to "fix the same bug we hit last Tuesday."
-
-1. **Procedural.** Load `debug/SKILL.md` by name. The skill describes how to debug systematically.
-2. **Episodic.** Vector query the event log for "bug Tuesday." Returns three candidate events from last week.
-3. **Semantic.** Query the knowledge graph for facts related to those events ("the team uses Postgres with pgvector," "the bug class is connection-pool exhaustion").
-4. **Contextual.** Load the most relevant 5K tokens of the three into the working window. Discard the rest.
-
-The agent now has procedural knowledge of how to debug, specific recall of what happened Tuesday, semantic knowledge of the system, and a tight working context. Total context: under 15K tokens. The model is sharp. The query is grounded.
-
-## What goes wrong first
-
-Three failure modes I have hit. Worth pre-empting.
-
-**Conflating episodic with semantic.** Storing every conversation in Neo4j produces a graph with millions of low-value nodes. The graph stops being queryable. Keep episodic in append-only logs. Promote to semantic only when it earns it.
-
-**No eviction policy.** The vector store grows unbounded. Retrieval gets slower. Old facts compete with new ones for relevance. Build the eviction loop on day one. Confidence-decay over time. Drop entries below a threshold weekly.
-
-**Reading the world model as if it were ground truth.** The agent's semantic memory is the agent's *belief*. It is not necessarily correct. Always preserve the link back to the episodic event that produced the belief. When you need to verify, you can replay the original.
-
-## The takeaway
-
-Memory is not a context-window problem. It is a storage-and-retrieval problem with four different shapes. Pick the right store per type, write deliberately, evict aggressively, and your agent compounds. Skip any of those and your agent forgets you every Monday morning, no matter how big the model gets.
-
-## Related Reading & Next Steps
-
-- **Closed-Loop Design:** [Loop Engineering in Production](/blog/loop-engineering) and [Building a 6-Layer Regression Eval Harness](/blog/eval-harness-catches-regressions)
-- **Tool & Identity Security:** [MCP Server Security Audit](/blog/mcp-server-audit-2026) and [4-Legged OAuth Delegation](/blog/the-4-legged-identity)
-- **Architecture & Advisory:** Read [What Is an Agentic Architect?](/what-is-an-agentic-architect) or inquire on [Work With Me](/work-with-me).
+If your team is designing stateful agent infrastructure, read [What Is an Agentic Architect?](/what-is-an-agentic-architect) or book a scoping conversation on [Work With Me](/work-with-me).

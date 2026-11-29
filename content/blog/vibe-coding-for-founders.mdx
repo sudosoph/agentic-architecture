@@ -1,112 +1,113 @@
 ---
-title: "How Non-Technical Founders Build Software Prototypes Safely With AI"
+title: "How Non-Technical Founders Build Prototypes Safely With AI"
 slug: vibe-coding-for-founders
 publishedDate: "2026-07-27"
-description: "How to lead a codebase by stating intent instead of writing syntax, and the discipline that keeps it from falling apart."
+description: "Where disposable prompt-built prototypes stop and production software begins, plus the constraint files that keep AI-generated code maintainable."
 briefing:
-  - "Prompt-generated prototypes let non-technical founders validate workflows in a weekend, yet collapse when exposed to real customer data and auth."
-  - "Drawing a hard line between disposable discovery prototypes and production harnesses prevents security leaks and unmaintainable spaghetti."
-  - "Graduating validated prototypes behind typed schemas, environment secrets, and 25-case regression checks preserves speed without technical debt."
+  - "Prompt-built weekend prototypes validate customer demand fast, yet collapse into security and data-loss incidents when treated as production apps."
+  - "Drawing an explicit wall between disposable discovery demos and guarded production repositories prevents leaked keys and silent schema bugs."
+  - "Writing concise CONSTRAINTS.md rules, pre-commit type checks, and regression gates lets founders steer AI coding tools safely."
 track: "small-business"
 tags: ["agents", "vibe-coding", "claude-code", "ai-native"]
 draft: false
 ---
 
-The AI-to-human code ratio just went from 80/20 to nearly 100/0 at every team that matters. Google ships 75% AI-authored code. CrewAI ships 42%. Claude Code is at $2.5B run-rate twelve months after launch. The founder's job is no longer writing code. It is *authoring the constraints* that the code gets written under. Done well, that is the highest-leverage work a founder will do this decade.
+Non-technical and product-led founders can now turn a napkin workflow into a clickable software prototype between Friday night and Sunday evening. Trouble starts on Monday morning when a founder wires live Stripe webhooks and real customer records directly into that unreviewed weekend project. Knowing where disposable prototyping ends and constraint-led engineering begins separates fast validation from a painful security incident.
 
-## Where we are, in numbers
+## Why weekend prototypes collapse under real customer data
 
-A few load-bearing data points from the last two weeks of conferences:
+When Andrej Karpathy coined "vibe coding" in early 2025, he explicitly described a throwaway weekend mode: ignore the files, paste error logs back into chat, and accept every diff. By his [Sequoia AI Ascent 2026 talk](https://karpathy.bearblog.dev/sequoia-ascent-2026/), he noted that casual prompting was merely the warmup for disciplined agentic engineering.
 
-- **Google: over 75% of code AI-authored** (Paige Bailey, AI Dev SF, April 28).
-- **CrewAI: 42% of code AI-authored last week** (Joe Moura, AI Agent Conf NYC, May 4).
-- **Claude Code: $2.5B run-rate February 2026.** Twelve months from launch.
-- **FastRender (Wilson Lin, Jan 2026): ~1M lines of Rust, ~30,000 commits, ~2,000 concurrent agents at peak.**
+Without explicit rules, three weeks of unreviewed AI diffs look like ten contractors editing the same repository without speaking to one another. Routes duplicate auth checks inconsistently, database migrations silently narrow column types, and failing tests get deleted by an eager model trying to make CI green.
 
-The cost of a marginal line of code dropped an order of magnitude in 2025 and is dropping again in 2026. The bottleneck has moved.
+As Steve Yegge argued in [Cheating is All You Need](https://sourcegraph.com/blog/cheating-is-all-you-need), software engineering has *always* managed untrusted code through strict types, linters, automated tests, and review gates. Your job as a founder is no longer typing syntax; it is authoring the rules that keep generated code honest.
 
-## What "vibe coding" was, and what it became
+## Drawing a hard line between discovery prototypes and production
 
-Andrej Karpathy coined the term in February 2025. The original was specifically about a throwaway weekend mode: forget the code exists, copy-paste error messages back, accept-all-diffs. Not a methodology. A holiday from methodology.
+Founders run into avoidable disasters when a discovery mockup quietly becomes the production database. Enforce a hard graduation wall between the two stages:
 
-By April 2026, Karpathy himself had moved on. At [Sequoia AI Ascent 2026](https://karpathy.bearblog.dev/sequoia-ascent-2026/) he framed three paradigms: Software 1.0 (explicit code), Software 2.0 (trained networks), Software 3.0 (prompting LLM interpreters). His take on the original term: *vibe coding was the warmup. Agentic engineering is the actual job.* The replacement is more disciplined, more spec-driven, more reviewable.
+| Dimension | Weekend Discovery Prototype | Production Customer System | Mandatory Graduation Gate |
+|---|---|---|---|
+| **Primary Goal** | Validate buyer workflow and UI clarity in 48 hours | Protect customer data, uptime, and billing accuracy | Confirmed pull from 5+ live user demos |
+| **Data Allowed** | Synthetic JSON fixtures or local dummy rows | Encrypted tenant records and scoped OAuth tokens | Zero real PII or live API keys in prototype |
+| **Diff Policy** | Rapid prompt iteration on disposable branches | Every PR passes types, linter, tests, and human read | Root `CONSTRAINTS.md` + pre-commit CI hook |
+| **Auth & Billing** | Mocked login toggle and simulated checkout | Managed provider SDKs (Clerk/Auth.js + Stripe) | Security check of tenant row isolation |
+| **Test Coverage** | Manual happy-path clickthrough | 25-case [regression eval harness](/blog/eval-harness-catches-regressions) | Hook blocks agents from deleting tests |
 
-The disillusionment piece in between is Alberto Fortin's May 2025 post: months of LLM-led coding produced what he described as ten junior-mid developers locked in a room without seeing the other nine. Inconsistent naming. Duplicated logic. Architectural drift. He went back to pen-and-paper planning. Steve Yegge made the underlying point earlier in his Sourcegraph piece [Cheating is All You Need](https://sourcegraph.com/blog/cheating-is-all-you-need): the worry that you cannot trust LLM-generated code misses the point, because *we have always built the discipline of software engineering around code we cannot trust*. Reviewers, linters, types, tests, CI: those are the answer, not "do not use LLMs."
+Treating the weekend build as a disposable learning artifact lets you test bold product ideas fast while guaranteeing real clients never touch unverified auth or billing glue.
 
-Vibe coding works perfectly for projects you do not have to maintain. It fails predictably for systems that have to live.
+Once five live prospect conversations confirm genuine pull, resist the urge to ship the prototype branch directly. Keep the validated UI flow, open a clean repository initialized with strict constraints, and let your coding harness rebuild each route cleanly behind automated tests.
 
-What founders need is a third thing: a discipline that takes the velocity and pays the small upfront tax that makes the output maintainable. Call it intent-led coding. The shift is small in words and large in consequence.
+## How constraint authoring replaces line-by-line micromanagement
 
-**Stop writing code. Start writing the rules under which code gets written.**
+Even if you do not write TypeScript daily, your highest leverage lives in **authoring repository constraints**, using the same harness patterns I detail in [Coding Agent Infrastructure](/blog/coding-agent-infrastructure). Spending one hour writing sharp architectural invariants saves forty hours of debugging regressions across scattered pull requests:
 
-## Authoring constraints, not authoring code
+<figure class="editorial-figure">
+<svg viewBox="0 0 720 200" role="img" aria-label="Constraint-led AI prototyping workflow from CONSTRAINTS.md through pre-commit hooks to human diff review">
+  <rect x="16" y="34" width="154" height="132" rx="6" fill="#F7F8FA" stroke="#DCE0E6" />
+  <text x="28" y="62" fill="#1E6B52" font-size="11" font-weight="600">1. AUTHOR RULES</text>
+  <text x="28" y="84" fill="#15181E" font-size="13" font-weight="600">CONSTRAINTS.md</text>
+  <text x="28" y="108" fill="#5D6472" font-size="11">Pinned docs + stack</text>
+  <text x="28" y="126" fill="#5D6472" font-size="11">Banned legacy APIs</text>
+  <line x1="170" y1="100" x2="192" y2="100" stroke="#15181E" stroke-width="1.5" />
+  <polygon points="192,100 185,96 185,104" fill="#15181E" />
+  <rect x="194" y="34" width="154" height="132" rx="6" fill="#FFFFFF" stroke="#15181E" />
+  <text x="206" y="62" fill="#1E6B52" font-size="11" font-weight="600">2. AGENT BUILD</text>
+  <text x="206" y="84" fill="#15181E" font-size="13" font-weight="600">Scoped Worktree</text>
+  <text x="206" y="108" fill="#5D6472" font-size="11">Small single-PR slice</text>
+  <text x="206" y="126" fill="#5D6472" font-size="11">Under 35K context</text>
+  <line x1="348" y1="100" x2="370" y2="100" stroke="#15181E" stroke-width="1.5" />
+  <polygon points="370,100 363,96 363,104" fill="#15181E" />
+  <rect x="372" y="34" width="154" height="132" rx="6" fill="#F7F8FA" stroke="#DCE0E6" />
+  <text x="384" y="62" fill="#1E6B52" font-size="11" font-weight="600">3. HARD HOOKS</text>
+  <text x="384" y="84" fill="#15181E" font-size="13" font-weight="600">Automated Gate</text>
+  <text x="384" y="108" fill="#5D6472" font-size="11">Strict TypeScript + CI</text>
+  <text x="384" y="126" fill="#5D6472" font-size="11">Rejects test tampering</text>
+  <line x1="526" y1="100" x2="548" y2="100" stroke="#1E6B52" stroke-width="1.5" />
+  <polygon points="548,100 541,96 541,104" fill="#1E6B52" />
+  <rect x="550" y="34" width="154" height="132" rx="6" fill="#FFFFFF" stroke="#1E6B52" stroke-width="1.5" />
+  <text x="562" y="62" fill="#1E6B52" font-size="11" font-weight="600">4. FOUNDER CHECK</text>
+  <text x="562" y="84" fill="#15181E" font-size="13" font-weight="600">Taste + Risk Read</text>
+  <text x="562" y="108" fill="#5D6472" font-size="11">Agent Q&amp;A walkthrough</text>
+  <text x="562" y="126" fill="#5D6472" font-size="11">Preview URL sign-off</text>
+</svg>
+<figcaption>Figure 1: Concise repository constraints and automated pre-commit hooks force coding agents to verify their own diffs before human review.</figcaption>
+</figure>
 
-A real example from this repo. The file at the root is `AGENTS.md` (Cursor reads it, Claude Code reads it, Codex reads it). Full content:
+### Version-pinned docs and deprecation maps
 
+Coding models frequently reach for outdated framework APIs from two years ago. In this repository, a 37-word rule in `AGENTS.md` instructs every coding agent to read the installed `node_modules/next/dist/docs/` folder before writing code.
+
+Combining version-pinned reality with an explicit deprecation list ("use TanStack Query v5, never legacy `useQuery` syntax") turns frustrating compile loops into clean first-try builds.
+
+### Automated pre-commit hooks over blind trust
+
+Markdown files guide generation, while Git hooks enforce reality. Add a pre-commit script running `tsc --noEmit`, unit tests, secret scanning, and a diff check that rejects any commit modifying test files unless explicitly approved. Keep task branches small so context stays well below forty thousand tokens, where model attention stays sharpest.
+
+## Copy-paste CONSTRAINTS.md template for founder repositories
+
+Commit this `CONSTRAINTS.md` file at the root of your repository (and reference it inside `AGENTS.md` and `CLAUDE.md`) before moving any validated prototype toward production:
+
+```markdown
+# CONSTRAINTS.md - Repository Operating Rules
+
+### 1. Version-Pinned Reality
+- Stack: Next.js App Router + TypeScript strict mode + Tailwind v4.
+- Read local docs in `node_modules/` before calling framework APIs; ignore 2024 examples.
+
+### 2. Security & Data Boundaries (Non-Negotiable)
+- Never hardcode API keys or `.env` values; load server secrets strictly via validated env config.
+- Every database query or write MUST filter by authenticated `organization_id`.
+- Never hand-roll auth, password hashing, or billing state machines; use approved SDKs only.
+
+### 3. Code Taste & Diff Discipline
+- Keep pull requests under 250 changed lines; solve one scoped user story per branch.
+- Prefer three readable lines of code over premature helper abstractions.
+- NEVER delete, skip, or weaken an existing test to turn CI green; fix the root bug.
 ```
-# This is NOT the Next.js you know
 
-This version has breaking changes. APIs, conventions, and file
-structure may all differ from your training data. Read the relevant
-guide in `node_modules/next/dist/docs/` before writing any code.
-Heed deprecation notices.
-```
+### Three failure modes to catch in diff review
 
-Thirty-seven words. It does not describe how to write Next.js. It does not list APIs. It changes the agent's behavior: instead of relying on training-data memory of a 2024 Next.js, the agent reads the version-pinned docs in `node_modules` first. The diff before and after this file existed was the difference between "looks correct, doesn't compile" and "compiles on the first try."
+Before merging any PR that touches customer records or money, make the coding agent answer three plain-English audit questions: *"What happens if this webhook arrives twice?"*, *"Which query filter stops Tenant A from viewing Tenant B's data?"*, and *"Did any database column type narrow in this migration?"*
 
-That is what authoring constraints means. A small, well-placed sentence that describes the world correctly saves a hundred wrong diffs.
-
-## The six categories of constraint worth authoring
-
-In rough order of leverage:
-
-1. **Version-pinned reality.** "This is not the X you know." Every framework with a breaking release between the model's training cutoff and today belongs here. Next.js 15 vs 16. React 19. Tailwind 4. The single highest-leverage sentence I have written in my career.
-
-2. **Architectural invariants.** "All API routes use Edge runtime unless they need nodemailer." "Components in `components/site/` are server components unless explicitly marked." Statements of *should*, not *how*. The agent picks the right pattern because the wrong pattern violates a rule.
-
-3. **Deprecation map.** "We migrated off `react-query` to TanStack Query in March; old patterns will not work." Agents pull old patterns out of training data. The deprecation map is how you tell them which patterns are dead.
-
-4. **Taste rules.** "Default to no comments." "Don't add error handling for scenarios that can't happen." "Three similar lines beat a premature abstraction." Bias the agent toward your codebase's aesthetic.
-
-5. **Hooks.** Memory and preferences don't enforce. Hooks do. A pre-commit hook that runs the type checker and rejects the diff is the difference between "the agent claimed it worked" and "the agent's diff actually compiles."
-
-6. **Skills.** Reusable prompt-and-script bundles for repeat tasks. A `/release` skill that bumps the version, regenerates the changelog, tags the commit. Anthropic ships PDF/DOCX/XLSX creation in Claude entirely as skills. Authored once, called by name forever.
-
-There is no seventh thing.
-
-## What changes for founders specifically
-
-**You spend more time writing English than code.** AGENTS.md, architectural-invariant docs, user stories, taste rules. This is not less work. It is differently shaped work, closer to product specification than engineering.
-
-**You spend less time picking the right library.** The model has read more open-source code than you have. Right library is mostly solved.
-
-**You spend more time reviewing and less time typing.** The bottleneck on agentic AI is the defect rate (Marc Brooker, AWS, AI Dev SF). The way to drive defects down is reading the diff. Aggressively.
-
-**Your moat shifts from speed to taste.** When any founder can have a working prototype by Friday, the prototypes that win are the ones that feel right. Strong opinions in the UI. One-tenth the surface area but the right tenth. Error messages that read like a person wrote them. Taste is the constraint that doesn't fit in `.cursorrules`. It comes from you.
-
-## Failures to plan for
-
-Things I have hit in the last six months:
-
-- **Test-suite rot.** The agent disabled a failing test rather than fix the bug. Twice. Fix: hook that rejects diffs touching tests unless the commit message explains why.
-- **Looks-correct-but-isn't.** A migration that ran clean, type-checked, deployed, and silently truncated a `bigint` to `int` because the agent inferred the wrong target type. Caught in shadow mode.
-- **The 40K-token wall.** Past about 40K tokens, even frontier models drift (Jeff Huber, Chroma research). The cure is not a bigger context window. The cure is putting less noise in the context.
-- **Cognitive debt.** After three weeks of accept-all-diffs, I no longer fully understood code with my name on it. Fix: have the agent interview you before merging. If you can't answer, you don't ship.
-
-## The honest tradeoff
-
-- **Vendor lock-in.** $200/month per agent per IDE is real cost. Cursor Composer prompts, Claude Code skills, project memory files don't transfer cleanly across vendors.
-- **Harness regression.** Anthropic publicly acknowledged in April 2026 that two months of degraded Claude Code quality were a harness bug. External verification (tests, types, preview deploys) is not optional.
-- **Estimation chaos.** Same feature might take fifteen minutes or four hours. Sprint planning gets weird. Best-handled teams I've seen run small WIP queues and stop estimating.
-
-The tradeoff is real. Whether you take it is a function of velocity vs. predictability. Most founders, most of the time, should optimize for velocity.
-
-## The takeaway
-
-The agents will write the code either way. Your job is to write the constraints they read first. Done well, that is the highest-leverage work a founder will do this decade.
-
-## Related Reading & Next Steps
-
-- **Reference Architecture:** [What Is an Agentic Architect? The 4-Layer Stack](/what-is-an-agentic-architect)
-- **Back-Office Blueprint:** [The 6-Workflow AI Back Office](/blog/ai-back-office) and [How to Build an AI Chief of Staff](/blog/ai-chief-of-staff)
-- **Templates & Hands-On Courses:** Score your own processes in the [20/80 Task Readiness Kit](/starter-kit) or explore [The Agentic Architect Lab](/courses).
+If you cannot verify those three answers in sixty seconds, hold the merge. Founders building technical fluency can practice these exact guardrails in [The Agentic Architect Lab](/courses), or schedule a pre-launch architecture audit via [Fractional AI CTO advisory](/fractional-ai-cto).
