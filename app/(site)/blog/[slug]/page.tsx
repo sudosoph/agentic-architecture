@@ -236,7 +236,7 @@ export default async function BlogPostPage({ params }: Props) {
           <div className="mt-7">
             <EditorialPlate
               {...getPlateForPost(slug, trackKey)}
-              aspectClass="aspect-[16/8]"
+              aspectClass="aspect-[16/10]"
               priority
             />
           </div>

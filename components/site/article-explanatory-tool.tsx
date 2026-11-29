@@ -17,6 +17,8 @@ export type ExplanatoryToolMode =
 const SLUG_TOOL_MAP: Record<string, ExplanatoryToolMode> = {
   // 1. Model routing, wrapper consolidation & token cost math
   'which-ai-to-use-right-now': 'model-routing-calculator',
+  'seven-workflow-model-stress-test': 'model-routing-calculator',
+  'multi-agent-orchestration-frontier': 'model-routing-calculator',
   'token-budgeting-for-startups': 'model-routing-calculator',
   'cost-quality-pareto-coding-agents': 'model-routing-calculator',
   'gemini-4-neon-vs-deepseek-v4': 'model-routing-calculator',
@@ -25,6 +27,8 @@ const SLUG_TOOL_MAP: Record<string, ExplanatoryToolMode> = {
   // 2. Governance, privacy, autonomy gates & connector vetting
   'ai-vendor-data-liability-and-seat-compression': 'governance-autonomy-matrix',
   'the-hitl-standard': 'governance-autonomy-matrix',
+  'why-every-agent-needs-a-simulation-sandbox': 'governance-autonomy-matrix',
+  'eval-harness-catches-regressions': 'governance-autonomy-matrix',
   'eu-ai-act-deadline': 'governance-autonomy-matrix',
   'mcp-server-audit-2026': 'governance-autonomy-matrix',
   'mcp-101': 'governance-autonomy-matrix',
@@ -55,12 +59,9 @@ const SLUG_TOOL_MAP: Record<string, ExplanatoryToolMode> = {
   'local-vs-cloud-inference': 'private-compute-breakeven',
   'three-ways-to-run-open-weight-models': 'private-compute-breakeven',
   'autonomous-ai-rig-tailscale-guide': 'private-compute-breakeven',
-  'loop-engineering': 'private-compute-breakeven',
-  'eval-harness-catches-regressions': 'private-compute-breakeven',
+  'loop-engineering': 'task-readiness-roi-scorer',
   'coding-agent-infrastructure': 'private-compute-breakeven',
   'long-term-memory-for-agents': 'private-compute-breakeven',
-  'why-every-agent-needs-a-simulation-sandbox': 'private-compute-breakeven',
-  'multi-agent-orchestration-frontier': 'private-compute-breakeven',
 }
 
 export function getToolModeForSlug(slug: string, track?: BlogTrack): ExplanatoryToolMode {

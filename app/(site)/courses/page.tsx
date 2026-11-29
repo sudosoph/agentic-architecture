@@ -153,6 +153,63 @@ export default function CoursesPage() {
         </div>
       </section>
 
+      {/* 4-Week Live Cohort Arc Strip (Matches Top Maven Peer Storefronts) */}
+      <section className="space-y-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <p className="text-xs font-medium text-muted">
+            Inside the 4-Week Live Cohort · ~3 Hrs/Wk Live + Build Lab on Your Real Work
+          </p>
+          <a
+            href={SITE_CONFIG.cal.speaking}
+            className="text-xs font-medium text-muted hover:text-fg underline underline-offset-3"
+          >
+            Training 5+ teammates? Ask about a dedicated Private Cohort →
+          </a>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-border rounded-md bg-surface">
+          {[
+            {
+              week: 'Week 01 · Context',
+              title: 'Owned 4-File Folder',
+              body: 'Replace blank chat prompts with operating-rules.md, rubrics, gold examples, and an interview-first SKILL.md.',
+            },
+            {
+              week: 'Week 02 · Economics',
+              title: '80/15/5 Routing & Tiers',
+              body: 'Retire overlapping wrappers, enforce Green/Amber/Red data rules, and set per-run spend circuit breakers.',
+            },
+            {
+              week: 'Week 03 · Split Labs',
+              title: 'Operator vs. Builder Labs',
+              body: 'Leaders build Draft-First dossiers and inbox loops; engineers wire scoped MCP tools and OAuth boundaries.',
+            },
+            {
+              week: 'Week 04 · Demo Day',
+              title: '15-Case Evals & Registry',
+              body: 'Verify 15 real historical inputs with pass/fail gates, ship your Team AI Workflow Registry, and demo live.',
+            },
+          ].map((item, idx) => {
+            const cellBorders =
+              idx === 0
+                ? 'border-b sm:border-r lg:border-b-0 border-border'
+                : idx === 1
+                  ? 'border-b lg:border-b-0 lg:border-r border-border'
+                  : idx === 2
+                    ? 'border-b sm:border-b-0 sm:border-r border-border'
+                    : ''
+            return (
+              <div key={item.week} className={`p-5 space-y-2 ${cellBorders}`}>
+                <p className="font-mono text-xs font-medium text-accent tabular-nums">
+                  {item.week}
+                </p>
+                <h3 className="text-base font-semibold text-fg">{item.title}</h3>
+                <p className="text-xs text-muted leading-relaxed">{item.body}</p>
+              </div>
+            )
+          })}
+        </div>
+      </section>
+
       {/* Peer-Standard Explicit Qualification Filter: Who This Is For / Who This Is Not For */}
       <section className="grid grid-cols-1 md:grid-cols-2 border border-border rounded-md bg-surface">
         <div className="p-6 space-y-3 border-b md:border-b-0 md:border-r border-border">
@@ -197,13 +254,15 @@ export default function CoursesPage() {
         </div>
       </section>
 
-      {/* 3 Flagship Skool Lab Tracks */}
+      {/* 3 Self-Paced Tracks Inside the Skool Living Lab */}
       <section className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
-            <p className="text-xs font-medium text-muted">Start With a Track</p>
+            <p className="text-xs font-medium text-muted">
+              Inside the Skool Living Lab · Included Free With Every Live Cohort Seat
+            </p>
             <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg mt-1">
-              Three practical tracks built around real work
+              Three self-paced implementation tracks (Lesson x.1 unlocked free)
             </h2>
           </div>
           <a href="#waitlist" className="text-xs font-medium text-fg hover:text-accent">
@@ -261,9 +320,9 @@ export default function CoursesPage() {
         />
       </div>
 
-      {/* Clean Expandable 20-Module Syllabus + 5-Day Primer (Uncluttered by Default, 100% Crawlable) */}
+      {/* Clean Expandable 20-Module Syllabus + 4-Part Crash Course (Uncluttered by Default, 100% Crawlable) */}
       <section id="syllabus" className="space-y-4 scroll-mt-24">
-        <details open className="group rounded-lg border border-border bg-surface p-6 md:p-8">
+        <details className="group rounded-lg border border-border bg-surface p-6 md:p-8">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-4">
             <div>
               <p className="text-xs font-medium text-muted">
