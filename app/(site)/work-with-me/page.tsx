@@ -254,7 +254,7 @@ export default function WorkWithMePage() {
                       <a
                         href={offer.secondaryHref}
                         download
-                        className="press-scale inline-flex items-center justify-center rounded-md border border-border bg-surface px-4 py-2 text-sm font-medium text-fg hover:border-fg/45"
+                        className="press-scale inline-flex items-center justify-center rounded-md px-4 py-2.5 text-sm font-medium text-muted bg-transparent hover:text-fg hover:bg-surface-elevated"
                       >
                         {offer.secondaryCta}
                       </a>
@@ -292,7 +292,7 @@ export default function WorkWithMePage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {REFERENCE_BLUEPRINTS.map(item => (
-              <Card key={item.title} className="p-6 flex flex-col justify-between space-y-4">
+              <Card key={item.title} className="p-6 flex flex-col space-y-4">
                 <div className="space-y-3">
                   <p className="font-mono text-[11px] font-medium text-accent">{item.code}</p>
                   <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-fg leading-snug">
@@ -331,27 +331,33 @@ export default function WorkWithMePage() {
           </div>
 
           <div className="overflow-x-auto rounded-lg border border-border bg-surface">
-            <table className="w-full text-left text-sm">
+            <table className="w-full min-w-[600px] text-left text-sm">
               <thead className="bg-surface-elevated border-b border-border text-xs text-muted">
                 <tr>
-                  <th className="p-4 font-semibold text-fg">Path</th>
-                  <th className="p-4 font-semibold text-fg">What Usually Happens</th>
-                  <th className="p-4 font-semibold text-fg">Operational Trade-Off</th>
+                  <th scope="col" className="p-4 font-semibold text-fg">
+                    Path
+                  </th>
+                  <th scope="col" className="p-4 font-semibold text-fg">
+                    What Usually Happens
+                  </th>
+                  <th scope="col" className="p-4 font-semibold text-fg">
+                    Operational Trade-Off
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
                 {ALTERNATIVES_ROWS.map((row, idx) => (
                   <tr
                     key={row.option}
-                    className={
+                    className={`align-top ${
                       idx === ALTERNATIVES_ROWS.length - 1 ? 'bg-surface-elevated/60 font-medium' : ''
-                    }
+                    }`}
                   >
-                    <td className="p-4 font-medium text-fg whitespace-nowrap">{row.option}</td>
-                    <td className="p-4 text-xs sm:text-sm text-muted leading-relaxed">
+                    <td className="p-4 min-w-[11rem] sm:w-56 font-medium text-fg">{row.option}</td>
+                    <td className="p-4 min-w-[14rem] text-xs sm:text-sm text-muted leading-relaxed">
                       {row.typical}
                     </td>
-                    <td className="p-4 text-xs sm:text-sm text-muted leading-relaxed">
+                    <td className="p-4 min-w-[14rem] text-xs sm:text-sm text-muted leading-relaxed">
                       {row.tradeoff}
                     </td>
                   </tr>

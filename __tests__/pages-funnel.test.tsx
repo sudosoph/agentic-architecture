@@ -128,6 +128,16 @@ describe('Option A Funnel, Skool Lab, Teaching, Stack, and Redirect Pages', () =
     )
     expect(scopingDownload).not.toBeNull()
     expect(scopingDownload?.hasAttribute('download')).toBe(true)
+    expect(scopingDownload?.className).toContain('bg-transparent')
+    expect(scopingDownload?.className).not.toContain('border-border')
+
+    const blueprintHeading = Array.from(container.querySelectorAll('h3')).find(
+      h => h.textContent === 'Intake, Research & Proposal Triage',
+    )
+    const blueprintCard = blueprintHeading?.parentElement?.parentElement
+    expect(blueprintCard).not.toBeNull()
+    expect(blueprintCard?.className).toContain('flex-col')
+    expect(blueprintCard?.className).not.toContain('justify-between')
 
     const offersSection = container.querySelector('#offers')
     expect(offersSection).not.toBeNull()
@@ -149,6 +159,12 @@ describe('Option A Funnel, Skool Lab, Teaching, Stack, and Redirect Pages', () =
 
     const comparisonTable = container.querySelector('.overflow-x-auto table')
     expect(comparisonTable).not.toBeNull()
+    expect(comparisonTable?.className).toContain('min-w-[600px]')
+    expect(comparisonTable?.querySelectorAll('th[scope="col"]')).toHaveLength(3)
+    const firstBodyRow = comparisonTable?.querySelector('tbody tr')
+    expect(firstBodyRow?.className).toContain('align-top')
+    const firstCell = firstBodyRow?.querySelector('td')
+    expect(firstCell?.className).not.toContain('whitespace-nowrap')
     const tableText = comparisonTable!.textContent ?? ''
     expect(tableText).toContain('Internal DIY Chat Tabs')
     expect(tableText).toContain('Slide-Deck Strategy Firms')
