@@ -11,6 +11,7 @@ export type FunnelEventName =
   | 'newsletter_subscribed'
   | 'contact_inquiry_sent'
   | 'article_link_copied'
+  | 'diagram_citation_copied'
 
 export interface TouchPoint {
   source: string

@@ -155,6 +155,9 @@ export function runBrandQualityGate(rootDir = DEFAULT_ROOT) {
       rel === 'scripts/brand-quality-gate.mjs' ||
       rel.endsWith('.generated.ts') ||
       rel.endsWith('.png') ||
+      rel.endsWith('.jpg') ||
+      rel.endsWith('.jpeg') ||
+      rel.endsWith('.webp') ||
       rel.endsWith('.ico') ||
       rel.endsWith('.woff2')
     ) {
@@ -348,7 +351,11 @@ export function runBrandQualityGate(rootDir = DEFAULT_ROOT) {
           if (!activeSlugs.has(targetSlug)) {
             violations.push(`content/blog/${file}: broken internal blog link ${clean}`)
           }
-        } else if (clean.startsWith('/downloads/') || clean.startsWith('/slides/')) {
+        } else if (
+          clean.startsWith('/downloads/') ||
+          clean.startsWith('/slides/') ||
+          clean.startsWith('/images/')
+        ) {
           const diskTarget = path.join(rootDir, 'public', clean)
           if (!fs.existsSync(diskTarget)) {
             violations.push(`content/blog/${file}: missing public asset ${clean}`)

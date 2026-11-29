@@ -25,8 +25,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: post.frontmatter.title,
     description: post.frontmatter.description,
+    keywords: post.frontmatter.tags,
     alternates: {
       canonical: `/blog/${slug}`,
+    },
+    openGraph: {
+      type: 'article',
+      url: `/blog/${slug}`,
+      title: post.frontmatter.title,
+      description: post.frontmatter.description,
+      publishedTime: post.frontmatter.publishedDate,
+      authors: [SITE_CONFIG.authorName],
+      tags: post.frontmatter.tags,
     },
   }
 }
@@ -49,34 +59,96 @@ export default async function BlogPostPage({ params }: Props) {
 
   const trackKey: BlogTrack = post.frontmatter.track ?? 'engineering'
   const readingMinutes = post.frontmatter.readingMinutes ?? 6
+  const currentTags = new Set(post.frontmatter.tags ?? [])
 
   const relatedPosts = getAllPosts()
-    .filter(p => p.slug !== slug && p.track === trackKey)
+    .filter(p => p.slug !== slug)
+    .map(candidate => {
+      const sharedTags = (candidate.tags ?? []).reduce(
+        (acc, tag) => (currentTags.has(tag) ? acc + 1 : acc),
+        0,
+      )
+      const sameTrackBonus = (candidate.track ?? 'engineering') === trackKey ? 2 : 0
+      return {
+        candidate,
+        score: sharedTags * 3 + sameTrackBonus,
+      }
+    })
+    .sort((a, b) => {
+      if (b.score !== a.score) return b.score - a.score
+      return (
+        new Date(b.candidate.publishedDate).getTime() -
+        new Date(a.candidate.publishedDate).getTime()
+      )
+    })
     .slice(0, 3)
+    .map(entry => entry.candidate)
 
+  const plate = getPlateForPost(slug, trackKey)
   const canonicalUrl = `${SITE_CONFIG.siteUrl}/blog/${slug}`
+  const heroImageUrl = `${SITE_CONFIG.siteUrl}${plate.src}`
+  const diagramImageUrl = `${SITE_CONFIG.siteUrl}/images/diagrams/${slug}.png`
+
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'TechArticle',
-    '@id': `${canonicalUrl}#article`,
-    headline: post.frontmatter.title,
-    description: post.frontmatter.description,
-    url: canonicalUrl,
-    mainEntityOfPage: canonicalUrl,
-    datePublished: post.frontmatter.publishedDate,
-    author: {
-      '@type': 'Person',
-      '@id': `${SITE_CONFIG.siteUrl}/#person`,
-      name: SITE_CONFIG.authorName,
-      url: `${SITE_CONFIG.siteUrl}/about`,
-      sameAs: [SITE_CONFIG.linkedinUrl, SITE_CONFIG.substackUrl],
-    },
-    publisher: {
-      '@type': 'Organization',
-      '@id': `${SITE_CONFIG.siteUrl}/#organization`,
-      name: SITE_CONFIG.siteName,
-      url: SITE_CONFIG.siteUrl,
-    },
+    '@graph': [
+      {
+        '@type': 'TechArticle',
+        '@id': `${canonicalUrl}#article`,
+        headline: post.frontmatter.title,
+        description: post.frontmatter.description,
+        url: canonicalUrl,
+        mainEntityOfPage: canonicalUrl,
+        datePublished: post.frontmatter.publishedDate,
+        inLanguage: 'en-US',
+        articleSection: TRACK_LABELS[trackKey],
+        keywords: post.frontmatter.tags.join(', '),
+        image: [heroImageUrl, diagramImageUrl],
+        author: {
+          '@type': 'Person',
+          '@id': `${SITE_CONFIG.siteUrl}/#person`,
+          name: SITE_CONFIG.authorName,
+          url: `${SITE_CONFIG.siteUrl}/about`,
+          sameAs: [SITE_CONFIG.linkedinUrl, SITE_CONFIG.substackUrl],
+        },
+        publisher: {
+          '@type': 'Organization',
+          '@id': `${SITE_CONFIG.siteUrl}/#organization`,
+          name: SITE_CONFIG.siteName,
+          url: SITE_CONFIG.siteUrl,
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${canonicalUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: SITE_CONFIG.siteUrl,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Writing',
+            item: `${SITE_CONFIG.siteUrl}/blog`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: TRACK_LABELS[trackKey],
+            item: `${SITE_CONFIG.siteUrl}/blog?track=${trackKey}`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 4,
+            name: post.frontmatter.title,
+            item: canonicalUrl,
+          },
+        ],
+      },
+    ],
   }
 
   const showToc = post.toc.length >= 2

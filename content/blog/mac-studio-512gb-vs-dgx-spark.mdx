@@ -91,4 +91,9 @@ Run these five checks before ordering any workstation or office AI node:
 - [ ] Network lockdown: Bind inference to 127.0.0.1:8080 and publish exclusively via `tailscale serve`.
 ```
 
+## Common questions
+
+**Why does memory bandwidth matter more than raw compute FLOPS for local agents?**
+Single-stream autoregressive decoding in engines like [llama.cpp](https://github.com/ggml-org/llama.cpp) is memory-bandwidth bound: reading model weights from unified memory governs tokens per second on interactive tasks. Compare hosting trade-offs across serverless APIs, rented GPUs, and desk hardware in [Three Ways to Host Open-Weight AI Models](/blog/three-ways-to-run-open-weight-models).
+
 Test your own workload numbers inside the interactive hardware sizer on [The Sovereign Stack](/sovereign-stack), or book a scoping call on [Work With Me](/work-with-me) before placing a team hardware order.

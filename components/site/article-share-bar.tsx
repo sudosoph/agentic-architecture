@@ -10,16 +10,30 @@ interface ArticleShareBarProps {
 }
 
 export function ArticleShareBar({ slug, title }: ArticleShareBarProps) {
-  const [copied, setCopied] = useState(false)
+  const [copiedLink, setCopiedLink] = useState(false)
+  const [copiedCite, setCopiedCite] = useState(false)
   const canonicalUrl = `${SITE_CONFIG.siteUrl}/blog/${slug}`
+  const diagramUrl = `${SITE_CONFIG.siteUrl}/images/diagrams/${slug}.png`
   const linkedInShareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(canonicalUrl)}`
+  const markdownCitation = `![${title} Architecture Diagram](${diagramUrl})\nSource: [${title}](${canonicalUrl}) by ${SITE_CONFIG.authorName}`
 
-  async function handleCopy() {
+  async function handleCopyLink() {
     try {
       await navigator.clipboard.writeText(canonicalUrl)
-      setCopied(true)
+      setCopiedLink(true)
       trackFunnelEvent('article_link_copied', { slug })
-      setTimeout(() => setCopied(false), 2000)
+      setTimeout(() => setCopiedLink(false), 2000)
+    } catch {
+      // Clipboard unavailable in restricted contexts
+    }
+  }
+
+  async function handleCopyDiagramCitation() {
+    try {
+      await navigator.clipboard.writeText(markdownCitation)
+      setCopiedCite(true)
+      trackFunnelEvent('diagram_citation_copied', { slug })
+      setTimeout(() => setCopiedCite(false), 2200)
     } catch {
       // Clipboard unavailable in restricted contexts
     }
@@ -33,12 +47,27 @@ export function ArticleShareBar({ slug, title }: ArticleShareBarProps) {
       <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
-          onClick={handleCopy}
+          onClick={handleCopyLink}
           aria-label={`Copy link to ${title}`}
           className="press-scale rounded border border-border bg-surface px-2.5 py-1 font-medium text-fg hover:border-fg/40 cursor-pointer"
         >
-          {copied ? 'Copied link' : 'Copy link'}
+          {copiedLink ? 'Copied link' : 'Copy link'}
         </button>
+        <button
+          type="button"
+          onClick={handleCopyDiagramCitation}
+          aria-label={`Cite diagram for ${title}`}
+          className="press-scale rounded border border-border bg-surface px-2.5 py-1 font-medium text-fg hover:border-fg/40 cursor-pointer"
+        >
+          {copiedCite ? 'Copied Markdown embed' : 'Cite diagram'}
+        </button>
+        <a
+          href={`/images/diagrams/${slug}.png`}
+          download={`${slug}-architecture-diagram.png`}
+          className="press-scale rounded border border-border bg-surface px-2.5 py-1 font-medium text-muted hover:text-fg hover:border-fg/40"
+        >
+          Diagram PNG
+        </a>
         <a
           href={linkedInShareUrl}
           target="_blank"
