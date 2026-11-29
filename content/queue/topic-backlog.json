@@ -1,0 +1,860 @@
+[
+  {
+    "id": "topic-01",
+    "pillar": "benchmark-reroutes",
+    "pillarLabel": "Benchmark Surprise & Reroute",
+    "title": "Gemini 4 Neon vs. OpenAI GPT-5.5: The Surprising Tool-Use Jump and How I Rerouted My Daily Stack",
+    "slug": "gemini-4-neon-vs-openai-workflow-reroute",
+    "track": "models-rigs",
+    "targetSurface": "/sovereign-stack",
+    "brewScore": 10,
+    "discoverable": {
+      "searchKeyword": "Gemini 4 Neon vs OpenAI GPT-5.5 benchmark",
+      "attentionHook": "Look where Gemini 4 Neon just landed against OpenAI on structured tool calls, and why I rerouted half my workflow this morning.",
+      "slackShareAngle": "Side-by-side schema adherence vs. cost-per-1,000-runs chart engineering leads drop into #ai-architecture."
+    },
+    "benchmark": {
+      "metric": "Multi-Step Tool & Schema Pass Rate (%)",
+      "contenders": [
+        { "name": "Gemini 4 Neon", "score": 94, "maxScore": 100, "costNote": "$0.38 / 1k runs", "highlight": true },
+        { "name": "OpenAI GPT-5.5", "score": 91, "maxScore": 100, "costNote": "$1.05 / 1k runs" },
+        { "name": "Claude Sonnet 4.6", "score": 93, "maxScore": 100, "costNote": "$1.20 / 1k runs" }
+      ],
+      "surpriseNote": "Neon quietly jumped ahead on strict JSON tool-call reliability while running 64% cheaper per 1,000 completed extractions."
+    },
+    "reroute": {
+      "before": "Every planning, CRM extraction, and schema formatting call routed through one frontier endpoint.",
+      "after": "Ambiguous multi-file planning stays on frontier reasoning; high-volume JSON extraction and routing moved to Gemini 4 Neon behind a Zod verifier.",
+      "impact": "64% lower API spend per 1,000 runs with zero drop in schema pass rate.",
+      "howItWorksForYou": [
+        "Pull 30 real production inputs from your highest-volume extraction or routing step.",
+        "Run Neon side-by-side against your current default behind a strict JSON schema check.",
+        "Swap the middle workhorse step first while keeping human sign-off on outbound actions."
+      ]
+    },
+    "status": "ready"
+  },
+  {
+    "id": "topic-02",
+    "pillar": "benchmark-reroutes",
+    "pillarLabel": "Benchmark Surprise & Reroute",
+    "title": "DeepSeek V4.1 vs. Claude Sonnet on 50 Real PR Reviews: Where Open Weights Surprised Me",
+    "slug": "deepseek-v4-vs-claude-pr-review-reroute",
+    "track": "engineering",
+    "targetSurface": "/sovereign-stack",
+    "brewScore": 10,
+    "discoverable": {
+      "searchKeyword": "DeepSeek V4.1 vs Claude Sonnet coding benchmark",
+      "attentionHook": "I ran 50 real pull requests through DeepSeek V4.1 and Claude Sonnet. The diff-bug catch rate surprised me enough to change my CI pipeline.",
+      "slackShareAngle": "80/20 PR review routing chart showing cost per 100 PRs vs. real regression catches."
+    },
+    "benchmark": {
+      "metric": "Real Regression Catch Rate Across 50 PRs (%)",
+      "contenders": [
+        { "name": "Claude Sonnet 4.6", "score": 88, "maxScore": 100, "costNote": "$4.10 / 50 PRs" },
+        { "name": "DeepSeek V4.1", "score": 84, "maxScore": 100, "costNote": "$0.46 / 50 PRs", "highlight": true },
+        { "name": "Qwen 3.8-27B Local", "score": 76, "maxScore": 100, "costNote": "$0.00 / 50 PRs" }
+      ],
+      "surpriseNote": "DeepSeek V4.1 caught 95% of the same logic and null-check regressions at nearly 1/9th the cost per PR batch."
+    },
+    "reroute": {
+      "before": "Every commit pushed to a draft PR triggered a full frontier review pass, burning budget on trivial lint and test diffs.",
+      "after": "First-pass diff triage and test-gap checks run on DeepSeek V4.1; frontier review triggers only on auth, billing, or schema migrations.",
+      "impact": "78% reduction in CI review token spend while keeping high-risk architectural scrutiny intact.",
+      "howItWorksForYou": [
+        "Split PR checks into routine diff hygiene vs. security/schema boundary changes.",
+        "Route routine commits to an open-weight workhorse paired with tsc and vitest.",
+        "Escalate only path-matched sensitive files to your top reasoning model."
+      ]
+    },
+    "status": "ready"
+  },
+  {
+    "id": "topic-03",
+    "pillar": "benchmark-reroutes",
+    "pillarLabel": "Benchmark Surprise & Reroute",
+    "title": "Qwen 3.8-27B Local vs. Cloud Workhorses: The Latency-Cost Crossover That Changed My Extraction Stack",
+    "slug": "qwen-27b-local-vs-cloud-crossover",
+    "track": "models-rigs",
+    "targetSurface": "/sovereign-stack",
+    "brewScore": 9,
+    "discoverable": {
+      "searchKeyword": "Qwen 3.8 27B local vs cloud API benchmark",
+      "attentionHook": "Most local LLM benchmarks ignore prompt prefill latency. Once I measured end-to-end job time, I changed what runs on my desk node vs. cloud.",
+      "slackShareAngle": "Break-even infographic comparing 128GB desk nodes vs. cloud APIs by document length."
+    },
+    "benchmark": {
+      "metric": "Invoice & Contract Field Extraction F1 (%)",
+      "contenders": [
+        { "name": "Qwen 3.8-27B (Q4_K_M)", "score": 91, "maxScore": 100, "costNote": "$0 egress (Tailscale)", "highlight": true },
+        { "name": "Cloud Fast Tier", "score": 93, "maxScore": 100, "costNote": "$0.32 / 1k docs" },
+        { "name": "Dense 70B Local", "score": 92, "maxScore": 100, "costNote": "3.1x slower decode" }
+      ],
+      "surpriseNote": "At 27B parameters, Qwen cleared 91% F1 on messy tables fast enough for overnight and background queues with zero third-party data retention."
+    },
+    "reroute": {
+      "before": "Sensitive PDFs waited for manual redaction before hitting cloud endpoints.",
+      "after": "Red-tier client documents route over Tailscale Serve to local Qwen 3.8-27B; public web research stays on fast cloud APIs.",
+      "impact": "Zero sensitive document egress with sub-4-second structured extraction per page.",
+      "howItWorksForYou": [
+        "Tag workflows Green (public), Amber (zero-retention API), or Red (private weights).",
+        "Keep local models under 32B active parameters for snappy queue throughput.",
+        "Bind local inference strictly to 127.0.0.1 exposed only on your authenticated tailnet."
+      ]
+    },
+    "status": "ready"
+  },
+  {
+    "id": "topic-04",
+    "pillar": "teardowns",
+    "pillarLabel": "Honest Stack Teardown",
+    "title": "Claude Projects vs. ChatGPT Projects vs. NotebookLM vs. Cursor: Which Workspace Wins Each Job",
+    "slug": "claude-projects-vs-chatgpt-vs-notebooklm-vs-cursor",
+    "track": "small-business",
+    "targetSurface": "/courses",
+    "brewScore": 10,
+    "discoverable": {
+      "searchKeyword": "Claude Projects vs ChatGPT Projects vs NotebookLM",
+      "attentionHook": "Teams keep asking which single AI subscription wins. After testing the same 4 company tasks across all four workspaces, here is my actual routing map.",
+      "slackShareAngle": "4-column workspace routing cheat-sheet non-technical and technical leads pin in Slack."
+    },
+    "benchmark": {
+      "metric": "Context Grounding & Instruction Retention Score (/100)",
+      "contenders": [
+        { "name": "Cursor / Folder IDE", "score": 95, "maxScore": 100, "costNote": "Multi-file + scripts", "highlight": true },
+        { "name": "Claude Projects", "score": 91, "maxScore": 100, "costNote": "Best prose + skills" },
+        { "name": "NotebookLM", "score": 94, "maxScore": 100, "costNote": "Strict source citations" },
+        { "name": "ChatGPT Projects", "score": 86, "maxScore": 100, "costNote": "Broadest ad-hoc search" }
+      ],
+      "surpriseNote": "NotebookLM beat general chat workspaces on zero-hallucination citation lookup across 40 PDFs, while folder-based SKILL.md workspaces won repeatable execution."
+    },
+    "reroute": {
+      "before": "Pasting the same background docs into whichever browser tab happened to be open.",
+      "after": "Source-locked research in NotebookLM, editorial drafting in Claude Projects, and multi-file automations inside a versioned repo workspace.",
+      "impact": "Eliminated repeated context re-explaining and cut citation errors across client briefs.",
+      "howItWorksForYou": [
+        "Use NotebookLM when every sentence must trace back to uploaded transcripts or PDFs.",
+        "Move recurring team deliverables into a shared Project or SKILL.md folder.",
+        "Keep canonical operating rules in plain Markdown files so you are never locked into one vendor."
+      ]
+    },
+    "status": "ready"
+  },
+  {
+    "id": "topic-05",
+    "pillar": "teardowns",
+    "pillarLabel": "Honest Stack Teardown",
+    "title": "n8n vs. Make vs. Zapier vs. Plain TypeScript Cron Jobs at 1,000 to 100,000 Monthly Runs",
+    "slug": "n8n-vs-make-vs-zapier-vs-typescript-cron",
+    "track": "engineering",
+    "targetSurface": "/starter-kit",
+    "brewScore": 10,
+    "discoverable": {
+      "searchKeyword": "n8n vs Make vs Zapier cost comparison",
+      "attentionHook": "Zapier feels cheap at 200 runs and painful at 50,000. Here is the exact volume curve where I switch from visual nodes to self-hosted n8n or TypeScript.",
+      "slackShareAngle": "Monthly run-rate cost curve infographic at 1k, 10k, and 100k workflow executions."
+    },
+    "benchmark": {
+      "metric": "Monthly Platform Cost at 50,000 Multi-Step Runs (Lower Wins)",
+      "contenders": [
+        { "name": "Self-Hosted n8n / TS Cron", "score": 96, "maxScore": 100, "costNote": "~$12-$24 / mo VPS", "highlight": true },
+        { "name": "Make (Core/Pro)", "score": 74, "maxScore": 100, "costNote": "~$90-$160 / mo" },
+        { "name": "Zapier Professional", "score": 38, "maxScore": 100, "costNote": "$600+ / mo" }
+      ],
+      "surpriseNote": "Multi-step AI loops multiply per-task billing 6x to 10x on task-metered platforms because every JSON parse, filter, and webhook counts as a billable step."
+    },
+    "reroute": {
+      "before": "Chaining 9-step AI enrichment and Slack/Gmail zaps on per-step SaaS billing.",
+      "after": "Ops-owned prototypes in self-hosted n8n; mission-critical state machines in Git-versioned TypeScript with unit tests.",
+      "impact": "85%+ lower automation infrastructure cost plus full Git diff history.",
+      "howItWorksForYou": [
+        "Prototype new cross-app automations visually in n8n so operators can inspect every node.",
+        "Export workflow JSON into Git so changes are reviewable.",
+        "Graduate revenue-critical loops into typed code once the schema stabilizes."
+      ]
+    },
+    "status": "ready"
+  },
+  {
+    "id": "topic-06",
+    "pillar": "benchmark-reroutes",
+    "pillarLabel": "Benchmark Surprise & Reroute",
+    "title": "Browser Agents vs. API Connectors: The Latency and Failure Numbers That Made Me Rip Out UI Clicking",
+    "slug": "browser-agents-vs-api-connectors-benchmark",
+    "track": "engineering",
+    "targetSurface": "/sovereign-stack",
+    "brewScore": 9,
+    "discoverable": {
+      "searchKeyword": "browser use agents vs API integration reliability",
+      "attentionHook": "Watching an AI agent click around Chrome looks magical in a demo. Across 100 production runs, a 35-line API call beat it 10-to-1 on speed and cost.",
+      "slackShareAngle": "Latency, token cost, and prompt-injection comparison graphic: DOM Clicking vs. Direct API."
+    },
+    "benchmark": {
+      "metric": "100-Run Completion Reliability Without Human Rescue (%)",
+      "contenders": [
+        { "name": "Scoped REST / MCP API", "score": 99, "maxScore": 100, "costNote": "1.4s avg · $0.04", "highlight": true },
+        { "name": "DOM / Vision Browser Agent", "score": 68, "maxScore": 100, "costNote": "38s avg · $1.90" }
+      ],
+      "surpriseNote": "Minor CSS banner changes and cookie modals broke 32% of unattended browser-agent runs while burning 45x more tokens on screenshot/DOM context."
+    },
+    "reroute": {
+      "before": "Using headless browser agents to read CRM records and stage updates.",
+      "after": "Direct scoped REST/webhook calls for 95% of SaaS tools; browser automation reserved strictly for legacy portals with no API.",
+      "impact": "27x faster execution and near-zero untrusted DOM prompt-injection exposure.",
+      "howItWorksForYou": [
+        "Check whether an official API, webhook, or CSV export exists before deploying a browser agent.",
+        "Never pass live session cookies for primary email or banking into a general DOM agent.",
+        "Isolate unavoidable browser automation inside a disposable sandbox with human checkout sign-off."
+      ]
+    },
+    "status": "ready"
+  },
+  {
+    "id": "topic-07",
+    "pillar": "benchmark-reroutes",
+    "pillarLabel": "Benchmark Surprise & Reroute",
+    "title": "When RAG Is Overkill: Benchmarking Prompt Caching vs. Hybrid Search vs. Plain File Routing",
+    "slug": "prompt-caching-vs-rag-vs-file-routing",
+    "track": "engineering",
+    "targetSurface": "/sovereign-stack",
+    "brewScore": 9,
+    "discoverable": {
+      "searchKeyword": "prompt caching vs RAG vector database benchmark",
+      "attentionHook": "Teams still spin up vector databases for 40-page knowledge bases. Benchmarking prompt caching against chunked RAG changed my default architecture.",
+      "slackShareAngle": "Decision-tree infographic showing exact corpus size where RAG earns its complexity."
+    },
+    "benchmark": {
+      "metric": "Cross-Section Policy QA Accuracy (%)",
+      "contenders": [
+        { "name": "Cached Full-Doc Routing (<150k tok)", "score": 96, "maxScore": 100, "costNote": "Zero chunk loss", "highlight": true },
+        { "name": "Hybrid BM25 + Vector RAG", "score": 89, "maxScore": 100, "costNote": "Wins >500 docs" },
+        { "name": "Naive Vector-Only Chunks", "score": 71, "maxScore": 100, "costNote": "Drops table context" }
+      ],
+      "surpriseNote": "Naive chunking severed conditional clauses from exception tables 29% of the time on handbooks that easily fit inside a cached context window."
+    },
+    "reroute": {
+      "before": "Standing up an embedding pipeline and vector store for small internal SOP folders.",
+      "after": "Deterministic index file + cached full-document context under 150k tokens; hybrid BM25 + vector search only above hundreds of changing documents.",
+      "impact": "Higher answer accuracy with zero vector-sync drift on small and mid-sized team docs.",
+      "howItWorksForYou": [
+        "Measure total token count of your active SOPs before provisioning a vector database.",
+        "Under 150k tokens, route via a clean Markdown table-of-contents file plus prompt caching.",
+        "Above 500 documents, pair keyword BM25 with embeddings so exact SKUs and clauses never vanish."
+      ]
+    },
+    "status": "ready"
+  },
+  {
+    "id": "topic-08",
+    "pillar": "blueprints",
+    "pillarLabel": "Steal My Workflow",
+    "title": "The 15-Minute Monday Morning Executive Briefing Workflow (Zero SaaS Bloat)",
+    "slug": "monday-morning-executive-briefing-workflow",
+    "track": "small-business",
+    "targetSurface": "/starter-kit",
+    "brewScore": 9,
+    "discoverable": {
+      "searchKeyword": "automated Monday executive briefing workflow AI",
+      "attentionHook": "Instead of opening 9 tabs every Monday morning, one scheduled workflow lands a 1-page priority brief in my inbox at 7:15 AM.",
+      "slackShareAngle": "4-node Monday Briefing architecture diagram founders and COOs copy straight into n8n."
+    },
+    "benchmark": {
+      "metric": "Monday Triage Time (Minutes to Clear Priorities)",
+      "contenders": [
+        { "name": "Scheduled 4-Source Brief", "score": 92, "maxScore": 100, "costNote": "8 mins · $0.03/run", "highlight": true },
+        { "name": "Manual 9-Tab Check", "score": 40, "maxScore": 100, "costNote": "55 mins every Mon" }
+      ],
+      "surpriseNote": "Capping the output at 5 bullets plus 2 flagged decisions made the brief 100% read every week, whereas 2-page AI summaries got ignored."
+    },
+    "reroute": {
+      "before": "Spending Monday morning stitching together calendar meetings, stalled proposals, and unanswered threads by hand.",
+      "after": "7:00 AM cron pulls Calendar + open pipeline + flagged threads -> workhorse LLM formats a strict 1-page brief -> lands in Drafts/Inbox.",
+      "impact": "45 minutes back every Monday morning for under $0.15/month in API tokens.",
+      "howItWorksForYou": [
+        "Connect read-only scopes for Calendar and your open-deal sheet or CRM view.",
+        "Enforce a hard 250-word output cap: top 3 meetings, stalled follow-ups, and 2 risks.",
+        "Deliver it as one plain-text email at 7:15 AM rather than building another dashboard."
+      ]
+    },
+    "status": "ready"
+  },
+  {
+    "id": "topic-09",
+    "pillar": "blueprints",
+    "pillarLabel": "Steal My Workflow",
+    "title": "From Messy Discovery Call to Scoped Proposal Draft in 8 Minutes",
+    "slug": "discovery-call-to-scoped-proposal-workflow",
+    "track": "small-business",
+    "targetSurface": "/work-with-me",
+    "brewScore": 9,
+    "discoverable": {
+      "searchKeyword": "turn sales call transcript into proposal AI workflow",
+      "attentionHook": "Proposals stall when writing them takes 90 minutes between back-to-back calls. Here is the 3-stage pipeline that stages mine in 8 minutes.",
+      "slackShareAngle": "Transcript -> Typed JSON Scope -> Assumption Gate -> Draft Proposal schematic."
+    },
+    "benchmark": {
+      "metric": "Same-Day Proposal Turnaround Rate (%)",
+      "contenders": [
+        { "name": "Schema-First Scope Pipeline", "score": 95, "maxScore": 100, "costNote": "8 mins human review", "highlight": true },
+        { "name": "Raw Chat Transcript Prompt", "score": 52, "maxScore": 100, "costNote": "Invents deliverables" }
+      ],
+      "surpriseNote": "Forcing an intermediate JSON extraction step (goals, non-goals, systems touched, open unknowns) stopped the drafter from inventing unapproved scope."
+    },
+    "reroute": {
+      "before": "Asking chat to write a proposal straight from a 45-minute transcript and spending 40 minutes fixing hallucinated promises.",
+      "after": "Stage 1 extracts typed facts and open questions; Stage 2 matches against approved delivery blocks; Stage 3 pauses for human pricing and sign-off.",
+      "impact": "Same-day scope turnaround with explicit out-of-scope boundaries on every engagement.",
+      "howItWorksForYou": [
+        "Never generate prose directly from a raw transcript; extract a JSON fact sheet first.",
+        "Require an explicit Out-of-Scope section and 2-assumption check in every template.",
+        "Keep pricing and timeline edits 100% manual before sending."
+      ]
+    },
+    "status": "ready"
+  },
+  {
+    "id": "topic-10",
+    "pillar": "blueprints",
+    "pillarLabel": "Steal My Workflow",
+    "title": "7 Reusable SKILL.md Folders That Replaced My 50-Page Prompt Doc",
+    "slug": "seven-reusable-skill-md-folders",
+    "track": "small-business",
+    "targetSurface": "/starter-kit",
+    "brewScore": 10,
+    "discoverable": {
+      "searchKeyword": "SKILL.md examples Claude reusable skills workflow",
+      "attentionHook": "Notion prompt libraries go stale in two weeks. Small SKILL.md folders with examples and anti-patterns actually get used every day.",
+      "slackShareAngle": "Anatomy of a production SKILL.md infographic showing instructions, schema, and red flags."
+    },
+    "benchmark": {
+      "metric": "30-Day Team Repeat Adoption Rate (%)",
+      "contenders": [
+        { "name": "Task-Scoped SKILL.md Folders", "score": 87, "maxScore": 100, "costNote": "Versioned in Git/Drive", "highlight": true },
+        { "name": "Shared Notion Prompt Wiki", "score": 19, "maxScore": 100, "costNote": "Abandoned by week 3" }
+      ],
+      "surpriseNote": "Adding 3 concrete Do-Not-Write examples inside each SKILL.md cut human editing time more than doubling the positive instructions."
+    },
+    "reroute": {
+      "before": "Maintaining a giant copy-paste prompt spreadsheet nobody updated.",
+      "after": "7 modular SKILL.md folders (Pre-Call Brief, Scope Extractor, Weekly Synthesis, PR Audit, Vendor Check, SOP Builder, Reply Copilot).",
+      "impact": "Consistent output quality across workspaces without vendor lock-in.",
+      "howItWorksForYou": [
+        "Give each recurring weekly task its own folder with SKILL.md and one golden example.",
+        "Make the skill ask 3 clarifying questions whenever key context is missing.",
+        "Add a banned-phrases list at the bottom of every writing skill."
+      ]
+    },
+    "status": "ready"
+  },
+  {
+    "id": "topic-11",
+    "pillar": "executive",
+    "pillarLabel": "Executive Reality Check",
+    "title": "What Internal AI Trainings Taught Me About Why Smart Teams Still Default to Copy-Paste",
+    "slug": "lessons-from-internal-ai-trainings-copy-paste",
+    "track": "small-business",
+    "targetSurface": "/work-with-me",
+    "brewScore": 9,
+    "discoverable": {
+      "searchKeyword": "corporate AI training adoption strategy",
+      "attentionHook": "After running internal AI workshops for technical and business teams, one pattern stood out: smart people revert to old habits within 72 hours unless one thing changes.",
+      "slackShareAngle": "Infographic comparing Slide-Deck Inspiration Workshops vs. Live Workflow Redesign Labs."
+    },
+    "benchmark": {
+      "metric": "Workflows Still Active 30 Days Post-Workshop (%)",
+      "contenders": [
+        { "name": "Live Bottleneck Build Lab", "score": 82, "maxScore": 100, "costNote": "1 real SOP wired live", "highlight": true },
+        { "name": "Generic Prompt Lecture", "score": 14, "maxScore": 100, "costNote": "High day-1 applause" }
+      ],
+      "surpriseNote": "Teams did not struggle with prompting syntax; they stalled because nobody defined which company data was safe to paste or where shared templates lived."
+    },
+    "reroute": {
+      "before": "90-minute slide presentations covering 15 disconnected AI tricks.",
+      "after": "Pre-workshop bottleneck intake -> Green/Amber/Red data boundary sheet -> wiring 2 real team workflows live in the room.",
+      "impact": "Attendees leave with a tested workflow running in their own workspace on Monday.",
+      "howItWorksForYou": [
+        "Publish a 1-page Green/Amber/Red data boundary sheet before training anyone.",
+        "Have each department bring 3 real recurring bottlenecks instead of hypothetical prompts.",
+        "Measure success by active workflows at Day 30, not post-session survey smiles."
+      ]
+    },
+    "status": "ready"
+  },
+  {
+    "id": "topic-12",
+    "pillar": "executive",
+    "pillarLabel": "Executive Reality Check",
+    "title": "The Shadow Automation Problem: Governing Rogue Department Bots Without Killing Momentum",
+    "slug": "governing-shadow-automations-across-departments",
+    "track": "small-business",
+    "targetSurface": "/work-with-me",
+    "brewScore": 8,
+    "discoverable": {
+      "searchKeyword": "shadow AI governance mid-market enterprise checklist",
+      "attentionHook": "Shadow ChatGPT tabs were wave one. Wave two is five departments wiring unreviewed Zapier and OAuth bots straight into your CRM and Drive.",
+      "slackShareAngle": "1-page Shadow Automation Audit Matrix for COOs, CTOs, and Security leads."
+    },
+    "benchmark": {
+      "metric": "Scoped OAuth & Data-Retention Visibility (%)",
+      "contenders": [
+        { "name": "3-Tier Sanctioned Sandbox", "score": 94, "maxScore": 100, "costNote": "Fast 48h sign-off", "highlight": true },
+        { "name": "Blanket IT Blocklist", "score": 31, "maxScore": 100, "costNote": "Drives personal logins" }
+      ],
+      "surpriseNote": "Blanket bans pushed operators onto personal accounts, whereas a 48-hour greenlight rubric brought shadow workflows into versioned company accounts."
+    },
+    "reroute": {
+      "before": "Discovering brittle third-party webhooks only after a customer-facing misfire or employee departure.",
+      "after": "Central workflow registry + service-account OAuth scopes + mandatory draft-first gate on external emails and CRM deletes.",
+      "impact": "Full auditability without slowing down department operators.",
+      "howItWorksForYou": [
+        "Audit Google Workspace and Microsoft 365 third-party OAuth grants this Friday.",
+        "Move personal API keys and zaps onto shared team service accounts.",
+        "Give teams a clear 5-question checklist that fast-tracks safe internal automations."
+      ]
+    },
+    "status": "ready"
+  },
+  {
+    "id": "topic-13",
+    "pillar": "executive",
+    "pillarLabel": "Executive Reality Check",
+    "title": "The CFO Guide to AI ROI: Measuring Cost Per Verified Task Instead of Hours-Saved Surveys",
+    "slug": "cfo-guide-ai-roi-cost-per-verified-task",
+    "track": "small-business",
+    "targetSurface": "/work-with-me",
+    "brewScore": 9,
+    "discoverable": {
+      "searchKeyword": "how to measure AI ROI CFO framework",
+      "attentionHook": "Self-reported 'AI saved me 4 hours this week' surveys never show up on the P&L. Here are the 3 unit-economics metrics that hold up in executive reviews.",
+      "slackShareAngle": "CFO vs. Hype AI Metrics comparison card (Cost Per Verified Task, Cycle Time, Rework Rate)."
+    },
+    "benchmark": {
+      "metric": "Correlation With Real Margin / Throughput Improvement (%)",
+      "contenders": [
+        { "name": "Cost & Cycle Time Per Verified Task", "score": 93, "maxScore": 100, "costNote": "Auditable in logs", "highlight": true },
+        { "name": "Seat Login / Survey Metrics", "score": 22, "maxScore": 100, "costNote": "Vanity activity" }
+      ],
+      "surpriseNote": "Two teams with 90% chat seat logins saw slower SLA turnaround because reviewers spent extra time fixing unverified AI drafts."
+    },
+    "reroute": {
+      "before": "Renewing enterprise AI seats based on weekly active user counts and anecdotal surveys.",
+      "after": "Tracking cycle time (intake to approved output), human rework minutes, and total API + seat cost per completed deliverable.",
+      "impact": "Clear cut/scale decisions across every department pilot inside 14 days.",
+      "howItWorksForYou": [
+        "Pick one measurable unit (a scoped proposal, reconciled invoice, or triaged ticket).",
+        "Log median human review minutes alongside API token cost.",
+        "Cut any pilot whose rework time exceeds manual baseline after two prompt/schema iterations."
+      ]
+    },
+    "status": "ready"
+  },
+  {
+    "id": "topic-14",
+    "pillar": "teardowns",
+    "pillarLabel": "Honest Stack Teardown",
+    "title": "Testing 6 AI Meeting Note-Takers on Privacy, Retention, and Action-Item Accuracy",
+    "slug": "ai-meeting-note-takers-privacy-and-accuracy-teardown",
+    "track": "small-business",
+    "targetSurface": "/sovereign-stack",
+    "brewScore": 9,
+    "discoverable": {
+      "searchKeyword": "best AI meeting note taker privacy no bot",
+      "attentionHook": "Uninvited meeting bots ruin the room on executive and legal calls. I tested bot-free local capture against cloud recorders on accuracy and data retention.",
+      "slackShareAngle": "Privacy + Bot-Free + Action Accuracy matrix across 6 meeting capture setups."
+    },
+    "benchmark": {
+      "metric": "Privacy Score + Action Extraction Accuracy (/100)",
+      "contenders": [
+        { "name": "Local Audio + Zero-Retention API", "score": 94, "maxScore": 100, "costNote": "No call bot · ~$0.04/hr", "highlight": true },
+        { "name": "Bot-Free Desktop Recorder SaaS", "score": 84, "maxScore": 100, "costNote": "$18-$29/mo" },
+        { "name": "Auto-Joining Calendar Bot", "score": 55, "maxScore": 100, "costNote": "High social friction" }
+      ],
+      "surpriseNote": "Feeding local Whisper/Gemini audio straight into a custom JSON action-extractor beat generic meeting summaries while keeping creepy bots off client Zooms."
+    },
+    "reroute": {
+      "before": "Letting calendar bots auto-join sensitive scoping calls and email generic summaries to everyone.",
+      "after": "Consent-confirmed system audio capture -> private transcription -> structured owner/next-step JSON staged only for my review.",
+      "impact": "Zero awkward bot guests, cleaner follow-up drafts, and strict transcript retention control.",
+      "howItWorksForYou": [
+        "Disable auto-join calendar bots on external client and candidate interviews.",
+        "Check whether your recorder trains on transcripts or retains audio past 30 days.",
+        "Route transcripts into your own structured follow-up template instead of default summary prose."
+      ]
+    },
+    "status": "ready"
+  },
+  {
+    "id": "topic-15",
+    "pillar": "blueprints",
+    "pillarLabel": "Steal My Workflow",
+    "title": "Voice-to-Workflow: Turning a 3-Minute Walk-and-Talk Memo Into Structured Specs and Drafts",
+    "slug": "voice-memo-to-structured-workflow-pipeline",
+    "track": "small-business",
+    "targetSurface": "/courses",
+    "brewScore": 9,
+    "discoverable": {
+      "searchKeyword": "voice memo to Substack LinkedIn workflow AI",
+      "attentionHook": "Staring at a blank cursor produces stiff corporate copy. Talking through a problem for 3 minutes on a walk, then running it through a 2-step structure pass, changed everything.",
+      "slackShareAngle": "Voice Memo -> Claim/Example Extractor -> Multi-Channel Draft pipeline card."
+    },
+    "benchmark": {
+      "metric": "Human-Voice Naturalness & Edit Speed Score (/100)",
+      "contenders": [
+        { "name": "3-Min Voice Memo -> Structure Pass", "score": 93, "maxScore": 100, "costNote": "Sounds 100% like you", "highlight": true },
+        { "name": "Blank-Page Topic Prompt", "score": 44, "maxScore": 100, "costNote": "Reads like AI filler" }
+      ],
+      "surpriseNote": "Spoken transcripts naturally contain the lived edge cases, numbers, and candid phrasing that no prompt can invent from scratch."
+    },
+    "reroute": {
+      "before": "Typing a 1-line topic into chat and spending an hour editing out robotic transitions.",
+      "after": "Record a 3-minute voice note after a real test -> transcribe -> extract exact claims and phrasing -> format into blog, Substack Note, and infographic.",
+      "impact": "Cut drafting time in half while preserving natural peer tone.",
+      "howItWorksForYou": [
+        "Record a 2-to-3 minute voice note right after finishing a client problem or benchmark test.",
+        "Instruct the model to reorganize your exact words and examples without adding new adjectives.",
+        "Strip every em-dash and generic opener in an automated final pass."
+      ]
+    },
+    "status": "ready"
+  },
+  {
+    "id": "topic-16",
+    "pillar": "engineering",
+    "pillarLabel": "Applied AI Engineering",
+    "title": "Designing Human-in-the-Loop Queues People Actually Read (Solving Approval Fatigue)",
+    "slug": "designing-hitl-queues-solving-approval-fatigue",
+    "track": "engineering",
+    "targetSurface": "/sovereign-stack",
+    "brewScore": 9,
+    "discoverable": {
+      "searchKeyword": "human in the loop UI design approval fatigue AI",
+      "attentionHook": "Human-in-the-loop fails silently when reviewers rubber-stamp 40 clean-looking AI drafts in a row. Changing how the review card is structured tripled error catches.",
+      "slackShareAngle": "Side-by-side UI anatomy: Rubber-Stamp Approval Modal vs. 2-Assumption Diff Card."
+    },
+    "benchmark": {
+      "metric": "Subtle Factual Error Catch Rate by Human Reviewers (%)",
+      "contenders": [
+        { "name": "2-Assumption + Source-Diff Card", "score": 89, "maxScore": 100, "costNote": "Highlights uncertainty", "highlight": true },
+        { "name": "Full Polished Draft + Approve Button", "score": 34, "maxScore": 100, "costNote": "Skimmed in 4 seconds" }
+      ],
+      "surpriseNote": "Showing polished prose first lulled reviewers into skimming; showing the 2 shakiest assumptions above the draft forced real verification in under 20 seconds."
+    },
+    "reroute": {
+      "before": "Presenting a finished email or database payload with a green Approve button.",
+      "after": "Requiring the workflow to surface source spans, changed fields, and its 2 lowest-confidence assumptions at the top of every approval card.",
+      "impact": "2.6x higher catch rate on subtle date, pricing, and entity mismatches.",
+      "howItWorksForYou": [
+        "Add a required assumptions: string[] field to your agent output schema.",
+        "Render field diffs and source quotes above the prose draft.",
+        "Auto-route high-confidence routine items separately from edge cases so humans review fewer, sharper items."
+      ]
+    },
+    "status": "ready"
+  },
+  {
+    "id": "topic-17",
+    "pillar": "engineering",
+    "pillarLabel": "Applied AI Engineering",
+    "title": "Prompt Injection in Everyday Business Workflows: Resumes, Invoices, and Inbound Emails",
+    "slug": "prompt-injection-everyday-business-workflows",
+    "track": "engineering",
+    "targetSurface": "/sovereign-stack",
+    "brewScore": 9,
+    "discoverable": {
+      "searchKeyword": "indirect prompt injection invoice email resume mitigation",
+      "attentionHook": "Prompt injection is not theoretical when your agent reads inbound PDFs and has Gmail or Stripe tools attached in the same loop.",
+      "slackShareAngle": "Lethal Trifecta isolation diagram showing how untrusted PDFs hijack naive agents."
+    },
+    "benchmark": {
+      "metric": "Exfiltration Block Rate Under Untrusted PDF Payloads (%)",
+      "contenders": [
+        { "name": "Dual-Step Quarantined Extractor", "score": 99, "maxScore": 100, "costNote": "Zero tool grants on read", "highlight": true },
+        { "name": "Single Agent With Read + Send Tools", "score": 28, "maxScore": 100, "costNote": "System prompt bypassed" }
+      ],
+      "surpriseNote": "System-prompt warnings alone failed over 70% of indirect injection tests whenever the same model call held both untrusted text and outbound tool permissions."
+    },
+    "reroute": {
+      "before": "One agent reading inbound emails/attachments and calling CRM or email tools directly.",
+      "after": "Tool-less reader model extracts strict enum/numeric JSON -> deterministic validator -> separate privileged code stages draft action.",
+      "impact": "Architectural separation between untrusted external text and privileged credentials.",
+      "howItWorksForYou": [
+        "Never attach outbound email, Slack, or payment tools to the model step that parses inbound files.",
+        "Constrain untrusted extraction outputs to strict enums, numbers, and bounded strings.",
+        "Validate recipient domains and amounts in deterministic code before staging any action."
+      ]
+    },
+    "status": "ready"
+  },
+  {
+    "id": "topic-18",
+    "pillar": "engineering",
+    "pillarLabel": "Applied AI Engineering",
+    "title": "Structured Outputs Over Chat: How One JSON Schema Eliminated 80% of Our Glue-Code Bugs",
+    "slug": "structured-outputs-json-schema-eliminates-bugs",
+    "track": "engineering",
+    "targetSurface": "/courses",
+    "brewScore": 8,
+    "discoverable": {
+      "searchKeyword": "structured outputs Zod Pydantic LLM pipeline",
+      "attentionHook": "Whenever a multi-step AI workflow feels flaky, the culprit is almost always passing prose between steps instead of a 15-line typed schema.",
+      "slackShareAngle": "Before/After code & reliability card: Regex Prose Parsing vs. Native Strict Schema."
+    },
+    "benchmark": {
+      "metric": "Downstream Pipeline Parse Success Over 1,000 Runs (%)",
+      "contenders": [
+        { "name": "Constrained JSON Schema + Zod", "score": 99.8, "maxScore": 100, "costNote": "Deterministic handoff", "highlight": true },
+        { "name": "Markdown Prompt + Regex Parse", "score": 81.4, "maxScore": 100, "costNote": "Breaks on edge formatting" }
+      ],
+      "surpriseNote": "Putting a concise reasoning_summary field right before an enum decision field inside the JSON schema lifted classification accuracy by 9 points."
+    },
+    "reroute": {
+      "before": "Prompting models to reply in a specific Markdown format and parsing sections with brittle string splits.",
+      "after": "Enforcing native response schemas (Zod/Pydantic) at every step boundary and rendering prose only at the final user-facing edge.",
+      "impact": "Eliminated silent parse failures and cut retry token waste.",
+      "howItWorksForYou": [
+        "Define a Zod or Pydantic contract for every handoff between two workflow steps.",
+        "Include an explicit needs_human_review boolean for ambiguous inputs instead of forcing guesses.",
+        "Keep prose generation exclusively in the final presentation step."
+      ]
+    },
+    "status": "ready"
+  },
+  {
+    "id": "topic-19",
+    "pillar": "engineering",
+    "pillarLabel": "Applied AI Engineering",
+    "title": "Swapping Models Without Breaking Production: The 30-Row Golden Dataset Habit",
+    "slug": "thirty-row-golden-dataset-model-migration",
+    "track": "engineering",
+    "targetSurface": "/courses",
+    "brewScore": 9,
+    "discoverable": {
+      "searchKeyword": "LLM evaluation golden dataset model migration",
+      "attentionHook": "New models drop every three weeks. A 30-row CSV of your ugliest real edge cases lets you test any new model in 12 minutes instead of guessing.",
+      "slackShareAngle": "30-Row Golden Eval Sheet template graphic (10 routine, 10 messy edge cases, 10 adversarial)."
+    },
+    "benchmark": {
+      "metric": "Time Required to Validate a New Model Release (Minutes)",
+      "contenders": [
+        { "name": "30-Row Automated Eval Script", "score": 95, "maxScore": 100, "costNote": "12 mins · $0.18", "highlight": true },
+        { "name": "Ad-Hoc Vibe Testing in Chat", "score": 30, "maxScore": 100, "costNote": "Misses silent regressions" }
+      ],
+      "surpriseNote": "Just 30 curated rows (10 normal, 10 messy formatting, 10 adversarial/refusal) caught every breaking behavioral shift across three recent model upgrades."
+    },
+    "reroute": {
+      "before": "Either freezing on an overpriced older model out of fear, or swapping model IDs blind after reading Twitter benchmarks.",
+      "after": "Running one npm eval command against 30 real historical tasks whenever a cheaper or faster contender ships.",
+      "impact": "Same-day model upgrades with measured pass-rate and cost diffs.",
+      "howItWorksForYou": [
+        "Save the next 30 real inputs that required human correction into a golden-cases JSON file.",
+        "Write deterministic assertions first (required keys, forbidden phrases, citation presence, latency).",
+        "Re-run that exact 30-row suite before changing any production model string."
+      ]
+    },
+    "status": "ready"
+  },
+  {
+    "id": "topic-20",
+    "pillar": "executive",
+    "pillarLabel": "Executive Reality Check",
+    "title": "How to Run a 2-Week AI Workflow Diagnostic Before Approving Any New Software Spend",
+    "slug": "two-week-ai-workflow-diagnostic-rubric",
+    "track": "small-business",
+    "targetSurface": "/work-with-me",
+    "brewScore": 9,
+    "discoverable": {
+      "searchKeyword": "AI workflow audit diagnostic template enterprise",
+      "attentionHook": "Before signing another annual AI SaaS contract, run this 10-day bottleneck diagnostic across Operations, Sales, and Finance.",
+      "slackShareAngle": "2x2 AI Prioritization Matrix: Frequency x Verification Simplicity vs. Data Sensitivity."
+    },
+    "benchmark": {
+      "metric": "90-Day Production Ship Rate of Audited Workflows (%)",
+      "contenders": [
+        { "name": "Bottleneck-First 10-Day Audit", "score": 88, "maxScore": 100, "costNote": "Ranks top 3 ROI builds", "highlight": true },
+        { "name": "Vendor-Led Tool Procurement", "score": 27, "maxScore": 100, "costNote": "Shelfware by Q2" }
+      ],
+      "surpriseNote": "Roughly 60% of pitched department AI tool requests were solved cleaner inside existing workspace + API connectors once data handoffs were mapped."
+    },
+    "reroute": {
+      "before": "Letting each department buy disconnected point-solution AI wrappers.",
+      "after": "Shadowing 5 real workflows -> scoring frequency, error cost, and privacy tier -> shipping the #1 bottleneck on shared infrastructure first.",
+      "impact": "Avoided duplicate SaaS spend and proved ROI inside 30 days.",
+      "howItWorksForYou": [
+        "Inventory every recurring task taking >3 hours/week of copy-paste, triage, or formatting.",
+        "Score each candidate on input structure, verification ease, and data sensitivity.",
+        "Ship one vertical slice end-to-end before funding a company-wide rollout."
+      ]
+    },
+    "status": "ready"
+  },
+  {
+    "id": "topic-21",
+    "pillar": "blueprints",
+    "pillarLabel": "Steal My Workflow",
+    "title": "Post-Meeting Follow-Ups Without Embarrassing Auto-Sends: The 60-Second Draft Queue",
+    "slug": "post-meeting-followup-draft-queue-workflow",
+    "track": "small-business",
+    "targetSurface": "/starter-kit",
+    "brewScore": 8,
+    "discoverable": {
+      "searchKeyword": "automate client follow up email Gmail drafts AI",
+      "attentionHook": "Auto-sending AI emails to clients is the fastest way to burn trust. Staging a context-rich reply in Gmail Drafts 2 minutes after Zoom ends is the sweet spot.",
+      "slackShareAngle": "Call End -> CRM Note + Gmail Draft Staged -> 60-Second Human Edit & Send flow."
+    },
+    "benchmark": {
+      "metric": "Same-Hour Follow-Up Completion With Zero Tone Misfires (%)",
+      "contenders": [
+        { "name": "Staged Gmail Draft + Human Send", "score": 97, "maxScore": 100, "costNote": "60s review · zero risk", "highlight": true },
+        { "name": "Fully Autonomous Auto-Send", "score": 41, "maxScore": 100, "costNote": "High reputational risk" }
+      ],
+      "surpriseNote": "Removing the blank-page friction raised same-hour follow-ups past 95% while keeping every nuance and personal callback under human control."
+    },
+    "reroute": {
+      "before": "Either falling behind on post-call notes by Thursday or risking tone-deaf automated follow-ups.",
+      "after": "Webhook extracts agreed next steps + links -> writes clean Gmail Draft using my personal voice rules -> I tweak one line and hit send.",
+      "impact": "Every call followed up within the hour in my real voice.",
+      "howItWorksForYou": [
+        "Scope your email integration strictly to drafts.create rather than messages.send.",
+        "Feed 5 real sent emails into your operating rules file so length and sign-offs match you.",
+        "Include quoted commitments from the call notes above the draft for a 10-second sanity check."
+      ]
+    },
+    "status": "ready"
+  },
+  {
+    "id": "topic-22",
+    "pillar": "teardowns",
+    "pillarLabel": "Honest Stack Teardown",
+    "title": "Kill the $200/Month AI Subscription Pile: My Under-$30/Month Daily Driver Stack",
+    "slug": "kill-200-month-ai-subscription-pile-daily-stack",
+    "track": "models-rigs",
+    "targetSurface": "/courses",
+    "brewScore": 10,
+    "discoverable": {
+      "searchKeyword": "replace $200 AI subscriptions API stack",
+      "attentionHook": "Founders keep showing me credit card statements with 6 overlapping $20-$200 AI subscriptions. Here is the exact under-$30/month setup that replaced mine.",
+      "slackShareAngle": "Monthly AI Receipt Breakdown infographic: $240 Subscription Stack vs. $27 Routed Stack."
+    },
+    "benchmark": {
+      "metric": "Monthly Cost for Daily Coding, Research & Ops Workflows",
+      "contenders": [
+        { "name": "1 Workspace + Pay-Per-Token Routing", "score": 95, "maxScore": 100, "costNote": "~$27 / mo total", "highlight": true },
+        { "name": "6 Overlapping Pro/Max Subscriptions", "score": 39, "maxScore": 100, "costNote": "$220-$340 / mo" }
+      ],
+      "surpriseNote": "Actual metered API consumption across automated briefs, extraction, and model testing averaged under $7/month once routine turns stopped hitting frontier chat."
+    },
+    "reroute": {
+      "before": "Paying flat monthly subscriptions across four chat providers, a wrapper writing tool, and an automation SaaS.",
+      "after": "One primary daily workspace + metered API keys routed across frontier planners and low-cost workhorses + self-hosted open-source glue.",
+      "impact": "85%+ lower monthly recurring spend with access to every new frontier and open-weight release on day one.",
+      "howItWorksForYou": [
+        "Keep one primary workspace subscription where you spend 80% of interactive thinking time.",
+        "Switch secondary models (comparison tests, batch extraction, fallback coding) to metered API keys.",
+        "Set a $15 monthly hard billing cap per provider console so tests never surprise you."
+      ]
+    },
+    "status": "ready"
+  },
+  {
+    "id": "topic-23",
+    "pillar": "executive",
+    "pillarLabel": "Executive Reality Check",
+    "title": "Why Internal AI Champions Burn Out (And How to Structure an Enablement Pod Instead)",
+    "slug": "why-internal-ai-champions-burn-out-enablement-pod",
+    "track": "small-business",
+    "targetSurface": "/courses",
+    "brewScore": 8,
+    "discoverable": {
+      "searchKeyword": "AI enablement team structure internal champions",
+      "attentionHook": "Naming your busiest ops or engineering lead your unpaid 'AI Champion' on top of their day job guarantees burnout by month two.",
+      "slackShareAngle": "Org design card: Lone Volunteer Champion vs. 3-Seat Cross-Functional Enablement Pod."
+    },
+    "benchmark": {
+      "metric": "Cross-Department Workflow Reuse After 90 Days (%)",
+      "contenders": [
+        { "name": "Scoped 3-Role Enablement Pod", "score": 86, "maxScore": 100, "costNote": "Protected 4h/wk sprint", "highlight": true },
+        { "name": "Unpaid Side-of-Desk Champion", "score": 21, "maxScore": 100, "costNote": "Stalls under Q-end load" }
+      ],
+      "surpriseNote": "Pairing one domain operator, one technical builder, and one security/ops reviewer for 4 protected hours a week shipped more reusable workflows than a 12-person committee."
+    },
+    "reroute": {
+      "before": "Asking volunteers to host lunch-and-learns with no protected calendar time or engineering support.",
+      "after": "6-week Enablement Pod shipping one documented, security-vetted workflow per fortnight into a shared company library.",
+      "impact": "Compounding internal assets owned by the team rather than heroics.",
+      "howItWorksForYou": [
+        "Protect 4 explicit calendar hours per week if you ask someone to lead AI adoption.",
+        "Pair every non-technical department lead with someone who understands APIs and schemas.",
+        "Publish every working workflow as a 1-page runbook another team can clone in 20 minutes."
+      ]
+    },
+    "status": "ready"
+  },
+  {
+    "id": "topic-24",
+    "pillar": "executive",
+    "pillarLabel": "Executive Reality Check",
+    "title": "5 Signs an AI Transformation Proposal Is Slide-Deck Theater",
+    "slug": "five-signs-ai-proposal-is-slide-deck-theater",
+    "track": "small-business",
+    "targetSurface": "/work-with-me",
+    "brewScore": 9,
+    "discoverable": {
+      "searchKeyword": "how to vet AI consulting vendor checklist",
+      "attentionHook": "You can spot inside 15 minutes whether an AI engagement will leave your team with working production code or an expensive 80-slide PDF.",
+      "slackShareAngle": "5 Vendor Red Flags vs. 5 Production Engineering Signals checklist for executives."
+    },
+    "benchmark": {
+      "metric": "In-House Team Ownership at Day 60 (%)",
+      "contenders": [
+        { "name": "In-Repo Build + Team Handoff", "score": 94, "maxScore": 100, "costNote": "Your cloud, your Git", "highlight": true },
+        { "name": "Proprietary Black-Box Retainer", "score": 18, "maxScore": 100, "costNote": "Breaks without vendor" }
+      ],
+      "surpriseNote": "Whenever a vendor hosts webhooks on their own agency account instead of your repository, simple CRM field edits turn into billable change orders."
+    },
+    "reroute": {
+      "before": "Buying multi-month strategy decks or black-box automations hosted outside company infrastructure.",
+      "after": "Requiring day-one deployment inside your own Git/cloud accounts, a 30-row eval harness, and live operator training before sign-off.",
+      "impact": "Zero vendor hostage risk and full internal capability after handoff.",
+      "howItWorksForYou": [
+        "Ask on Call 1: 'Will every script, prompt, and workflow live inside our own GitHub and cloud account?'",
+        "Require an automated evaluation sheet proving accuracy on 30 of your real historical records.",
+        "Tie final milestone sign-off to your own team successfully modifying and running the workflow live."
+      ]
+    },
+    "status": "ready"
+  },
+  {
+    "id": "topic-25",
+    "pillar": "blueprints",
+    "pillarLabel": "Steal My Workflow",
+    "title": "What Should Never Be Automated: The Human Trust Boundaries That Keep a Practice Sharp",
+    "slug": "what-should-never-be-automated-human-trust-boundaries",
+    "track": "small-business",
+    "targetSurface": "/work-with-me",
+    "brewScore": 9,
+    "discoverable": {
+      "searchKeyword": "what not to automate with AI leadership trust",
+      "attentionHook": "Automating the 80% of prep, routing, and extraction only works if you are ruthless about keeping the 20% of human judgment and relationships 100% yours.",
+      "slackShareAngle": "The 80/20 Automation Boundary Map: Automate Prep & State vs. Own Judgment & Trust."
+    },
+    "benchmark": {
+      "metric": "Client & Reader Trust Retention Score (/100)",
+      "contenders": [
+        { "name": "Automated Prep + Human Voice/Decisions", "score": 96, "maxScore": 100, "costNote": "Fast prep, real human", "highlight": true },
+        { "name": "End-to-End Ghostwritten / Auto-Reply AI", "score": 24, "maxScore": 100, "costNote": "Instant trust erosion" }
+      ],
+      "surpriseNote": "Buyers love when pre-call research makes you sharper on minute one of a call, and immediately disengage when replies or scope judgments feel machine-stamped."
+    },
+    "reroute": {
+      "before": "Trying to automate relationship replies, strategic trade-offs, or unreviewed publishing.",
+      "after": "Automate signal gathering, benchmark testing, schema extraction, and infographic formatting; write final recommendations, peer replies, and scope calls with human eyes.",
+      "impact": "10x operational leverage while sounding unmistakably like a real peer.",
+      "howItWorksForYou": [
+        "Use AI upstream of your judgment (research dossiers, benchmark diffs, structured drafts), never downstream as an unreviewed mouthpiece.",
+        "Keep pricing negotiations, tough feedback, and peer relationships 100% human.",
+        "Test every automated draft with one rule: would I say this exact sentence across a coffee table?"
+      ]
+    },
+    "status": "ready"
+  }
+]
