@@ -52,6 +52,7 @@ const FORBIDDEN_SUBSTRINGS = [
   { token: 'voice.md', reason: 'Retired template artifact (voice.md)' },
   { token: 'icp.md', reason: 'Retired template artifact (icp.md)' },
   { token: 'brand brain', reason: 'Retired phrase (Brand Brain)' },
+  { token: 'company context vault', reason: 'Retired phrase (Company Context Vault; use Shared Context Folder)' },
   { token: 'ai org chart', reason: 'Retired phrase (AI Org Chart)' },
   { token: 'lesbians who tech', reason: 'Unverified credential claim' },
   { token: 'cu boulder', reason: 'Private personal plan (do not call out CU Boulder on public site)' },

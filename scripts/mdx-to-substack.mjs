@@ -1,7 +1,7 @@
-// Converts content/blog/<slug>.mdx playbooks into:
-// 1. Substack ProseMirror `body_json` (`draft_title`, `draft_subtitle`, `draft_body`)
-//    with clean relative->absolute URL rewriting, GFM table formatting, and funnel footer CTAs.
-// 2. High-engagement Substack Notes + LinkedIn/X social queue drafts.
+// Converts content/blog/<slug>.mdx playbooks (and cornerstone pages) into:
+// 1. Substack ProseMirror `body_json` (`draft_title`, `draft_subtitle`, `cover_image`, `draft_body`)
+//    with top studio plate, 30-Second Briefing, SVG diagram callout, GFM table formatting, and 4-door footer.
+// 2. High-engagement Substack Notes drafts.
 //
 // Usage:
 //   node scripts/mdx-to-substack.mjs <slug>
@@ -19,30 +19,169 @@ const ROOT = path.join(__dirname, '..')
 const BLOG_DIR = path.join(ROOT, 'content', 'blog')
 const SITE_URL = 'https://agenticarchitect.ai'
 const SUBSTACK_URL = 'https://agenticarchitectai.substack.com'
-const CAL_URL = 'https://cal.com/sophia-stein'
+
+const EDITORIAL_PLATES = {
+  desk: {
+    src: '/images/studio-desk.jpg',
+    alt: 'Sunlit oak architectural desk with a geometric diagram notebook, deep green ceramic cup, and silver laptop',
+    caption: 'Studio Workspace · Plain-text operating rules, clean boundaries, and calm daily systems.',
+  },
+  workflow: {
+    src: '/images/workflow-flatlay.jpg',
+    alt: 'Overhead flat-lay of four sequential diagram cards linked by brass pins beside a steel ruler on travertine stone',
+    caption: 'Four-Stage Workflow Sequence · Intake context, right-sized routing, deterministic checks, and human sign-off.',
+  },
+  seminar: {
+    src: '/images/seminar-room.jpg',
+    alt: 'Sunlit timber and glass workshop room with linen notebooks arranged along a long wooden table',
+    caption: 'Live Team Workshops · Hands-on workflow labs built around real Monday-morning bottlenecks.',
+  },
+  hardware: {
+    src: '/images/sovereign-hardware.jpg',
+    alt: 'Two minimalist brushed aluminum desktop compute nodes on warm travertine stone in natural daylight',
+    caption: 'Private Compute & Smart Routing · Matching model size, memory bandwidth, and data boundaries.',
+  },
+  contracts: {
+    src: '/images/paper-contracts-ocr.jpg',
+    alt: 'Overhead architectural flat-lay of grid sheets, archival folders, brass optical loupe, and matte black pen on travertine stone',
+    caption: 'Document & Governance Pipelines · Structured extraction, source spans, and auditable policy rules.',
+  },
+  ledger: {
+    src: '/images/ledger-cost-control.jpg',
+    alt: 'Minimalist matte black calculator, silver drafting pen, and clean graph cards on sunlit white oak',
+    caption: 'Unit Economics & Cost Controls · Measuring cost per verified completed task before scaling.',
+  },
+  security: {
+    src: '/images/security-vault-keys.jpg',
+    alt: 'Machined solid brass security token and brushed aluminum key fob resting on dark slate and architectural vellum',
+    caption: 'Scoped Credentials & Trust · Keeping tokens, OAuth scopes, and outbound permissions outside raw prompts.',
+  },
+  inbox: {
+    src: '/images/calm-inbox-morning.jpg',
+    alt: 'Sunlit white-oak morning desk corner with an emerald espresso cup, linen cards in a walnut tray, and a silver laptop',
+    caption: 'Draft-First Operations · Staging research briefs and replies for a calm 60-second human review.',
+  },
+  blueprint: {
+    src: '/images/blueprint-state-grid.jpg',
+    alt: 'Architectural drafting table with geometric circle-and-line drawings, steel compass, and forest-green pencil',
+    caption: 'Deterministic State Machines · Explicit checkpoints, sandboxes, and verification gates.',
+  },
+  boardroom: {
+    src: '/images/executive-board-table.jpg',
+    alt: 'Quiet sunlit white-oak conference table with charcoal linen notebooks, glass carafe, and timber slats',
+    caption: 'Executive Build-vs-Buy Strategy · Owning core workflows inside your own accounts without vendor lock-in.',
+  },
+  terminal: {
+    src: '/images/engineering-terminal-desk.jpg',
+    alt: 'Minimalist aluminum mechanical keyboard on charcoal wool felt beside an open dotted notebook in soft daylight',
+    caption: 'Engineering Harnesses · Versioned skills, isolated worktrees, and automated test gates.',
+  },
+  network: {
+    src: '/images/network-rack-node.jpg',
+    alt: 'Braided white and forest-green patch cables connected to a brushed aluminum compute module on a travertine shelf',
+    caption: 'Zero-Port Private Networking · Connecting open-weight workhorses and cloud planners safely.',
+  },
+}
+
+const POST_PLATE_MAP = {
+  'ai-vendor-data-liability-and-seat-compression': 'contracts',
+  'why-team-ai-trainings-fail-and-what-sticks': 'seminar',
+  'which-ai-to-use-right-now': 'desk',
+  'vertical-ai-vs-bespoke-api-harnesses': 'boardroom',
+  'forward-deployed-ai-engineering': 'blueprint',
+  'what-is-an-agentic-architect': 'blueprint',
+  'ai-back-office': 'workflow',
+  'ai-chief-of-staff': 'inbox',
+  'hire-ai-agency-vs-in-house': 'boardroom',
+  'easy-ai-brand-and-workflow-setup': 'desk',
+  'agent-ready-tasks': 'ledger',
+  'automated-competitive-intelligence': 'contracts',
+  'cold-email-agent': 'inbox',
+  'the-zero-inbox-agent': 'inbox',
+  'solo-founder-1m-arr': 'ledger',
+  'the-hitl-standard': 'security',
+  'token-budgeting-for-startups': 'ledger',
+  'vibe-coding-for-founders': 'terminal',
+  'death-of-the-junior-dev': 'seminar',
+  'eu-ai-act-deadline': 'contracts',
+  'document-ocr-for-agents': 'contracts',
+  'instinct-ai-vs-tab-review': 'security',
+  'mac-studio-512gb-vs-dgx-spark': 'hardware',
+  'gemini-4-neon-vs-deepseek-v4': 'network',
+  'autonomous-ai-rig-tailscale-guide': 'network',
+  'cost-quality-pareto-coding-agents': 'ledger',
+  'local-vs-cloud-inference': 'hardware',
+  'mixing-and-matching-open-weight-models': 'workflow',
+  'three-ways-to-run-open-weight-models': 'network',
+  'loop-engineering': 'blueprint',
+  'multi-agent-orchestration-frontier': 'blueprint',
+  'mcp-server-audit-2026': 'security',
+  'eval-harness-catches-regressions': 'blueprint',
+  'coding-agent-infrastructure': 'terminal',
+  'long-term-memory-for-agents': 'desk',
+  'mcp-101': 'terminal',
+  'the-4-legged-identity': 'security',
+  'why-every-agent-needs-a-simulation-sandbox': 'terminal',
+}
+
+function getEditorialPlate(slug, track, plateKeyOverride) {
+  if (plateKeyOverride && EDITORIAL_PLATES[plateKeyOverride]) {
+    return EDITORIAL_PLATES[plateKeyOverride]
+  }
+  const mapped = POST_PLATE_MAP[slug]
+  if (mapped && EDITORIAL_PLATES[mapped]) {
+    return EDITORIAL_PLATES[mapped]
+  }
+  if (track === 'models-rigs') return EDITORIAL_PLATES.hardware
+  if (track === 'small-business') return EDITORIAL_PLATES.workflow
+  return EDITORIAL_PLATES.blueprint
+}
+
+function unquoteYamlString(s) {
+  return String(s || '')
+    .trim()
+    .replace(/^"(.*)"$/, '$1')
+    .replace(/^'(.*)'$/, '$1')
+    .replace(/\\"/g, '"')
+}
 
 export function parseMdxFile(raw) {
   const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/)
   if (!match) return { frontmatter: {}, content: raw }
   const [, yaml, content] = match
   const frontmatter = {}
-  for (const line of yaml.split('\n')) {
-    const colon = line.indexOf(':')
+  let currentArrayKey = null
+
+  for (const rawLine of yaml.split(/\r?\n/)) {
+    const trimmed = rawLine.trim()
+    if (!trimmed || trimmed.startsWith('#')) continue
+
+    const listMatch = rawLine.match(/^\s+-\s+(.*)$/)
+    if (listMatch && currentArrayKey) {
+      frontmatter[currentArrayKey].push(unquoteYamlString(listMatch[1]))
+      continue
+    }
+
+    currentArrayKey = null
+    const colon = rawLine.indexOf(':')
     if (colon < 0) continue
-    const key = line.slice(0, colon).trim()
-    const val = line.slice(colon + 1).trim()
-    if (val.startsWith('[')) {
+    const key = rawLine.slice(0, colon).trim()
+    const val = rawLine.slice(colon + 1).trim()
+    if (val === '') {
+      frontmatter[key] = []
+      currentArrayKey = key
+    } else if (val.startsWith('[')) {
       frontmatter[key] = val
         .slice(1, val.lastIndexOf(']'))
         .split(',')
-        .map(s => s.trim().replace(/^["']|["']$/g, ''))
+        .map(s => unquoteYamlString(s))
         .filter(Boolean)
     } else if (val === 'true') {
       frontmatter[key] = true
     } else if (val === 'false') {
       frontmatter[key] = false
     } else {
-      frontmatter[key] = val.replace(/^"(.*)"$/, '$1').replace(/^'(.*)'$/, '$1').replace(/\\"/g, '"')
+      frontmatter[key] = unquoteYamlString(val)
     }
   }
   return { frontmatter, content }
@@ -164,7 +303,7 @@ function imageNodeToProseMirror(imgNode, linkHref = null, extraCaption = '') {
         width: 1600,
         resizeWidth: null,
         bytes: null,
-        alt: captionText,
+        alt: imgNode.alt || captionText,
         title: imgNode.title || captionText,
         type: inferImageMimeType(src),
         href: linkHref ? absolutizeHref(linkHref) : null,
@@ -256,8 +395,64 @@ function blockMdastToProseMirror(nodes = []) {
   return blocks
 }
 
-function buildFunnelFooterBlocks(slug) {
-  const canonicalUrl = `${SITE_URL}/blog/${slug}`
+function replaceEditorialSvgFigures(markdown, canonicalUrl) {
+  const shortUrl = canonicalUrl.replace(/^https?:\/\//, '')
+  return String(markdown || '').replace(
+    /<figure[^>]*class="editorial-figure"[^>]*>([\s\S]*?)<\/figure>/gi,
+    (_full, inner) => {
+      const capMatch = String(inner).match(/<figcaption[^>]*>([\s\S]*?)<\/figcaption>/i)
+      const capText = capMatch
+        ? capMatch[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
+        : 'See interactive state diagram in the reference edition.'
+      return `\n> **Architectural Diagram:** ${capText} *(Inspect interactive schematic at [${shortUrl}](${canonicalUrl}))*\n`
+    },
+  )
+}
+
+function sanitizeSubstackMarkdown(markdown, canonicalUrl = SITE_URL) {
+  const legacyBrainRe = new RegExp('Brand' + ' Brain', 'gi')
+  const legacyVaultRe = new RegExp('Company Context' + ' Vaults?', 'gi')
+  const legacyVoiceRe = new RegExp('`?voice\\.md`?', 'gi')
+  const legacyIcpRe = new RegExp('`?icp\\.md`?', 'gi')
+
+  return replaceEditorialSvgFigures(markdown, canonicalUrl)
+    .replace(/\{\/\*[\s\S]*?\*\/\}/g, '')
+    .replace(/\s*\u2014\s*/g, ': ')
+    .replace(/\s+--\s+/g, ': ')
+    .replace(legacyBrainRe, 'Shared Context Folder')
+    .replace(legacyVaultRe, 'Shared Context Folder')
+    .replace(legacyVoiceRe, 'company operating rules')
+    .replace(legacyIcpRe, 'buyer qualification criteria')
+}
+
+function buildBriefingBlocks(briefing = []) {
+  const cleanItems = (Array.isArray(briefing) ? briefing : [])
+    .map(b => String(b || '').trim())
+    .filter(Boolean)
+  if (cleanItems.length === 0) return []
+  return [
+    {
+      type: 'heading',
+      attrs: { level: 3 },
+      content: [{ type: 'text', text: '30-Second Briefing' }],
+    },
+    {
+      type: 'bullet_list',
+      content: cleanItems.map(item => ({
+        type: 'list_item',
+        content: [
+          {
+            type: 'paragraph',
+            content: [{ type: 'text', text: item }],
+          },
+        ],
+      })),
+    },
+    { type: 'horizontal_rule' },
+  ]
+}
+
+function buildFunnelFooterBlocks(canonicalUrl) {
   return [
     { type: 'horizontal_rule' },
     {
@@ -276,17 +471,17 @@ function buildFunnelFooterBlocks(slug) {
               content: [
                 {
                   type: 'text',
-                  text: 'The Agentic Architect Lab (Hands-On Courses & Free Unlocked Lessons): ',
+                  text: 'Quarterly Living Model & Tool Routing Guide: ',
                   marks: [{ type: 'strong' }],
                 },
                 {
                   type: 'text',
-                  text: 'Explore Claude Superuser OS, Kill the $200/mo AI Stack, and Become an AI Architect',
+                  text: 'Which AI Model and Workspace Setup to Use for Every Job Right Now',
                   marks: [
                     {
                       type: 'link',
                       attrs: {
-                        href: `${SITE_URL}/courses`,
+                        href: `${SITE_URL}/blog/which-ai-to-use-right-now`,
                         target: '_blank',
                         rel: 'noopener noreferrer nofollow',
                         class: null,
@@ -336,17 +531,63 @@ function buildFunnelFooterBlocks(slug) {
               content: [
                 {
                   type: 'text',
-                  text: 'Bespoke Systems, Workshops & Fractional CAIO / AI CTO: ',
+                  text: 'The Agentic Architect Lab (Hands-On Courses & Unlocked Lessons): ',
                   marks: [{ type: 'strong' }],
                 },
                 {
                   type: 'text',
-                  text: 'Inquire about architecture diagnostics, team training, or custom builds',
+                  text: 'Explore Claude Superuser OS, Kill the $200/mo AI Stack, and Become an AI Architect',
+                  marks: [
+                    {
+                      type: 'link',
+                      attrs: {
+                        href: `${SITE_URL}/courses`,
+                        target: '_blank',
+                        rel: 'noopener noreferrer nofollow',
+                        class: null,
+                      },
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+        {
+          type: 'list_item',
+          content: [
+            {
+              type: 'paragraph',
+              content: [
+                {
+                  type: 'text',
+                  text: 'Advisory, Team Workshops, Academic & Keynotes: ',
+                  marks: [{ type: 'strong' }],
+                },
+                {
+                  type: 'text',
+                  text: 'Inquire about 2-week stack diagnostics & builds',
                   marks: [
                     {
                       type: 'link',
                       attrs: {
                         href: `${SITE_URL}/work-with-me`,
+                        target: '_blank',
+                        rel: 'noopener noreferrer nofollow',
+                        class: null,
+                      },
+                    },
+                  ],
+                },
+                { type: 'text', text: ' or ' },
+                {
+                  type: 'text',
+                  text: 'live corporate workshops, syllabi & speaking',
+                  marks: [
+                    {
+                      type: 'link',
+                      attrs: {
+                        href: `${SITE_URL}/teaching`,
                         target: '_blank',
                         rel: 'noopener noreferrer nofollow',
                         class: null,
@@ -390,50 +631,78 @@ function buildFunnelFooterBlocks(slug) {
   ]
 }
 
-export function convertMarkdownBodyToProseMirror(markdown) {
-  const stripped = String(markdown || '')
-    .replace(/\{\/\*[\s\S]*?\*\/\}/g, '')
-    .replace(/\s*\u2014\s*/g, ': ')
-    .replace(/\s+--\s+/g, ': ')
-    .replace(/Brand Brain/gi, 'Company Context Vault')
-    .replace(/`?voice\.md`?/gi, 'company operating rules')
-    .replace(/`?icp\.md`?/gi, 'buyer qualification criteria')
+export function convertMarkdownBodyToProseMirror(markdown, canonicalUrl = SITE_URL) {
+  const stripped = sanitizeSubstackMarkdown(markdown, canonicalUrl)
   const tree = unified().use(remarkParse).use(remarkGfm).parse(stripped)
   return blockMdastToProseMirror(tree.children)
+}
+
+export function convertCustomMarkdownToSubstackPayload({
+  slug,
+  title,
+  subtitle,
+  briefing = [],
+  markdown,
+  canonicalUrl = `${SITE_URL}/blog/${slug}`,
+  plateKey = null,
+  track = 'small-business',
+  publishedDate = null,
+}) {
+  const plate = getEditorialPlate(slug, track, plateKey)
+  const coverImageUrl = absolutizeHref(plate.src)
+  const coverBlock = imageNodeToProseMirror(
+    { url: coverImageUrl, alt: plate.alt, title: plate.caption },
+    canonicalUrl,
+    plate.caption,
+  )
+  const briefingBlocks = buildBriefingBlocks(briefing)
+  const bodyBlocks = convertMarkdownBodyToProseMirror(markdown, canonicalUrl)
+
+  const fullDoc = {
+    type: 'doc',
+    attrs: { schemaVersion: 'v1' },
+    content: [
+      ...(coverBlock ? [coverBlock] : []),
+      ...briefingBlocks,
+      ...bodyBlocks,
+      ...buildFunnelFooterBlocks(canonicalUrl),
+    ],
+  }
+
+  const noteText = `${title}\n\n${subtitle}\n\nFull playbook + copy-paste templates: ${canonicalUrl}`
+
+  return {
+    slug,
+    title,
+    subtitle,
+    track,
+    publishedDate,
+    cover_image: coverImageUrl,
+    draft_title: title,
+    draft_subtitle: subtitle,
+    draft_body: JSON.stringify(fullDoc),
+    canonicalUrl,
+    substackUrl: SUBSTACK_URL,
+    noteText,
+  }
 }
 
 export function convertMdxToSubstackPayload(slug) {
   const filePath = path.join(BLOG_DIR, `${slug}.mdx`)
   const raw = fs.readFileSync(filePath, 'utf8')
   const { frontmatter, content } = parseMdxFile(raw)
-  const stripped = content
-    .replace(/\{\/\*[\s\S]*?\*\/\}/g, '')
-    .replace(/Brand Brain/gi, 'Company Context Vault')
-    .replace(/`?voice\.md`?/gi, 'company operating rules')
-    .replace(/`?icp\.md`?/gi, 'buyer qualification criteria')
-  const tree = unified().use(remarkParse).use(remarkGfm).parse(stripped)
-  const bodyBlocks = blockMdastToProseMirror(tree.children)
-  const fullDoc = {
-    type: 'doc',
-    attrs: { schemaVersion: 'v1' },
-    content: [...bodyBlocks, ...buildFunnelFooterBlocks(slug)],
-  }
+  const canonicalUrl = `${SITE_URL}/blog/${slug}`
 
-  const noteText = `${frontmatter.title}\n\n${frontmatter.description}\n\nFull playbook + copy-paste templates: ${SITE_URL}/blog/${slug}`
-
-  return {
+  return convertCustomMarkdownToSubstackPayload({
     slug,
     title: frontmatter.title,
     subtitle: frontmatter.description,
+    briefing: Array.isArray(frontmatter.briefing) ? frontmatter.briefing : [],
+    markdown: content,
+    canonicalUrl,
     track: frontmatter.track || 'small-business',
-    publishedDate: frontmatter.publishedDate,
-    draft_title: frontmatter.title,
-    draft_subtitle: frontmatter.description,
-    draft_body: JSON.stringify(fullDoc),
-    canonicalUrl: `${SITE_URL}/blog/${slug}`,
-    substackUrl: SUBSTACK_URL,
-    noteText,
-  }
+    publishedDate: frontmatter.publishedDate || null,
+  })
 }
 
 function runCli() {

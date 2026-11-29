@@ -13,7 +13,7 @@ export function cleanVoiceText(str) {
   return String(str || '')
     .replace(/\s*\u2014\s*/g, ': ')
     .replace(/\s+--\s+/g, ': ')
-    .replace(/Brand Brain/gi, 'Company Context Vault')
+    .replace(/Brand Brain/gi, 'Shared Context Folder')
     .replace(/`?voice\.md`?/gi, 'company operating rules')
     .replace(/`?icp\.md`?/gi, 'buyer qualification criteria')
 }

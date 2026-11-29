@@ -94,7 +94,7 @@ const POST_PLATE_MAP: Record<string, PlateKey> = {
   'ai-chief-of-staff': 'inbox',
   'hire-ai-agency-vs-in-house': 'boardroom',
   'easy-ai-brand-and-workflow-setup': 'desk',
-  'agent-ready-tasks': 'workflow',
+  'agent-ready-tasks': 'ledger',
   'automated-competitive-intelligence': 'contracts',
   'cold-email-agent': 'inbox',
   'the-zero-inbox-agent': 'inbox',

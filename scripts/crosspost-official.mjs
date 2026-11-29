@@ -43,7 +43,7 @@ export function sanitizeCleanCopy(text) {
   return String(text || '')
     .replace(/\u2014/g, ': ')
     .replace(/\s+--\s+/g, ': ')
-    .replace(/Brand Brain/gi, 'Company Context Vault')
+    .replace(/Brand Brain/gi, 'Shared Context Folder')
     .replace(/`?voice\.md`?/gi, 'company operating rules')
     .replace(/`?icp\.md`?/gi, 'buyer qualification criteria')
 }
