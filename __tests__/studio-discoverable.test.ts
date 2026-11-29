@@ -81,4 +81,29 @@ describe('Discoverable 25-Topic Backlog & Benchmark-to-Workflow Repurposer', () 
     expect(buildOmnichannelPack(fromPost).targetUrl).toContain('/blog/loop-engineering')
     expect(sanitizeStudioCopy('Hello — world')).toBe('Hello: world')
   })
+
+  it('preserves double-hyphens inside URLs and CLI flags while stripping standalone Unlock and delving cliches, and keeps overlong URLs valid', () => {
+    const cleaned = sanitizeStudioCopy(
+      'Unlock faster routing at https://agenticarchitect.ai/blog/foo--bar with --dry-run instead of delving into wrappers.',
+    )
+    expect(cleaned).toContain('https://agenticarchitect.ai/blog/foo--bar')
+    expect(cleaned).toContain('--dry-run')
+    expect(cleaned.toLowerCase()).not.toContain('unlock')
+    expect(cleaned.toLowerCase()).not.toContain('delving')
+
+    const hugeUrl = `https://agenticarchitect.ai/sovereign-stack?${'utm_content=very_long_segment_'.repeat(12)}`
+    const pack = buildOmnichannelPack({
+      title: 'Overlong URL Safety Check',
+      targetUrl: hugeUrl,
+      surpriseNote: 'Neon beat baseline.',
+      beforeWorkflow: 'Old flow.',
+      afterWorkflow: 'New flow.',
+      impact: 'Faster.',
+      howItWorksForYou: ['Step 1', 'Step 2', 'Step 3'],
+    })
+    expect(pack.bluesky.text.length).toBeLessThanOrEqual(300)
+    expect(pack.xThread[4].length).toBeLessThanOrEqual(280)
+    expect(pack.bluesky.text).toMatch(/https:\/\/agenticarchitect\.ai\/sovereign-stack(\s|$)/)
+    expect(pack.xThread[4]).toMatch(/https:\/\/agenticarchitect\.ai\/sovereign-stack(\s|$)/)
+  })
 })

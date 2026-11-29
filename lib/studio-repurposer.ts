@@ -99,7 +99,7 @@ const SITE_URL = 'https://agenticarchitect.ai'
 
 const PHRASE_REPLACEMENTS: Array<[RegExp, string]> = [
   [/\s*\u2014\s*/g, ': '],
-  [/\s*--+\s*/g, ': '],
+  [/\s+--+\s+/g, ': '],
   [/\bspot on\b[:!,.\s]*/gi, ''],
   [/\bgreat point\b[:!,.\s]*/gi, ''],
   [/\bcouldn't agree more\b[:!,.\s]*/gi, ''],
@@ -110,11 +110,12 @@ const PHRASE_REPLACEMENTS: Array<[RegExp, string]> = [
   [/\bthanks for sharing\b[:!,.\s]*/gi, ''],
   [/\bgame-changer\b/gi, 'meaningful shift'],
   [/\bgame changer\b/gi, 'meaningful shift'],
-  [/\bdelve\b/gi, 'dig'],
+  [/\bdelv(?:e|es|ed|ing)\b/gi, 'dig'],
   [/\bsynergy\b/gi, 'alignment'],
   [/\bin today's fast-paced\b/gi, 'in modern'],
   [/\btestament to\b/gi, 'proof of'],
   [/\bunlock the full potential\b/gi, 'get reliable results'],
+  [/\bunlock(?:s|ed|ing)?\b/gi, 'enable'],
   [/\bunleash\b/gi, 'apply'],
   [new RegExp(`\\b${['cu', 'boulder'].join('\\s+')}\\b`, 'gi'), 'executive seminar'],
   [new RegExp(`\\b${['university', 'of', 'colorado'].join('\\s+')}\\b`, 'gi'), 'university seminar'],
@@ -155,13 +156,46 @@ function clampWords(text: string, maxChars: number): string {
   return `${cut.replace(/[,:;.\s]+$/, '')}...`
 }
 
-function clampPostWithUrl(lead: string, url: string, maxChars: number): string {
-  const cleanUrl = url.trim()
-  const budget = maxChars - cleanUrl.length - 2
-  if (budget <= 12) {
-    return cleanUrl.slice(0, maxChars)
+function normalizeSafeUrlForLimit(rawUrl: string, maxUrlChars: number): string {
+  const trimmed = rawUrl.trim()
+  if (trimmed.length <= maxUrlChars) return trimmed
+  try {
+    const parsed = new URL(trimmed)
+    const originAndPath = `${parsed.origin}${parsed.pathname}`.replace(/\/+$/, '') || parsed.origin
+    if (originAndPath.length <= maxUrlChars) return originAndPath
+    return parsed.origin
+  } catch {
+    return SITE_URL
   }
-  return `${clampWords(lead, budget)}\n\n${cleanUrl}`
+}
+
+function clampPostWithUrl(lead: string, url: string, maxChars: number): string {
+  const safeUrl = normalizeSafeUrlForLimit(url, Math.max(40, maxChars - 36))
+  const budget = maxChars - safeUrl.length - 2
+  if (budget <= 12) {
+    return safeUrl
+  }
+  return `${clampWords(lead, budget)}\n\n${safeUrl}`
+}
+
+export function sanitizeRepurposeInput(input: RepurposeInput): RepurposeInput {
+  return {
+    ...input,
+    title: sanitizeStudioCopy(input.title),
+    searchKeyword: input.searchKeyword ? sanitizeStudioCopy(input.searchKeyword) : undefined,
+    attentionHook: input.attentionHook ? sanitizeStudioCopy(input.attentionHook) : undefined,
+    benchmarkMetric: input.benchmarkMetric ? sanitizeStudioCopy(input.benchmarkMetric) : undefined,
+    contenders: input.contenders?.map(c => ({
+      ...c,
+      name: sanitizeStudioCopy(c.name),
+      costNote: sanitizeStudioCopy(c.costNote),
+    })),
+    surpriseNote: sanitizeStudioCopy(input.surpriseNote),
+    beforeWorkflow: sanitizeStudioCopy(input.beforeWorkflow),
+    afterWorkflow: sanitizeStudioCopy(input.afterWorkflow),
+    impact: sanitizeStudioCopy(input.impact),
+    howItWorksForYou: (input.howItWorksForYou || []).map(item => sanitizeStudioCopy(item)),
+  }
 }
 
 export function topicToRepurposeInput(

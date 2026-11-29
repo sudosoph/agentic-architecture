@@ -320,9 +320,64 @@ export async function POST(request: Request) {
     )
   }
 
+function buildBlueskyLinkFacets(text: string) {
+  const encoder = new TextEncoder()
+  const facets: Array<{
+    index: { byteStart: number; byteEnd: number }
+    features: Array<{ $type: 'app.bsky.richtext.facet#link'; uri: string }>
+  }> = []
+  const urlRe = /https?:\/\/[^\s)]+/g
+  let match: RegExpExecArray | null
+  while ((match = urlRe.exec(text)) !== null) {
+    const uri = match[0].replace(/[.,;:!?]+$/, '')
+    const byteStart = encoder.encode(text.slice(0, match.index)).byteLength
+    const byteEnd = byteStart + encoder.encode(uri).byteLength
+    facets.push({
+      index: { byteStart, byteEnd },
+      features: [{ $type: 'app.bsky.richtext.facet#link', uri }],
+    })
+  }
+  return facets
+}
+
   if (body.action === 'generate-omnichannel-pack') {
     const input = (body.input || {}) as RepurposeInput
     const pack = buildOmnichannelPack(input)
+    const geminiKey = getWorkerEnv('GEMINI_API_KEY')
+    if (geminiKey && body.useLlm === true) {
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [
+                {
+                  parts: [
+                    {
+                      text: `Rewrite this Substack Note in crisp first-person AI architect voice with zero em-dashes and zero cliches:\n\n${pack.substackNote}`,
+                    },
+                  ],
+                },
+              ],
+            }),
+          },
+        )
+        if (res.ok) {
+          const json = (await res.json()) as {
+            candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>
+          }
+          const candidateText = json.candidates?.[0]?.content?.parts?.[0]?.text
+          if (candidateText) {
+            pack.substackNote = sanitizeStudioCopy(candidateText)
+            return NextResponse.json({ ok: true, pack, mode: 'llm' }, { headers: PRIVATE_HEADERS })
+          }
+        }
+      } catch {
+        // Fall through to deterministic pack
+      }
+    }
     return NextResponse.json(
       { ok: true, pack, mode: 'deterministic' },
       { headers: PRIVATE_HEADERS },
@@ -386,6 +441,8 @@ export async function POST(request: Request) {
           )
         }
         const session = (await sessionRes.json()) as { accessJwt: string; did: string }
+        const trimmedBsky = cleanText.slice(0, 300)
+        const facets = buildBlueskyLinkFacets(trimmedBsky)
         const recordRes = await fetch('https://bsky.social/xrpc/com.atproto.repo.createRecord', {
           method: 'POST',
           headers: {
@@ -397,7 +454,8 @@ export async function POST(request: Request) {
             collection: 'app.bsky.feed.post',
             record: {
               $type: 'app.bsky.feed.post',
-              text: cleanText.slice(0, 300),
+              text: trimmedBsky,
+              ...(facets.length > 0 ? { facets } : {}),
               createdAt: new Date().toISOString(),
             },
           }),
@@ -415,14 +473,17 @@ export async function POST(request: Request) {
     // 2. Direct Edge Publish for LinkedIn Official Posts REST API when Worker secrets exist
     if (platform === 'linkedin') {
       const accessToken = getWorkerEnv('LINKEDIN_ACCESS_TOKEN')
-      const authorUrn = getWorkerEnv('LINKEDIN_AUTHOR_URN')
-      if (accessToken && authorUrn && cleanText) {
+      const rawAuthorUrn = getWorkerEnv('LINKEDIN_AUTHOR_URN')
+      if (accessToken && rawAuthorUrn && cleanText) {
+        const authorUrn = rawAuthorUrn.startsWith('urn:li:')
+          ? rawAuthorUrn
+          : `urn:li:person:${rawAuthorUrn}`
         const liRes = await fetch('https://api.linkedin.com/rest/posts', {
           method: 'POST',
           headers: {
             Authorization: `Bearer ${accessToken}`,
             'Content-Type': 'application/json',
-            'LinkedIn-Version': '202504',
+            'LinkedIn-Version': '202601',
             'X-Restli-Protocol-Version': '2.0.0',
           },
           body: JSON.stringify({
@@ -441,6 +502,73 @@ export async function POST(request: Request) {
         if (!liRes.ok) {
           return NextResponse.json(
             { error: `LinkedIn API returned ${liRes.status}.` },
+            { status: 502, headers: PRIVATE_HEADERS },
+          )
+        }
+        return NextResponse.json({ ok: true, mode: 'direct', platform }, { headers: PRIVATE_HEADERS })
+      }
+    }
+
+    // 2B. Direct Edge Publish for Dev.to Official API when Worker secret exists
+    if (platform === 'devto') {
+      const devtoKey = getWorkerEnv('DEVTO_API_KEY')
+      if (devtoKey && cleanText) {
+        const devRes = await fetch('https://dev.to/api/articles', {
+          method: 'POST',
+          headers: {
+            'api-key': devtoKey,
+            'Content-Type': 'application/json',
+            Accept: 'application/vnd.forem.api-v1+json',
+            'User-Agent': 'agenticarchitect-official-syndicator/1.0',
+          },
+          body: JSON.stringify({
+            article: {
+              title: sanitizeStudioCopy(String(body.title || 'Field Benchmark & Workflow Reroute')),
+              published: true,
+              body_markdown: cleanText,
+              canonical_url: canonicalUrl,
+              tags: ['ai', 'architecture', 'automation'],
+            },
+          }),
+        })
+        if (!devRes.ok) {
+          return NextResponse.json(
+            { error: `Dev.to API returned ${devRes.status}.` },
+            { status: 502, headers: PRIVATE_HEADERS },
+          )
+        }
+        return NextResponse.json({ ok: true, mode: 'direct', platform }, { headers: PRIVATE_HEADERS })
+      }
+    }
+
+    // 2C. Direct Edge Publish for Hashnode Official GraphQL API when Worker secrets exist
+    if (platform === 'hashnode') {
+      const hnPat = getWorkerEnv('HASHNODE_PAT')
+      const pubId = getWorkerEnv('HASHNODE_PUBLICATION_ID')
+      if (hnPat && pubId && cleanText) {
+        const hnRes = await fetch('https://gql.hashnode.com', {
+          method: 'POST',
+          headers: {
+            Authorization: hnPat,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            query:
+              'mutation PublishPost($input: PublishPostInput!) { publishPost(input: $input) { post { id url } } }',
+            variables: {
+              input: {
+                publicationId: pubId,
+                title: sanitizeStudioCopy(String(body.title || 'Field Benchmark & Workflow Reroute')),
+                contentMarkdown: cleanText,
+                originalArticleURL: canonicalUrl,
+                tags: [{ slug: 'ai', name: 'ai' }],
+              },
+            },
+          }),
+        })
+        if (!hnRes.ok) {
+          return NextResponse.json(
+            { error: `Hashnode API returned ${hnRes.status}.` },
             { status: 502, headers: PRIVATE_HEADERS },
           )
         }

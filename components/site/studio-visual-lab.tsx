@@ -4,7 +4,12 @@ import { useEffect, useRef, useState } from 'react'
 import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { dataUrlToUint8Array, packJpegPagesToPdf } from '@/lib/carousel-pdf'
-import type { BenchmarkContender, CarouselSlide, VideoScene } from '@/lib/studio-repurposer'
+import {
+  sanitizeStudioCopy,
+  type BenchmarkContender,
+  type CarouselSlide,
+  type VideoScene,
+} from '@/lib/studio-repurposer'
 
 type VisualMode = 'infographic' | 'carousel' | 'video'
 type StudioTheme = 'paper' | 'ink'
@@ -57,13 +62,31 @@ function getPalette(theme: StudioTheme) {
   }
 }
 
+function clampSingleLine(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string {
+  const clean = sanitizeStudioCopy(text)
+  if (ctx.measureText(clean).width <= maxWidth) return clean
+  let low = 0
+  let high = clean.length
+  while (low < high) {
+    const mid = Math.ceil((low + high) / 2)
+    const candidate = `${clean.slice(0, mid).trimEnd()}...`
+    if (ctx.measureText(candidate).width <= maxWidth) {
+      low = mid
+    } else {
+      high = mid - 1
+    }
+  }
+  return `${clean.slice(0, Math.max(4, low)).trimEnd()}...`
+}
+
 function wrapCanvasLines(
   ctx: CanvasRenderingContext2D,
   text: string,
   maxWidth: number,
   maxLines = 4,
 ): string[] {
-  const paragraphs = String(text || '').split('\n')
+  const clean = sanitizeStudioCopy(text)
+  const paragraphs = clean.split('\n')
   const lines: string[] = []
   for (const para of paragraphs) {
     const words = para.split(/\s+/).filter(Boolean)
@@ -73,9 +96,15 @@ function wrapCanvasLines(
       if (ctx.measureText(candidate).width <= maxWidth) {
         current = candidate
       } else {
-        if (current) lines.push(current)
-        current = w
-        if (lines.length >= maxLines) return lines.slice(0, maxLines)
+        if (current) {
+          lines.push(current)
+          if (lines.length >= maxLines) return lines.slice(0, maxLines)
+          current = clampSingleLine(ctx, w, maxWidth)
+        } else {
+          lines.push(clampSingleLine(ctx, w, maxWidth))
+          if (lines.length >= maxLines) return lines.slice(0, maxLines)
+          current = ''
+        }
       }
     }
     if (current) lines.push(current)
@@ -84,12 +113,12 @@ function wrapCanvasLines(
   return lines.slice(0, maxLines)
 }
 
-function drawInfographicOnCanvas(
+export function drawInfographicOnCanvas(
   ctx: CanvasRenderingContext2D,
   w: number,
   h: number,
   theme: StudioTheme,
-  data: {
+  rawData: {
     title: string
     subtitle: string
     metricLabel: string
@@ -101,145 +130,253 @@ function drawInfographicOnCanvas(
   },
 ) {
   const p = getPalette(theme)
-  const pad = Math.round(w * 0.055)
+  const isLandscape = w > h
+  const pad = isLandscape ? 54 : 64
   const innerW = w - pad * 2
+  const footY = h - (isLandscape ? 42 : 54)
+
+  const title = sanitizeStudioCopy(rawData.title)
+  const subtitle = sanitizeStudioCopy(rawData.subtitle)
+  const metricLabel = sanitizeStudioCopy(rawData.metricLabel)
+  const beforeWorkflow = sanitizeStudioCopy(rawData.beforeWorkflow)
+  const afterWorkflow = sanitizeStudioCopy(rawData.afterWorkflow)
+  const impact = sanitizeStudioCopy(rawData.impact)
+  const takeaways = (rawData.takeaways || []).map(t => sanitizeStudioCopy(t))
+  const contenders = (rawData.contenders || []).slice(0, 4).map(c => ({
+    ...c,
+    name: sanitizeStudioCopy(c.name),
+    costNote: sanitizeStudioCopy(c.costNote),
+  }))
 
   ctx.fillStyle = p.bg
   ctx.fillRect(0, 0, w, h)
 
-  // Architectural 1px outer studio frame
   ctx.strokeStyle = p.border
   ctx.lineWidth = 2
-  ctx.strokeRect(pad * 0.65, pad * 0.65, w - pad * 1.3, h - pad * 1.3)
+  ctx.strokeRect(28, 28, w - 56, h - 56)
 
-  let y = pad * 1.25
+  if (isLandscape) {
+    // 16:9 (1600 x 900) Two-Column Data Journalism Layout
+    let y = 74
+    ctx.fillStyle = p.accent
+    ctx.font = '600 18px monospace'
+    ctx.fillText('FIELD BENCHMARK & WORKFLOW REROUTE', pad, y)
 
-  // Eyebrow badge
-  ctx.fillStyle = p.accent
-  ctx.font = `600 ${Math.round(w * 0.019)}px monospace`
-  ctx.fillText('FIELD BENCHMARK & WORKFLOW REROUTE', pad, y)
-
-  // Title
-  y += Math.round(h * 0.048)
-  ctx.fillStyle = p.fg
-  ctx.font = `700 ${Math.round(w * 0.038)}px sans-serif`
-  const titleLines = wrapCanvasLines(ctx, data.title, innerW, 3)
-  for (const line of titleLines) {
-    ctx.fillText(line, pad, y)
-    y += Math.round(w * 0.046)
-  }
-
-  // Subtitle
-  ctx.fillStyle = p.muted
-  ctx.font = `400 ${Math.round(w * 0.022)}px sans-serif`
-  const subLines = wrapCanvasLines(ctx, data.subtitle, innerW, 2)
-  for (const line of subLines) {
-    ctx.fillText(line, pad, y)
-    y += Math.round(w * 0.03)
-  }
-
-  // Benchmark Box
-  y += Math.round(h * 0.018)
-  const chartH = Math.round(h * 0.28)
-  ctx.fillStyle = p.surface
-  ctx.fillRect(pad, y, innerW, chartH)
-  ctx.strokeStyle = p.border
-  ctx.strokeRect(pad, y, innerW, chartH)
-
-  ctx.fillStyle = p.muted
-  ctx.font = `600 ${Math.round(w * 0.018)}px monospace`
-  ctx.fillText(data.metricLabel.toUpperCase(), pad + 28, y + 38)
-
-  const rows = data.contenders.slice(0, 4)
-  const rowGap = Math.floor((chartH - 64) / Math.max(1, rows.length))
-  rows.forEach((item, idx) => {
-    const ry = y + 66 + idx * rowGap
-    const ratio = Math.max(0.08, Math.min(1, item.score / Math.max(1, item.maxScore)))
-    const barMaxW = Math.round(innerW * 0.52)
-    const barW = Math.round(barMaxW * ratio)
-
+    y += 38
     ctx.fillStyle = p.fg
-    ctx.font = `600 ${Math.round(w * 0.021)}px sans-serif`
-    ctx.fillText(item.name, pad + 28, ry + 20)
-
-    ctx.fillStyle = item.highlight ? p.accent : p.muted
-    ctx.fillRect(pad + Math.round(innerW * 0.34), ry + 2, barW, 24)
-
-    ctx.fillStyle = p.fg
-    ctx.font = `600 ${Math.round(w * 0.018)}px monospace`
-    ctx.fillText(
-      `${item.score}/${item.maxScore} · ${item.costNote}`,
-      pad + Math.round(innerW * 0.34) + barW + 14,
-      ry + 20,
-    )
-  })
-
-  // Before -> After Reroute Strip
-  y += chartH + Math.round(h * 0.025)
-  const boxH = Math.round(h * 0.19)
-  const halfW = Math.floor((innerW - 24) / 2)
-
-  // Before card
-  ctx.fillStyle = p.surface
-  ctx.fillRect(pad, y, halfW, boxH)
-  ctx.strokeStyle = p.border
-  ctx.strokeRect(pad, y, halfW, boxH)
-  ctx.fillStyle = p.muted
-  ctx.font = `600 ${Math.round(w * 0.017)}px monospace`
-  ctx.fillText('PREVIOUS WORKFLOW', pad + 24, y + 34)
-  ctx.fillStyle = p.fg
-  ctx.font = `400 ${Math.round(w * 0.02)}px sans-serif`
-  wrapCanvasLines(ctx, data.beforeWorkflow, halfW - 48, 4).forEach((l, idx) => {
-    ctx.fillText(l, pad + 24, y + 68 + idx * Math.round(w * 0.027))
-  })
-
-  // After card
-  const rightX = pad + halfW + 24
-  ctx.fillStyle = p.accentSoft
-  ctx.fillRect(rightX, y, halfW, boxH)
-  ctx.strokeStyle = p.accent
-  ctx.strokeRect(rightX, y, halfW, boxH)
-  ctx.fillStyle = p.accent
-  ctx.font = `600 ${Math.round(w * 0.017)}px monospace`
-  ctx.fillText('HOW I REROUTED IT', rightX + 24, y + 34)
-  ctx.fillStyle = p.fg
-  ctx.font = `500 ${Math.round(w * 0.02)}px sans-serif`
-  wrapCanvasLines(ctx, data.afterWorkflow, halfW - 48, 4).forEach((l, idx) => {
-    ctx.fillText(l, rightX + 24, y + 68 + idx * Math.round(w * 0.027))
-  })
-
-  // 3 Takeaways For Your Stack
-  y += boxH + Math.round(h * 0.03)
-  ctx.fillStyle = p.accent
-  ctx.font = `600 ${Math.round(w * 0.018)}px monospace`
-  ctx.fillText(`HOW THIS WORKS FOR YOUR STACK (${data.impact})`, pad, y)
-
-  y += Math.round(h * 0.03)
-  ctx.fillStyle = p.fg
-  ctx.font = `400 ${Math.round(w * 0.021)}px sans-serif`
-  data.takeaways.slice(0, 3).forEach((rule, idx) => {
-    const wrapped = wrapCanvasLines(ctx, `${idx + 1}. ${rule}`, innerW, 2)
-    wrapped.forEach(line => {
+    ctx.font = '700 34px sans-serif'
+    wrapCanvasLines(ctx, title, innerW, 2).forEach(line => {
       ctx.fillText(line, pad, y)
-      y += Math.round(w * 0.028)
+      y += 40
     })
-    y += 6
-  })
+
+    ctx.fillStyle = p.muted
+    ctx.font = '400 20px sans-serif'
+    wrapCanvasLines(ctx, subtitle, innerW, 1).forEach(line => {
+      ctx.fillText(line, pad, y + 4)
+      y += 28
+    })
+
+    const gridTop = y + 18
+    const gridH = footY - 40 - gridTop
+    const colGap = 28
+    const leftW = Math.floor((innerW - colGap) * 0.46)
+    const rightW = innerW - colGap - leftW
+    const rightX = pad + leftW + colGap
+
+    // Left Column: Benchmark Comparison Box (labels above bars -> zero horizontal overflow)
+    ctx.fillStyle = p.surface
+    ctx.fillRect(pad, gridTop, leftW, gridH)
+    ctx.strokeStyle = p.border
+    ctx.strokeRect(pad, gridTop, leftW, gridH)
+
+    ctx.fillStyle = p.muted
+    ctx.font = '600 16px monospace'
+    ctx.fillText(clampSingleLine(ctx, metricLabel.toUpperCase(), leftW - 44), pad + 22, gridTop + 34)
+
+    const rowH = Math.floor((gridH - 58) / Math.max(1, contenders.length))
+    contenders.forEach((item, idx) => {
+      const ry = gridTop + 58 + idx * rowH
+      const labelLine = `${item.name} · ${item.score}/${item.maxScore} (${item.costNote})`
+      ctx.fillStyle = p.fg
+      ctx.font = '600 17px sans-serif'
+      ctx.fillText(clampSingleLine(ctx, labelLine, leftW - 44), pad + 22, ry + 16)
+
+      const ratio = Math.max(0.08, Math.min(1, item.score / Math.max(1, item.maxScore)))
+      const barW = Math.round((leftW - 44) * ratio)
+      ctx.fillStyle = item.highlight ? p.accent : p.muted
+      ctx.fillRect(pad + 22, ry + 26, barW, 20)
+    })
+
+    // Right Column Top: Before -> After Reroute Boxes
+    const rerouteH = Math.floor(gridH * 0.46)
+    const halfRight = Math.floor((rightW - 18) / 2)
+
+    ctx.fillStyle = p.surface
+    ctx.fillRect(rightX, gridTop, halfRight, rerouteH)
+    ctx.strokeStyle = p.border
+    ctx.strokeRect(rightX, gridTop, halfRight, rerouteH)
+    ctx.fillStyle = p.muted
+    ctx.font = '600 15px monospace'
+    ctx.fillText('PREVIOUS STACK', rightX + 18, gridTop + 30)
+    ctx.fillStyle = p.fg
+    ctx.font = '400 17px sans-serif'
+    wrapCanvasLines(ctx, beforeWorkflow, halfRight - 36, 4).forEach((l, i) => {
+      ctx.fillText(l, rightX + 18, gridTop + 58 + i * 24)
+    })
+
+    const afterX = rightX + halfRight + 18
+    ctx.fillStyle = p.accentSoft
+    ctx.fillRect(afterX, gridTop, halfRight, rerouteH)
+    ctx.strokeStyle = p.accent
+    ctx.strokeRect(afterX, gridTop, halfRight, rerouteH)
+    ctx.fillStyle = p.accent
+    ctx.font = '600 15px monospace'
+    ctx.fillText('REROUTED STACK', afterX + 18, gridTop + 30)
+    ctx.fillStyle = p.fg
+    ctx.font = '500 17px sans-serif'
+    wrapCanvasLines(ctx, afterWorkflow, halfRight - 36, 4).forEach((l, i) => {
+      ctx.fillText(l, afterX + 18, gridTop + 58 + i * 24)
+    })
+
+    // Right Column Bottom: 3 Takeaways
+    let ty = gridTop + rerouteH + 28
+    ctx.fillStyle = p.accent
+    ctx.font = '600 16px monospace'
+    ctx.fillText(
+      clampSingleLine(ctx, `HOW IT WORKS FOR YOU (${impact})`, rightW),
+      rightX,
+      ty,
+    )
+    ty += 28
+    ctx.fillStyle = p.fg
+    ctx.font = '400 18px sans-serif'
+    takeaways.slice(0, 3).forEach((rule, idx) => {
+      wrapCanvasLines(ctx, `${idx + 1}. ${rule}`, rightW, 2).forEach(line => {
+        if (ty < footY - 28) {
+          ctx.fillText(line, rightX, ty)
+          ty += 24
+        }
+      })
+      ty += 4
+    })
+  } else {
+    // 4:5 Portrait (1200 x 1500) Layout
+    let y = 86
+    ctx.fillStyle = p.accent
+    ctx.font = '600 21px monospace'
+    ctx.fillText('FIELD BENCHMARK & WORKFLOW REROUTE', pad, y)
+
+    y += 48
+    ctx.fillStyle = p.fg
+    ctx.font = '700 42px sans-serif'
+    wrapCanvasLines(ctx, title, innerW, 3).forEach(line => {
+      ctx.fillText(line, pad, y)
+      y += 50
+    })
+
+    ctx.fillStyle = p.muted
+    ctx.font = '400 24px sans-serif'
+    wrapCanvasLines(ctx, subtitle, innerW, 2).forEach(line => {
+      ctx.fillText(line, pad, y + 4)
+      y += 32
+    })
+
+    // Benchmark Chart Box (labels stacked cleanly above each bar)
+    y += 22
+    const chartH = 390
+    ctx.fillStyle = p.surface
+    ctx.fillRect(pad, y, innerW, chartH)
+    ctx.strokeStyle = p.border
+    ctx.strokeRect(pad, y, innerW, chartH)
+
+    ctx.fillStyle = p.muted
+    ctx.font = '600 19px monospace'
+    ctx.fillText(clampSingleLine(ctx, metricLabel.toUpperCase(), innerW - 56), pad + 28, y + 38)
+
+    const rowGap = Math.floor((chartH - 60) / Math.max(1, contenders.length))
+    contenders.forEach((item, idx) => {
+      const ry = y + 62 + idx * rowGap
+      const header = `${item.name} · ${item.score}/${item.maxScore} (${item.costNote})`
+      ctx.fillStyle = p.fg
+      ctx.font = '600 21px sans-serif'
+      ctx.fillText(clampSingleLine(ctx, header, innerW - 56), pad + 28, ry + 18)
+
+      const ratio = Math.max(0.08, Math.min(1, item.score / Math.max(1, item.maxScore)))
+      const barW = Math.round((innerW - 56) * ratio)
+      ctx.fillStyle = item.highlight ? p.accent : p.muted
+      ctx.fillRect(pad + 28, ry + 28, barW, 22)
+    })
+
+    // Before -> After Reroute Strip
+    y += chartH + 28
+    const boxH = 250
+    const halfW = Math.floor((innerW - 24) / 2)
+
+    ctx.fillStyle = p.surface
+    ctx.fillRect(pad, y, halfW, boxH)
+    ctx.strokeStyle = p.border
+    ctx.strokeRect(pad, y, halfW, boxH)
+    ctx.fillStyle = p.muted
+    ctx.font = '600 18px monospace'
+    ctx.fillText('PREVIOUS WORKFLOW', pad + 24, y + 36)
+    ctx.fillStyle = p.fg
+    ctx.font = '400 21px sans-serif'
+    wrapCanvasLines(ctx, beforeWorkflow, halfW - 48, 5).forEach((l, idx) => {
+      ctx.fillText(l, pad + 24, y + 72 + idx * 30)
+    })
+
+    const rightX = pad + halfW + 24
+    ctx.fillStyle = p.accentSoft
+    ctx.fillRect(rightX, y, halfW, boxH)
+    ctx.strokeStyle = p.accent
+    ctx.strokeRect(rightX, y, halfW, boxH)
+    ctx.fillStyle = p.accent
+    ctx.font = '600 18px monospace'
+    ctx.fillText('HOW I REROUTED IT', rightX + 24, y + 36)
+    ctx.fillStyle = p.fg
+    ctx.font = '500 21px sans-serif'
+    wrapCanvasLines(ctx, afterWorkflow, halfW - 48, 5).forEach((l, idx) => {
+      ctx.fillText(l, rightX + 24, y + 72 + idx * 30)
+    })
+
+    // 3 Takeaways
+    y += boxH + 38
+    ctx.fillStyle = p.accent
+    ctx.font = '600 19px monospace'
+    ctx.fillText(
+      clampSingleLine(ctx, `HOW THIS WORKS FOR YOUR STACK (${impact})`, innerW),
+      pad,
+      y,
+    )
+
+    y += 36
+    ctx.fillStyle = p.fg
+    ctx.font = '400 22px sans-serif'
+    takeaways.slice(0, 3).forEach((rule, idx) => {
+      wrapCanvasLines(ctx, `${idx + 1}. ${rule}`, innerW, 2).forEach(line => {
+        if (y < footY - 30) {
+          ctx.fillText(line, pad, y)
+          y += 30
+        }
+      })
+      y += 8
+    })
+  }
 
   // Footer hairline
-  const footY = h - Math.round(pad * 0.95)
   ctx.strokeStyle = p.border
   ctx.beginPath()
-  ctx.moveTo(pad, footY - 26)
-  ctx.lineTo(w - pad, footY - 26)
+  ctx.moveTo(pad, footY - 24)
+  ctx.lineTo(w - pad, footY - 24)
   ctx.stroke()
 
   ctx.fillStyle = p.fg
-  ctx.font = `600 ${Math.round(w * 0.019)}px sans-serif`
+  ctx.font = '600 20px sans-serif'
   ctx.fillText('Sophia Stein · AI Architect', pad, footY)
   ctx.fillStyle = p.accent
-  ctx.font = `600 ${Math.round(w * 0.019)}px monospace`
-  ctx.fillText('agenticarchitect.ai', w - pad - Math.round(w * 0.23), footY)
+  ctx.font = '600 20px monospace'
+  ctx.fillText('agenticarchitect.ai', w - pad - 245, footY)
 }
 
 function drawCarouselSlideOnCanvas(
@@ -260,35 +397,35 @@ function drawCarouselSlideOnCanvas(
   ctx.lineWidth = 2
   ctx.strokeRect(48, 48, w - 96, h - 96)
 
-  // Top tag + slide counter
   ctx.fillStyle = p.accent
   ctx.font = '600 24px monospace'
-  ctx.fillText(slide.tag, pad, 130)
+  ctx.fillText(clampSingleLine(ctx, slide.tag, innerW - 140), pad, 130)
 
   ctx.fillStyle = p.muted
-  ctx.fillText(`0${slide.slideNumber} / 0${slide.totalSlides}`, w - pad - 110, 130)
+  ctx.fillText(
+    `${String(slide.slideNumber).padStart(2, '0')} / ${String(slide.totalSlides).padStart(2, '0')}`,
+    w - pad - 110,
+    130,
+  )
 
-  // Heading
   let y = 260
   ctx.fillStyle = p.fg
-  ctx.font = '700 58px sans-serif'
+  ctx.font = '700 56px sans-serif'
   wrapCanvasLines(ctx, slide.heading, innerW, 4).forEach(line => {
     ctx.fillText(line, pad, y)
-    y += 72
+    y += 70
   })
 
-  // Highlight Pill
   y += 28
   ctx.fillStyle = p.accentSoft
   ctx.fillRect(pad, y, innerW, 92)
   ctx.strokeStyle = p.accent
   ctx.strokeRect(pad, y, innerW, 92)
   ctx.fillStyle = p.accent
-  ctx.font = '600 30px monospace'
-  ctx.fillText(slide.highlight, pad + 28, y + 56)
+  ctx.font = '600 28px monospace'
+  ctx.fillText(clampSingleLine(ctx, slide.highlight, innerW - 56), pad + 28, y + 56)
 
-  // Body
-  y += 165
+  y += 160
   ctx.fillStyle = p.fg
   ctx.font = '400 34px sans-serif'
   wrapCanvasLines(ctx, slide.body, innerW, 7).forEach(line => {
@@ -296,7 +433,6 @@ function drawCarouselSlideOnCanvas(
     y += 50
   })
 
-  // Footer
   ctx.strokeStyle = p.border
   ctx.beginPath()
   ctx.moveTo(pad, h - 135)
@@ -341,7 +477,6 @@ function drawConceptualVideoFrame(
   ctx.lineWidth = 2
   ctx.strokeRect(36, 36, w - 72, h - 72)
 
-  // Top timeline progress bar
   ctx.fillStyle = p.border
   ctx.fillRect(pad, 78, innerW, 6)
   ctx.fillStyle = p.accent
@@ -361,19 +496,18 @@ function drawConceptualVideoFrame(
 
   let y = 210
   ctx.fillStyle = p.fg
-  ctx.font = `700 ${Math.round(w * 0.048)}px sans-serif`
+  ctx.font = `700 ${Math.round(w * 0.046)}px sans-serif`
   wrapCanvasLines(ctx, activeScene.headline, innerW, 3).forEach(line => {
     ctx.fillText(line, pad, y)
-    y += Math.round(w * 0.06)
+    y += Math.round(w * 0.058)
   })
 
-  y += 30
+  y += 28
 
   if (sceneIdx === 0 || sceneIdx === 1) {
-    // Animated Benchmark Race Bars
     ctx.fillStyle = p.muted
     ctx.font = `600 ${Math.round(w * 0.021)}px monospace`
-    ctx.fillText(props.metricLabel.toUpperCase(), pad, y)
+    ctx.fillText(clampSingleLine(ctx, props.metricLabel.toUpperCase(), innerW), pad, y)
     y += 44
 
     props.contenders.slice(0, 3).forEach(item => {
@@ -381,16 +515,17 @@ function drawConceptualVideoFrame(
       const barW = Math.max(24, Math.round(innerW * 0.72 * ratio))
 
       ctx.fillStyle = p.fg
-      ctx.font = `600 ${Math.round(w * 0.028)}px sans-serif`
-      ctx.fillText(`${item.name} (${item.costNote})`, pad, y)
+      ctx.font = `600 ${Math.round(w * 0.026)}px sans-serif`
+      ctx.fillText(clampSingleLine(ctx, `${item.name} (${item.costNote})`, innerW), pad, y)
       y += 18
 
       ctx.fillStyle = item.highlight ? p.accent : p.border
-      ctx.fillRect(pad, y, barW, 42)
+      ctx.fillRect(pad, y, barW, 40)
       ctx.fillStyle = p.fg
-      ctx.font = `700 ${Math.round(w * 0.026)}px monospace`
-      ctx.fillText(`${Math.round(item.score * (sceneIdx === 0 ? eased : 1))}%`, pad + barW + 16, y + 30)
-      y += 88
+      ctx.font = `700 ${Math.round(w * 0.025)}px monospace`
+      const val = Math.round(item.score * (sceneIdx === 0 ? eased : 1))
+      ctx.fillText(`${val}/${item.maxScore}`, pad + barW + 14, y + 29)
+      y += 84
     })
 
     if (sceneIdx === 1) {
@@ -399,13 +534,12 @@ function drawConceptualVideoFrame(
       ctx.strokeStyle = p.accent
       ctx.strokeRect(pad, y, innerW, 130)
       ctx.fillStyle = p.fg
-      ctx.font = `500 ${Math.round(w * 0.027)}px sans-serif`
+      ctx.font = `500 ${Math.round(w * 0.026)}px sans-serif`
       wrapCanvasLines(ctx, activeScene.captionOverlay, innerW - 48, 3).forEach((l, i) => {
-        ctx.fillText(l, pad + 24, y + 48 + i * 38)
+        ctx.fillText(l, pad + 24, y + 48 + i * 36)
       })
     }
   } else if (sceneIdx === 2) {
-    // Animated Workflow Reroute Nodes
     ctx.fillStyle = p.surface
     ctx.fillRect(pad, y, innerW, 170)
     ctx.strokeStyle = p.border
@@ -413,51 +547,63 @@ function drawConceptualVideoFrame(
     ctx.fillStyle = p.muted
     ctx.font = `600 ${Math.round(w * 0.02)}px monospace`
     ctx.fillText('OLD SETUP (PHASED OUT)', pad + 24, y + 38)
-    ctx.font = `400 ${Math.round(w * 0.026)}px sans-serif`
+    ctx.font = `400 ${Math.round(w * 0.025)}px sans-serif`
     wrapCanvasLines(ctx, props.beforeWorkflow, innerW - 48, 3).forEach((l, i) => {
       ctx.fillText(l, pad + 24, y + 78 + i * 34)
     })
 
-    y += 210
+    y += 205
     ctx.globalAlpha = Math.max(0.25, eased)
     ctx.fillStyle = p.accentSoft
-    ctx.fillRect(pad, y, innerW, 210)
+    ctx.fillRect(pad, y, innerW, 205)
     ctx.strokeStyle = p.accent
     ctx.lineWidth = 3
-    ctx.strokeRect(pad, y, innerW, 210)
+    ctx.strokeRect(pad, y, innerW, 205)
     ctx.lineWidth = 2
     ctx.fillStyle = p.accent
     ctx.font = `700 ${Math.round(w * 0.022)}px monospace`
     ctx.fillText('REROUTED PRODUCTION STACK', pad + 24, y + 42)
     ctx.fillStyle = p.fg
-    ctx.font = `600 ${Math.round(w * 0.027)}px sans-serif`
+    ctx.font = `600 ${Math.round(w * 0.026)}px sans-serif`
     wrapCanvasLines(ctx, props.afterWorkflow, innerW - 48, 3).forEach((l, i) => {
-      ctx.fillText(l, pad + 24, y + 86 + i * 38)
+      ctx.fillText(l, pad + 24, y + 84 + i * 36)
     })
     ctx.globalAlpha = 1
   } else {
-    // Scene 4: 3 Actionable Rules For Your Stack
     props.takeaways.slice(0, 3).forEach((rule, idx) => {
       ctx.fillStyle = p.surface
-      ctx.fillRect(pad, y, innerW, 118)
+      ctx.fillRect(pad, y, innerW, 116)
       ctx.strokeStyle = idx === 0 ? p.accent : p.border
-      ctx.strokeRect(pad, y, innerW, 118)
+      ctx.strokeRect(pad, y, innerW, 116)
       ctx.fillStyle = p.fg
-      ctx.font = `500 ${Math.round(w * 0.026)}px sans-serif`
+      ctx.font = `500 ${Math.round(w * 0.025)}px sans-serif`
       wrapCanvasLines(ctx, `0${idx + 1}. ${rule}`, innerW - 48, 2).forEach((l, li) => {
-        ctx.fillText(l, pad + 24, y + 48 + li * 36)
+        ctx.fillText(l, pad + 24, y + 46 + li * 34)
       })
-      y += 140
+      y += 136
     })
   }
 
-  // Bottom Sign-off
   ctx.fillStyle = p.fg
   ctx.font = `600 ${Math.round(w * 0.024)}px sans-serif`
   ctx.fillText('Sophia Stein · AI Architect', pad, h - 78)
   ctx.fillStyle = p.accent
   ctx.font = `600 ${Math.round(w * 0.024)}px monospace`
   ctx.fillText('agenticarchitect.ai', w - pad - Math.round(w * 0.28), h - 78)
+}
+
+function pickSupportedVideoMime(): { mimeType: string; ext: 'webm' | 'mp4' } | null {
+  if (typeof MediaRecorder === 'undefined') return null
+  if (typeof MediaRecorder.isTypeSupported !== 'function') {
+    return { mimeType: 'video/webm', ext: 'webm' }
+  }
+  const candidates: Array<{ mimeType: string; ext: 'webm' | 'mp4' }> = [
+    { mimeType: 'video/webm;codecs=vp9', ext: 'webm' },
+    { mimeType: 'video/webm;codecs=vp8', ext: 'webm' },
+    { mimeType: 'video/webm', ext: 'webm' },
+    { mimeType: 'video/mp4', ext: 'mp4' },
+  ]
+  return candidates.find(c => MediaRecorder.isTypeSupported(c.mimeType)) || null
 }
 
 export function StudioVisualLab({
@@ -478,64 +624,111 @@ export function StudioVisualLab({
   const [editableSlides, setEditableSlides] = useState<CarouselSlide[]>(slides)
   const [videoAspect, setVideoAspect] = useState<'4:5' | '9:16'>('4:5')
   const [playingVideo, setPlayingVideo] = useState(false)
+  const [isRecording, setIsRecording] = useState(false)
   const [videoSec, setVideoSec] = useState(0.9)
   const [statusNotice, setStatusNotice] = useState<string | null>(null)
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
+  const recordingRafRef = useRef<number>(0)
+  const activeRecorderRef = useRef<MediaRecorder | null>(null)
+  const activeStreamRef = useRef<MediaStream | null>(null)
+
+  const cleanTitle = sanitizeStudioCopy(title)
+  const cleanSubtitle = sanitizeStudioCopy(subtitle)
+  const cleanMetric = sanitizeStudioCopy(metricLabel)
+  const cleanBefore = sanitizeStudioCopy(beforeWorkflow)
+  const cleanAfter = sanitizeStudioCopy(afterWorkflow)
+  const cleanImpact = sanitizeStudioCopy(impact)
+  const cleanTakeaways = takeaways.map(t => sanitizeStudioCopy(t))
+
+  function cleanupRecordingHandles() {
+    if (recordingRafRef.current) {
+      cancelAnimationFrame(recordingRafRef.current)
+      recordingRafRef.current = 0
+    }
+    if (activeRecorderRef.current && activeRecorderRef.current.state !== 'inactive') {
+      try {
+        activeRecorderRef.current.stop()
+      } catch {
+        // ignore
+      }
+    }
+    activeRecorderRef.current = null
+    if (activeStreamRef.current) {
+      activeStreamRef.current.getTracks().forEach(t => t.stop())
+      activeStreamRef.current = null
+    }
+  }
+
+  useEffect(() => {
+    return () => cleanupRecordingHandles()
+  }, [])
 
   useEffect(() => {
     setEditableSlides(slides)
     setActiveSlideIdx(0)
   }, [slides])
 
+  // Resize backing canvas ONLY when mode or aspect ratio changes (never per animation frame)
   useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+    if (mode === 'infographic') {
+      canvas.width = 1200
+      canvas.height = 1500
+    } else if (mode === 'carousel') {
+      canvas.width = 1080
+      canvas.height = 1350
+    } else {
+      canvas.width = 1080
+      canvas.height = videoAspect === '9:16' ? 1920 : 1350
+    }
+  }, [mode, videoAspect])
+
+  useEffect(() => {
+    if (isRecording) return
     const canvas = canvasRef.current
     const ctx = safeGet2dContext(canvas)
     if (!canvas || !ctx) return
 
     if (mode === 'infographic') {
-      canvas.width = 1200
-      canvas.height = 1500
-      drawInfographicOnCanvas(ctx, 1200, 1500, theme, {
-        title,
-        subtitle,
-        metricLabel,
+      drawInfographicOnCanvas(ctx, canvas.width, canvas.height, theme, {
+        title: cleanTitle,
+        subtitle: cleanSubtitle,
+        metricLabel: cleanMetric,
         contenders,
-        beforeWorkflow,
-        afterWorkflow,
-        impact,
-        takeaways,
+        beforeWorkflow: cleanBefore,
+        afterWorkflow: cleanAfter,
+        impact: cleanImpact,
+        takeaways: cleanTakeaways,
       })
     } else if (mode === 'carousel') {
-      canvas.width = 1080
-      canvas.height = 1350
       const slide = editableSlides[activeSlideIdx] || editableSlides[0]
-      if (slide) drawCarouselSlideOnCanvas(ctx, 1080, 1350, theme, slide)
+      if (slide) drawCarouselSlideOnCanvas(ctx, canvas.width, canvas.height, theme, slide)
     } else {
-      canvas.width = 1080
-      canvas.height = videoAspect === '9:16' ? 1920 : 1350
       drawConceptualVideoFrame(ctx, canvas.width, canvas.height, theme, videoSec, {
-        title,
-        metricLabel,
+        title: cleanTitle,
+        metricLabel: cleanMetric,
         contenders,
-        beforeWorkflow,
-        afterWorkflow,
-        impact,
-        takeaways,
+        beforeWorkflow: cleanBefore,
+        afterWorkflow: cleanAfter,
+        impact: cleanImpact,
+        takeaways: cleanTakeaways,
         storyboard,
       })
     }
   }, [
+    isRecording,
     mode,
     theme,
-    title,
-    subtitle,
-    metricLabel,
+    cleanTitle,
+    cleanSubtitle,
+    cleanMetric,
     contenders,
-    beforeWorkflow,
-    afterWorkflow,
-    impact,
-    takeaways,
+    cleanBefore,
+    cleanAfter,
+    cleanImpact,
+    cleanTakeaways,
     editableSlides,
     activeSlideIdx,
     videoAspect,
@@ -544,7 +737,7 @@ export function StudioVisualLab({
   ])
 
   useEffect(() => {
-    if (!playingVideo || mode !== 'video') return
+    if (!playingVideo || mode !== 'video' || isRecording) return
     let raf = 0
     const start = performance.now() - videoSec * 1000
     const tick = (now: number) => {
@@ -554,7 +747,7 @@ export function StudioVisualLab({
     }
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
-  }, [playingVideo, mode])
+  }, [playingVideo, mode, isRecording])
 
   function triggerDownload(blob: Blob, filename: string) {
     const url = URL.createObjectURL(blob)
@@ -575,14 +768,14 @@ export function StudioVisualLab({
       return
     }
     drawInfographicOnCanvas(ctx, offscreen.width, offscreen.height, theme, {
-      title,
-      subtitle,
-      metricLabel,
+      title: cleanTitle,
+      subtitle: cleanSubtitle,
+      metricLabel: cleanMetric,
       contenders,
-      beforeWorkflow,
-      afterWorkflow,
-      impact,
-      takeaways,
+      beforeWorkflow: cleanBefore,
+      afterWorkflow: cleanAfter,
+      impact: cleanImpact,
+      takeaways: cleanTakeaways,
     })
     offscreen.toBlob(blob => {
       if (blob) {
@@ -593,6 +786,7 @@ export function StudioVisualLab({
   }
 
   function handleDownloadCarouselPdf() {
+    if (editableSlides.length === 0) return
     const offscreen = document.createElement('canvas')
     offscreen.width = 1080
     offscreen.height = 1350
@@ -602,7 +796,7 @@ export function StudioVisualLab({
       return
     }
     const pages = editableSlides.map(slide => {
-      drawCarouselSlideOnCanvas(ctx!, 1080, 1350, theme, slide)
+      drawCarouselSlideOnCanvas(ctx, 1080, 1350, theme, slide)
       const dataUrl = offscreen.toDataURL('image/jpeg', 0.92)
       return {
         jpegBytes: dataUrlToUint8Array(dataUrl),
@@ -621,6 +815,7 @@ export function StudioVisualLab({
   }
 
   function handleExportConceptualVideo() {
+    if (isRecording) return
     const canvas = canvasRef.current
     const canCapture =
       Boolean(canvas) &&
@@ -634,24 +829,58 @@ export function StudioVisualLab({
       return
     }
 
-    const ctx = canvas.getContext('2d')
-    if (!ctx) return
+    const picked = pickSupportedVideoMime()
+    if (!picked) {
+      setStatusNotice(
+        'Your browser does not support canvas video recording; open Studio in Chrome or Edge to export .webm.',
+      )
+      return
+    }
 
-    setStatusNotice('Recording 16-second faceless conceptual motion video (30 fps)...')
-    const stream = canvas.captureStream(30)
-    const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
-      ? 'video/webm;codecs=vp9'
-      : 'video/webm'
-    const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 5_000_000 })
+    const ctx = safeGet2dContext(canvas)
+    if (!ctx) {
+      setStatusNotice(
+        'Your browser does not support canvas video recording; open Studio in Chrome or Edge to export .webm.',
+      )
+      return
+    }
+
+    setPlayingVideo(false)
+    let stream: MediaStream | null = null
+    let recorder: MediaRecorder | null = null
+    try {
+      stream = canvas.captureStream(30)
+      recorder = new MediaRecorder(stream, {
+        mimeType: picked.mimeType,
+        videoBitsPerSecond: 5_000_000,
+      })
+    } catch {
+      stream?.getTracks().forEach(t => t.stop())
+      setStatusNotice(
+        'Your browser does not support canvas video recording; open Studio in Chrome or Edge to export .webm.',
+      )
+      return
+    }
+
+    activeStreamRef.current = stream
+    activeRecorderRef.current = recorder
+    setIsRecording(true)
+    setStatusNotice(`Recording 16-second faceless conceptual motion video (.${picked.ext})...`)
+
     const chunks: BlobPart[] = []
-
     recorder.ondataavailable = e => {
       if (e.data && e.data.size > 0) chunks.push(e.data)
     }
     recorder.onstop = () => {
-      const videoBlob = new Blob(chunks, { type: 'video/webm' })
-      triggerDownload(videoBlob, `conceptual-reroute-${videoAspect.replace(':', 'x')}.webm`)
-      setStatusNotice('Exported 16s faceless conceptual motion video (.webm).')
+      stream?.getTracks().forEach(t => t.stop())
+      activeStreamRef.current = null
+      activeRecorderRef.current = null
+      setIsRecording(false)
+      if (chunks.length > 0) {
+        const videoBlob = new Blob(chunks, { type: picked.mimeType })
+        triggerDownload(videoBlob, `conceptual-reroute-${videoAspect.replace(':', 'x')}.${picked.ext}`)
+        setStatusNotice(`Exported 16s faceless conceptual motion video (.${picked.ext}).`)
+      }
     }
 
     recorder.start()
@@ -659,32 +888,32 @@ export function StudioVisualLab({
     const renderLoop = (now: number) => {
       const sec = (now - startMs) / 1000
       if (sec >= 16) {
-        recorder.stop()
+        if (recorder && recorder.state !== 'inactive') recorder.stop()
         return
       }
-      setVideoSec(sec)
       drawConceptualVideoFrame(ctx, canvas.width, canvas.height, theme, sec, {
-        title,
-        metricLabel,
+        title: cleanTitle,
+        metricLabel: cleanMetric,
         contenders,
-        beforeWorkflow,
-        afterWorkflow,
-        impact,
-        takeaways,
+        beforeWorkflow: cleanBefore,
+        afterWorkflow: cleanAfter,
+        impact: cleanImpact,
+        takeaways: cleanTakeaways,
         storyboard,
       })
-      requestAnimationFrame(renderLoop)
+      recordingRafRef.current = requestAnimationFrame(renderLoop)
     }
-    requestAnimationFrame(renderLoop)
+    recordingRafRef.current = requestAnimationFrame(renderLoop)
   }
 
   function updateSlideField(idx: number, field: keyof CarouselSlide, val: string) {
-    setEditableSlides(prev => prev.map((s, i) => (i === idx ? { ...s, [field]: val } : s)))
+    setEditableSlides(prev =>
+      prev.map((s, i) => (i === idx ? { ...s, [field]: sanitizeStudioCopy(val) } : s)),
+    )
   }
 
   return (
     <div className="space-y-6">
-      {/* Mode & Palette Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap gap-2">
           {(
@@ -697,6 +926,7 @@ export function StudioVisualLab({
             <button
               key={key}
               type="button"
+              disabled={isRecording}
               onClick={() => {
                 setPlayingVideo(false)
                 setMode(key)
@@ -743,7 +973,6 @@ export function StudioVisualLab({
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Live Canvas Preview */}
         <Card className="lg:col-span-7 p-5 bg-surface space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <Badge variant="online">
@@ -784,6 +1013,7 @@ export function StudioVisualLab({
               <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
+                  disabled={isRecording}
                   onClick={() => setPlayingVideo(v => !v)}
                   className="rounded-md border border-border bg-white px-3 py-1.5 text-xs font-semibold text-fg hover:border-accent cursor-pointer"
                 >
@@ -791,10 +1021,11 @@ export function StudioVisualLab({
                 </button>
                 <button
                   type="button"
+                  disabled={isRecording}
                   onClick={handleExportConceptualVideo}
                   className="rounded-md bg-accent px-3.5 py-1.5 text-xs font-semibold text-white hover:opacity-95 cursor-pointer"
                 >
-                  Export Conceptual Video (.webm)
+                  {isRecording ? 'Recording 16s...' : 'Export Conceptual Video (.webm)'}
                 </button>
               </div>
             )}
@@ -809,7 +1040,6 @@ export function StudioVisualLab({
           </div>
         </Card>
 
-        {/* Right-Hand Inspector */}
         <Card className="lg:col-span-5 p-5 space-y-4">
           {mode === 'infographic' && (
             <div className="space-y-3">
@@ -818,7 +1048,7 @@ export function StudioVisualLab({
               </p>
               <p className="text-xs text-muted leading-relaxed">
                 Designed around Tim Soulo&apos;s <em>Discoverable</em> framework: combines a real
-                benchmark jump ({metricLabel}) with your concrete Before/After workflow reroute so
+                benchmark jump ({cleanMetric}) with your concrete Before/After workflow reroute so
                 peers screenshot it into internal team Slack channels.
               </p>
               <div className="space-y-2 border-t border-border pt-3">
@@ -828,10 +1058,10 @@ export function StudioVisualLab({
                     className="flex items-center justify-between text-xs rounded border border-border bg-surface px-3 py-2"
                   >
                     <span className={c.highlight ? 'font-bold text-accent' : 'font-medium text-fg'}>
-                      {c.name}
+                      {sanitizeStudioCopy(c.name)}
                     </span>
                     <span className="font-mono text-muted">
-                      {c.score}/{c.maxScore} · {c.costNote}
+                      {c.score}/{c.maxScore} · {sanitizeStudioCopy(c.costNote)}
                     </span>
                   </div>
                 ))}
@@ -839,11 +1069,11 @@ export function StudioVisualLab({
               <div className="rounded border border-border bg-surface p-3 space-y-1.5 text-xs">
                 <p>
                   <strong className="text-fg">Before:</strong>{' '}
-                  <span className="text-muted">{beforeWorkflow}</span>
+                  <span className="text-muted">{cleanBefore}</span>
                 </p>
                 <p>
                   <strong className="text-accent">Rerouted:</strong>{' '}
-                  <span className="text-fg">{afterWorkflow}</span>
+                  <span className="text-fg">{cleanAfter}</span>
                 </p>
               </div>
             </div>
@@ -863,7 +1093,7 @@ export function StudioVisualLab({
                         : 'bg-surface text-muted border-border'
                     }`}
                   >
-                    0{s.slideNumber}
+                    {String(s.slideNumber).padStart(2, '0')}
                   </button>
                 ))}
               </div>
@@ -914,6 +1144,7 @@ export function StudioVisualLab({
                     <button
                       key={ratio}
                       type="button"
+                      disabled={isRecording}
                       onClick={() => setVideoAspect(ratio)}
                       className={`rounded px-2 py-0.5 font-mono text-xs border cursor-pointer ${
                         videoAspect === ratio
@@ -932,6 +1163,7 @@ export function StudioVisualLab({
                   <button
                     key={scene.scene}
                     type="button"
+                    disabled={isRecording}
                     onClick={() => {
                       setPlayingVideo(false)
                       setVideoSec(idx * 4 + 1.2)
@@ -942,8 +1174,8 @@ export function StudioVisualLab({
                       <span>Scene 0{scene.scene}</span>
                       <span>{scene.window}</span>
                     </div>
-                    <p className="text-xs font-semibold text-fg">{scene.headline}</p>
-                    <p className="text-[11px] text-muted">{scene.visualMotion}</p>
+                    <p className="text-xs font-semibold text-fg">{sanitizeStudioCopy(scene.headline)}</p>
+                    <p className="text-[11px] text-muted">{sanitizeStudioCopy(scene.visualMotion)}</p>
                   </button>
                 ))}
               </div>

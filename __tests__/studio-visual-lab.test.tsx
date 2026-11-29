@@ -1,9 +1,13 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi, afterEach } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { dataUrlToUint8Array, packJpegPagesToPdf } from '@/lib/carousel-pdf'
-import { StudioVisualLab } from '@/components/site/studio-visual-lab'
+import { drawInfographicOnCanvas, StudioVisualLab } from '@/components/site/studio-visual-lab'
 
 describe('Zero-Dependency PDF Packer & Faceless Visual / Conceptual Video Lab', () => {
+  afterEach(() => {
+    vi.restoreAllMocks()
+  })
+
   it('packs multiple JPEG byte buffers into a valid PDF-1.4 document with exact xref byte offsets', () => {
     expect(() => packJpegPagesToPdf([])).toThrow(/at least one page/i)
 
@@ -65,5 +69,126 @@ describe('Zero-Dependency PDF Packer & Faceless Visual / Conceptual Video Lab', 
     const exportVideoBtn = screen.getByRole('button', { name: /Export Conceptual Video/i })
     fireEvent.click(exportVideoBtn)
     expect(screen.getByText(/browser supports MediaRecorder|Chrome or Edge/i)).toBeTruthy()
+  })
+
+  it('keeps all drawn infographic text and bars strictly inside bounds on both 4:5 (1200x1500) and 16:9 (1600x900) canvases and sanitizes dirty strings', () => {
+    for (const [w, h] of [
+      [1200, 1500],
+      [1600, 900],
+    ] as const) {
+      const textDraws: Array<{ text: string; x: number; y: number }> = []
+      const rectDraws: Array<{ x: number; y: number; rw: number; rh: number }> = []
+      const mockCtx = {
+        fillStyle: '',
+        strokeStyle: '',
+        lineWidth: 1,
+        font: '',
+        globalAlpha: 1,
+        fillRect: (x: number, y: number, rw: number, rh: number) => {
+          rectDraws.push({ x, y, rw, rh })
+        },
+        strokeRect: () => {},
+        beginPath: () => {},
+        moveTo: () => {},
+        lineTo: () => {},
+        stroke: () => {},
+        measureText: (str: string) => ({ width: str.length * 11 }),
+        fillText: (text: string, x: number, y: number) => {
+          textDraws.push({ text, x, y })
+        },
+      } as unknown as CanvasRenderingContext2D
+
+      drawInfographicOnCanvas(mockCtx, w, h, 'paper', {
+        title: 'Gemini 4 Neon vs. OpenAI GPT-5.5: The Surprising Tool-Use Jump — CU Boulder Game-Changer',
+        subtitle: 'Unlock faster schema routing -- Spot on across 1,000 production runs',
+        metricLabel: 'Multi-Step Tool & Schema Pass Rate (%)',
+        contenders: [
+          {
+            name: '1 Workspace + Pay-Per-Token Routing',
+            score: 96,
+            maxScore: 100,
+            costNote: '$0.38 / 1k runs',
+            highlight: true,
+          },
+          {
+            name: '6 Overlapping Pro/Max Subscriptions',
+            score: 91,
+            maxScore: 100,
+            costNote: '$220-$340 / mo',
+          },
+        ],
+        beforeWorkflow: 'Every planning and structured extraction step hit one expensive frontier endpoint.',
+        afterWorkflow: 'Frontier planner stays on ambiguous architecture; extraction moved to Neon.',
+        impact: '64% lower API spend per 1,000 completed extractions with zero schema drops',
+        takeaways: [
+          'Pull 30 real production inputs from your highest-volume extraction step.',
+          'Run Neon side-by-side against your current default behind a strict JSON check.',
+          'Swap the middle workhorse step first while keeping human sign-off on sends.',
+        ],
+      })
+
+      const footerDraw = textDraws.find(d => d.text.includes('Sophia Stein'))
+      expect(footerDraw, `missing footer on ${w}x${h}`).toBeTruthy()
+      const nonFooter = textDraws.filter(
+        d => !d.text.includes('Sophia Stein') && !d.text.includes('agenticarchitect.ai'),
+      )
+      for (const d of nonFooter) {
+        expect(d.y, `"${d.text}" overflowed footer on ${w}x${h} (y=${d.y}, footer=${footerDraw!.y})`).toBeLessThan(
+          footerDraw!.y - 24,
+        )
+        expect(d.x + d.text.length * 9, `"${d.text}" overflowed right edge on ${w}x${h}`).toBeLessThanOrEqual(w)
+        expect(d.text).not.toContain('\u2014')
+        expect(d.text.toLowerCase()).not.toContain('cu boulder')
+        expect(d.text.toLowerCase()).not.toContain('unlock')
+      }
+      for (const r of rectDraws.slice(1)) {
+        expect(r.x + r.rw).toBeLessThanOrEqual(w)
+        expect(r.y + r.rh).toBeLessThanOrEqual(h)
+      }
+    }
+  })
+
+  it('catches Safari MediaRecorder unsupported-codec errors gracefully without crashing', () => {
+    const origMediaRecorder = globalThis.MediaRecorder
+    const origCapture = (HTMLCanvasElement.prototype as unknown as { captureStream?: unknown }).captureStream
+    ;(HTMLCanvasElement.prototype as unknown as { captureStream: () => object }).captureStream = () => ({
+      getTracks: () => [{ stop: vi.fn() }],
+    })
+    ;(globalThis as unknown as { MediaRecorder: unknown }).MediaRecorder = Object.assign(
+      function UnsupportedSafariRecorder() {
+        throw new DOMException('MimeType is not supported', 'NotSupportedError')
+      },
+      { isTypeSupported: () => false },
+    )
+
+    try {
+      render(
+        <StudioVisualLab
+          title="Safari Codec Check"
+          subtitle="Sub"
+          metricLabel="Pass (%)"
+          contenders={[
+            { name: 'Neon', score: 94, maxScore: 100, costNote: '$0.38', highlight: true },
+            { name: 'OpenAI', score: 89, maxScore: 100, costNote: '$1.05' },
+          ]}
+          beforeWorkflow="Before"
+          afterWorkflow="After"
+          impact="Impact"
+          takeaways={['One', 'Two', 'Three']}
+          slides={[
+            { slideNumber: 1, totalSlides: 1, tag: '01', heading: 'H', body: 'B', highlight: 'Hi' },
+          ]}
+          storyboard={[
+            { scene: 1, window: '0:00-0:04', headline: 'H', visualMotion: 'M', captionOverlay: 'C' },
+          ]}
+        />,
+      )
+      fireEvent.click(screen.getByRole('button', { name: /Conceptual Motion Video/i }))
+      fireEvent.click(screen.getByRole('button', { name: /Export Conceptual Video/i }))
+      expect(screen.getByText(/does not support canvas video recording|Chrome or Edge/i)).toBeTruthy()
+    } finally {
+      ;(globalThis as unknown as { MediaRecorder: unknown }).MediaRecorder = origMediaRecorder
+      ;(HTMLCanvasElement.prototype as unknown as { captureStream?: unknown }).captureStream = origCapture
+    }
   })
 })

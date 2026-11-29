@@ -7,6 +7,7 @@ import { StudioVisualLab } from '@/components/site/studio-visual-lab'
 import {
   buildOmnichannelPack,
   postToRepurposeInput,
+  sanitizeRepurposeInput,
   topicToRepurposeInput,
   type DiscoverableTopic,
   type RepurposeInput,
@@ -291,56 +292,59 @@ export function StudioInbox({
   )
 
   const activeRepurposeInput: RepurposeInput = useMemo(() => {
-    if (sourceMode === 'posts' && activePost) {
-      return postToRepurposeInput(activePost, includeInlineLinkedinUrl)
-    }
-    if (sourceMode === 'custom') {
+    const raw: RepurposeInput = (() => {
+      if (sourceMode === 'posts' && activePost) {
+        return postToRepurposeInput(activePost, includeInlineLinkedinUrl)
+      }
+      if (sourceMode === 'custom') {
+        return {
+          title: customTitle,
+          benchmarkMetric: customMetric,
+          contenders: [
+            {
+              name: customWinnerName,
+              score: Number(customWinnerScore) || 90,
+              maxScore: 100,
+              costNote: customWinnerCost,
+              highlight: true,
+            },
+            {
+              name: customRunnerName,
+              score: Number(customRunnerScore) || 85,
+              maxScore: 100,
+              costNote: customRunnerCost,
+            },
+          ],
+          surpriseNote: customSurprise,
+          beforeWorkflow: customBefore,
+          afterWorkflow: customAfter,
+          impact: customImpact,
+          howItWorksForYou: customTakeaways
+            .split('\n')
+            .map(s => s.trim())
+            .filter(Boolean),
+          includeInlineLinkedinUrl,
+        }
+      }
+      if (activeTopic) {
+        return topicToRepurposeInput(activeTopic, includeInlineLinkedinUrl)
+      }
       return {
         title: customTitle,
         benchmarkMetric: customMetric,
         contenders: [
-          {
-            name: customWinnerName,
-            score: Number(customWinnerScore) || 90,
-            maxScore: 100,
-            costNote: customWinnerCost,
-            highlight: true,
-          },
-          {
-            name: customRunnerName,
-            score: Number(customRunnerScore) || 85,
-            maxScore: 100,
-            costNote: customRunnerCost,
-          },
+          { name: customWinnerName, score: 94, maxScore: 100, costNote: customWinnerCost, highlight: true },
+          { name: customRunnerName, score: 91, maxScore: 100, costNote: customRunnerCost },
         ],
         surpriseNote: customSurprise,
         beforeWorkflow: customBefore,
         afterWorkflow: customAfter,
         impact: customImpact,
-        howItWorksForYou: customTakeaways
-          .split('\n')
-          .map(s => s.trim())
-          .filter(Boolean),
+        howItWorksForYou: customTakeaways.split('\n').filter(Boolean),
         includeInlineLinkedinUrl,
       }
-    }
-    if (activeTopic) {
-      return topicToRepurposeInput(activeTopic, includeInlineLinkedinUrl)
-    }
-    return {
-      title: customTitle,
-      benchmarkMetric: customMetric,
-      contenders: [
-        { name: customWinnerName, score: 94, maxScore: 100, costNote: customWinnerCost, highlight: true },
-        { name: customRunnerName, score: 91, maxScore: 100, costNote: customRunnerCost },
-      ],
-      surpriseNote: customSurprise,
-      beforeWorkflow: customBefore,
-      afterWorkflow: customAfter,
-      impact: customImpact,
-      howItWorksForYou: customTakeaways.split('\n').filter(Boolean),
-      includeInlineLinkedinUrl,
-    }
+    })()
+    return sanitizeRepurposeInput(raw)
   }, [
     sourceMode,
     activeTopic,
@@ -362,6 +366,23 @@ export function StudioInbox({
   ])
 
   const pack = useMemo(() => buildOmnichannelPack(activeRepurposeInput), [activeRepurposeInput])
+
+  // Editable draft overrides in Tab 1 (reset automatically when underlying pack updates)
+  const [editedLinkedin, setEditedLinkedin] = useState(pack.linkedin.post)
+  const [editedSubstackNote, setEditedSubstackNote] = useState(pack.substackNote)
+  const [editedBluesky, setEditedBluesky] = useState(pack.bluesky.text)
+  const [editedXThread, setEditedXThread] = useState<string[]>(pack.xThread)
+  const [editedRedditBody, setEditedRedditBody] = useState(pack.reddit.body)
+  const [editedHnComment, setEditedHnComment] = useState(pack.hackerNews.firstComment)
+
+  useEffect(() => {
+    setEditedLinkedin(pack.linkedin.post)
+    setEditedSubstackNote(pack.substackNote)
+    setEditedBluesky(pack.bluesky.text)
+    setEditedXThread(pack.xThread)
+    setEditedRedditBody(pack.reddit.body)
+    setEditedHnComment(pack.hackerNews.firstComment)
+  }, [pack])
 
   const filteredTopics = useMemo(
     () => (pillarFilter === 'all' ? topics : topics.filter(t => t.pillar === pillarFilter)),
@@ -424,7 +445,7 @@ export function StudioInbox({
           title: activeRepurposeInput.title,
           text,
           canonicalUrl: pack.targetUrl,
-          slug: sourceMode === 'posts' && activePost ? activePost.slug : crosspostSlug,
+          slug: sourceMode === 'posts' && activePost ? activePost.slug : '',
         }),
       })
       const data = await res.json()
@@ -903,6 +924,7 @@ export function StudioInbox({
                   <label className="font-mono text-xs text-fg block">Headline / Comparison</label>
                   <input
                     type="text"
+                    aria-label="Custom Benchmark Headline"
                     value={customTitle}
                     onChange={e => setCustomTitle(e.target.value)}
                     className="w-full rounded border border-border bg-white px-3 py-2 text-xs text-fg"
@@ -1156,13 +1178,17 @@ export function StudioInbox({
                   <span>Include clean URL at end of LinkedIn post</span>
                 </label>
               </div>
-              <pre className="whitespace-pre-wrap font-sans text-xs text-fg bg-surface border border-border rounded p-3.5 leading-relaxed">
-                {pack.linkedin.post}
-              </pre>
+              <textarea
+                aria-label="Editable LinkedIn Post"
+                rows={11}
+                value={editedLinkedin}
+                onChange={e => setEditedLinkedin(e.target.value)}
+                className="w-full font-sans text-xs text-fg bg-surface border border-border rounded p-3.5 leading-relaxed focus:border-accent focus:outline-none"
+              />
               <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
-                  onClick={() => copyText('li-post', pack.linkedin.post)}
+                  onClick={() => copyText('li-post', editedLinkedin)}
                   className="rounded bg-fg px-3 py-1.5 text-xs font-medium text-bg cursor-pointer"
                 >
                   {copiedId === 'li-post' ? 'Copied Post!' : 'Copy LinkedIn Post'}
@@ -1176,7 +1202,7 @@ export function StudioInbox({
                 </button>
                 <button
                   type="button"
-                  onClick={() => handlePublishSingleChannel('linkedin', pack.linkedin.post)}
+                  onClick={() => handlePublishSingleChannel('linkedin', editedLinkedin)}
                   className="rounded border border-accent text-accent bg-white px-3 py-1.5 text-xs font-semibold cursor-pointer"
                 >
                   Publish via LinkedIn API
@@ -1200,12 +1226,16 @@ export function StudioInbox({
                     Open Notes -&gt;
                   </a>
                 </div>
-                <pre className="whitespace-pre-wrap font-sans text-xs text-fg bg-surface border border-border rounded p-3 leading-relaxed">
-                  {pack.substackNote}
-                </pre>
+                <textarea
+                  aria-label="Editable Substack Note"
+                  rows={6}
+                  value={editedSubstackNote}
+                  onChange={e => setEditedSubstackNote(e.target.value)}
+                  className="w-full font-sans text-xs text-fg bg-surface border border-border rounded p-3 leading-relaxed focus:border-accent focus:outline-none"
+                />
                 <button
                   type="button"
-                  onClick={() => copyText('sub-note', pack.substackNote)}
+                  onClick={() => copyText('sub-note', editedSubstackNote)}
                   className="rounded bg-fg px-3 py-1.5 text-xs font-medium text-bg cursor-pointer"
                 >
                   {copiedId === 'sub-note' ? 'Copied Note!' : 'Copy Substack Note'}
@@ -1215,23 +1245,27 @@ export function StudioInbox({
               <Card className="p-5 space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-xs font-semibold text-accent uppercase">
-                    3. Bluesky ({pack.bluesky.text.length}/300 chars)
+                    3. Bluesky ({editedBluesky.length}/300 chars)
                   </span>
                 </div>
-                <pre className="whitespace-pre-wrap font-sans text-xs text-fg bg-surface border border-border rounded p-3 leading-relaxed">
-                  {pack.bluesky.text}
-                </pre>
+                <textarea
+                  aria-label="Editable Bluesky Post"
+                  rows={4}
+                  value={editedBluesky}
+                  onChange={e => setEditedBluesky(e.target.value)}
+                  className="w-full font-sans text-xs text-fg bg-surface border border-border rounded p-3 leading-relaxed focus:border-accent focus:outline-none"
+                />
                 <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
-                    onClick={() => copyText('bsky-post', pack.bluesky.text)}
+                    onClick={() => copyText('bsky-post', editedBluesky)}
                     className="rounded bg-fg px-3 py-1.5 text-xs font-medium text-bg cursor-pointer"
                   >
                     {copiedId === 'bsky-post' ? 'Copied!' : 'Copy Bluesky Post'}
                   </button>
                   <button
                     type="button"
-                    onClick={() => handlePublishSingleChannel('bluesky', pack.bluesky.text)}
+                    onClick={() => handlePublishSingleChannel('bluesky', editedBluesky)}
                     className="rounded border border-accent text-accent bg-white px-3 py-1.5 text-xs font-semibold cursor-pointer"
                   >
                     Publish via Bluesky API
@@ -1248,22 +1282,30 @@ export function StudioInbox({
                 </span>
                 <button
                   type="button"
-                  onClick={() => copyText('x-thread', pack.xThread.join('\n\n---\n\n'))}
+                  onClick={() => copyText('x-thread', editedXThread.join('\n\n---\n\n'))}
                   className="rounded bg-fg px-3 py-1 text-xs font-medium text-bg cursor-pointer"
                 >
                   {copiedId === 'x-thread' ? 'Copied Thread!' : 'Copy All 5 Posts'}
                 </button>
               </div>
               <div className="space-y-2">
-                {pack.xThread.map((tweet, i) => (
+                {editedXThread.map((tweet, i) => (
                   <div
                     key={i}
-                    className="rounded border border-border bg-surface p-2.5 text-xs text-fg flex items-start justify-between gap-2"
+                    className="rounded border border-border bg-surface p-2 text-xs text-fg space-y-1"
                   >
-                    <p className="whitespace-pre-line">{tweet}</p>
-                    <span className="font-mono text-[10px] text-muted shrink-0">
+                    <textarea
+                      aria-label={`Editable X Thread Post ${i + 1}`}
+                      rows={3}
+                      value={tweet}
+                      onChange={e =>
+                        setEditedXThread(prev => prev.map((t, idx) => (idx === i ? e.target.value : t)))
+                      }
+                      className="w-full bg-white rounded border border-border p-2 text-xs text-fg"
+                    />
+                    <div className="flex justify-end font-mono text-[10px] text-muted">
                       {tweet.length}/280
-                    </span>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -1305,17 +1347,34 @@ export function StudioInbox({
                   6. {pack.reddit.subreddit} (Zero-Link Native) &amp; 7. Hacker News
                 </span>
                 <p className="text-xs font-semibold text-fg">{pack.reddit.title}</p>
+                <textarea
+                  aria-label="Editable Zero-Link Reddit Post"
+                  rows={5}
+                  value={editedRedditBody}
+                  onChange={e => setEditedRedditBody(e.target.value)}
+                  className="w-full font-sans text-xs text-fg bg-surface border border-border rounded p-2.5"
+                />
+                <p className="font-mono text-[11px] text-muted pt-1">
+                  HN Title: <strong className="text-fg">{pack.hackerNews.title}</strong>
+                </p>
+                <textarea
+                  aria-label="Editable Hacker News Comment"
+                  rows={3}
+                  value={editedHnComment}
+                  onChange={e => setEditedHnComment(e.target.value)}
+                  className="w-full font-sans text-xs text-fg bg-surface border border-border rounded p-2.5"
+                />
                 <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
-                    onClick={() => copyText('reddit-body', `${pack.reddit.title}\n\n${pack.reddit.body}`)}
+                    onClick={() => copyText('reddit-body', `${pack.reddit.title}\n\n${editedRedditBody}`)}
                     className="rounded bg-fg px-3 py-1.5 text-xs font-medium text-bg cursor-pointer"
                   >
                     {copiedId === 'reddit-body' ? 'Copied Reddit Post!' : 'Copy Zero-Link Reddit Post'}
                   </button>
                   <button
                     type="button"
-                    onClick={() => copyText('hn-pack', `${pack.hackerNews.title}\n${pack.hackerNews.url}\n\n${pack.hackerNews.firstComment}`)}
+                    onClick={() => copyText('hn-pack', `${pack.hackerNews.title}\n${pack.hackerNews.url}\n\n${editedHnComment}`)}
                     className="rounded border border-border bg-white px-3 py-1.5 text-xs font-medium text-fg cursor-pointer"
                   >
                     {copiedId === 'hn-pack' ? 'Copied HN Pack!' : 'Copy HN Title + Author Comment'}
@@ -1588,6 +1647,60 @@ export function StudioInbox({
                       </button>
                     </div>
                   ))}
+                </div>
+              )}
+
+              {sitOutput && sitOutput.situation === 'news' && (
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  {(
+                    [
+                      ['substackNote', 'Substack Note'],
+                      ['newsletterColdOpen', 'Issue Cold Open'],
+                      ['linkedinPost', 'LinkedIn Post'],
+                    ] as const
+                  ).map(([field, label]) => {
+                    const text = String(sitOutput[field] || '')
+                    return (
+                      <div
+                        key={field}
+                        className="rounded border border-border bg-surface p-3 flex flex-col justify-between gap-2"
+                      >
+                        <div className="space-y-1">
+                          <p className="font-mono text-[11px] font-semibold uppercase text-accent">
+                            {label}
+                          </p>
+                          <p className="text-xs text-fg whitespace-pre-line leading-relaxed">
+                            {text}
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => copyText(`sit-${field}`, text)}
+                          className="rounded border border-border bg-white px-2.5 py-1 text-xs font-medium text-fg cursor-pointer"
+                        >
+                          {copiedId === `sit-${field}` ? 'Copied!' : `Copy ${label}`}
+                        </button>
+                      </div>
+                    )
+                  })}
+                </div>
+              )}
+
+              {sitOutput && sitOutput.situation === 'inquiry' && (
+                <div className="rounded border border-border bg-surface p-4 space-y-2">
+                  <p className="font-mono text-xs font-semibold text-fg">
+                    Subject: {String(sitOutput.subject || '')}
+                  </p>
+                  <p className="text-xs text-fg whitespace-pre-line leading-relaxed">
+                    {String(sitOutput.body || '')}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => copyText('sit-inquiry', String(sitOutput.body || ''))}
+                    className="rounded border border-border bg-white px-3 py-1.5 text-xs font-medium text-fg cursor-pointer"
+                  >
+                    {copiedId === 'sit-inquiry' ? 'Copied Email Body!' : 'Copy Follow-Up Email'}
+                  </button>
                 </div>
               )}
             </Card>

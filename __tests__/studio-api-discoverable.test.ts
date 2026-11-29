@@ -86,4 +86,74 @@ describe('/api/studio Discoverable Pack & Hybrid Channel Publishing', () => {
       expect.objectContaining({ method: 'POST' }),
     )
   })
+
+  it('sends LinkedIn-Version 202601 with normalized URN, attaches Bluesky link facets, and supports direct Dev.to Worker publish', async () => {
+    process.env.LINKEDIN_ACCESS_TOKEN = 'li_tok'
+    process.env.LINKEDIN_AUTHOR_URN = 'abc123member'
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('{}', { status: 201 }))
+
+    const liRes = await postStudio(
+      new Request('http://localhost:3000/api/studio', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'publish-single-channel',
+          platform: 'linkedin',
+          text: 'Tested Neon vs OpenAI today.',
+        }),
+      }),
+    )
+    expect(liRes.status).toBe(200)
+    const [, liInit] = fetchSpy.mock.calls[0]
+    expect((liInit?.headers as Record<string, string>)['LinkedIn-Version']).toBe('202601')
+    expect(JSON.parse(String(liInit?.body)).author).toBe('urn:li:person:abc123member')
+
+    fetchSpy.mockClear()
+    process.env.BLUESKY_IDENTIFIER = 'sophia.bsky.social'
+    process.env.BLUESKY_APP_PASSWORD = 'pw'
+    fetchSpy
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ accessJwt: 'jwt', did: 'did:plc:123' }), { status: 200 }),
+      )
+      .mockResolvedValueOnce(new Response(JSON.stringify({ uri: 'at://1' }), { status: 200 }))
+
+    const bskyRes = await postStudio(
+      new Request('http://localhost:3000/api/studio', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'publish-single-channel',
+          platform: 'bluesky',
+          text: 'Neon benchmark notes https://agenticarchitect.ai/sovereign-stack',
+        }),
+      }),
+    )
+    expect(bskyRes.status).toBe(200)
+    const bskyRecordBody = JSON.parse(String(fetchSpy.mock.calls[1][1]?.body))
+    expect(bskyRecordBody.record.facets?.[0]?.features?.[0]?.uri).toBe(
+      'https://agenticarchitect.ai/sovereign-stack',
+    )
+
+    fetchSpy.mockClear()
+    delete process.env.GITHUB_PAT
+    process.env.DEVTO_API_KEY = 'devto_worker_key'
+    fetchSpy.mockResolvedValueOnce(
+      new Response(JSON.stringify({ id: 42, url: 'https://dev.to/sophia/post' }), { status: 201 }),
+    )
+    const devtoRes = await postStudio(
+      new Request('http://localhost:3000/api/studio', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'publish-single-channel',
+          platform: 'devto',
+          title: 'Neon vs OpenAI Routing',
+          text: 'Body markdown notes.',
+          canonicalUrl: 'https://agenticarchitect.ai/sovereign-stack',
+        }),
+      }),
+    )
+    expect(devtoRes.status).toBe(200)
+    expect((await devtoRes.json()).mode).toBe('direct')
+  })
 })
