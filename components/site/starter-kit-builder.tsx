@@ -273,14 +273,14 @@ export function StarterKitBuilder() {
 
             <div className="pt-3 border-t border-border space-y-3">
               <p className="text-xs font-medium text-fg">
-                Send me the 5-day workflow primer for this {score}/25 score:
+                Send me the 4-part Builder Crash Course for this {score}/25 score:
               </p>
               <NewsletterSignup
                 source={`starter-kit-${score}-${taskName.slice(0, 32)}`}
                 variant="inline"
                 buttonLabel="Send Action Plan"
                 placeholder="Work email..."
-                successMessage="Sent! Check your inbox for Day 1 of the workflow primer."
+                successMessage="Sent! Check your inbox for Part 1 of the Builder Crash Course."
               />
               <div className="flex flex-wrap gap-2.5 pt-1">
                 <a

@@ -1,41 +1,17 @@
 import { getWorkerEnv, runInBackground } from '@/lib/cloudflare-env'
-import fiveDayLessons from '@/content/courses/five-day-prompt-to-system.json'
+import { inferSegmentFromSource, SEGMENT_LABELS } from '@/lib/subscriber-segments'
 
 const SUBSTACK_PUBLICATION = 'agenticarchitectai'
 const SUBSTACK_SIGNUP_URL = `https://${SUBSTACK_PUBLICATION}.substack.com/api/v1/free`
 const SUBSTACK_PUBLICATION_HOME = `https://${SUBSTACK_PUBLICATION}.substack.com/`
 
 const NOTIFY_FROM = 'Agentic Architect <hello@agenticarchitect.ai>'
-const LESSON_FROM = 'Sophia Stein <sophia@agenticarchitect.ai>'
 const NOTIFY_TO = ['sophia@agenticarchitect.ai', 'sophiasteinco@gmail.com']
-const PRIMER_EVENT_NAME = 'primer.enrolled'
-// Fallback batch spacing if an API key ever lacks events:write scope
-const FALLBACK_STEP_MS = 17 * 60 * 60 * 1000
+const SUBSCRIBER_WELCOME_EVENT = 'subscriber.joined'
+const BUILDER_COURSE_EVENT = 'builder_course.enrolled'
 
 function cleanAttrField(val: unknown, fallback = ''): string {
   return typeof val === 'string' && val.trim() ? val.trim().slice(0, 160) : fallback
-}
-
-function formatLessonBody(lesson: (typeof fiveDayLessons)[number]): string {
-  return [
-    `Hi there,`,
-    ``,
-    `Welcome to Day ${lesson.day} of the 5-Day Applied AI Architecture Primer.`,
-    `Today's focus: ${lesson.goal}`,
-    ``,
-    lesson.body,
-    ``,
-    `Open today's resource: ${lesson.ctaUrl}`,
-    ``,
-    `Explore more when ready:`,
-    `- Agentic Architect Lab & Unlocked Lessons: https://agenticarchitect.ai/courses`,
-    `- Manager L&D Reimbursement PDF: https://agenticarchitect.ai/downloads/corporate-ld-reimbursement-letter.pdf`,
-    `- Team Workshops, Speaking & Stack Diagnostics: https://agenticarchitect.ai/work-with-me`,
-    ``,
-    `Best,`,
-    `Sophia Stein`,
-    `Agentic Architect · https://agenticarchitect.ai`,
-  ].join('\n')
 }
 
 export async function POST(request: Request) {
@@ -61,6 +37,9 @@ export async function POST(request: Request) {
   }
 
   const referer = request.headers.get('referer') ?? 'https://agenticarchitect.ai'
+  const entryHint = cleanAttrField(body.attribution?.lastTouch?.entryPath, referer)
+  const segment = inferSegmentFromSource(source, entryHint)
+
   const substackRes = await fetch(SUBSTACK_SIGNUP_URL, {
     method: 'POST',
     headers: {
@@ -106,11 +85,12 @@ export async function POST(request: Request) {
       from: NOTIFY_FROM,
       to: NOTIFY_TO,
       reply_to: email,
-      subject: `New subscriber (${source}): ${email}`,
+      subject: `New subscriber [${segment}] (${source}): ${email}`,
       text: [
-        `New Agentic Architect subscriber enrolled in the 5-Day Native Resend Primer.`,
+        `New Agentic Architect subscriber segmented cleanly.`,
         ``,
         `Email: ${email}`,
+        `Offer Segment: ${SEGMENT_LABELS[segment]}`,
         `Source: ${source}`,
         `Referer: ${referer}`,
         ...(body.attribution?.firstTouch && typeof body.attribution.firstTouch === 'object'
@@ -127,13 +107,22 @@ export async function POST(request: Request) {
       ].join('\n'),
     }
 
+    const eventName = segment === 'courses' ? BUILDER_COURSE_EVENT : SUBSCRIBER_WELCOME_EVENT
+
     const fulfillmentPromise = (async () => {
-      // 1. Upsert contact & send Sophia internal attribution alert
       await Promise.allSettled([
         fetch('https://api.resend.com/contacts', {
           method: 'POST',
           headers,
-          body: JSON.stringify({ email, unsubscribed: false }),
+          body: JSON.stringify({
+            email,
+            unsubscribed: false,
+            properties: {
+              offer_segment: segment,
+              entry_source: source,
+              builder_drip_started: segment === 'courses' ? 'true' : 'false',
+            },
+          }),
         }),
         fetch('https://api.resend.com/emails', {
           method: 'POST',
@@ -142,43 +131,22 @@ export async function POST(request: Request) {
         }),
       ])
 
-      // 2. Trigger true 5-Day Native Resend Automation (24h intervals + built-in unsubscribe)
-      const eventRes = await fetch('https://api.resend.com/events/send', {
+      await fetch('https://api.resend.com/events/send', {
         method: 'POST',
         headers,
         body: JSON.stringify({
-          event: PRIMER_EVENT_NAME,
+          event: eventName,
           email,
-          payload: { source },
+          payload: {
+            source,
+            offer_segment: segment,
+          },
         }),
       }).catch(() => null)
-
-      // 3. Graceful fallback to batch schedule only if events/send is rejected by key scope
-      if (!eventRes || !eventRes.ok) {
-        const fallbackBatch = fiveDayLessons.map(lesson => {
-          const scheduledIso =
-            lesson.day > 1
-              ? new Date(now + (lesson.day - 1) * FALLBACK_STEP_MS).toISOString()
-              : undefined
-          return {
-            from: LESSON_FROM,
-            to: [email],
-            reply_to: 'sophia@agenticarchitect.ai',
-            subject: lesson.subject,
-            text: formatLessonBody(lesson),
-            ...(scheduledIso ? { scheduled_at: scheduledIso } : {}),
-          }
-        })
-        await fetch('https://api.resend.com/emails/batch', {
-          method: 'POST',
-          headers,
-          body: JSON.stringify(fallbackBatch),
-        }).catch(() => undefined)
-      }
     })()
 
     await runInBackground(fulfillmentPromise)
   }
 
-  return Response.json({ ok: true })
+  return Response.json({ ok: true, segment })
 }

@@ -173,7 +173,7 @@ export default function HomePage() {
                 buttonLabel="Subscribe"
               />
               <p className="text-xs text-muted">
-                One practical note a week on Substack, plus my free 5-day workflow primer.{' '}
+                One practical dispatch a week on Substack, plus the Start-Here Field Guide right away.{' '}
                 <Link
                   href="/what-is-an-agentic-architect"
                   className="text-fg font-medium underline underline-offset-3 decoration-border hover:decoration-fg"

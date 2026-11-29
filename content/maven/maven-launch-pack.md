@@ -40,5 +40,4 @@ Everything below is formatted for direct paste into **https://maven.com** (`$0/m
   - **Week 2:** 4-Lane Model Routing, Green/Amber/Red Data Governance & Safe Desktop Connectors (MCP)
   - **Week 3:** Shipping Your Back-Office Loops (Pre-Call Dossiers, 4-Bucket Draft-First Inbox & Scope Extraction)
   - **Week 4:** Team Rollout, 25-Case Pass/Fail Regression Checks & Retiring Redundant Wrapper Spend
-- **Corporate L&D Reimbursement Link to Paste in Welcome Note:**
-  `https://agenticarchitect.ai/downloads/corporate-ld-reimbursement-letter.pdf`
+- **Employer Stipend Handling:** Enable Maven's built-in *Expense through your employer* receipt flow directly inside Cohort Checkout Settings once enrollment dates open.

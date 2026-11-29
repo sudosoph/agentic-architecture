@@ -92,10 +92,10 @@ export default function CoursesPage() {
         <NewsletterSignup
           source="skool-waitlist"
           headline="Join the Founding Lab Waitlist"
-          sub="Get first-wave invites when the Agentic Architect Lab opens on Skool, plus Day 1 of my free 5-day workflow primer right away."
+          sub="Get first-wave invites when the Agentic Architect Lab and live Lightning Lessons open, plus my free 4-part Builder Crash Course (one practical template every two days)."
           buttonLabel="Join Founding Waitlist"
           placeholder="Enter your email for Founding Lab invites..."
-          successMessage="You are on the Founding Lab Waitlist. Check your inbox for Day 1 of the workflow primer."
+          successMessage="You are on the Founding Lab Waitlist. Check your inbox for Part 1 of the Builder Crash Course."
         />
       </div>
 
@@ -180,15 +180,15 @@ export default function CoursesPage() {
           </div>
         </details>
 
-        {/* Compact Expandable 5-Day Email Primer Preview */}
+        {/* Compact Expandable 4-Part Builder Crash Course Preview */}
         <details className="group rounded-lg border border-border bg-surface p-6 md:p-8">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-4">
             <div>
               <p className="text-xs font-medium text-muted">
-                Included Free With Signup · 5 Short Daily Emails
+                Included With Waitlist · 4 Self-Contained Builder Notes (Every 2 Days)
               </p>
               <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-fg mt-1">
-                See what arrives in the 5-day workflow primer
+                See what arrives in the 4-part Builder Crash Course
               </h2>
             </div>
             <span className="font-mono text-xs text-muted group-open:rotate-180 transition-transform">
@@ -206,7 +206,7 @@ export default function CoursesPage() {
                   <div className="space-y-0.5">
                     <p className="text-xs font-semibold text-fg">
                       <span className="font-mono text-muted mr-2 tabular-nums">
-                        Day 0{lesson.day}
+                        0{lesson.day}
                       </span>
                       {lesson.subject}
                     </p>
@@ -216,19 +216,12 @@ export default function CoursesPage() {
                     href={lesson.ctaUrl.replace('https://agenticarchitect.ai', '') || '/'}
                     className="text-xs font-medium text-fg hover:text-accent shrink-0"
                   >
-                    Open Day {lesson.day} →
+                    Open Resource →
                   </Link>
                 </div>
               ))}
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <a
-                href="/downloads/corporate-ld-reimbursement-letter.pdf"
-                download
-                className="press-scale inline-flex items-center justify-center rounded-md border border-border bg-bg px-3 py-1.5 text-xs font-medium text-fg hover:border-fg/45"
-              >
-                Download Manager L&amp;D Approval Letter (PDF)
-              </a>
+            <div className="flex flex-wrap items-center justify-end gap-3">
               <Button variant="outline" size="sm" href="/masterclass">
                 Prefer Live? Join the Free 60-Min Briefing
               </Button>

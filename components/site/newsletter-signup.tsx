@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { SITE_CONFIG } from '@/lib/site-config'
 import { decorateOutboundHref, getStoredAttribution, trackFunnelEvent } from '@/lib/attribution'
+import type { OfferSegment } from '@/lib/subscriber-segments'
 
 interface Props {
   source?: string
@@ -15,17 +16,45 @@ interface Props {
   buttonVariant?: 'primary' | 'accent'
 }
 
+const SELF_SEGMENT_OPTIONS: Array<{
+  intent: Exclude<OfferSegment, 'editorial'>
+  label: string
+  confirmCopy: string
+}> = [
+  {
+    intent: 'courses',
+    label: 'Hands-on workflows & courses',
+    confirmCopy:
+      'Tailored for hands-on workflows & courses (Part 1 of the Builder Crash Course is on its way).',
+  },
+  {
+    intent: 'workshops',
+    label: 'Team workshops',
+    confirmCopy: 'Tailored for team workshops & department enablement.',
+  },
+  {
+    intent: 'advisory',
+    label: 'Executive strategy & diagnostics',
+    confirmCopy: 'Tailored for executive strategy & diagnostics.',
+  },
+]
+
 export function NewsletterSignup({
   source = 'site',
   headline = 'Weekly field notes on what new AI makes possible',
   sub = 'One concise dispatch each week bridging frontier capabilities, business implications, and systems you can actually run.',
   buttonLabel = 'Subscribe',
   placeholder = 'Enter your email...',
-  successMessage = `Check your inbox to confirm your subscription to ${SITE_CONFIG.newsletterName}.`,
+  successMessage = `Check your inbox for the Start-Here Field Guide and confirm your subscription to ${SITE_CONFIG.newsletterName}.`,
   variant = 'card',
   buttonVariant = 'accent',
 }: Props) {
   const [email, setEmail] = useState('')
+  const [subscribedEmail, setSubscribedEmail] = useState('')
+  const [inferredSegment, setInferredSegment] = useState<OfferSegment>('editorial')
+  const [selectedIntent, setSelectedIntent] = useState<Exclude<OfferSegment, 'editorial'> | null>(
+    null,
+  )
   const [state, setState] = useState<'idle' | 'loading' | 'subscribed' | 'redirected'>('idle')
 
   async function handleSubscribe(e: React.FormEvent) {
@@ -41,7 +70,10 @@ export function NewsletterSignup({
         body: JSON.stringify({ email: clean, source, attribution }),
       })
       if (res.ok) {
+        const data = (await res.json().catch(() => ({}))) as { segment?: OfferSegment }
         trackFunnelEvent('newsletter_subscribed', { source })
+        setSubscribedEmail(clean)
+        if (data.segment) setInferredSegment(data.segment)
         setState('subscribed')
         setEmail('')
         return
@@ -61,15 +93,48 @@ export function NewsletterSignup({
     setState('redirected')
   }
 
+  async function handleSelectIntent(intent: Exclude<OfferSegment, 'editorial'>) {
+    setSelectedIntent(intent)
+    if (!subscribedEmail) return
+    await fetch('/api/segment', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: subscribedEmail, intent }),
+    }).catch(() => null)
+  }
+
   const fallbackSubstackUrl = `${SITE_CONFIG.substackUrl}/subscribe?utm_source=${encodeURIComponent(source)}${
     email.trim() ? `&email=${encodeURIComponent(email.trim())}` : ''
   }`
 
+  const selectedMeta = SELF_SEGMENT_OPTIONS.find(o => o.intent === selectedIntent)
+
   const formNode =
     state === 'subscribed' ? (
-      <p className="rounded-md border border-border bg-surface-elevated px-3.5 py-2.5 text-xs font-medium text-fg">
-        {successMessage}
-      </p>
+      <div className="rounded-md border border-border bg-surface-elevated px-3.5 py-3 text-xs text-fg space-y-2.5">
+        <p className="font-medium">{successMessage}</p>
+        {selectedMeta ? (
+          <p className="text-muted font-medium">{selectedMeta.confirmCopy}</p>
+        ) : inferredSegment !== 'courses' ? (
+          <div className="pt-2 border-t border-border/70 space-y-1.5">
+            <p className="text-[11px] font-medium text-muted">
+              Optional (1 click): tailor future notes to your focus:
+            </p>
+            <div className="flex flex-wrap gap-1.5">
+              {SELF_SEGMENT_OPTIONS.map(opt => (
+                <button
+                  key={opt.intent}
+                  type="button"
+                  onClick={() => handleSelectIntent(opt.intent)}
+                  className="press-scale rounded border border-border bg-surface px-2.5 py-1 text-[11px] font-medium text-fg hover:border-fg/45 cursor-pointer"
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : null}
+      </div>
     ) : state === 'redirected' ? (
       <div className="rounded-md border border-border bg-surface-elevated px-3.5 py-2.5 text-xs text-fg space-y-1.5">
         <p className="font-medium">Finish confirming your subscription directly on Substack:</p>

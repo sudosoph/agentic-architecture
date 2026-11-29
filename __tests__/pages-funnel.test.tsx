@@ -94,14 +94,16 @@ describe('Option A Funnel, Skool Lab, Teaching, Stack, and Redirect Pages', () =
     )
     expect(rawLessons).not.toContain('\u2014')
     expect(rawLessons.toLowerCase()).not.toContain('voice.md')
+    expect(rawLessons).not.toContain('corporate-ld-reimbursement')
     const lessons = JSON.parse(rawLessons)
-    expect(lessons).toHaveLength(5)
+    expect(lessons).toHaveLength(4)
 
     const { container: coursesContainer } = render(<CoursesPage />)
     expect(coursesContainer.textContent).toContain('The Agentic Architect Lab')
     expect(coursesContainer.textContent).toContain('Claude Superuser & Cowork OS')
     expect(coursesContainer.textContent).toContain('Kill the $200/mo AI Subscription Stack')
     expect(coursesContainer.textContent).toContain('Become an AI Architect')
+    expect(coursesContainer.textContent).not.toContain('Manager L&D Approval')
     for (const lesson of lessons) {
       expect(coursesContainer.textContent).toContain(lesson.subject)
     }

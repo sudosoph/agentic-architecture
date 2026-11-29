@@ -1,37 +1,30 @@
 [
   {
     "day": 1,
-    "subject": "Day 1: The 4-Lane AI Model & Folder Routing Matrix",
-    "goal": "Stop using one chat subscription for everything and route tasks across reasoning, fast workhorse, citation search, and private open-weight tiers.",
-    "body": "Most teams overpay on routine tasks while under-specifying complex synthesis. Today takes 10 minutes: read Unlocked Lesson 1.1 to map your recurring workflows across Folder Workhorses, Extended Frontier Reasoning, Citation-Locked Search, and Zero-Data-Retention or Private Open-Weight tiers at https://agenticarchitect.ai/courses/1-1-2026-ai-landscape-model-matrix.",
-    "ctaUrl": "https://agenticarchitect.ai/courses/1-1-2026-ai-landscape-model-matrix"
-  },
-  {
-    "day": 2,
-    "subject": "Day 2: Four Plain Files That End Monday Prompt Amnesia",
-    "goal": "Eliminate generic guesses by making your workspace read your operating rules and interview you before drafting.",
-    "body": "Twelve-word chat prompts force models to invent 85% of your operating rules. Flip the workflow: build a portable Shared Context Folder (operating-rules.md, qualification-rubric.md, gold examples, and an intake SKILL.md that asks 3 clarifying questions first). Grab the copy-paste starter pack at https://agenticarchitect.ai/starter-kit.",
+    "subject": "Part 1/4: Your 4-File Shared Context Folder (+ Intake Skill)",
+    "goal": "Replace 12-word blank chat prompts with operating-rules.md, qualification-rubric.md, real examples, and an interview-first SKILL.md.",
+    "body": "A blank browser tab forces models to invent 85% of your tone, scope rules, and operational exceptions. Store operating-rules.md, qualification-rubric.md, three real finished examples, and a 4-line intake SKILL.md inside one portable folder you own.",
     "ctaUrl": "https://agenticarchitect.ai/starter-kit"
   },
   {
+    "day": 2,
+    "subject": "Part 2/4: The 80/15/5 Model Routing Cheat Sheet",
+    "goal": "Retire overlapping $200/month wrapper seats by routing tasks across Folder Workhorses, Extended Reasoning, Citation Search, and Private Open Weights.",
+    "body": "Map recurring work across four lanes: 80% Daily Folder Workhorse, 10% Extended Frontier Reasoning, 5% Citation-Locked Search, and 5% Zero-Data-Retention or Local Open Weights.",
+    "ctaUrl": "https://agenticarchitect.ai/courses/1-1-2026-ai-landscape-model-matrix"
+  },
+  {
     "day": 3,
-    "subject": "Day 3: Why \"Opted Out of Training\" Won't Save Your Chat Logs",
-    "goal": "Classify Green, Amber, and Red company data across enterprise cloud, zero-retention APIs, and private nodes.",
-    "body": "Unchecking model training in a SaaS wrapper does not delete retained server logs. Separate owned folder memory from stateless Zero-Data-Retention APIs or private open-weight compute, and hold external actions behind Rung-2 10-second Draft review gates.",
-    "ctaUrl": "https://agenticarchitect.ai/blog/ai-vendor-data-liability-and-seat-compression"
+    "subject": "Part 3/4: Green/Amber/Red Data Rules & The 10-Second Gate",
+    "goal": "Separate owned folder memory from stateless Zero-Data-Retention APIs and hold external actions behind Rung-2 Draft review.",
+    "body": "Unchecking model training in a SaaS wrapper does not wipe retained server logs. Enforce Green/Amber/Red data boundaries and stage drafts for a 10-second human review.",
+    "ctaUrl": "https://agenticarchitect.ai/courses/3-1-production-harnesses-multi-model-routing"
   },
   {
     "day": 4,
-    "subject": "Day 4: Department Build-vs-Buy Matrix (+ Manager L&D Template)",
-    "goal": "Separate durable category platforms from thin SaaS wrappers, plus download the 1-page corporate L&D approval template.",
-    "body": "Before signing six disconnected department tools for Q1, apply the Build-vs-Buy rule in Unlocked Lesson 2.1 (https://agenticarchitect.ai/courses/2-1-vertical-ai-build-vs-buy-framework). Have corporate L&D budget to use? Download the Manager Approval PDF at https://agenticarchitect.ai/downloads/corporate-ld-reimbursement-letter.pdf.",
-    "ctaUrl": "https://agenticarchitect.ai/courses/2-1-vertical-ai-build-vs-buy-framework"
-  },
-  {
-    "day": 5,
-    "subject": "Day 5: Putting the 4-Layer Architecture Into Daily Practice",
-    "goal": "Choose your next step across the Free Live Briefing, The Agentic Architect Lab, Team Workshops, or a 2-Week Stack Diagnostic.",
-    "body": "You now have the four-layer spine behind dependable AI workflows: owned context folders, 80/15/5 routing, scoped permissions with pass/fail checks, and Rung-2 human approval gates. Join the Lab waitlist at https://agenticarchitect.ai/courses, review team workshops at https://agenticarchitect.ai/teaching, or book a 20-minute diagnostic call at https://agenticarchitect.ai/work-with-me.",
-    "ctaUrl": "https://agenticarchitect.ai/work-with-me"
+    "subject": "Part 4/4: The 5-Point Workflow Readiness Check (+ Next Steps)",
+    "goal": "Run a 5-point binary pass/fail check on memory portability, tool scopes, 15 real test cases, data tiers, and human sign-off.",
+    "body": "Verify portable Markdown memory, least-privilege connectors, 15 messy real-world test cases, Green/Amber/Red compliance, and Rung-2 human gates before scaling any workflow to a team.",
+    "ctaUrl": "https://agenticarchitect.ai/courses"
   }
 ]

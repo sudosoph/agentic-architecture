@@ -449,99 +449,6 @@ function buildCarousels() {
   )
 }
 
-function buildLdReimbursementAssets() {
-  const md = `# Corporate L&D Reimbursement & Training Approval Request
-
-**Date:** [Insert Date]
-**To:** [Manager Name / Learning & Development]
-**From:** [Your Name, Title]
-**Subject:** L&D Budget Approval Request: Applied AI Workflow Architecture Training (Sophia Stein · Agentic Architect)
-
-Hi [Manager Name],
-
-I would like to apply my professional development / L&D budget toward **The Agentic Architect Lab (Applied AI Workflow Architecture & Claude Cowork OS)** led by **Sophia Stein** (Computer Science at Columbia, enterprise software strategy at McKinsey, and leader of dozens of internal AI workflow workshops across 6+ teams at Google).
-
-Unlike generic prompt-writing courses, this program focuses directly on building durable, governed workflows inside the accounts our team already uses:
-
-1. **Immediate Team Deliverable (Week 1 to 2):** I will build a portable Shared Context Folder (operating rules, qualification rubric, gold examples, and structured intake checklist) tailored to **[Insert Your Department / Current Q1 Priority]**, eliminating repetitive manual drafting.
-2. **Cost & Vendor Discipline:** Covers tiered model routing (matching everyday workhorse models vs. deep reasoning) and replacing overlapping per-seat AI wrappers with clean, auditable workflows.
-3. **Enterprise Governance & Safety:** Enforces Green / Amber / Red data boundaries, Zero-Data-Retention rules, and human-in-the-loop Draft-First review gates before any external action ships.
-
-**Program Details:**
-- **Curriculum & Syllabus:** https://agenticarchitect.ai/courses
-- **Instructor:** Sophia Stein, Founder of Agentic Architect (https://agenticarchitect.ai/about)
-- **Format:** Live implementation sessions + recorded reference modules and reusable Markdown templates
-- **Investment:** [Insert Cohort Tuition / Team Seat Amount] (itemized corporate receipt provided automatically upon enrollment)
-
-After completing the sessions, I will share the reusable workflow templates and a 20-minute summary with our team so the whole department benefits immediately.
-
-Please let me know if I have your approval to enroll this week.
-
-Best regards,
-[Your Name]
-`
-  fs.writeFileSync(path.join(DOWNLOADS_DIR, 'corporate-ld-reimbursement-letter.md'), md, 'utf8')
-
-  const html = `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8" />
-<style>
-  @page { size: letter; margin: 0.65in 0.75in; }
-  body {
-    font-family: "Inter", "Liberation Sans", Arial, sans-serif;
-    color: #15181E;
-    line-height: 1.52;
-    font-size: 10.5pt;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-  .bar { height: 5px; background: #1E6B52; margin-bottom: 18px; }
-  .eyebrow { font-size: 8.5pt; font-weight: 700; color: #1E6B52; text-transform: uppercase; letter-spacing: 0.08em; }
-  h1 { font-size: 18pt; margin: 4px 0 14px; letter-spacing: -0.02em; }
-  .meta { background: #F7F8FA; border: 1px solid #DCE0E6; border-radius: 6px; padding: 12px 16px; margin-bottom: 16px; font-size: 9.5pt; }
-  .meta p { margin: 3px 0; }
-  p { margin: 9px 0; }
-  ul { margin: 8px 0 12px 20px; }
-  li { margin: 5px 0; }
-  .box { border-left: 3px solid #1E6B52; background: #FBFBF9; padding: 10px 14px; margin: 14px 0; font-size: 9.5pt; }
-  .footer { margin-top: 24px; padding-top: 10px; border-top: 1px solid #DCE0E6; font-size: 8.5pt; color: #5D6472; display: flex; justify-content: space-between; }
-</style>
-</head>
-<body>
-  <div class="bar"></div>
-  <div class="eyebrow">Corporate Learning &amp; Development Reimbursement Template</div>
-  <h1>Applied AI Workflow Architecture · Approval Request</h1>
-  <div class="meta">
-    <p><strong>To:</strong> [Manager Name / Learning &amp; Development Department]</p>
-    <p><strong>From:</strong> [Employee Name &amp; Role]</p>
-    <p><strong>Program:</strong> The Agentic Architect Lab · Applied AI Workflow &amp; Governance Track (agenticarchitect.ai/courses)</p>
-    <p><strong>Instructor:</strong> Sophia Stein (CS at Columbia · ex-McKinsey · led dozens of internal AI workshops across 6+ teams at Google)</p>
-    <p><strong>Requested Budget:</strong> [Insert Tuition Amount · Itemized Corporate B2B Invoice Provided]</p>
-  </div>
-  <p>Hi [Manager Name],</p>
-  <p>I am requesting approval to use my professional development stipend for <strong>The Agentic Architect Lab</strong>, a hands-on implementation program focused on building reliable, governed AI workflows inside our existing company tools.</p>
-  <p><strong>Three direct outcomes for our team:</strong></p>
-  <ul>
-    <li><strong>Shipped Department Workflow:</strong> I will build a reusable Shared Context Folder (operating rules, qualification rubric, gold examples, and structured intake checklist) applied directly to our Q1 team priorities.</li>
-    <li><strong>Software &amp; Token Cost Discipline:</strong> Teaches 4-lane model routing and build-vs-buy evaluation so we avoid redundant per-seat AI wrapper subscriptions.</li>
-    <li><strong>Enterprise Data Governance:</strong> Implements Green / Amber / Red data classification, Zero-Data-Retention boundaries, and Draft-First human approval gates.</li>
-  </ul>
-  <div class="box">
-    <strong>Team Multiplier Commitment:</strong> Upon completion, I will host a 20-minute internal walkthrough and share the tested Markdown templates with our team so everyone can reuse the setup immediately.
-  </div>
-  <p>Full 20-module syllabus and sample lessons are public at <strong>https://agenticarchitect.ai/courses</strong>. Please let me know if I have your sign-off to register.</p>
-  <p>Best regards,<br /><strong>[Employee Name]</strong></p>
-  <div class="footer">
-    <span>Agentic Architect · Sophia Stein (Boulder, CO)</span>
-    <span>https://agenticarchitect.ai/courses</span>
-  </div>
-</body>
-</html>`
-
-  renderHtmlToPdf(html, path.join(DOWNLOADS_DIR, 'corporate-ld-reimbursement-letter.pdf'))
-}
-
 function buildSpeakerOneSheetPdf() {
   const html = `<!DOCTYPE html>
 <html lang="en">
@@ -765,8 +672,7 @@ Everything below is formatted for direct paste into **https://maven.com** (\`$0/
   - **Week 2:** 4-Lane Model Routing, Green/Amber/Red Data Governance & Safe Desktop Connectors (MCP)
   - **Week 3:** Shipping Your Back-Office Loops (Pre-Call Dossiers, 4-Bucket Draft-First Inbox & Scope Extraction)
   - **Week 4:** Team Rollout, 25-Case Pass/Fail Regression Checks & Retiring Redundant Wrapper Spend
-- **Corporate L&D Reimbursement Link to Paste in Welcome Note:**
-  \`https://agenticarchitect.ai/downloads/corporate-ld-reimbursement-letter.pdf\`
+- **Employer Stipend Handling:** Enable Maven's built-in *Expense through your employer* receipt flow directly inside Cohort Checkout Settings once enrollment dates open.
 `
   fs.mkdirSync(MAVEN_DIR, { recursive: true })
   fs.writeFileSync(path.join(MAVEN_DIR, 'maven-launch-pack.md'), md, 'utf8')
@@ -776,7 +682,6 @@ export async function buildAllAssets() {
   fs.mkdirSync(LINKEDIN_DIR, { recursive: true })
   await buildLinkedInBanner()
   buildCarousels()
-  buildLdReimbursementAssets()
   buildSpeakerOneSheetPdf()
   buildMavenStorefrontPack()
 }
