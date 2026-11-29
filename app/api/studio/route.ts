@@ -16,6 +16,14 @@ import pendingRepliesData from '@/content/queue/pending-replies.json'
 import radarLatestData from '@/content/queue/radar-latest.json'
 import editorialCalendarData from '@/content/queue/editorial-calendar.json'
 import dailyPresenceData from '@/content/queue/daily-presence.json'
+import topicBacklogData from '@/content/queue/topic-backlog.json'
+import { blogPosts } from '@/lib/blog-manifest.generated'
+import {
+  buildOmnichannelPack,
+  sanitizeStudioCopy,
+  type DiscoverableTopic,
+  type RepurposeInput,
+} from '@/lib/studio-repurposer'
 
 const PRIVATE_HEADERS = {
   'Cache-Control': 'no-store, private, max-age=0',
@@ -191,6 +199,36 @@ async function upsertGitHubFile({
   return putRes.json()
 }
 
+function getConfiguredChannels(githubPat: string | null) {
+  const hasGithub = Boolean(githubPat || getWorkerEnv('GITHUB_PAT'))
+  return {
+    github: hasGithub,
+    linkedin: Boolean(getWorkerEnv('LINKEDIN_ACCESS_TOKEN') && getWorkerEnv('LINKEDIN_AUTHOR_URN')),
+    bluesky: Boolean(getWorkerEnv('BLUESKY_IDENTIFIER') && getWorkerEnv('BLUESKY_APP_PASSWORD')),
+    devto: Boolean(getWorkerEnv('DEVTO_API_KEY')),
+    hashnode: Boolean(getWorkerEnv('HASHNODE_PAT') && getWorkerEnv('HASHNODE_PUBLICATION_ID')),
+    webhook: Boolean(getWorkerEnv('SOCIAL_QUEUE_WEBHOOK_URL')),
+    llm: Boolean(
+      getWorkerEnv('GEMINI_API_KEY') ||
+        getWorkerEnv('ANTHROPIC_API_KEY') ||
+        getWorkerEnv('OPENAI_API_KEY'),
+    ),
+    githubActionsDispatch: hasGithub,
+  }
+}
+
+function getPostSummaries() {
+  return blogPosts
+    .filter(p => !p.frontmatter.draft)
+    .map(p => ({
+      slug: p.slug,
+      title: p.frontmatter.title,
+      description: p.frontmatter.description,
+      track: p.frontmatter.track || 'engineering',
+      briefing: Array.isArray(p.frontmatter.briefing) ? p.frontmatter.briefing : [],
+    }))
+}
+
 export async function GET(request: Request) {
   const auth = await resolveAuth(request)
   if (!auth.authorized) {
@@ -200,16 +238,26 @@ export async function GET(request: Request) {
     )
   }
 
+  const configuredChannels = getConfiguredChannels(auth.githubPat)
+  const posts = getPostSummaries()
+
   if (process.env.NODE_ENV !== 'production') {
     const radarPath = path.join(process.cwd(), 'content/queue/radar-latest.json')
     const radar = fs.existsSync(radarPath)
       ? JSON.parse(fs.readFileSync(radarPath, 'utf8'))
       : radarLatestData
+    const topicsPath = path.join(process.cwd(), 'content/queue/topic-backlog.json')
+    const topics = fs.existsSync(topicsPath)
+      ? JSON.parse(fs.readFileSync(topicsPath, 'utf8'))
+      : topicBacklogData
     const replies = loadReplyQueue()
     return NextResponse.json(
       {
         ok: true,
         mode: auth.mode,
+        configuredChannels,
+        topics,
+        posts,
         radar,
         replies,
         calendar: editorialCalendarData,
@@ -224,6 +272,9 @@ export async function GET(request: Request) {
       ok: true,
       mode: auth.mode,
       hasGitHubWrite: Boolean(auth.githubPat),
+      configuredChannels,
+      topics: topicBacklogData,
+      posts,
       radar: radarLatestData,
       replies: pendingRepliesData,
       calendar: editorialCalendarData,
@@ -257,12 +308,212 @@ export async function POST(request: Request) {
         ok: true,
         mode: auth.mode,
         hasGitHubWrite: Boolean(auth.githubPat),
+        configuredChannels: getConfiguredChannels(auth.githubPat),
+        topics: topicBacklogData,
+        posts: getPostSummaries(),
         radar: radarLatestData,
         replies: pendingRepliesData,
         calendar: editorialCalendarData,
         presence: dailyPresenceData,
       },
       { headers: PRIVATE_HEADERS },
+    )
+  }
+
+  if (body.action === 'generate-omnichannel-pack') {
+    const input = (body.input || {}) as RepurposeInput
+    const pack = buildOmnichannelPack(input)
+    return NextResponse.json(
+      { ok: true, pack, mode: 'deterministic' },
+      { headers: PRIVATE_HEADERS },
+    )
+  }
+
+  if (body.action === 'save-topic-statuses') {
+    const statuses = (body.statuses || {}) as Record<string, 'ready' | 'drafting' | 'published'>
+    const baseTopics = topicBacklogData as DiscoverableTopic[]
+    const updatedTopics = baseTopics.map(t => ({
+      ...t,
+      status: statuses[t.id] || t.status,
+    }))
+
+    if (process.env.NODE_ENV !== 'production') {
+      const tPath = path.join(process.cwd(), 'content/queue/topic-backlog.json')
+      fs.writeFileSync(tPath, `${JSON.stringify(updatedTopics, null, 2)}\n`, 'utf8')
+      return NextResponse.json({ ok: true, topics: updatedTopics }, { headers: PRIVATE_HEADERS })
+    }
+
+    if (!auth.githubPat) {
+      return NextResponse.json(
+        { error: 'Add a GitHub PAT in Studio to sync topic statuses to the repository.' },
+        { status: 400, headers: PRIVATE_HEADERS },
+      )
+    }
+
+    await upsertGitHubFile({
+      pat: auth.githubPat,
+      repoFullName: auth.repoFullName,
+      filePath: 'content/queue/topic-backlog.json',
+      content: `${JSON.stringify(updatedTopics, null, 2)}\n`,
+      message: 'chore(studio): sync Discoverable topic backlog statuses',
+    })
+    return NextResponse.json(
+      { ok: true, topics: updatedTopics, committed: true },
+      { headers: PRIVATE_HEADERS },
+    )
+  }
+
+  if (body.action === 'publish-single-channel') {
+    const platform = String(body.platform || '').toLowerCase()
+    const cleanText = sanitizeStudioCopy(String(body.text || ''))
+    const cleanSlug = slugify(String(body.slug || ''))
+    const canonicalUrl = String(body.canonicalUrl || 'https://agenticarchitect.ai')
+
+    // 1. Direct Edge Publish for Bluesky AT Protocol when Worker secrets exist
+    if (platform === 'bluesky') {
+      const identifier = getWorkerEnv('BLUESKY_IDENTIFIER')
+      const appPassword = getWorkerEnv('BLUESKY_APP_PASSWORD')
+      if (identifier && appPassword && cleanText) {
+        const sessionRes = await fetch('https://bsky.social/xrpc/com.atproto.server.createSession', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ identifier, password: appPassword }),
+        })
+        if (!sessionRes.ok) {
+          return NextResponse.json(
+            { error: `Bluesky auth failed (${sessionRes.status}).` },
+            { status: 502, headers: PRIVATE_HEADERS },
+          )
+        }
+        const session = (await sessionRes.json()) as { accessJwt: string; did: string }
+        const recordRes = await fetch('https://bsky.social/xrpc/com.atproto.repo.createRecord', {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${session.accessJwt}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            repo: session.did,
+            collection: 'app.bsky.feed.post',
+            record: {
+              $type: 'app.bsky.feed.post',
+              text: cleanText.slice(0, 300),
+              createdAt: new Date().toISOString(),
+            },
+          }),
+        })
+        if (!recordRes.ok) {
+          return NextResponse.json(
+            { error: `Bluesky post failed (${recordRes.status}).` },
+            { status: 502, headers: PRIVATE_HEADERS },
+          )
+        }
+        return NextResponse.json({ ok: true, mode: 'direct', platform }, { headers: PRIVATE_HEADERS })
+      }
+    }
+
+    // 2. Direct Edge Publish for LinkedIn Official Posts REST API when Worker secrets exist
+    if (platform === 'linkedin') {
+      const accessToken = getWorkerEnv('LINKEDIN_ACCESS_TOKEN')
+      const authorUrn = getWorkerEnv('LINKEDIN_AUTHOR_URN')
+      if (accessToken && authorUrn && cleanText) {
+        const liRes = await fetch('https://api.linkedin.com/rest/posts', {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            'Content-Type': 'application/json',
+            'LinkedIn-Version': '202504',
+            'X-Restli-Protocol-Version': '2.0.0',
+          },
+          body: JSON.stringify({
+            author: authorUrn,
+            commentary: cleanText,
+            visibility: 'PUBLIC',
+            distribution: {
+              feedDistribution: 'MAIN_FEED',
+              targetEntities: [],
+              thirdPartyDistributionChannels: [],
+            },
+            lifecycleState: 'PUBLISHED',
+            isReshareDisabledByAuthor: false,
+          }),
+        })
+        if (!liRes.ok) {
+          return NextResponse.json(
+            { error: `LinkedIn API returned ${liRes.status}.` },
+            { status: 502, headers: PRIVATE_HEADERS },
+          )
+        }
+        return NextResponse.json({ ok: true, mode: 'direct', platform }, { headers: PRIVATE_HEADERS })
+      }
+    }
+
+    // 3. Direct Edge Publish for Webhook Queue when Worker secret exists
+    if (platform === 'webhook') {
+      const webhookUrl = getWorkerEnv('SOCIAL_QUEUE_WEBHOOK_URL')
+      if (webhookUrl && cleanText) {
+        const whRes = await fetch(webhookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            platform,
+            title: sanitizeStudioCopy(String(body.title || '')),
+            text: cleanText,
+            canonicalUrl,
+            slug: cleanSlug,
+          }),
+        })
+        if (!whRes.ok) {
+          return NextResponse.json(
+            { error: `Webhook returned ${whRes.status}.` },
+            { status: 502, headers: PRIVATE_HEADERS },
+          )
+        }
+        return NextResponse.json({ ok: true, mode: 'direct', platform }, { headers: PRIVATE_HEADERS })
+      }
+    }
+
+    // 4. Fallback to GitHub Actions crosspost-on-publish.yml when GITHUB_PAT + published slug exist
+    if (auth.githubPat && cleanSlug) {
+      const dispatch = await fetch(
+        `${ghRepoApi(auth.repoFullName)}/actions/workflows/crosspost-on-publish.yml/dispatches`,
+        {
+          method: 'POST',
+          headers: ghHeaders(auth.githubPat),
+          body: JSON.stringify({
+            ref: 'main',
+            inputs: {
+              slug: cleanSlug,
+              platforms: platform || 'all',
+              dry_run: 'false',
+              force: body.force ? 'true' : 'false',
+            },
+          }),
+        },
+      )
+      if (!dispatch.ok) {
+        const errText = await dispatch.text()
+        return NextResponse.json(
+          { error: `GitHub Actions dispatch returned ${dispatch.status}: ${errText.slice(0, 140)}` },
+          { status: 502, headers: PRIVATE_HEADERS },
+        )
+      }
+      return NextResponse.json(
+        {
+          ok: true,
+          mode: 'github_actions',
+          platform,
+          actionsUrl: `https://github.com/${auth.repoFullName}/actions/workflows/crosspost-on-publish.yml`,
+        },
+        { headers: PRIVATE_HEADERS },
+      )
+    }
+
+    return NextResponse.json(
+      {
+        error: `Channel "${platform}" is not configured in Worker secrets yet. Add its official API token or connect a GitHub PAT with a published essay slug to dispatch via GitHub Actions.`,
+      },
+      { status: 400, headers: PRIVATE_HEADERS },
     )
   }
 
