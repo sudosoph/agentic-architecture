@@ -44,6 +44,7 @@ export type PlateKey =
   | 'tokenBudgetDial'
   | 'founderScaleModel'
   | 'sandboxCube'
+  | 'stressTestBench'
 
 export const EDITORIAL_PLATES: Record<PlateKey, EditorialPlateSpec> = {
   desk: {
@@ -171,6 +172,11 @@ export const EDITORIAL_PLATES: Record<PlateKey, EditorialPlateSpec> = {
     alt: 'Compact brushed-aluminum desktop workstation cube on a sunlit white-oak credenza beside a window overlooking crisp sky',
     caption: 'Inference Break-Even Economics · Knowing exactly when sustained token volume justifies dedicated hardware.',
   },
+  stressTestBench: {
+    src: '/images/workflow-stress-test-bench.jpg',
+    alt: 'Overhead architectural drafting flat-lay with a matte aluminum stopwatch, seven aligned brass index tabs, forest-green fountain pen, and steel ruler',
+    caption: 'Seven-Workflow Stress Test · Measuring failure modes, run cost, and complexity boundaries on real desk inputs.',
+  },
   stateCatalog: {
     src: '/images/agent-state-memory.jpg',
     alt: 'Half-open dark walnut archival index-card drawer on a sunlit oak desk with blank cream dividers and one emerald tab',
@@ -272,6 +278,7 @@ const POST_PLATE_MAP: Record<string, PlateKey> = {
   'token-budgeting-for-startups': 'tokenBudgetDial',
   'vibe-coding-for-founders': 'founderScaleModel',
   'why-every-agent-needs-a-simulation-sandbox': 'sandboxCube',
+  'seven-workflow-model-stress-test': 'stressTestBench',
 }
 
 export function getPlateForPost(slug: string, track?: BlogTrack): EditorialPlateSpec {

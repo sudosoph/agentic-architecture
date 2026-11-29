@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { EditorialPlate, EDITORIAL_PLATES } from '@/components/ui/editorial-plate'
 import { NewsletterSignup } from '@/components/site/newsletter-signup'
+import { SITE_CONFIG } from '@/lib/site-config'
 import {
   CURRICULA,
   SKOOL_LAB_TRACKS,
@@ -24,9 +25,9 @@ export default function CoursesPage() {
   return (
     <div className="space-y-14">
       <PageHeader
-        meta="The Agentic Architect Lab · Self-Paced Lessons & Live Community Builds"
-        title="Go from casual chat user to confident workflow builder."
-        description="Practical courses designed for founders, operators, and builders who want working workflows, lower monthly AI bills, and clear judgment without wading through hype."
+        meta="The Agentic Architect Lab · 4-Week Live Cohort (Maven) & Ongoing Living Lab (Skool)"
+        title="Stop collecting prompt lists. Ship owned AI workflows that survive model shifts."
+        description="Every framework I teach is published openly in writing. Inside our 4-Week Live Cohort and ongoing Skool Living Lab, operators, product leaders, and builders get live practice on their real Monday bottlenecks, direct architecture feedback, and updated SKILL.md reroutes whenever frontier tools change."
       />
 
       <EditorialPlate
@@ -34,6 +35,167 @@ export default function CoursesPage() {
         aspectClass="aspect-[21/9]"
         priority
       />
+
+      {/* Peer-Calibrated Two-Mode Architecture: 4-Week Live Cohort (Maven) + Ongoing Living Lab (Skool) */}
+      <section className="space-y-5">
+        <div>
+          <p className="text-xs font-medium text-muted">How the Two Surfaces Work Together</p>
+          <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg mt-1">
+            Structured 4-week live build cohort + ongoing practitioner lab
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <Card className="p-6 md:p-7 flex flex-col justify-between space-y-5 border-accent/55">
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-xs font-medium text-accent">
+                  01 · Structured Live Build (Maven)
+                </span>
+                <Badge variant="tag">L&amp;D Eligible</Badge>
+              </div>
+              <h3 className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-fg">
+                4-Week Live Cohort: Applied AI Workflows &amp; Governance
+              </h3>
+              <p className="text-sm text-muted leading-relaxed">
+                Built for VPs, Product &amp; Operations Leaders, Chiefs of Staff, and Technical Leads
+                who want hands-on build time, live feedback on real work, and company L&amp;D
+                invoicing handled natively at checkout.
+              </p>
+              <ul className="space-y-2 pt-3 border-t border-border text-xs text-fg/90">
+                <li className="flex items-start gap-2">
+                  <span className="text-accent font-bold select-none">·</span>
+                  <span>
+                    <strong>Shared Lectures + Split Build Labs:</strong> Strategy and governance
+                    sessions run together; hands-on labs split into <em>Leader / No-Code Folder</em>{' '}
+                    and <em>Technical Harness / MCP</em> tracks.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-accent font-bold select-none">·</span>
+                  <span>
+                    <strong>Demo Day Capstone &amp; Team AI Workflow Registry:</strong> Graduate with
+                    evaluated <code>SKILL.md</code> workflows running on your own work plus one clear
+                    registry of your model lanes and Green/Amber/Red boundaries.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-accent font-bold select-none">·</span>
+                  <span>
+                    <strong>Includes Ongoing Skool Lab Access:</strong> Cohort alumni receive
+                    complimentary Living Lab membership so your stack stays current after Week 4.
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="flex flex-wrap gap-2.5 pt-3 border-t border-border">
+              <Button variant="primary" size="sm" href="#waitlist">
+                Join Next Cohort &amp; Free Lightning Lesson List
+              </Button>
+              <Button variant="outline" size="sm" href={SITE_CONFIG.cal.speaking}>
+                Private Cohort for Your Team
+              </Button>
+            </div>
+          </Card>
+
+          <Card className="p-6 md:p-7 flex flex-col justify-between space-y-5">
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-xs font-medium text-muted">
+                  02 · Continuous Practice (Skool)
+                </span>
+                <Badge variant="tag">Living Lab</Badge>
+              </div>
+              <h3 className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-fg">
+                The Agentic Architect Lab: Monthly Reroutes &amp; Skill Vault
+              </h3>
+              <p className="text-sm text-muted leading-relaxed">
+                AI capabilities and pricing shift every six weeks. The Skool Living Lab is for
+                self-funded builders, founders, and alumni who want continuously tested model
+                reroutes without repeating a bootcamp from scratch.
+              </p>
+              <ul className="space-y-2 pt-3 border-t border-border text-xs text-fg/90">
+                <li className="flex items-start gap-2">
+                  <span className="text-muted select-none">·</span>
+                  <span>
+                    <strong>Live Bi-Weekly Stress-Test Office Hours:</strong> Side-by-side model
+                    benchmarks on messy spreadsheets, contracts, research briefs, and code harnesses.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-muted select-none">·</span>
+                  <span>
+                    <strong>Maintained Markdown &amp; MCP Recipe Cards:</strong> Tested{' '}
+                    <code>operating-rules.md</code>, <code>SKILL.md</code>, and evaluation suites
+                    updated whenever Claude, Gemini, OpenAI, or open-weight models ship major updates.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-muted select-none">·</span>
+                  <span>
+                    <strong>All 3 Self-Paced Curriculum Tracks Unlocked:</strong> Move at your own
+                    speed across Cowork OS, Wrapper Consolidation, and Production Harnesses.
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="flex flex-wrap gap-2.5 pt-3 border-t border-border">
+              <Button variant="primary" size="sm" href="#waitlist">
+                Join Founding Lab Waitlist
+              </Button>
+              <Button variant="outline" size="sm" href="/courses/1-1-2026-ai-landscape-model-matrix">
+                Read Unlocked Lesson 1.1 Free
+              </Button>
+            </div>
+          </Card>
+        </div>
+      </section>
+
+      {/* Peer-Standard Explicit Qualification Filter: Who This Is For / Who This Is Not For */}
+      <section className="grid grid-cols-1 md:grid-cols-2 border border-border rounded-md bg-surface">
+        <div className="p-6 space-y-3 border-b md:border-b-0 md:border-r border-border">
+          <p className="font-mono text-xs font-medium text-accent">Good Fit · Who This Is For</p>
+          <h2 className="font-display text-lg font-semibold tracking-[-0.02em] text-fg">
+            Operators, Leaders &amp; Builders Shipping Real Work
+          </h2>
+          <ul className="space-y-2 text-xs text-fg/90 leading-relaxed">
+            <li>
+              · Product Managers, Chiefs of Staff, COOs, and Founders turning recurring weekly
+              bottlenecks into portable folder workflows with human review gates.
+            </li>
+            <li>
+              · Engineering Managers and Technical Leads wiring scoped MCP tools, 80/15/5 model
+              routing, and binary pass/fail evaluation checks.
+            </li>
+            <li>
+              · Department Champions preparing to roll out governed AI standards across a 10-to-250
+              person organization without SaaS wrapper sprawl.
+            </li>
+          </ul>
+        </div>
+        <div className="p-6 space-y-3">
+          <p className="font-mono text-xs font-medium text-muted">Save Your Seat · Who This Is Not For</p>
+          <h2 className="font-display text-lg font-semibold tracking-[-0.02em] text-fg">
+            Who Should Skip Both Programs
+          </h2>
+          <ul className="space-y-2 text-xs text-muted leading-relaxed">
+            <li>
+              · Foundation-model researchers looking for transformer pretraining math, CUDA kernel
+              writing, or academic alignment theory.
+            </li>
+            <li>
+              · Passive spectators looking for &ldquo;100 viral ChatGPT prompts&rdquo; without
+              spending two hours a week building on real files from their desk.
+            </li>
+            <li>
+              · Anyone hunting for unattended &ldquo;set-and-forget&rdquo; spam bots that bypass
+              human review or company data-privacy rules.
+            </li>
+          </ul>
+        </div>
+      </section>
 
       {/* 3 Flagship Skool Lab Tracks */}
       <section className="space-y-6">

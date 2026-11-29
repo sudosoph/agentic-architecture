@@ -39,38 +39,40 @@ const PROCESS_STEPS = [
 
 const ENGAGEMENT_PATHS = [
   {
-    tag: 'Start Here · Primary Wedge',
-    title: '2-Week Stack & Build-vs-Buy Diagnostic',
+    tag: 'Fastest Team Adoption · L&D or Exec Budget',
+    title: 'Private Team Cohort & Executive Workflow Lab',
     detail:
-      'Clarify how fast-moving AI capabilities affect your roadmap, which model fits each job, what to buy vs. build, and how to bring workflows to your team without overwhelming non-technical staff.',
+      'Hands-on training from an active builder, not management-consulting slide decks. Available as a focused 1-day executive intensive or a tailored 4-week private cohort splitting business leaders and engineers onto role-matched labs.',
     standard:
-      'Deliverables: Recorded architecture walkthrough, model-selection & build-vs-buy scorecard, seat rationalization map, and prioritized 90-day sequence.',
-    href: SITE_CONFIG.cal.scoping,
-    cta: 'Book Diagnostic Fit Call',
+      'Deliverables: Role-matched live build sessions, shared company model-routing & data-tier charter, and working SKILL.md folders inside the accounts you already own.',
+    href: SITE_CONFIG.cal.speaking,
+    cta: 'Book Private Cohort Fit Call',
+    secondaryHref: '/downloads/sophia-stein-executive-speaking-and-workshops.pdf',
+    secondaryCta: 'Download 2-Page Workshop One-Sheet',
   },
   {
-    tag: 'Implementation',
-    title: 'Forward Deployed Workflow Sprint',
+    tag: 'Architecture Wedge · 14 Days',
+    title: '2-Week Stack Diagnostic & Working Workflow Slice',
     detail:
-      'Move past fragile single-model SaaS integrations: I work alongside your team to build shared context folders, multi-model or local routing, domain quality checks, and draft-first human sign-off.',
+      'Clarify which model fits each job, audit overlapping AI SaaS seats and Green/Amber/Red vendor data liability before Q1 renewals, and wire one working Draft-First workflow slice on a real Monday bottleneck inside your own accounts by Friday of Week 2.',
     standard:
-      'Ownership rule: Zero black-box lock-in. Every repo, skill folder, and runbook lives inside your own cloud and workspace accounts.',
+      'Deliverables: Seat consolidation & ZDR security audit, 1 live Draft-First workflow slice on real inputs, and written build-vs-buy specification.',
     href: SITE_CONFIG.cal.scoping,
-    cta: 'Scope a Workflow Sprint',
+    cta: 'Book Diagnostic Fit Call',
     secondaryHref: '/downloads/forward-deployed-ai-scoping-guide.md',
     secondaryCta: 'Download Scoping Guide',
   },
   {
-    tag: 'Executive & Enablement',
-    title: 'Fractional CAIO / AI CTO & Team Workshops',
+    tag: 'Implementation & Executive Oversight',
+    title: 'Forward Deployed Sprint & Fractional CAIO / CTO',
     detail:
-      'Ongoing executive architecture oversight, vendor and security review, and hands-on workshops tailored for both non-technical departments (Operations, GTM, Finance, Legal) and Engineering.',
+      'Move past fragile single-model connectors: embedded 2-to-4 week engineering sprints shipping multi-model routing and 25-case binary Golden Evals, or ongoing Fractional CAIO / AI CTO architecture leadership.',
     standard:
-      'Built for leadership teams moving past scattered chat seats into governed, measurable adoption.',
-    href: '/fractional-ai-cto',
-    cta: 'Explore Fractional Leadership',
-    secondaryHref: SITE_CONFIG.cal.speaking,
-    secondaryCta: 'Ask About a Team Workshop',
+      'Ownership rule: Zero black-box lock-in. Every repo, skill folder, and evaluation check ships inside your own cloud and workspace accounts.',
+    href: SITE_CONFIG.cal.scoping,
+    cta: 'Scope a Sprint or Advisory Cadence',
+    secondaryHref: '/fractional-ai-cto',
+    secondaryCta: 'Explore Fractional CAIO / CTO',
   },
 ]
 

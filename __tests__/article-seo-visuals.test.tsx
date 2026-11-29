@@ -9,9 +9,9 @@ import { convertMdxToSubstackPayload } from '../scripts/mdx-to-substack.mjs'
 import BlogPostPage, { generateMetadata } from '@/app/(site)/blog/[slug]/page'
 
 describe('Article 1:1 Unique Studio Plates, Diagram PNGs, Internal Link Graph & Structured SEO', () => {
-  it('assigns a 100% unique 1:1 hero studio photograph on disk to every single blog article (zero repeats across 37 posts)', () => {
+  it('assigns a 100% unique 1:1 hero studio photograph on disk to every single blog article (zero repeats across 38 posts)', () => {
     const posts = getAllPosts()
-    expect(posts.length).toBe(37)
+    expect(posts.length).toBe(38)
 
     const seenSrc = new Map<string, string>()
     for (const post of posts) {

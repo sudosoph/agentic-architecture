@@ -40,21 +40,22 @@ const KNOWN_STATIC_PATHS = new Set([
   '/rss.xml',
 ])
 
-describe('37-Essay Flagship Archive & SEO / GEO Assets', () => {
-  it('places flagship governance, training, routing guide, Bespoke API, FDE, and Chief of Staff essays at the top of the 37-post archive', () => {
+describe('38-Essay Flagship Archive & SEO / GEO Assets', () => {
+  it('places flagship governance, stress-test, training, routing guide, Bespoke API, FDE, and Chief of Staff essays at the top of the 38-post archive', () => {
     const posts = getAllPosts()
-    expect(posts).toHaveLength(37)
-    const topNineSlugs = new Set(posts.slice(0, 9).map(p => p.slug))
+    expect(posts).toHaveLength(38)
+    const topTenSlugs = new Set(posts.slice(0, 10).map(p => p.slug))
     for (const slug of [
       'ai-vendor-data-liability-and-seat-compression',
       'why-team-ai-trainings-fail-and-what-sticks',
       'which-ai-to-use-right-now',
+      'seven-workflow-model-stress-test',
       'vertical-ai-vs-bespoke-api-harnesses',
       'forward-deployed-ai-engineering',
       'ai-back-office',
       'ai-chief-of-staff',
     ]) {
-      expect(topNineSlugs.has(slug), `missing ${slug} in top 9`).toBe(true)
+      expect(topTenSlugs.has(slug), `missing ${slug} in top 10`).toBe(true)
     }
   })
 
@@ -151,13 +152,13 @@ describe('37-Essay Flagship Archive & SEO / GEO Assets', () => {
     expect(indexNowUrls.has('https://agenticarchitect.ai/research')).toBe(true)
   })
 
-  it('serves updated Atom feed at /rss.xml with Agentic Architect branding and 37 entries', async () => {
+  it('serves updated Atom feed at /rss.xml with Agentic Architect branding and 38 entries', async () => {
     const res = await getRss()
     const xml = await res.text()
     expect(xml).toContain('<title>Agentic Architect</title>')
     expect(xml).not.toContain('Local-First AI')
     expect(xml).not.toContain('\u2014')
-    expect((xml.match(/<entry>/g) ?? []).length).toBe(37)
+    expect((xml.match(/<entry>/g) ?? []).length).toBe(38)
   })
 
   it('keeps all guides free of retired localfirstai Substack branding', () => {

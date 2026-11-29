@@ -100,6 +100,10 @@ describe('Option A Funnel, Skool Lab, Teaching, Stack, and Redirect Pages', () =
 
     const { container: coursesContainer } = render(<CoursesPage />)
     expect(coursesContainer.textContent).toContain('The Agentic Architect Lab')
+    expect(coursesContainer.textContent).toContain('4-Week Live Cohort')
+    expect(coursesContainer.textContent).toContain('Team AI Workflow Registry')
+    expect(coursesContainer.textContent).toContain('Private Cohort for Your Team')
+    expect(coursesContainer.textContent).toContain('Who This Is Not For')
     expect(coursesContainer.textContent).toContain('Claude Superuser & Cowork OS')
     expect(coursesContainer.textContent).toContain('Kill the $200/mo AI Subscription Stack')
     expect(coursesContainer.textContent).toContain('Become an AI Architect')
@@ -153,11 +157,12 @@ describe('Option A Funnel, Skool Lab, Teaching, Stack, and Redirect Pages', () =
 
     const offersSection = container.querySelector('#offers')
     expect(offersSection).not.toBeNull()
+    expect(container.textContent).not.toMatch(/fee-credit|money-back/i)
     const offerHeadings = Array.from(offersSection!.querySelectorAll('h3')).map(h => h.textContent)
     expect(offerHeadings).toEqual([
-      '2-Week Stack & Build-vs-Buy Diagnostic',
-      'Forward Deployed Workflow Sprint',
-      'Fractional CAIO / AI CTO & Team Workshops',
+      'Private Team Cohort & Executive Workflow Lab',
+      '2-Week Stack Diagnostic & Working Workflow Slice',
+      'Forward Deployed Sprint & Fractional CAIO / CTO',
     ])
     expect(offersSection!.textContent).not.toContain('Free Starter Kit')
     expect(links).toContain('/starter-kit')

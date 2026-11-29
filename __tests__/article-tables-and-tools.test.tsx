@@ -9,9 +9,9 @@ import { ArticleProseEnhancer } from '@/components/site/article-prose-enhancer'
 import BlogPostPage from '@/app/(site)/blog/[slug]/page'
 
 describe('Article 2x Table Cards, Interactive Table/Code Toolbar & Contextual Explanatory Tools', () => {
-  it('renders crisp 2x PNG comparison table cards on disk for all 37 blog essays and embeds them into Substack payloads', () => {
+  it('renders crisp 2x PNG comparison table cards on disk for all 38 blog essays and embeds them into Substack payloads', () => {
     const posts = getAllPosts()
-    expect(posts.length).toBe(37)
+    expect(posts.length).toBe(38)
 
     for (const post of posts) {
       const tablePng = path.join(process.cwd(), 'public', 'images', 'tables', `${post.slug}-table-1.png`)
