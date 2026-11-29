@@ -203,9 +203,11 @@ export default async function BlogPostPage({ params }: Props) {
                 Written by {SITE_CONFIG.authorName} · {SITE_CONFIG.location}
               </p>
               <p className="text-xs text-muted leading-relaxed">
-                AI architect specializing in workflow automation and AI engineering (CS at Columbia,
-                enterprise software consulting at McKinsey, internal AI workshops at Google, and 300+
-                founders trained live at Boulder Startup Week). Read weekly notes on{' '}
+                AI architect specializing in workflow automation and AI engineering: CS at Columbia
+                for systems architecture, McKinsey for enterprise software strategy, dozens of
+                internal AI workshops led at Google (6+ teams trained), and Women Who Code speaker
+                (selected 1 of 80 from 3,000+ submissions on local, offline AI). Read weekly notes
+                on{' '}
                 <a
                   href={SITE_CONFIG.substackUrl}
                   target="_blank"

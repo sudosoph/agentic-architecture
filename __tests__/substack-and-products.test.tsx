@@ -103,7 +103,8 @@ describe('MDX-to-Substack converter, Downloadable Products, and Interactive Lead
   it('renders BoulderPage regional corporate training hub free of rate cards and em-dashes', () => {
     const { container: bContainer } = render(<BoulderPage />)
     expect(bContainer.textContent).toContain('Boulder & Denver Corporate AI Training')
-    expect(bContainer.textContent).toContain('300+ Attendees')
+    expect(bContainer.textContent).toContain('300+ Participants')
+    expect(bContainer.textContent).toContain('Boulder Startup Week')
     expect(bContainer.textContent).not.toContain('$7,500')
     expect(bContainer.textContent).not.toContain('$15,000')
     expect(bContainer.textContent).not.toContain('$750')

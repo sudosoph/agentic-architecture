@@ -7,7 +7,7 @@ import { SITE_CONFIG } from '@/lib/site-config'
 export const metadata: Metadata = {
   title: 'Now',
   description:
-    'What Sophia Stein is writing, teaching, and building right now in Boulder, CO.',
+    'What Sophia Stein is writing, teaching, and available for right now in Boulder, CO: living model guides, team workshops, stack diagnostics, and university teaching.',
   alternates: { canonical: '/now' },
 }
 
@@ -17,37 +17,28 @@ export default function NowPage() {
       <PageHeader
         meta="Updated November 2026 · Boulder, Colorado"
         title="What I Am Focused On Right Now"
-        description="A snapshot of active writing, courses, workshops, and advisory focus, following Derek Sivers’ /now page convention."
+        description="A snapshot of active writing, courses, workshops, academic teaching, and advisory mandates, following Derek Sivers’ /now page convention."
       />
 
       <section className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <Card className="p-6 space-y-2">
-          <p className="text-xs font-medium text-muted">Courses &amp; Skool Lab</p>
-          <h2 className="font-serif text-xl font-normal text-fg">
-            The Agentic Architect Lab
+          <p className="text-xs font-medium text-muted">Living Guides &amp; Weekly Dispatch</p>
+          <h2 className="font-display text-xl font-semibold tracking-[-0.02em] text-fg">
+            {SITE_CONFIG.newsletterName}
           </h2>
           <p className="text-sm text-muted leading-relaxed">
-            Building hands-on screen-share modules across Claude Superuser &amp; Cowork OS,
-            open-weight cost routing, and practical AI architecture on{' '}
+            Maintaining quarterly living guides on{' '}
             <Link
-              href="/courses"
+              href="/blog/which-ai-to-use-right-now"
               className="text-fg underline underline-offset-3 decoration-border"
             >
-              /courses
-            </Link>
-            .
-          </p>
-        </Card>
-
-        <Card className="p-6 space-y-2">
-          <p className="text-xs font-medium text-muted">Essays &amp; Weekly Dispatch</p>
-          <h2 className="font-serif text-xl font-normal text-fg">{SITE_CONFIG.newsletterName}</h2>
-          <p className="text-sm text-muted leading-relaxed">
-            Publishing architecture essays and hardware/model benchmarks on the{' '}
+              which model fits each job
+            </Link>{' '}
+            and workflow stack architecture on the{' '}
             <Link href="/blog" className="text-fg underline underline-offset-3 decoration-border">
               blog
-            </Link>{' '}
-            alongside weekly field notes on{' '}
+            </Link>
+            , alongside weekly field notes on{' '}
             <a
               href={SITE_CONFIG.substackUrl}
               target="_blank"
@@ -61,17 +52,39 @@ export default function NowPage() {
         </Card>
 
         <Card className="p-6 space-y-2">
-          <p className="text-xs font-medium text-muted">Speaking &amp; Campus Seminars</p>
-          <h2 className="font-serif text-xl font-normal text-fg">
-            Workshops, Keynotes &amp; University Syllabi
+          <p className="text-xs font-medium text-muted">Courses &amp; Skool Lab</p>
+          <h2 className="font-display text-xl font-semibold tracking-[-0.02em] text-fg">
+            The Agentic Architect Lab
           </h2>
           <p className="text-sm text-muted leading-relaxed">
-            Following a 300+ attendee session at{' '}
+            Recording hands-on walkthroughs for non-technical operators and builders across Claude
+            Superuser &amp; Cowork OS, smart multi-model routing, and practical workflow design on{' '}
+            <Link
+              href="/courses"
+              className="text-fg underline underline-offset-3 decoration-border"
+            >
+              /courses
+            </Link>
+            .
+          </p>
+        </Card>
+
+        <Card className="p-6 space-y-2">
+          <p className="text-xs font-medium text-muted">
+            Speaking, Team Workshops &amp; Academic Appointments
+          </p>
+          <h2 className="font-display text-xl font-semibold tracking-[-0.02em] text-fg">
+            Corporate Labs, Keynotes &amp; Adjunct / Visiting Faculty
+          </h2>
+          <p className="text-sm text-muted leading-relaxed">
+            Building on dozens of internal AI workshops led, 6+ teams trained, 3 live public labs
+            totaling 300+ participants (including{' '}
             <Link href="/bsw" className="text-fg underline underline-offset-3 decoration-border">
               Boulder Startup Week
-            </Link>{' '}
-            and speaking for Women Who Code, expanding corporate enablement intensives and
-            university syllabi on{' '}
+            </Link>
+            ), and speaking at Women Who Code (selected 1 of 80 talks from 3,000+ submissions on
+            local, offline AI). Open to corporate team workshops, conference keynotes, and
+            University Adjunct Faculty or Visiting Lecturer appointments via{' '}
             <Link
               href="/teaching"
               className="text-fg underline underline-offset-3 decoration-border"
@@ -83,13 +96,14 @@ export default function NowPage() {
         </Card>
 
         <Card className="p-6 space-y-2">
-          <p className="text-xs font-medium text-muted">Selective Advisory</p>
-          <h2 className="font-serif text-xl font-normal text-fg">
-            Architecture Diagnostics &amp; Fractional CAIO / CTO
+          <p className="text-xs font-medium text-muted">Selective Advisory &amp; Sprints</p>
+          <h2 className="font-display text-xl font-semibold tracking-[-0.02em] text-fg">
+            2-Week Stack Diagnostics &amp; Fractional CAIO / AI CTO
           </h2>
           <p className="text-sm text-muted leading-relaxed">
-            Partnering with a small number of leadership and engineering teams on workflow
-            diagnostics, bespoke builds, and Fractional CAIO / AI CTO oversight via{' '}
+            Partnering with leadership and engineering teams (up to two active build sprints per
+            quarter) to clarify model selection, design durable stacks beyond brittle single-model
+            integrations, and transfer capability in-house via{' '}
             <Link
               href="/work-with-me"
               className="text-fg underline underline-offset-3 decoration-border"

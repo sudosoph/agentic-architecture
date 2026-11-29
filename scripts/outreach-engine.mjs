@@ -107,7 +107,7 @@ Hi ${prospectName},
 
 Big fan of how ${company} serves ${cleanSignal}.
 
-Most AI interviews stay abstract. After training 300+ founders at Boulder Startup Week and speaking for Women Who Code, I would love to bring your audience a concrete, zero-jargon walkthrough they can run the same afternoon:
+Most AI interviews stay abstract. After leading dozens of internal AI workshops, running 3 live public workflow labs with 300+ participants (including Boulder Startup Week), and speaking at Women Who Code (selected 1 of 80 from 3,000+ submissions on local, offline AI), I would love to bring your audience a concrete, zero-jargon walkthrough they can run the same afternoon:
 
 1. Why 90% of growing businesses do not need hallucinating autonomous agents, and which 6 back-office workflows actually stick.
 2. The 4-axis Bottleneck Readiness Scorecard for spotting what to automate before adding admin headcount.
@@ -119,7 +119,7 @@ Open to a 30-to-45 minute episode or live community workshop next month?
 
 Sophia Stein
 Boulder, CO`,
-      linkedinDm: `Hi ${prospectName}, really enjoy ${company}. Put together an ungated 20/80 AI Bottleneck Readiness Calculator after training 300+ founders at Boulder Startup Week, and thought a practical live teardown could be a great fit for your audience. Happy to send 3 topic bullets if you are booking guests.`,
+      linkedinDm: `Hi ${prospectName}, really enjoy ${company}. Put together an ungated 20/80 AI Bottleneck Readiness Calculator after running 3 live workflow workshops with 300+ participants (including Boulder Startup Week), and thought a practical live teardown could be a great fit for your audience. Happy to send 3 topic bullets if you are booking guests.`,
       followUpDay5: `Subject: Re: Guest workshop / episode idea for ${company}
 
 Hi ${prospectName},
@@ -140,7 +140,7 @@ Sophia`,
 
 Dear ${prospectName},
 
-I am an AI systems architect and educator based here in Boulder (300+ founders trained live at Boulder Startup Week, with open-source lab materials at https://agenticarchitect.ai/bsw).
+I am an AI architect and educator based here in Boulder (dozens of internal AI workshops led, 3 live public labs totaling 300+ participants including Boulder Startup Week, with open-source lab materials at https://agenticarchitect.ai/bsw).
 
 Seeing your work around ${cleanSignal} at ${company}, I would love to offer a practical 60-to-90 minute guest lecture or hands-on student studio lab this semester on either:
 - Applied AI Workflows, Unit Economics & Human-in-the-Loop Governance for Business Leaders
@@ -153,7 +153,7 @@ Would you have 15 minutes for a coffee in Boulder or a quick call to see if a gu
 Warmly,
 Sophia Stein
 Boulder, CO`,
-      linkedinDm: `Hi ${prospectName}, I am based here in Boulder (300+ trained at Boulder Startup Week) and put together two applied AI workflow syllabi + open-source student labs at https://agenticarchitect.ai/teaching. Would love to offer a guest lecture for your students at ${company} if ever helpful.`,
+      linkedinDm: `Hi ${prospectName}, I am based here in Boulder and put together two 15-week applied AI syllabi + open-source student labs at https://agenticarchitect.ai/teaching. Available for adjunct/visiting courses or a guest lecture for your students at ${company} if ever helpful.`,
       followUpDay5: `Subject: Re: Guest lecture offer for ${company}
 
 Dear ${prospectName},

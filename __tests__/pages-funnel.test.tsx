@@ -155,7 +155,9 @@ describe('Option A Funnel, Skool Lab, Teaching, Stack, and Redirect Pages', () =
     expect(fullText).toContain('two active team sprints per quarter')
     expect(fullText).toContain('Intake, Research & Proposal Triage')
     expect(fullText).toContain('Multi-Model Routing & Data-Boundary Governance')
-    expect(fullText).toContain('Live Functional Workflow Lab (300+ Operators Trained)')
+    expect(fullText).toContain('Cross-Functional Team Workflow Rollout')
+    expect(fullText.toLowerCase()).not.toContain('operators trained')
+    expect(fullText.toLowerCase()).toContain('which model fits')
 
     const comparisonTable = container.querySelector('.overflow-x-auto table')
     expect(comparisonTable).not.toBeNull()
@@ -180,15 +182,28 @@ describe('Option A Funnel, Skool Lab, Teaching, Stack, and Redirect Pages', () =
     expect(workTypes).toContain('FAQPage')
   })
 
-  it('renders TeachingPage with 3 keynotes, 2 seminar syllabi, Google/McKinsey/Columbia proof, Women Who Code, and zero premature campus name-dropping', () => {
+  it('renders TeachingPage with domain-matched speaking/workshop proof, 1-of-80 Women Who Code talk, non-tech & engineering workshop tracks, Adjunct availability, and zero campus name-dropping', () => {
     const { container } = render(<TeachingPage />)
     const text = container.textContent ?? ''
     expect(text).toContain('Women Who Code')
-    expect(text).toContain('300+')
+    expect(text).toContain('1 of 80')
+    expect(text).toContain('3,000+')
+    expect(text.toLowerCase()).toContain('local, offline ai')
+    expect(text).toContain('Dozens of Workshops')
+    expect(text).toContain('6+ Teams')
+    expect(text).toContain('3 Live Labs')
+    expect(text).toContain('300+ Participants')
+    expect(text).not.toContain('Columbia CS & Campus')
+    expect(text).not.toContain('300+ Trained Live')
+    expect(text).toMatch(/Adjunct Faculty|Adjunct Professor/i)
     expect(text).toContain('Google')
     expect(text).toContain('McKinsey')
     expect(text).toContain('Columbia')
     expect(text).not.toMatch(/CU Boulder|University of Colorado|Leeds School|ATLAS Institute/i)
+
+    const { container: nowContainer } = render(<NowPage />)
+    expect(nowContainer.textContent).toMatch(/Adjunct|Visiting/i)
+    expect(nowContainer.textContent).toContain('1 of 80')
   })
 
   it('renders FractionalAiCtoPage with Fractional CAIO + Fractional AI CTO mandates, qualitative trade-off table, Service + FAQPage JSON-LD, and zero salary/CV bravado', () => {

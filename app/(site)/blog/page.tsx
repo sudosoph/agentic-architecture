@@ -217,31 +217,39 @@ export default async function BlogPage({
             </span>
             <span className="text-muted hidden sm:inline">Updated as frontier capabilities shift</span>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-border">
             {[
               {
-                badge: '01 · Stack Routing Guide',
+                badge: '01 · Living Model Guide',
                 title: 'Which AI Model and Workspace Setup to Use for Every Job',
-                desc: 'Map six core business and engineering jobs across frontier planners, folder skills, and open-weight workhorses.',
+                desc: 'Updated quarterly: separate models, chat apps, and harnesses across fast workhorses, deep planners, and private compute.',
                 href: '/blog/which-ai-to-use-right-now',
                 plateSlug: 'which-ai-to-use-right-now',
                 plateTrack: 'small-business' as BlogTrack,
               },
               {
-                badge: '02 · Cornerstone Architecture',
+                badge: '02 · Stack Architecture',
                 title: 'What Is an Agentic Architect? The 4-Layer Stack',
-                desc: 'Why portable SOP folders, scoped permissions, deterministic checks, and draft gates beat ad-hoc chat tabs.',
+                desc: 'Why single-model connector chains break, and how shared context folders, routing, checks, and human gates hold up.',
                 href: '/what-is-an-agentic-architect',
                 plateSlug: 'loop-engineering',
                 plateTrack: 'engineering' as BlogTrack,
               },
               {
-                badge: '03 · Operator Blueprint',
-                title: 'How to Build an AI Chief of Staff in One Afternoon',
-                desc: 'Wire recurring research, pre-call dossiers, and draft-first inbox triage inside workspaces your team owns.',
-                href: '/blog/ai-chief-of-staff',
-                plateSlug: 'ai-chief-of-staff',
+                badge: '03 · Team Rollout',
+                title: 'Why Most Team AI Trainings Fail by Friday (And What Sticks)',
+                desc: 'How to roll AI out across non-technical and technical teams using shared workspaces and real Monday bottlenecks.',
+                href: '/blog/why-team-ai-trainings-fail-and-what-sticks',
+                plateSlug: 'why-team-ai-trainings-fail-and-what-sticks',
                 plateTrack: 'small-business' as BlogTrack,
+              },
+              {
+                badge: '04 · Local & Private AI',
+                title: 'The Sovereign Stack: Private & Open-Weight Economics',
+                desc: 'When zero-retention cloud APIs suffice, and when private local or offline models earn their keep.',
+                href: '/sovereign-stack',
+                plateSlug: 'local-vs-cloud-inference',
+                plateTrack: 'models-rigs' as BlogTrack,
               },
             ].map(guide => {
               const plate = getPlateForPost(guide.plateSlug, guide.plateTrack)

@@ -12,8 +12,8 @@ Location: Boulder, Colorado
 
 /* THANKS */
 
-Boulder Startup Week and the 300+ founders and operators who joined the RegenHub workshop.
-Women Who Code and the Front Range builder community.
+Boulder Startup Week and the 300+ participants across our live hands-on workflow workshops.
+Women Who Code (where our session on local, offline AI was selected as 1 of 80 talks from 3,000+ submissions) and the Front Range builder community.
 The open-source maintainers behind Cal.com, n8n, llama.cpp, Tailscale, Next.js, Tailwind CSS, Cloudflare Workers, and OpenNext.
 
 /* SITE */

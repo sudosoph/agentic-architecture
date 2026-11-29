@@ -31,8 +31,8 @@ const COLORADO_PROGRAMS = [
   },
   {
     badge: 'Conferences, Offsites & Universities',
-    title: 'Colorado Keynotes & Campus Seminars',
-    body: 'Practical keynotes and applied university guest lectures backed by open-source lab curricula, following a standing-room 300+ attendee workshop at Boulder Startup Week.',
+    title: 'Colorado Keynotes, Adjunct & Guest Seminars',
+    body: 'Practical keynotes and university guest lectures or semester courses backed by open-source lab curricula, building on 3 live public workflow workshops with 300+ participants (including Boulder Startup Week).',
   },
 ]
 
@@ -86,9 +86,9 @@ export default function BoulderPage() {
       {/* Local Credibility Strip */}
       <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Card className="p-5 space-y-1">
-          <p className="font-serif text-2xl text-fg tabular-nums">300+ Attendees</p>
-          <p className="text-xs font-medium text-fg">Boulder Startup Week</p>
-          <p className="text-xs text-muted">Standing-room workflow build lab at RegenHub</p>
+          <p className="font-serif text-2xl text-fg tabular-nums">300+ Participants</p>
+          <p className="text-xs font-medium text-fg">3 Live Labs &amp; Boulder Startup Week</p>
+          <p className="text-xs text-muted">Hands-on workflow labs including RegenHub during BSW</p>
         </Card>
         <Card className="p-5 space-y-1">
           <p className="font-serif text-2xl text-fg">In-Person Across CO</p>

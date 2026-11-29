@@ -20,7 +20,8 @@ Agentic Architect (https://agenticarchitect.ai) is the publication, course hub, 
 - /bsw : Open-source Boulder Startup Week workshop slides, n8n templates, and tutorial
 
 ## Author
-Sophia Stein · AI Systems Architect, Educator & Advisor (Boulder, CO)
-Community & Teaching: 300+ founders and operators trained live at Boulder Startup Week, Women Who Code speaker, applied university syllabi.
+Sophia Stein · AI Architect (Workflow Automation & AI Engineering, Boulder, CO)
+Systems & Strategy: Computer Science at Columbia · Enterprise software consulting at McKinsey · Selected 1 of 80 talks from 3,000+ submissions at Women Who Code (local, offline AI).
+Workshops & Teaching: Dozens of internal AI workshops led at Google, 6+ teams trained, 3 live public labs totaling 300+ participants (including Boulder Startup Week), and applied university syllabi.
 Newsletter: https://agenticarchitectai.substack.com
 LinkedIn: https://www.linkedin.com/in/sophiastein

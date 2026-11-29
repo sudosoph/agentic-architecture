@@ -17,7 +17,7 @@ Through **Agentic Architect** (https://agenticarchitect.ai), I work across three
 2. **Weekly Field Notes on Substack:** Concise synthesis translating new AI capabilities into clear organizational implications (https://agenticarchitectai.substack.com).
 3. **Courses, Speaking & Advisory:** Hands-on upskilling inside the Agentic Architect Lab, corporate enablement workshops, university syllabi, and Fractional CAIO / AI CTO partnerships.
 
-Based in Boulder, Colorado (300+ founders and operators trained live at Boulder Startup Week; Women Who Code speaker).
+Based in Boulder, Colorado: CS at Columbia, enterprise software consulting at McKinsey, dozens of internal AI workshops led at Google (6+ teams trained), 3 live public workflow labs totaling 300+ participants (including Boulder Startup Week), and Women Who Code speaker (selected 1 of 80 from 3,000+ submissions on local, offline AI).
 
 ## 4. Five Launch Posts (UTM-Tagged)
 

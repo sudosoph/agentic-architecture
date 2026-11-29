@@ -3,7 +3,7 @@
 
 > Practical AI workflow automation, AI engineering, weekly Substack field notes, hands-on courses inside the Agentic Architect Lab, and custom systems advisory by Sophia Stein. Based in Boulder, Colorado.
 
-Sophia Stein is an AI architect specializing in workflow automation and AI engineering, based in Boulder, Colorado. Her background combines Computer Science at Columbia, enterprise software consulting at McKinsey, and leading internal AI trainings and workshops at Google. She writes practical field guides and open-weight/hardware benchmarks on Agentic Architect, sends a weekly dispatch on Substack, teaches hands-on courses inside the Agentic Architect Lab, and partners with organizations on Forward Deployed workflow sprints, corporate team workshops, and Fractional CAIO / AI CTO leadership. She has trained 300+ founders and operators live at Boulder Startup Week and spoken for Women Who Code.
+Sophia Stein is an AI architect specializing in workflow automation and AI engineering, based in Boulder, Colorado. Her systems engineering work builds on Computer Science at Columbia, her enterprise build-vs-buy strategy draws on software consulting at McKinsey, and her organizational rollout playbook comes from leading dozens of internal AI trainings and workshops at Google and training 6+ cross-functional teams. She has delivered 3 live public hands-on workshops with 300+ total participants (including Boulder Startup Week) and was selected as 1 of 80 talks from 3,000+ submissions at Women Who Code on running private, local, offline AI. She welcomes inquiries for corporate team workshops, 2-week stack diagnostics, Forward Deployed workflow sprints, Fractional CAIO / AI CTO leadership, conference keynotes, and university adjunct faculty or visiting lecturer appointments.
 
 ## Three Core Surfaces
 
@@ -16,7 +16,7 @@ Sophia Stein is an AI architect specializing in workflow automation and AI engin
 - / : Homepage hub, category explorer, and 3-path orientation
 - /about : Sophia Stein biography, background (Columbia CS, McKinsey, Google internal AI trainings), and operating principles
 - /blog : 37 essays across Strategy & Operations, Models & Infrastructure, and Systems Architecture
-- /blog/why-team-ai-trainings-fail-and-what-sticks : Flagship corporate AI workshop guide drawing on internal AI trainings at Google, McKinsey consulting, and 300+ trained at Boulder Startup Week
+- /blog/why-team-ai-trainings-fail-and-what-sticks : Flagship corporate AI workshop guide drawing on dozens of internal AI workshops at Google, 6+ teams trained, and 3 live public labs totaling 300+ participants
 - /blog/ai-vendor-data-liability-and-seat-compression : Executive guide to vendor chat-history liability, SaaS seat compression, and Green/Amber/Red data tiers
 - /blog/which-ai-to-use-right-now : Plain-English model routing guide mapping six core business jobs across four model lanes
 - /courses : The Agentic Architect Lab (3 tracks + 20-module syllabus + Founding Waitlist)

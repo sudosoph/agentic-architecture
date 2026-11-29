@@ -8,57 +8,94 @@ import { EditorialPlate, EDITORIAL_PLATES } from '@/components/ui/editorial-plat
 import { SITE_CONFIG } from '@/lib/site-config'
 
 export const metadata: Metadata = {
-  title: 'Speaking, Corporate Workshops & University Teaching',
+  title: 'Speaking, Team Workshops & University Teaching · Sophia Stein',
   description:
-    'Keynotes, corporate AI workshops, and university courses led by Sophia Stein: internal AI trainings and workshops at Google, enterprise software consulting at McKinsey, CS at Columbia, and 300+ trained live at Boulder Startup Week.',
+    'Corporate AI workshops for non-technical and technical teams, conference keynotes, and University Adjunct Faculty / Visiting Lecturer syllabi by Sophia Stein.',
   alternates: { canonical: '/teaching' },
 }
 
-const KEYNOTES = [
+const WORKSHOP_TRACKS = [
   {
-    audience: 'Conferences, Offsites & Leadership Teams',
-    title: 'From Chat Tabs to Shared Workspaces: How High-Output Teams Actually Use AI',
-    takeaway:
-      'Why one-line prompts produce generic filler, and how shared context folders, reusable skills, and draft-first review habits turn AI into calm daily leverage.',
+    audience: 'Leadership & Non-Technical Teams',
+    title: 'Navigating the Model Landscape & Picking the Right AI per Job',
+    detail:
+      'Plain-English executive and cross-functional lab: what genuinely changed in recent model releases, when to route to fast everyday models vs. deep reasoning planners, and how to cut overlapping AI seat spend without overwhelming non-technical staff.',
+    outcome: 'Leaves leadership with a shared model-selection rubric and 90-day rollout charter.',
   },
   {
-    audience: 'Executives, COOs, CMOs, CFOs & Legal Leads',
-    title: 'What to Buy vs. Build Across Marketing, Finance, Legal & Operations',
-    takeaway:
-      'A practical guide for separating software platforms worth buying from thin AI wrappers your team can replace with simple tools you own.',
+    audience: 'Operations, GTM, Finance & Legal',
+    title: 'Rolling Out Shared-Folder Workflows Every Department Can Run',
+    detail:
+      'Hands-on build session replacing isolated browser chat prompts with shared Markdown operating context, reusable SKILL.md checklists, domain-expert quality gates, and draft-first human sign-off on real Monday bottlenecks.',
+    outcome: 'Each functional team ships one tested workflow inside the accounts you already own.',
   },
   {
-    audience: 'CTOs, Technical Leads & Regulated Teams',
-    title: 'Smart Model Routing, Private Open-Weights & Practical Quality Checks',
-    takeaway:
-      'How technical and privacy-conscious teams pair frontier APIs with fast open-weight models, simple test suites, and safe tool permissions.',
+    audience: 'Engineering & Product Teams',
+    title: 'Workflow Harnesses, Multi-Model Routing & Domain Evals',
+    detail:
+      'Moving past fragile single-model SaaS connector chains: designing stateful workflow harnesses, scoped MCP and OAuth permissions, tiered cost/latency circuit breakers, and binary pass/fail evaluation suites.',
+    outcome: 'Production architecture review plus a reproducible regression check template.',
+  },
+  {
+    audience: 'Regulated & Privacy-Conscious Teams',
+    title: 'Private Open-Weights, Local, Offline AI & Data Boundaries',
+    detail:
+      'Building on my Women Who Code technical session and The Sovereign Stack benchmarks: Green/Amber/Red data classification, zero-data-retention API contracts, and sizing private local or offline open-weight compute.',
+    outcome: 'Clear data-boundary map and realistic cloud-vs-local unit economics.',
+  },
+]
+
+const SELECTED_TALKS = [
+  {
+    venue: 'Women Who Code · Selected 1 of 80 from 3,000+ Submissions',
+    title: 'Running Private, Local, Offline AI Without Cloud Data Leakage',
+    summary:
+      'Peer-reviewed technical session unpacking local open-weight inference, unified-memory sizing, and practical offline workflows when sensitive files cannot leave your device or perimeter.',
+    href: '/sovereign-stack',
+    linkLabel: 'Inspect open-weight benchmarks →',
+  },
+  {
+    venue: 'Boulder Startup Week · Open-Source 50-Slide Deck & Lab',
+    title: 'Architecting Agentic Workflows for the Lean Startup',
+    summary:
+      'Live hands-on builder lab (part of 3 live public workshops totaling 300+ participants) walking founders and operators through a 17-step discovery and triage workflow with human approval gates.',
+    href: '/bsw',
+    linkLabel: 'Open slides, tutorial & handouts →',
+  },
+  {
+    venue: 'Conferences, Offsites & Executive Briefings',
+    title: 'Beyond Chat Tabs & Fragile Connectors: Systems Teams Actually Own',
+    summary:
+      'Keynote and live briefing bridging macro capability shifts with concrete stack decisions across Marketing, Finance, Legal, Operations, and Engineering.',
+    href: '/blog/which-ai-to-use-right-now',
+    linkLabel: 'Read the living model guide →',
   },
 ]
 
 const SYLLABI = [
   {
     school: 'Business School & Executive Education Seminar',
-    code: 'Graduate & Executive Format · 8 or 15 Weeks (or 2-Day Intensive)',
-    title: 'Applied AI Workflows, Unit Economics & Governance for Business Leaders',
+    code: 'Adjunct / Visiting Semester Course (8 or 15 Weeks) or 2-Day Executive Intensive',
+    title: 'Applied AI Workflows, Model Selection & Governance for Business Leaders',
     summary:
-      'Hands-on seminar equipping founders, product leaders, and operators to score organizational bottlenecks, build shared-folder AI workflows, model software and inference unit economics, and establish human-in-the-loop governance.',
+      'Hands-on seminar equipping non-technical and technical leaders to evaluate fast-moving model capabilities, score organizational bottlenecks, build shared-folder workflows, model unit economics, and establish human-in-the-loop governance.',
     modules: [
-      'Weeks 1 to 3: The 20/80 Task Readiness Rubric & Shared Organizational Context',
+      'Weeks 1 to 3: Models vs. Apps vs. Harnesses & The 20/80 Task Readiness Rubric',
       'Weeks 4 to 7: Designing Research, Intake, and Operations Workflows Without Code',
-      'Weeks 8 to 11: AI Unit Economics, Vendor Lock-In, Data Privacy & Compliance Gates',
-      'Weeks 12 to 15: Live Workflow Audit & Measurable Throughput Capstone',
+      'Weeks 8 to 11: AI Unit Economics, Build-vs-Buy Strategy, Data Privacy & Compliance Gates',
+      'Weeks 12 to 15: Live Cross-Functional Rollout & Domain-Expert Verification Capstone',
     ],
   },
   {
     school: 'Computer Science & Systems Engineering Studio',
-    code: 'Technical Studio & Lab Seminar · 15 Weeks',
+    code: 'Adjunct / Visiting Studio Course · 15 Weeks (Grounded in CS at Columbia & Production Systems)',
     title: 'Architecting Practical & Sovereign Agentic Systems',
     summary:
-      'Studio engineering course where students design, instrument, and evaluate production workflow systems across structured tool protocols, evaluation suites, tiered model routing, and private local-first compute.',
+      'Systems engineering studio where students move past shallow API wrappers to design, instrument, and evaluate stateful workflow harnesses, scoped tool protocols, tiered model routing, and private local/offline compute.',
     modules: [
-      'Weeks 1 to 4: Structured Outputs, Tool Protocols (MCP), and State Machines Over Fragile Chains',
-      'Weeks 5 to 8: Evaluation Suites, Prompt Caching, and Multi-Tier Cost Routing',
-      'Weeks 9 to 12: Private & Local-First Inference, Encrypted Mesh Access, and Sandboxing',
+      'Weeks 1 to 4: Deterministic Workflows vs. Open-Ended Agents, Structured Outputs & MCP',
+      'Weeks 5 to 8: Domain Evaluation Suites, Prompt Caching & Multi-Tier Cost Routing',
+      'Weeks 9 to 12: Private & Local/Offline Inference, Encrypted Mesh Access & Sandboxing',
       'Weeks 13 to 15: Open-Source Workflow Deployment & Live Failure-Mode Red-Teaming',
     ],
   },
@@ -68,38 +105,40 @@ export default function TeachingPage() {
   return (
     <div className="space-y-16">
       <PageHeader
-        meta="Keynotes · Corporate Team Workshops · University Curricula"
+        meta="Team Workshops · Conference Keynotes · University Adjunct & Visiting Faculty"
         title="Speaking & Teaching"
-        description="Practical keynotes, corporate workshops, and university courses led by an AI architect specializing in workflow automation and AI engineering, backed by internal AI trainings and workshops at Google, enterprise software consulting at McKinsey, and Computer Science at Columbia."
+        description="Practical team workshops, conference keynotes, and university courses that make fast-moving AI shifts clear for non-technical teams while delivering real stack rigor for engineers. Backed by Computer Science at Columbia (systems), enterprise software consulting at McKinsey (strategy), and dozens of internal AI workshops led at Google (team adoption)."
       />
 
-      {/* Clean Community & Enterprise Training Highlights */}
+      {/* Domain-Accurate Speaking & Workshop Track Record */}
       <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Card className="p-5 space-y-1">
           <p className="font-display text-xl font-semibold tracking-[-0.02em] text-fg">
-            Google &amp; McKinsey
+            Dozens of Workshops · 6+ Teams
           </p>
-          <p className="text-xs font-medium text-fg">Internal Trainings &amp; Enterprise Advisory</p>
+          <p className="text-xs font-medium text-fg">Internal &amp; Cross-Functional Enablement</p>
           <p className="text-xs text-muted">
-            Led internal AI workshops at Google and enterprise software consulting at McKinsey
+            Led internal AI trainings and workshops at Google, training 6+ engineering and business
+            teams hands-on
           </p>
         </Card>
         <Card className="p-5 space-y-1">
           <p className="font-display text-xl font-semibold tracking-[-0.02em] text-fg tabular-nums">
-            300+ Trained Live
+            3 Live Labs · 300+ Participants
           </p>
-          <p className="text-xs font-medium text-fg">Boulder Startup Week &amp; Women Who Code</p>
+          <p className="text-xs font-medium text-fg">Public Hands-On Workflow Workshops</p>
           <p className="text-xs text-muted">
-            Standing-room hands-on workflow labs and featured Women Who Code speaker
+            Three live public builder workshops with open-source decks and labs, including Boulder
+            Startup Week
           </p>
         </Card>
         <Card className="p-5 space-y-1">
-          <p className="font-display text-xl font-semibold tracking-[-0.02em] text-fg">
-            Columbia CS &amp; Campus
+          <p className="font-display text-xl font-semibold tracking-[-0.02em] text-fg tabular-nums">
+            1 of 80 · 3,000+ Submissions
           </p>
-          <p className="text-xs font-medium text-fg">Executive Education &amp; Studio Syllabi</p>
+          <p className="text-xs font-medium text-fg">Women Who Code Technical Stage</p>
           <p className="text-xs text-muted">
-            Computer Science at Columbia foundation with open-source decks and handouts
+            Selected from 3,000+ global submissions to speak on running private, local, offline AI
           </p>
         </Card>
       </section>
@@ -111,60 +150,98 @@ export default function TeachingPage() {
         priority
       />
 
-      {/* Signature Keynotes & Corporate Workshops */}
+      {/* Bookable Corporate & Team Workshop Tracks (Non-Technical & Technical) */}
       <section className="space-y-5">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-xs font-medium text-muted">Conferences &amp; Corporate Teams</p>
+          <div className="max-w-2xl">
+            <p className="text-xs font-medium text-muted">
+              Corporate &amp; Functional Team Training
+            </p>
             <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg mt-1">
-              Signature keynotes &amp; department intensives
+              Workshops tailored for business functions and engineering teams
             </h2>
+            <p className="text-sm text-muted mt-1.5 leading-relaxed">
+              Every session is adapted to your audience: plain-English model selection and workflow
+              design for non-technical teams, or deep harness, routing, and eval architecture for
+              technical groups.
+            </p>
           </div>
           <div className="flex flex-wrap gap-2.5">
             <Button variant="primary" size="md" href={SITE_CONFIG.cal.speaking}>
-              Inquire About Speaking or Workshops
+              Inquire About a Workshop or Keynote
             </Button>
             <a
               href="/downloads/corporate-ai-workshop-sheet.md"
               download
-              className="press-scale inline-flex items-center justify-center rounded-md border border-border bg-surface px-4 py-2 text-sm font-medium text-fg hover:border-fg/45"
+              className="press-scale inline-flex items-center justify-center rounded-md border border-border bg-surface px-4 py-2.5 text-sm font-medium text-fg hover:border-fg/45"
             >
               Download Speaker &amp; Workshop Sheet
             </a>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {KEYNOTES.map(talk => (
-            <Card key={talk.title} className="p-6 flex flex-col justify-between space-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {WORKSHOP_TRACKS.map(track => (
+            <Card key={track.title} className="p-6 flex flex-col justify-between space-y-4">
               <div className="space-y-2.5">
-                <Badge variant="tag">{talk.audience}</Badge>
+                <Badge variant="tag">{track.audience}</Badge>
                 <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-fg leading-snug">
-                  {talk.title}
+                  {track.title}
                 </h3>
-                <p className="text-sm text-muted leading-relaxed">{talk.takeaway}</p>
+                <p className="text-sm text-muted leading-relaxed">{track.detail}</p>
               </div>
-              <p className="text-xs text-muted pt-3 border-t border-border">
-                Available as a 45-minute keynote or hands-on half/full-day team lab
-              </p>
+              <p className="text-xs text-fg/90 pt-3 border-t border-border">{track.outcome}</p>
             </Card>
           ))}
         </div>
       </section>
 
-      {/* University Syllabi & Executive Education */}
+      {/* Selected Talks, Keynotes & Inspectable Open Labs */}
+      <section className="space-y-5">
+        <div>
+          <p className="text-xs font-medium text-muted">Selected Stage Work &amp; Open Decks</p>
+          <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg mt-1">
+            Inspect past talks, keynotes, and open-source lab materials
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {SELECTED_TALKS.map(talk => (
+            <Card key={talk.title} className="p-6 flex flex-col justify-between space-y-4">
+              <div className="space-y-2.5">
+                <p className="font-mono text-[11px] font-medium text-accent">{talk.venue}</p>
+                <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-fg leading-snug">
+                  {talk.title}
+                </h3>
+                <p className="text-sm text-muted leading-relaxed">{talk.summary}</p>
+              </div>
+              <div className="pt-3 border-t border-border">
+                <Link
+                  href={talk.href}
+                  className="text-xs font-medium text-fg hover:text-accent transition-colors"
+                >
+                  {talk.linkLabel}
+                </Link>
+              </div>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* University Adjunct Faculty, Visiting Lecturer & Executive Education */}
       <section id="university" className="space-y-5 scroll-mt-20">
         <div>
           <p className="text-xs font-medium text-muted">
-            Academic &amp; Executive Seminar Curricula
+            Academic Appointments &amp; Seminar Curricula
           </p>
           <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg mt-1">
-            University &amp; Executive Education Syllabi
+            University Adjunct Faculty, Visiting Lecturer &amp; Executive Education
           </h2>
           <p className="text-sm text-muted mt-1.5 max-w-3xl leading-relaxed">
-            Available for visiting guest lectures, executive education intensives, and semester
-            seminar partnerships across business and engineering programs, backed by reproducible
-            open-source lab materials.
+            I welcome inquiries for Adjunct Professor or Visiting Lecturer appointments, semester
+            seminars, executive education intensives, and guest lectures across Business Schools and
+            Computer Science or Systems Engineering departments. Both syllabi below ship with
+            reproducible open-source student labs.
           </p>
         </div>
 
@@ -172,7 +249,7 @@ export default function TeachingPage() {
           {SYLLABI.map(course => (
             <Card key={course.title} className="p-6 space-y-4">
               <div className="space-y-1">
-                <p className="text-xs font-medium text-muted">{course.school}</p>
+                <p className="text-xs font-medium text-accent font-mono">{course.school}</p>
                 <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-fg">
                   {course.title}
                 </h3>
@@ -189,25 +266,25 @@ export default function TeachingPage() {
         </div>
 
         <Card className="p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="space-y-1">
+          <div className="space-y-1 max-w-xl">
             <h3 className="text-base font-semibold text-fg">
-              Inspect a complete open-source workshop curriculum
+              Inquire about an Adjunct / Visiting course, guest lecture, or team workshop
             </h3>
-            <p className="text-sm text-muted">
-              Browse the slide deck, 17-step lab tutorial, and printable handouts from Boulder
-              Startup Week on{' '}
+            <p className="text-sm text-muted leading-relaxed">
+              Department chairs, program directors, and conference or L&amp;D organizers can inspect
+              the full open-source Boulder Startup Week curriculum on{' '}
               <Link
                 href="/bsw"
                 className="text-fg underline underline-offset-3 decoration-border"
               >
                 /bsw
-              </Link>
-              .
+              </Link>{' '}
+              or reach out directly.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
             <Button variant="primary" size="md" href="/contact">
-              Invite to Teach or Guest Lecture
+              Academic &amp; Speaking Inquiry
             </Button>
             <Button variant="outline" size="md" href="/bsw">
               Open BSW Lab Archive

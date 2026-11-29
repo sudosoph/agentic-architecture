@@ -42,9 +42,9 @@ const ENGAGEMENT_PATHS = [
     tag: 'Start Here · Primary Wedge',
     title: '2-Week Stack & Build-vs-Buy Diagnostic',
     detail:
-      'A bounded architecture, spend, and workflow audit across your current AI subscriptions, manual bottlenecks, data permissions, and model options, ending with a clear written charter.',
+      'Clarify how fast-moving AI capabilities affect your roadmap, which model fits each job, what to buy vs. build, and how to bring workflows to your team without overwhelming non-technical staff.',
     standard:
-      'Deliverables: Recorded architecture walkthrough, build-vs-buy scorecard, seat rationalization map, and prioritized 90-day sequence.',
+      'Deliverables: Recorded architecture walkthrough, model-selection & build-vs-buy scorecard, seat rationalization map, and prioritized 90-day sequence.',
     href: SITE_CONFIG.cal.scoping,
     cta: 'Book Diagnostic Fit Call',
   },
@@ -52,7 +52,7 @@ const ENGAGEMENT_PATHS = [
     tag: 'Implementation',
     title: 'Forward Deployed Workflow Sprint',
     detail:
-      'Following a diagnostic (or a well-defined spec), I build alongside your team to connect search, docs, voice, calendar, and CRM systems with draft-first human approvals and regression checks.',
+      'Move past fragile single-model SaaS integrations: I work alongside your team to build shared context folders, multi-model or local routing, domain quality checks, and draft-first human sign-off.',
     standard:
       'Ownership rule: Zero black-box lock-in. Every repo, skill folder, and runbook lives inside your own cloud and workspace accounts.',
     href: SITE_CONFIG.cal.scoping,
@@ -64,7 +64,7 @@ const ENGAGEMENT_PATHS = [
     tag: 'Executive & Enablement',
     title: 'Fractional CAIO / AI CTO & Team Workshops',
     detail:
-      'Ongoing executive architecture oversight, vendor and security review, and live hands-on workflow labs tailored for Operations, GTM, Finance, Legal, and Engineering.',
+      'Ongoing executive architecture oversight, vendor and security review, and hands-on workshops tailored for both non-technical departments (Operations, GTM, Finance, Legal) and Engineering.',
     standard:
       'Built for leadership teams moving past scattered chat seats into governed, measurable adoption.',
     href: '/fractional-ai-cto',
@@ -96,14 +96,14 @@ const REFERENCE_BLUEPRINTS = [
       'Predictable cost per verified task, clean compliance audit trails, and portable prompts that survive model upgrades without vendor lock-in.',
   },
   {
-    code: 'Blueprint 03 · Live Enablement',
-    title: 'Live Functional Workflow Lab (300+ Operators Trained)',
+    code: 'Blueprint 03 · Dozens of Workshops & 6+ Teams',
+    title: 'Cross-Functional Team Workflow Rollout',
     before:
-      'Generic prompt-engineering slide decks generate a day of excitement, then teammates revert to manual copy-paste habits by Monday morning.',
+      'Generic prompt-engineering slide decks generate a day of excitement, then non-technical and technical teammates alike revert to manual copy-paste habits by Monday morning.',
     architecture:
-      'Hands-on working session built on real Monday bottlenecks: participants assemble shared context folders, reusable skills, and a 20/80 verification checklist live.',
+      'Hands-on working lab built on real Monday bottlenecks: clear rules for picking the right model per job, shared three-file context folders, and domain-expert verification checklists.',
     outcome:
-      'Functional leads leave with working, tested playbooks running inside their own accounts rather than static workshop slides.',
+      'Business functions and engineering leads leave with working, tested playbooks running inside their own accounts rather than static workshop slides.',
   },
 ]
 
@@ -189,9 +189,8 @@ export default function WorkWithMePage() {
           </div>
 
           <PageHeader
-            meta="2-Week Stack Diagnostics · Forward Deployed Sprints · Team Workshops"
-            title="Build AI workflows your team actually owns."
-            description="I'm an AI architect specializing in workflow automation and AI engineering. Drawing on Computer Science at Columbia, enterprise software consulting at McKinsey, and leading internal AI trainings and workshops at Google, I help leadership and engineering teams turn scattered AI experiments into governed workflows inside their own accounts."
+            title="Clear AI decisions and durable workflows your team actually owns."
+            description="I'm an AI architect specializing in workflow automation and AI engineering: combining Computer Science at Columbia (systems design), enterprise software consulting at McKinsey (build-vs-buy strategy), and dozens of internal AI workshops led at Google (team adoption) to help leaders pick the right models, align non-technical and technical teams, and build reliable stacks past fragile single-model integrations."
           />
         </div>
 

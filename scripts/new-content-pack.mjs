@@ -106,7 +106,7 @@ Before adding another SaaS subscription or full-time operations hire, score your
 ## LinkedIn Post #1 (Practitioner Story + Framework)
 ${title}
 
-After training 300+ founders, executives, and operators, the pattern is remarkably consistent: companies do not stall because they picked the wrong AI model. They stall because every employee prompts from scratch with zero shared SOP rules or workflow triggers.
+Across dozens of internal AI workshops, 6+ teams trained, and 3 live public labs with 300+ participants, the pattern is remarkably consistent: companies do not stall because they picked the wrong AI model. They stall because every employee prompts from scratch with zero shared SOP rules or workflow triggers.
 
 Three changes fix 80% of the friction:
 1. Standardize a 1-page Company Operating Rules & Buyer Qualification sheet.

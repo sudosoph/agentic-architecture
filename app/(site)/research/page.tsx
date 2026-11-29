@@ -24,7 +24,7 @@ const PILLARS = [
   {
     badge: 'Seminar Syllabi + Keynotes',
     title: 'University Teaching, Speaking & Open Labs',
-    body: 'Applied business and engineering seminar syllabi, internal AI workshop patterns from Google, Women Who Code talks, and my open-source 300+ attendee Boulder Startup Week lab.',
+    body: 'Two 15-week university and executive seminar syllabi, Women Who Code technical stage work (1 of 80 talks from 3,000+ submissions on local, offline AI), dozens of internal AI workshops at Google, and my open-source Boulder Startup Week lab.',
     href: '/teaching',
     cta: 'View Syllabi & Speaking',
   },
@@ -84,8 +84,8 @@ export default function ResearchPage() {
             Boulder Startup Week: 17-Step Autonomous Workflow Lab
           </h2>
           <p className="text-sm text-muted">
-            Full lecture slides, reproducible setup scripts, and handouts taught live to 300+
-            attendees.
+            Full lecture slides, reproducible setup scripts, and handouts from my live Boulder
+            Startup Week workflow build lab (part of 3 live public workshops with 300+ participants).
           </p>
         </div>
         <div className="flex flex-wrap gap-3 shrink-0">

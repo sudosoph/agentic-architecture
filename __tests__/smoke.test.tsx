@@ -24,6 +24,17 @@ describe('HomePage & AboutPage (Option B Swiss Studio Grid)', () => {
     const parsedLd = JSON.parse(ldScript!.innerHTML)
     expect(JSON.stringify(parsedLd)).not.toContain('University Teaching')
 
+    const startHereStrip = screen.getByTestId('start-here-strip')
+    const startLinks = Array.from(startHereStrip.querySelectorAll('a')).map(a =>
+      a.getAttribute('href'),
+    )
+    expect(startLinks).toEqual([
+      '/blog/which-ai-to-use-right-now',
+      '/what-is-an-agentic-architect',
+      '/blog/why-team-ai-trainings-fail-and-what-sticks',
+      '/sovereign-stack',
+    ])
+
     expect(text).toContain('Agentic Architect Lab')
     expect(text).toContain('Substack')
     expect(text).toContain('Strategy & Operations')
@@ -63,6 +74,13 @@ describe('HomePage & AboutPage (Option B Swiss Studio Grid)', () => {
     expect(text).toContain('Two tracks, one quality bar')
     expect(text).toContain('Boulder Startup Week')
     expect(text).toContain('Women Who Code')
+    expect(text).toContain('1 of 80')
+    expect(text).toContain('3,000+')
+    expect(text.toLowerCase()).toContain('local, offline ai')
+    expect(text.toLowerCase()).toContain('dozens of internal')
+    expect(text).toContain('6+')
+    expect(text).toContain('Open Invitations & Mandates')
+    expect(text).toMatch(/Adjunct|Visiting Lecturer/i)
     expect(text).toContain('Columbia')
     expect(text).toContain('McKinsey')
     expect(text).toContain('Google')

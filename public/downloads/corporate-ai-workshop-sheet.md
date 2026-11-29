@@ -4,9 +4,9 @@
 
 ## Speaker & Instructor Profile
 Sophia Stein is an AI architect specializing in workflow automation and AI engineering, based in Boulder, Colorado:
-- **Enterprise Training & Consulting:** Led internal AI trainings and workshops at Google and advised on enterprise software at McKinsey
-- **Technical Foundation:** Studied Computer Science at Columbia, author of *The Sovereign Stack* 12-chapter guide, and creator of the Agentic Architect Lab
-- **Community & Stage:** Trained 300+ founders and operators live at Boulder Startup Week and featured technical speaker for Women Who Code
+- **Systems & Architecture Rigor:** Computer Science at Columbia, author of *The Sovereign Stack* 12-chapter guide, and selected as 1 of 80 talks from 3,000+ submissions at Women Who Code on running private, local, offline AI
+- **Enterprise Strategy & Economics:** Enterprise software consulting at McKinsey, evaluating build-vs-buy trade-offs and vendor lock-in
+- **Team Enablement & Live Labs:** Led dozens of internal AI trainings and workshops at Google, trained 6+ cross-functional teams hands-on, and delivered 3 live public workshops totaling 300+ participants (including Boulder Startup Week)
 
 ## Corporate Training & Keynote Formats
 

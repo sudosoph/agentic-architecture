@@ -11,7 +11,7 @@ const SLIDES_URL = '/slides/bsw26.html'
 export const metadata: Metadata = {
   title: 'Boulder Startup Week Workshop Archive',
   description:
-    'Open-source slides, 17-step n8n tutorial, and printable handouts delivered to 300+ founders and operators at Boulder Startup Week.',
+    'Open-source slides, 17-step n8n tutorial, and printable handouts from Sophia Stein’s live hands-on workflow build lab at Boulder Startup Week.',
   alternates: { canonical: '/bsw' },
 }
 
@@ -87,7 +87,7 @@ export default function BswPage() {
   return (
     <div className="space-y-14">
       <PageHeader
-        meta="Boulder Startup Week · RegenHub · 300+ Attendees"
+        meta="Boulder Startup Week · RegenHub · Open-Source Lab Archive"
         title="Architecting Agentic Workflows for the Lean Startup"
         description="Open-source slides, 17-step build tutorial, n8n JSON workflows, and printable handouts from Sophia Stein’s standing-room Boulder Startup Week workshop."
       />

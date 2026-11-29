@@ -55,6 +55,8 @@ const FORBIDDEN_SUBSTRINGS = [
   { token: 'university of colorado', reason: 'Private personal plan (do not call out University of Colorado)' },
   { token: 'leeds school', reason: 'Private personal plan (do not call out Leeds School)' },
   { token: 'atlas institute', reason: 'Private personal plan (do not call out ATLAS Institute)' },
+  { token: 'operators trained', reason: 'Coach-speak vanity slogan (use specific workshop/team/talk counts instead)' },
+  { token: 'founders and operators trained live', reason: 'Inflated single-event phrasing (use 3 live workshops with 300+ participants)' },
   { token: 'listmonk', reason: 'Off-brand sysadmin tool (Listmonk)' },
   { token: 'cal.com/sophia-stein/audit', reason: 'Dead HTTP 404 Cal.com slug (audit)' },
   { token: 'cal.com/sophia-stein/office-hours', reason: 'Dead HTTP 404 Cal.com slug (office-hours)' },

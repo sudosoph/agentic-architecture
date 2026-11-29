@@ -94,6 +94,37 @@ const HERO_SURFACES = [
   },
 ]
 
+const START_HERE_QUESTIONS = [
+  {
+    code: '01 · Living Model Guide',
+    question: 'Which model fits which job right now?',
+    detail:
+      'Separate models, chat apps, and workspace harnesses across fast workhorses, deep planners, and private compute.',
+    href: '/blog/which-ai-to-use-right-now',
+  },
+  {
+    code: '02 · Stack Architecture',
+    question: 'How do real stacks work past fragile integrations?',
+    detail:
+      'Why wiring one model straight to raw SaaS connectors breaks, and how the 4-layer workflow stack holds up.',
+    href: '/what-is-an-agentic-architect',
+  },
+  {
+    code: '03 · Team Rollout',
+    question: 'How do we bring AI to non-technical & technical teams?',
+    detail:
+      'Why slide-heavy prompt seminars fade by Friday, and how shared folders and domain checks make adoption stick.',
+    href: '/blog/why-team-ai-trainings-fail-and-what-sticks',
+  },
+  {
+    code: '04 · Local & Private AI',
+    question: 'When does private local or offline AI make sense?',
+    detail:
+      'Unit economics, data boundaries, and hardware sizing across zero-retention cloud APIs and local open weights.',
+    href: '/sovereign-stack',
+  },
+]
+
 export default function HomePage() {
   const allPosts = getAllPosts()
 
@@ -125,10 +156,11 @@ export default function HomePage() {
 
               <p className="text-base sm:text-[17px] text-muted leading-relaxed max-w-xl">
                 Hi, I&apos;m Sophia, an AI architect specializing in workflow automation and AI
-                engineering. After studying Computer Science at Columbia, consulting on enterprise
-                software at McKinsey, and leading internal AI trainings and workshops at Google, I
-                now write plain-English field guides here, send a weekly Substack dispatch, and
-                teach hands-on courses inside the Agentic Architect Lab.
+                engineering. Drawing on Computer Science at Columbia for systems design, enterprise
+                software consulting at McKinsey for build-vs-buy strategy, and dozens of internal AI
+                workshops led at Google for team adoption, I help leaders and teams navigate fast
+                model shifts, pick the right model per job, and build durable workflows past brittle
+                single-model integrations.
               </p>
             </div>
 
@@ -177,6 +209,38 @@ export default function HomePage() {
                 </div>
                 <span className="text-xs font-medium text-fg group-hover:text-accent transition-colors pt-1">
                   {surface.cta}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* 01b. Curated "Start Here by Question" Canonical Strip */}
+        <section data-testid="start-here-strip" className="bg-surface">
+          <div className="px-6 sm:px-8 py-2.5 bg-bg border-b border-border flex items-center justify-between text-xs">
+            <span className="font-mono text-[11px] font-medium text-accent">
+              Start Here · Four Core Decisions
+            </span>
+            <span className="text-muted hidden sm:inline">
+              Written in plain English for business leaders, operators, and engineering leads
+            </span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-border">
+            {START_HERE_QUESTIONS.map(item => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="swiss-cell p-5 sm:p-6 flex flex-col justify-between gap-3 group"
+              >
+                <div className="space-y-1.5">
+                  <span className="font-mono text-[11px] font-medium text-accent">{item.code}</span>
+                  <h2 className="font-display text-base font-semibold tracking-[-0.02em] text-fg group-hover:text-accent transition-colors leading-snug">
+                    {item.question}
+                  </h2>
+                  <p className="text-xs text-muted leading-relaxed">{item.detail}</p>
+                </div>
+                <span className="text-xs font-medium text-fg group-hover:text-accent transition-colors">
+                  Read guide →
                 </span>
               </Link>
             ))}
