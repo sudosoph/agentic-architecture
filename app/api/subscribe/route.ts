@@ -8,8 +8,9 @@ const SUBSTACK_PUBLICATION_HOME = `https://${SUBSTACK_PUBLICATION}.substack.com/
 const NOTIFY_FROM = 'Agentic Architect <hello@agenticarchitect.ai>'
 const LESSON_FROM = 'Sophia Stein <sophia@agenticarchitect.ai>'
 const NOTIFY_TO = ['sophia@agenticarchitect.ai', 'sophiasteinco@gmail.com']
-// Keep all 5 primer emails strictly inside Resend's 72-hour scheduled_at window (0h, 17h, 34h, 51h, 68h)
-const PRIMER_STEP_MS = 17 * 60 * 60 * 1000
+const PRIMER_EVENT_NAME = 'primer.enrolled'
+// Fallback batch spacing if an API key ever lacks events:write scope
+const FALLBACK_STEP_MS = 17 * 60 * 60 * 1000
 
 function cleanAttrField(val: unknown, fallback = ''): string {
   return typeof val === 'string' && val.trim() ? val.trim().slice(0, 160) : fallback
@@ -27,9 +28,9 @@ function formatLessonBody(lesson: (typeof fiveDayLessons)[number]): string {
     `Open today's resource: ${lesson.ctaUrl}`,
     ``,
     `Explore more when ready:`,
-    `- Agentic Architect Lab & Free Unlocked Lessons: https://agenticarchitect.ai/courses`,
-    `- 20/80 Task Readiness Kit: https://agenticarchitect.ai/starter-kit`,
-    `- Bespoke Systems, Speaking & Fractional Advisory: https://agenticarchitect.ai/work-with-me`,
+    `- Agentic Architect Lab & Unlocked Lessons: https://agenticarchitect.ai/courses`,
+    `- Manager L&D Reimbursement PDF: https://agenticarchitect.ai/downloads/corporate-ld-reimbursement-letter.pdf`,
+    `- Team Workshops, Speaking & Stack Diagnostics: https://agenticarchitect.ai/work-with-me`,
     ``,
     `Best,`,
     `Sophia Stein`,
@@ -101,63 +102,80 @@ export async function POST(request: Request) {
       'Content-Type': 'application/json',
     }
 
-    const batchEmails = [
-      {
-        from: NOTIFY_FROM,
-        to: NOTIFY_TO,
-        reply_to: email,
-        subject: `New subscriber (${source}): ${email}`,
-        text: [
-          `New Agentic Architect subscriber enrolled in the 5-Day Primer.`,
-          ``,
-          `Email: ${email}`,
-          `Source: ${source}`,
-          `Referer: ${referer}`,
-          ...(body.attribution?.firstTouch && typeof body.attribution.firstTouch === 'object'
-            ? [
-                `First Touch: ${cleanAttrField(body.attribution.firstTouch.source, 'direct')} / ${cleanAttrField(body.attribution.firstTouch.medium, 'none')} (${cleanAttrField(body.attribution.firstTouch.campaign, 'no-campaign')}) via ${cleanAttrField(body.attribution.firstTouch.entryPath, '/')}`,
-              ]
-            : []),
-          ...(body.attribution?.lastTouch && typeof body.attribution.lastTouch === 'object'
-            ? [
-                `Last Touch: ${cleanAttrField(body.attribution.lastTouch.source, 'direct')} / ${cleanAttrField(body.attribution.lastTouch.medium, 'none')} via ${cleanAttrField(body.attribution.lastTouch.entryPath, '/')}`,
-              ]
-            : []),
-          `Date: ${new Date(now).toISOString()}`,
-        ].join('\n'),
-      },
-      ...fiveDayLessons.map(lesson => {
-        const scheduledIso =
-          lesson.day > 1
-            ? new Date(now + (lesson.day - 1) * PRIMER_STEP_MS).toISOString()
-            : undefined
-        return {
-          from: LESSON_FROM,
-          to: [email],
-          reply_to: 'sophia@agenticarchitect.ai',
-          subject: lesson.subject,
-          text: formatLessonBody(lesson),
-          ...(scheduledIso ? { scheduled_at: scheduledIso } : {}),
-        }
-      }),
-    ]
+    const alertEmail = {
+      from: NOTIFY_FROM,
+      to: NOTIFY_TO,
+      reply_to: email,
+      subject: `New subscriber (${source}): ${email}`,
+      text: [
+        `New Agentic Architect subscriber enrolled in the 5-Day Native Resend Primer.`,
+        ``,
+        `Email: ${email}`,
+        `Source: ${source}`,
+        `Referer: ${referer}`,
+        ...(body.attribution?.firstTouch && typeof body.attribution.firstTouch === 'object'
+          ? [
+              `First Touch: ${cleanAttrField(body.attribution.firstTouch.source, 'direct')} / ${cleanAttrField(body.attribution.firstTouch.medium, 'none')} (${cleanAttrField(body.attribution.firstTouch.campaign, 'no-campaign')}) via ${cleanAttrField(body.attribution.firstTouch.entryPath, '/')}`,
+            ]
+          : []),
+        ...(body.attribution?.lastTouch && typeof body.attribution.lastTouch === 'object'
+          ? [
+              `Last Touch: ${cleanAttrField(body.attribution.lastTouch.source, 'direct')} / ${cleanAttrField(body.attribution.lastTouch.medium, 'none')} via ${cleanAttrField(body.attribution.lastTouch.entryPath, '/')}`,
+            ]
+          : []),
+        `Date: ${new Date(now).toISOString()}`,
+      ].join('\n'),
+    }
 
-    const fulfillmentPromise = Promise.allSettled([
-      fetch('https://api.resend.com/emails/batch', {
+    const fulfillmentPromise = (async () => {
+      // 1. Upsert contact & send Sophia internal attribution alert
+      await Promise.allSettled([
+        fetch('https://api.resend.com/contacts', {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({ email, unsubscribed: false }),
+        }),
+        fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers,
+          body: JSON.stringify(alertEmail),
+        }),
+      ])
+
+      // 2. Trigger true 5-Day Native Resend Automation (24h intervals + built-in unsubscribe)
+      const eventRes = await fetch('https://api.resend.com/events/send', {
         method: 'POST',
         headers,
-        body: JSON.stringify(batchEmails),
-      }).then(async res => {
-        if (!res.ok) {
-          console.error('[subscribe] resend batch status', res.status, await res.text().catch(() => ''))
-        }
-      }),
-      fetch('https://api.resend.com/contacts', {
-        method: 'POST',
-        headers,
-        body: JSON.stringify({ email, unsubscribed: false }),
-      }).catch(() => undefined),
-    ])
+        body: JSON.stringify({
+          event: PRIMER_EVENT_NAME,
+          email,
+          payload: { source },
+        }),
+      }).catch(() => null)
+
+      // 3. Graceful fallback to batch schedule only if events/send is rejected by key scope
+      if (!eventRes || !eventRes.ok) {
+        const fallbackBatch = fiveDayLessons.map(lesson => {
+          const scheduledIso =
+            lesson.day > 1
+              ? new Date(now + (lesson.day - 1) * FALLBACK_STEP_MS).toISOString()
+              : undefined
+          return {
+            from: LESSON_FROM,
+            to: [email],
+            reply_to: 'sophia@agenticarchitect.ai',
+            subject: lesson.subject,
+            text: formatLessonBody(lesson),
+            ...(scheduledIso ? { scheduled_at: scheduledIso } : {}),
+          }
+        })
+        await fetch('https://api.resend.com/emails/batch', {
+          method: 'POST',
+          headers,
+          body: JSON.stringify(fallbackBatch),
+        }).catch(() => undefined)
+      }
+    })()
 
     await runInBackground(fulfillmentPromise)
   }

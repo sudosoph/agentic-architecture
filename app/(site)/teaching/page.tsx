@@ -171,11 +171,18 @@ export default function TeachingPage() {
               Inquire About a Workshop or Keynote
             </Button>
             <a
-              href="/downloads/corporate-ai-workshop-sheet.md"
+              href="/downloads/sophia-stein-executive-speaking-and-workshops.pdf"
               download
               className="press-scale inline-flex items-center justify-center rounded-md border border-border bg-surface px-4 py-2.5 text-sm font-medium text-fg hover:border-fg/45"
             >
-              Download Speaker &amp; Workshop Sheet
+              Download 2-Page Speaker &amp; Workshop PDF
+            </a>
+            <a
+              href="/downloads/corporate-ai-workshop-sheet.md"
+              download
+              className="press-scale inline-flex items-center justify-center rounded-md border border-border bg-bg px-3.5 py-2.5 text-xs font-medium text-muted hover:text-fg hover:border-fg/45"
+            >
+              Markdown Sheet
             </a>
           </div>
         </div>

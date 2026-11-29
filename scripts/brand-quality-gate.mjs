@@ -158,6 +158,7 @@ export function runBrandQualityGate(rootDir = DEFAULT_ROOT) {
       rel.endsWith('.jpg') ||
       rel.endsWith('.jpeg') ||
       rel.endsWith('.webp') ||
+      rel.endsWith('.pdf') ||
       rel.endsWith('.ico') ||
       rel.endsWith('.woff2')
     ) {

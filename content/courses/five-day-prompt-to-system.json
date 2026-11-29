@@ -1,37 +1,37 @@
 [
   {
     "day": 1,
-    "subject": "Day 1: The Model Matrix (Routing Reasoning, Workhorses, and Open Weights)",
-    "goal": "Stop using one chat subscription for everything and route tasks across reasoning, fast workhorse, and private open-weight tiers.",
-    "body": "Most teams overpay on routine tasks while under-specifying complex synthesis. Today takes 10 minutes: read Unlocked Lesson 1.1 to map your recurring workflows across Frontier Reasoning, High-Throughput Workhorse, Fast Subagent, and Private Open-Weight tiers based on cost per verified completed task at https://agenticarchitect.ai/courses/1-1-2026-ai-landscape-model-matrix.",
+    "subject": "Day 1: The 4-Lane AI Model & Folder Routing Matrix",
+    "goal": "Stop using one chat subscription for everything and route tasks across reasoning, fast workhorse, citation search, and private open-weight tiers.",
+    "body": "Most teams overpay on routine tasks while under-specifying complex synthesis. Today takes 10 minutes: read Unlocked Lesson 1.1 to map your recurring workflows across Folder Workhorses, Extended Frontier Reasoning, Citation-Locked Search, and Zero-Data-Retention or Private Open-Weight tiers at https://agenticarchitect.ai/courses/1-1-2026-ai-landscape-model-matrix.",
     "ctaUrl": "https://agenticarchitect.ai/courses/1-1-2026-ai-landscape-model-matrix"
   },
   {
     "day": 2,
-    "subject": "Day 2: Structured Intake Skills Over One-Line Prompts",
-    "goal": "Eliminate generic guesses by making your workspace gather missing constraints before drafting.",
-    "body": "Twelve-word chat prompts force models to invent 85% of your operating rules. Flip the workflow: build reusable SKILL.md folders and intake checklists that ask 3 to 5 targeted questions, capture unwritten team standards, and verify constraints before generating a draft. Explore the full syllabus at https://agenticarchitect.ai/courses.",
-    "ctaUrl": "https://agenticarchitect.ai/courses"
-  },
-  {
-    "day": 3,
-    "subject": "Day 3: Privacy Boundaries, Workspace Folders, and Scoped Permissions",
-    "goal": "Classify Green, Amber, and Red company data across enterprise cloud, zero-retention APIs, and private rigs.",
-    "body": "Saying 'we opted out of training' is only the start of AI governance. Learn when folder-based workspaces suffice, when legal, finance, or clinical workflows require zero-data-retention APIs or private open-weight nodes, and why outbound actions stay at Draft-First human sign-off.",
+    "subject": "Day 2: Four Plain Files That End Monday Prompt Amnesia",
+    "goal": "Eliminate generic guesses by making your workspace read your operating rules and interview you before drafting.",
+    "body": "Twelve-word chat prompts force models to invent 85% of your operating rules. Flip the workflow: build a portable Shared Context Folder (operating-rules.md, qualification-rubric.md, gold examples, and an intake SKILL.md that asks 3 clarifying questions first). Grab the copy-paste starter pack at https://agenticarchitect.ai/starter-kit.",
     "ctaUrl": "https://agenticarchitect.ai/starter-kit"
   },
   {
+    "day": 3,
+    "subject": "Day 3: Why \"Opted Out of Training\" Won't Save Your Chat Logs",
+    "goal": "Classify Green, Amber, and Red company data across enterprise cloud, zero-retention APIs, and private nodes.",
+    "body": "Unchecking model training in a SaaS wrapper does not delete retained server logs. Separate owned folder memory from stateless Zero-Data-Retention APIs or private open-weight compute, and hold external actions behind Rung-2 10-second Draft review gates.",
+    "ctaUrl": "https://agenticarchitect.ai/blog/ai-vendor-data-liability-and-seat-compression"
+  },
+  {
     "day": 4,
-    "subject": "Day 4: Vertical AI Platforms vs. Connected In-House Workflows",
-    "goal": "Separate durable category platforms from thin SaaS wrappers across Marketing, Finance, Legal, and Ops.",
-    "body": "Before signing six disconnected department tools that cannot share company context, apply my 3-way Build-vs-Buy matrix: when mature vertical platforms earn their seat, when to build on an Agent OS, and how lightweight search, OCR, and webhook connectors replace wrapper bloat. Read Lesson 2.1 free at https://agenticarchitect.ai/courses/2-1-vertical-ai-build-vs-buy-framework.",
+    "subject": "Day 4: Department Build-vs-Buy Matrix (+ Manager L&D Template)",
+    "goal": "Separate durable category platforms from thin SaaS wrappers, plus download the 1-page corporate L&D approval template.",
+    "body": "Before signing six disconnected department tools for Q1, apply the Build-vs-Buy rule in Unlocked Lesson 2.1 (https://agenticarchitect.ai/courses/2-1-vertical-ai-build-vs-buy-framework). Have corporate L&D budget to use? Download the Manager Approval PDF at https://agenticarchitect.ai/downloads/corporate-ld-reimbursement-letter.pdf.",
     "ctaUrl": "https://agenticarchitect.ai/courses/2-1-vertical-ai-build-vs-buy-framework"
   },
   {
     "day": 5,
-    "subject": "Day 5: Next Steps Across the Lab, Team Workshops, and Bespoke Builds",
-    "goal": "Put the 4-layer architecture into daily operation solo, across your team, or together.",
-    "body": "You now have the architectural spine behind dependable AI workflows: portable context, right-sized model routing, deterministic checks, and human sign-off gates. Explore the Agentic Architect Lab tracks at https://agenticarchitect.ai/courses, or inquire about team workshops and bespoke systems at https://agenticarchitect.ai/work-with-me.",
-    "ctaUrl": "https://agenticarchitect.ai/courses"
+    "subject": "Day 5: Putting the 4-Layer Architecture Into Daily Practice",
+    "goal": "Choose your next step across the Free Live Briefing, The Agentic Architect Lab, Team Workshops, or a 2-Week Stack Diagnostic.",
+    "body": "You now have the four-layer spine behind dependable AI workflows: owned context folders, 80/15/5 routing, scoped permissions with pass/fail checks, and Rung-2 human approval gates. Join the Lab waitlist at https://agenticarchitect.ai/courses, review team workshops at https://agenticarchitect.ai/teaching, or book a 20-minute diagnostic call at https://agenticarchitect.ai/work-with-me.",
+    "ctaUrl": "https://agenticarchitect.ai/work-with-me"
   }
 ]

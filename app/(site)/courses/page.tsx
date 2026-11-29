@@ -221,7 +221,14 @@ export default function CoursesPage() {
                 </div>
               ))}
             </div>
-            <div className="flex justify-end">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <a
+                href="/downloads/corporate-ld-reimbursement-letter.pdf"
+                download
+                className="press-scale inline-flex items-center justify-center rounded-md border border-border bg-bg px-3 py-1.5 text-xs font-medium text-fg hover:border-fg/45"
+              >
+                Download Manager L&amp;D Approval Letter (PDF)
+              </a>
               <Button variant="outline" size="sm" href="/masterclass">
                 Prefer Live? Join the Free 60-Min Briefing
               </Button>
