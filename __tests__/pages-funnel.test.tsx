@@ -128,6 +128,40 @@ describe('Option A Funnel, Skool Lab, Teaching, Stack, and Redirect Pages', () =
     )
     expect(scopingDownload).not.toBeNull()
     expect(scopingDownload?.hasAttribute('download')).toBe(true)
+
+    const offersSection = container.querySelector('#offers')
+    expect(offersSection).not.toBeNull()
+    const offerHeadings = Array.from(offersSection!.querySelectorAll('h3')).map(h => h.textContent)
+    expect(offerHeadings).toEqual([
+      '2-Week Stack & Build-vs-Buy Diagnostic',
+      'Forward Deployed Workflow Sprint',
+      'Fractional CAIO / AI CTO & Team Workshops',
+    ])
+    expect(offersSection!.textContent).not.toContain('Free Starter Kit')
+    expect(links).toContain('/starter-kit')
+
+    const fullText = container.textContent ?? ''
+    expect(fullText).not.toContain('what to buy off the shelf, what to skip')
+    expect(fullText).toContain('two active team sprints per quarter')
+    expect(fullText).toContain('Intake, Research & Proposal Triage')
+    expect(fullText).toContain('Multi-Model Routing & Data-Boundary Governance')
+    expect(fullText).toContain('Live Functional Workflow Lab (300+ Operators Trained)')
+
+    const comparisonTable = container.querySelector('.overflow-x-auto table')
+    expect(comparisonTable).not.toBeNull()
+    const tableText = comparisonTable!.textContent ?? ''
+    expect(tableText).toContain('Internal DIY Chat Tabs')
+    expect(tableText).toContain('Slide-Deck Strategy Firms')
+    expect(tableText).toContain('Black-Box Automation Agencies')
+    expect(tableText).toContain('Agentic Architect (In-Repo & Team-Owned)')
+
+    const workLdScript = container.querySelector('script[type="application/ld+json"]')
+    expect(workLdScript).not.toBeNull()
+    const workTypes = JSON.parse(workLdScript!.innerHTML)['@graph'].map(
+      (n: { '@type': string }) => n['@type'],
+    )
+    expect(workTypes).toContain('Service')
+    expect(workTypes).toContain('FAQPage')
   })
 
   it('renders TeachingPage with 3 keynotes, 2 seminar syllabi, Google/McKinsey/Columbia proof, Women Who Code, and zero premature campus name-dropping', () => {

@@ -47,7 +47,7 @@ const HOME_ENTITY_GRAPH_LD = {
         'AI Systems Architecture & Executive Advisory',
         'Hands-On AI Workflow Courses & Skool Lab',
         'Fractional Chief AI Officer & Fractional AI CTO',
-        'Corporate AI Workshops & University Teaching',
+        'Corporate AI Workshops & Executive Seminars',
       ],
       sameAs: ENTITY_PROFILES,
     },
@@ -69,15 +69,7 @@ const HOME_ENTITY_GRAPH_LD = {
 
 const HERO_SURFACES = [
   {
-    index: '01 · Courses',
-    meta: 'Self-Paced & Live',
-    title: 'The Agentic Architect Lab',
-    body: 'Build calm, reliable Claude workspaces, cut $200/mo of overlapping AI tools, and turn messy recurring work into repeatable systems.',
-    cta: 'Start Lesson 1.1 free →',
-    href: '/courses',
-  },
-  {
-    index: '02 · Field Guides',
+    index: '01 · Field Guides',
     meta: 'Free Library',
     title: 'Practical Guides & Benchmarks',
     body: 'Start with my plain-English guide on which AI model to use right now, when to buy software vs. build your own workflow, and the 12-chapter Sovereign Stack.',
@@ -85,12 +77,20 @@ const HERO_SURFACES = [
     href: '/blog/which-ai-to-use-right-now',
   },
   {
-    index: '03 · Advisory & Sprints',
+    index: '02 · Advisory & Sprints',
     meta: 'For Teams',
     title: 'Work With Me',
-    body: 'Past the demo stage and stuck before real adoption? Book a 20-minute call to talk through a workflow build, a build-vs-buy review, or a team workshop.',
-    cta: 'Book a 20-min call →',
+    body: 'Start with a bounded 2-week stack diagnostic, a Forward Deployed workflow sprint, or a hands-on team workshop built inside your own accounts.',
+    cta: 'Explore team engagements →',
     href: '/work-with-me',
+  },
+  {
+    index: '03 · Courses',
+    meta: 'Self-Paced & Live',
+    title: 'The Agentic Architect Lab',
+    body: 'Hands-on courses and playbooks for operators and builders designing calm Claude workspaces, smart model routing, and repeatable workflows.',
+    cta: 'Start Lesson 1.1 free →',
+    href: '/courses',
   },
 ]
 

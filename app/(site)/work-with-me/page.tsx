@@ -8,9 +8,9 @@ import { EditorialPlate, EDITORIAL_PLATES } from '@/components/ui/editorial-plat
 import { SITE_CONFIG } from '@/lib/site-config'
 
 export const metadata: Metadata = {
-  title: 'Work With Sophia · Bespoke AI Systems, Advisory & Corporate Training',
+  title: 'Work With Sophia · AI Diagnostics, Forward Deployed Sprints & Team Workshops',
   description:
-    'Inquire about Forward Deployed AI workflow builds, architecture and build-vs-buy diagnostics, Fractional CAIO / AI CTO leadership, or corporate team training.',
+    'Start with a bounded 2-week AI stack and build-vs-buy diagnostic, scope a Forward Deployed workflow sprint, or bring Sophia in for Fractional CAIO / AI CTO leadership and team training.',
   alternates: { canonical: '/work-with-me' },
 }
 
@@ -18,86 +18,130 @@ const PROCESS_STEPS = [
   {
     step: '01 · Context',
     title: 'Share One Bottleneck',
-    body: 'Answer three quick questions when you book so I can look at your current tools, privacy needs, and goals ahead of time.',
+    body: 'Answer three brief questions when you book so I can inspect your current tools, data boundaries, and workflow volume ahead of time.',
   },
   {
-    step: '02 · 20-Min Call',
-    title: 'Honest Fit & Trade-Offs',
-    body: 'I will give you a straight read on what to buy off the shelf, what to skip, and whether a custom build makes financial sense.',
+    step: '02 · 20-Min Fit Check',
+    title: 'Scope, Boundaries & Fit',
+    body: 'We check your stack constraints, privacy rules, and internal ownership to confirm whether a 2-week diagnostic, team lab, or build sprint fits.',
   },
   {
-    step: '03 · Clear Scope',
-    title: 'Bounded Milestones',
-    body: 'If it makes sense to work together, I scope a short diagnostic, a team workshop, or a focused implementation sprint.',
+    step: '03 · Diagnostic Wedge',
+    title: 'Diagnose Before Building',
+    body: 'Most partnerships start with a bounded 2-week architecture review or live workflow lab so you have a clear written plan before committing to code.',
   },
   {
     step: '04 · Handoff',
-    title: 'Owned by Your Team',
-    body: 'Every workflow, test check, and plain-English playbook ships inside your own accounts so your team is never stuck waiting on me.',
+    title: 'Owned Inside Your Accounts',
+    body: 'Every repo, context folder, eval check, and playbook ships in your own accounts. I take on at most two active team sprints per quarter so every handoff stays hands-on.',
   },
 ]
 
 const ENGAGEMENT_PATHS = [
   {
-    tag: 'Diagnostic & Roadmap',
-    title: 'Stack & Build-vs-Buy Review',
+    tag: 'Start Here · Primary Wedge',
+    title: '2-Week Stack & Build-vs-Buy Diagnostic',
     detail:
-      'A candid look at your current software bills, manual bottlenecks, privacy rules, and model options, ending with a clear written plan.',
+      'A bounded architecture, spend, and workflow audit across your current AI subscriptions, manual bottlenecks, data permissions, and model options, ending with a clear written charter.',
     standard:
-      'You get: Recorded architecture review, build-vs-buy scorecard, and a practical 90-day sequence.',
+      'Deliverables: Recorded architecture walkthrough, build-vs-buy scorecard, seat rationalization map, and prioritized 90-day sequence.',
     href: SITE_CONFIG.cal.scoping,
-    cta: 'Book a 20-Min Call',
+    cta: 'Book Diagnostic Fit Call',
   },
   {
-    tag: 'Forward Deployed Sprint',
-    title: 'Custom Workflow & Systems Build',
+    tag: 'Implementation',
+    title: 'Forward Deployed Workflow Sprint',
     detail:
-      'I work directly alongside your team in a Forward Deployed sprint to connect search, docs, voice, calendar, and CRM tools with safe draft-first approvals and quality checks.',
+      'Following a diagnostic (or a well-defined spec), I build alongside your team to connect search, docs, voice, calendar, and CRM systems with draft-first human approvals and regression checks.',
     standard:
-      'Ownership rule: Zero black-box lock-in. Every repo, prompt folder, and playbook lives inside your own accounts.',
+      'Ownership rule: Zero black-box lock-in. Every repo, skill folder, and runbook lives inside your own cloud and workspace accounts.',
     href: SITE_CONFIG.cal.scoping,
     cta: 'Scope a Workflow Sprint',
     secondaryHref: '/downloads/forward-deployed-ai-scoping-guide.md',
     secondaryCta: 'Download Scoping Guide',
   },
   {
-    tag: 'Executive & Team Track',
+    tag: 'Executive & Enablement',
     title: 'Fractional CAIO / AI CTO & Team Workshops',
     detail:
-      'Part-time executive AI leadership, vendor and security review, and hands-on workshops tailored for Marketing, Finance, Legal, Operations, and Engineering.',
+      'Ongoing executive architecture oversight, vendor and security review, and live hands-on workflow labs tailored for Operations, GTM, Finance, Legal, and Engineering.',
     standard:
-      'Built for leadership teams moving past scattered chat subscriptions into calm, measurable adoption.',
+      'Built for leadership teams moving past scattered chat seats into governed, measurable adoption.',
     href: '/fractional-ai-cto',
     cta: 'Explore Fractional Leadership',
     secondaryHref: SITE_CONFIG.cal.speaking,
     secondaryCta: 'Ask About a Team Workshop',
   },
+]
+
+const REFERENCE_BLUEPRINTS = [
   {
-    tag: 'Self-Paced & Cohort Learning',
-    title: 'The Agentic Architect Lab & Free Starter Kit',
-    detail:
-      'Want to build it yourself or train internal champions? Start with my hands-on courses, free unlocked lessons, and the 20/80 workflow scorecard.',
-    standard:
-      'Start today with free unlocked lessons and copy-paste playbook templates.',
-    href: '/courses',
-    cta: 'Explore Courses & Lab',
-    secondaryHref: '/starter-kit',
-    secondaryCta: 'Open Free 20/80 Kit',
+    code: 'Blueprint 01 · Operations & GTM',
+    title: 'Intake, Research & Proposal Triage',
+    before:
+      'Leads and client requests sit in inboxes while senior staff spend 60 to 90 minutes pulling context across docs, past scopes, and web tabs before every call.',
+    architecture:
+      'Shared Markdown operating rules, parallel search and CRM enrichment, right-sized fast model routing, and a staged pre-call dossier with draft scoping options.',
+    outcome:
+      'Consistent pre-call briefs and first-draft proposals ready for a 2-minute human review inside the team workspace, with zero unattended external emails.',
+  },
+  {
+    code: 'Blueprint 02 · Engineering & Governance',
+    title: 'Multi-Model Routing & Data-Boundary Governance',
+    before:
+      'Departments pay for overlapping chat licenses while routing routine extraction through frontier models without retention controls, spend caps, or regression tests.',
+    architecture:
+      'Zero-data-retention API boundaries, tiered routing (fast workhorse models for 80% of runs, deep planners for complex synthesis), spend circuit breakers, and binary pass/fail eval suites.',
+    outcome:
+      'Predictable cost per verified task, clean compliance audit trails, and portable prompts that survive model upgrades without vendor lock-in.',
+  },
+  {
+    code: 'Blueprint 03 · Live Enablement',
+    title: 'Live Functional Workflow Lab (300+ Operators Trained)',
+    before:
+      'Generic prompt-engineering slide decks generate a day of excitement, then teammates revert to manual copy-paste habits by Monday morning.',
+    architecture:
+      'Hands-on working session built on real Monday bottlenecks: participants assemble shared context folders, reusable skills, and a 20/80 verification checklist live.',
+    outcome:
+      'Functional leads leave with working, tested playbooks running inside their own accounts rather than static workshop slides.',
+  },
+]
+
+const ALTERNATIVES_ROWS = [
+  {
+    option: 'Internal DIY Chat Tabs',
+    typical: 'Every employee prompts from scratch in isolated browser tabs; context disappears when tabs close.',
+    tradeoff: 'Fast to start, but inconsistent quality makes outputs unsafe for real client or operational work.',
+  },
+  {
+    option: 'Slide-Deck Strategy Firms',
+    typical: 'Multi-week stakeholder interviews ending in a 60-slide use-case PDF disconnected from actual code.',
+    tradeoff: 'High advisory overhead while your internal team still has to figure out routing, permissions, and evals.',
+  },
+  {
+    option: 'Black-Box Automation Agencies',
+    typical: 'Fragile webhook chains hosted inside the agency accounts without documentation or eval gates.',
+    tradeoff: 'Creates permanent maintenance lock-in whenever an upstream API or model version changes.',
+  },
+  {
+    option: 'Agentic Architect (In-Repo & Team-Owned)',
+    typical: 'Start with a bounded 2-week diagnostic, then ship plain-text context folders, eval checks, and clean workflows inside your accounts.',
+    tradeoff: 'Selective quarterly sprint capacity, designed so your own team owns and runs everything after handoff.',
   },
 ]
 
 const WORK_FAQS = [
   {
-    q: 'Why start with a 20-minute call instead of fixed packages?',
-    a: 'Good AI work depends on the tools you already use, your data boundaries, and how often a task actually runs. Twenty minutes is enough to look at the real bottleneck, check fit honestly, and keep scope tight.',
+    q: 'Why begin with a 2-week diagnostic or workshop before a build sprint?',
+    a: 'Half of the workflows teams initially ask to automate are better solved by cutting overlapping software or tightening a single context folder. A bounded 2-week diagnostic protects your budget, maps data boundaries cleanly, and produces a fixed spec if a sprint makes sense.',
   },
   {
     q: 'Do we need dedicated AI engineers on staff to maintain what gets built?',
-    a: 'No. I avoid over-engineered autonomous loops when a simple, inspectable workflow solves the problem cleanly. Every project ships with plain-English playbooks, test checks, and a live walkthrough for your team.',
+    a: 'No. I avoid brittle autonomous loops when an inspectable four-layer workflow solves the problem cleanly. Every engagement ships with plain-English playbooks, pass/fail test checks, and live team training.',
   },
   {
-    q: 'Where can my technical lead or leadership team read your work first?',
-    a: 'Browse my published benchmarks in The Sovereign Stack, essays on Writing, and workshop formats on Speaking & Teaching.',
+    q: 'What happens on the initial 20-minute call?',
+    a: 'It is a focused fit and scope conversation, not a sales pitch. We look at the bottleneck you shared, check data and timeline constraints, and confirm whether a 2-week diagnostic, workshop, or fractional cadence is the right next step.',
   },
 ]
 
@@ -108,7 +152,7 @@ export default function WorkWithMePage() {
       {
         '@type': 'Service',
         '@id': `${SITE_CONFIG.siteUrl}/work-with-me#service`,
-        name: 'Bespoke AI Workflow Architecture, Corporate Workshops & Fractional Advisory',
+        name: '2-Week AI Stack Diagnostics, Forward Deployed Workflow Sprints & Team Workshops',
         provider: {
           '@type': 'Organization',
           '@id': `${SITE_CONFIG.siteUrl}/#organization`,
@@ -136,11 +180,20 @@ export default function WorkWithMePage() {
         }}
       />
       <div className="space-y-14">
-        <PageHeader
-          meta="Forward Deployed Sprints · Workflow Automation · Team Workshops"
-          title="Build AI workflows your team actually owns."
-          description="I'm an AI architect specializing in workflow automation and AI engineering. Drawing on Computer Science at Columbia, enterprise software consulting at McKinsey, and leading internal AI trainings and workshops at Google, I help teams turn scattered demos into calm workflows inside their own accounts."
-        />
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+            <span>Advisory, Diagnostics &amp; Forward Deployed Sprints · Boulder, CO &amp; Remote</span>
+            <Link href="/courses" className="hover:text-fg underline underline-offset-3">
+              Looking for self-paced courses instead? Visit the Lab
+            </Link>
+          </div>
+
+          <PageHeader
+            meta="2-Week Stack Diagnostics · Forward Deployed Sprints · Team Workshops"
+            title="Build AI workflows your team actually owns."
+            description="I'm an AI architect specializing in workflow automation and AI engineering. Drawing on Computer Science at Columbia, enterprise software consulting at McKinsey, and leading internal AI trainings and workshops at Google, I help leadership and engineering teams turn scattered AI experiments into governed workflows inside their own accounts."
+          />
+        </div>
 
         <EditorialPlate
           {...EDITORIAL_PLATES.seminar}
@@ -148,9 +201,9 @@ export default function WorkWithMePage() {
           priority
         />
 
-        {/* Open 4-Column Swiss Hairline Strip (Zero Nested Card Fatigue) */}
+        {/* Open 4-Column Swiss Hairline Strip */}
         <section className="space-y-3">
-          <p className="text-xs font-medium text-muted">How Working Together Starts</p>
+          <p className="text-xs font-medium text-muted">How Working Together Works</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-border border border-border rounded-md bg-surface">
             {PROCESS_STEPS.map(item => (
               <div key={item.step} className="p-5 space-y-2">
@@ -164,20 +217,25 @@ export default function WorkWithMePage() {
           </div>
         </section>
 
-        {/* 2x2 Engagement Grid */}
+        {/* Focused 3-Card Specialist Team Grid */}
         <section id="offers" className="space-y-5 scroll-mt-20">
           <div>
-            <p className="text-xs font-medium text-muted">Ways to Work Together</p>
+            <p className="text-xs font-medium text-muted">Team Engagements</p>
             <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg mt-1">
-              Reviews, workflow sprints, fractional leadership, and team training
+              Start with a 2-week diagnostic, then build or enable what earns its keep
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {ENGAGEMENT_PATHS.map(offer => (
-              <Card key={offer.title} className="p-6 flex flex-col justify-between space-y-5">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {ENGAGEMENT_PATHS.map((offer, index) => (
+              <Card
+                key={offer.title}
+                className={`p-6 flex flex-col justify-between space-y-5 ${
+                  index === 0 ? 'border-accent/55' : ''
+                }`}
+              >
                 <div className="space-y-3">
-                  <Badge variant="tag">{offer.tag}</Badge>
+                  <Badge variant={index === 0 ? 'accent' : 'tag'}>{offer.tag}</Badge>
                   <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-fg leading-snug">
                     {offer.title}
                   </h3>
@@ -187,7 +245,7 @@ export default function WorkWithMePage() {
                   </div>
                 </div>
                 <div className="flex flex-wrap gap-2.5">
-                  <Button variant="primary" size="md" href={offer.href}>
+                  <Button variant={index === 0 ? 'primary' : 'outline'} size="md" href={offer.href}>
                     {offer.cta}
                   </Button>
                   {'secondaryHref' in offer &&
@@ -201,7 +259,7 @@ export default function WorkWithMePage() {
                         {offer.secondaryCta}
                       </a>
                     ) : (
-                      <Button variant="outline" size="md" href={offer.secondaryHref}>
+                      <Button variant="ghost" size="md" href={offer.secondaryHref}>
                         {offer.secondaryCta}
                       </Button>
                     ))}
@@ -209,22 +267,115 @@ export default function WorkWithMePage() {
               </Card>
             ))}
           </div>
+
+          <p className="text-xs text-muted pt-1">
+            Building solo or training internal champions at your own pace? Explore unlocked lessons in{' '}
+            <Link href="/courses" className="text-fg font-medium underline underline-offset-3 decoration-border hover:decoration-fg">
+              The Agentic Architect Lab
+            </Link>{' '}
+            or score one workflow free in the{' '}
+            <Link href="/starter-kit" className="text-fg font-medium underline underline-offset-3 decoration-border hover:decoration-fg">
+              20/80 Starter Kit
+            </Link>
+            .
+          </p>
         </section>
 
-        {/* Calm Single-Row Scoping & Written Note */}
+        {/* 3 Concrete Reference Architecture Blueprints (Before -> Architecture -> Outcome) */}
+        <section className="space-y-5">
+          <div>
+            <p className="text-xs font-medium text-muted">Reference Architecture Blueprints</p>
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg mt-1">
+              What changes between scattered chat tabs and an owned workflow
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {REFERENCE_BLUEPRINTS.map(item => (
+              <Card key={item.title} className="p-6 flex flex-col justify-between space-y-4">
+                <div className="space-y-3">
+                  <p className="font-mono text-[11px] font-medium text-accent">{item.code}</p>
+                  <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-fg leading-snug">
+                    {item.title}
+                  </h3>
+                </div>
+
+                <dl className="space-y-3 text-xs leading-relaxed border-t border-border pt-3">
+                  <div>
+                    <dt className="font-mono text-[11px] font-medium text-fg">Before</dt>
+                    <dd className="text-muted mt-0.5">{item.before}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-mono text-[11px] font-medium text-accent">
+                      4-Layer Architecture
+                    </dt>
+                    <dd className="text-fg/90 mt-0.5">{item.architecture}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-mono text-[11px] font-medium text-fg">Outcome</dt>
+                    <dd className="text-muted mt-0.5">{item.outcome}</dd>
+                  </div>
+                </dl>
+              </Card>
+            ))}
+          </div>
+        </section>
+
+        {/* Competitive Alternatives Table (April Dunford Positioning Matrix) */}
+        <section className="space-y-4">
+          <div>
+            <p className="text-xs font-medium text-muted">Why Teams Bring Me In</p>
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg mt-1">
+              How in-repo workflow architecture compares to common alternatives
+            </h2>
+          </div>
+
+          <div className="overflow-x-auto rounded-lg border border-border bg-surface">
+            <table className="w-full text-left text-sm">
+              <thead className="bg-surface-elevated border-b border-border text-xs text-muted">
+                <tr>
+                  <th className="p-4 font-semibold text-fg">Path</th>
+                  <th className="p-4 font-semibold text-fg">What Usually Happens</th>
+                  <th className="p-4 font-semibold text-fg">Operational Trade-Off</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {ALTERNATIVES_ROWS.map((row, idx) => (
+                  <tr
+                    key={row.option}
+                    className={
+                      idx === ALTERNATIVES_ROWS.length - 1 ? 'bg-surface-elevated/60 font-medium' : ''
+                    }
+                  >
+                    <td className="p-4 font-medium text-fg whitespace-nowrap">{row.option}</td>
+                    <td className="p-4 text-xs sm:text-sm text-muted leading-relaxed">
+                      {row.typical}
+                    </td>
+                    <td className="p-4 text-xs sm:text-sm text-muted leading-relaxed">
+                      {row.tradeoff}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {/* Calm Single-Row Fit Check & Written Note */}
         <Card className="p-6 md:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div className="space-y-1.5 max-w-xl">
-            <p className="text-xs font-medium text-muted">Low-Pressure First Step</p>
+            <p className="text-xs font-medium text-muted">First Step</p>
             <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-fg">
-              Not sure what fits? Bring one bottleneck to a 20-minute call.
+              Bring one recurring bottleneck to a 20-minute fit check.
             </h2>
             <p className="text-sm text-muted leading-relaxed">
-              You will leave with an honest recommendation on whether to buy a tool, build it
-              internally, or scope a short project together. Prefer writing first? Send a note on{' '}
+              We will review your current stack boundaries, privacy requirements, and team goals to
+              see whether a 2-week diagnostic, workshop, or workflow sprint makes sense. Prefer
+              writing first? Send a note on{' '}
               <Link href="/contact" className="text-fg underline underline-offset-3 decoration-border">
                 Contact
               </Link>{' '}
-              or read my benchmarks in{' '}
+              or inspect my benchmarks in{' '}
               <Link href="/research" className="text-fg underline underline-offset-3 decoration-border">
                 Research
               </Link>
@@ -233,7 +384,7 @@ export default function WorkWithMePage() {
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
             <Button variant="primary" size="md" href={SITE_CONFIG.cal.scoping}>
-              Book 20-Min Call
+              Book 20-Min Fit Call
             </Button>
             <Button variant="outline" size="md" href="/contact">
               Send a Note

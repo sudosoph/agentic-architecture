@@ -21,7 +21,7 @@ const THREE_SURFACES = [
     number: '01 · Guides & Benchmarks',
     title: 'Agentic Architect (This Site)',
     detail:
-      'Long-form guides, model and hardware benchmarks, university syllabi, and reference playbooks for founders, executives, and technical leads.',
+      'Long-form field guides, model and hardware benchmarks, architecture diagnostics, and reference playbooks for founders, executives, and technical leads.',
     href: '/blog',
     linkLabel: 'Browse essays & guides →',
   },
@@ -101,6 +101,15 @@ export default function AboutPage() {
               The Sovereign Stack
             </Link>
             .
+          </p>
+          <p>
+            Alongside my writing and courses, I partner directly with leadership and engineering
+            teams through bounded{' '}
+            <Link href="/work-with-me" className="text-fg underline underline-offset-3 decoration-border hover:decoration-fg">
+              2-week stack diagnostics, Forward Deployed workflow sprints, and live team workshops
+            </Link>
+            , taking on at most two active build sprints per quarter so every engagement stays
+            hands-on.
           </p>
         </div>
 
