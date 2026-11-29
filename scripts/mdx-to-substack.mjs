@@ -449,7 +449,10 @@ function imageNodeToProseMirror(imgNode, linkHref = null, extraCaption = '') {
   }
 }
 
-function blockMdastToProseMirror(nodes = []) {
+function blockMdastToProseMirror(
+  nodes = [],
+  ctx = { slug: null, canonicalUrl: SITE_URL, tableCounter: { count: 0 } },
+) {
   const blocks = []
   for (const node of nodes) {
     if (node.type === 'heading') {
@@ -486,14 +489,14 @@ function blockMdastToProseMirror(nodes = []) {
         }
       }
     } else if (node.type === 'blockquote') {
-      const inner = blockMdastToProseMirror(node.children)
+      const inner = blockMdastToProseMirror(node.children, ctx)
       if (inner.length > 0) {
         blocks.push({ type: 'blockquote', content: inner })
       }
     } else if (node.type === 'list') {
       const items = (node.children || [])
         .map(li => {
-          const itemBlocks = blockMdastToProseMirror(li.children)
+          const itemBlocks = blockMdastToProseMirror(li.children, ctx)
           return itemBlocks.length > 0 ? { type: 'list_item', content: itemBlocks } : null
         })
         .filter(Boolean)
@@ -513,8 +516,26 @@ function blockMdastToProseMirror(nodes = []) {
     } else if (node.type === 'thematicBreak') {
       blocks.push({ type: 'horizontal_rule' })
     } else if (node.type === 'table') {
-      const converted = tableToBulletList(node)
-      if (converted) blocks.push(converted)
+      ctx.tableCounter.count += 1
+      const idx = ctx.tableCounter.count
+      const tablePngRel = ctx.slug ? `/images/tables/${ctx.slug}-table-${idx}.png` : null
+      const hasTablePng =
+        tablePngRel && fs.existsSync(path.join(ROOT, 'public', tablePngRel))
+      if (hasTablePng) {
+        const headers = ((node.children?.[0]?.children) || [])
+          .map(c => plainTextFromMdast(c).trim())
+          .filter(Boolean)
+        const tableCap = `Comparison Matrix (${headers.join(' · ')}) · Interactive filter, CSV export, and calculator at ${ctx.canonicalUrl.replace(/^https?:\/\//, '')}`
+        const tableImg = imageNodeToProseMirror(
+          { url: `${SITE_URL}${tablePngRel}`, alt: tableCap, title: tableCap },
+          ctx.canonicalUrl,
+          tableCap,
+        )
+        if (tableImg) blocks.push(tableImg)
+      } else {
+        const converted = tableToBulletList(node)
+        if (converted) blocks.push(converted)
+      }
     }
   }
   return blocks
@@ -766,7 +787,11 @@ function buildFunnelFooterBlocks(canonicalUrl) {
 export function convertMarkdownBodyToProseMirror(markdown, canonicalUrl = SITE_URL, slug = null) {
   const stripped = sanitizeSubstackMarkdown(markdown, canonicalUrl, slug)
   const tree = unified().use(remarkParse).use(remarkGfm).parse(stripped)
-  return blockMdastToProseMirror(tree.children)
+  return blockMdastToProseMirror(tree.children, {
+    slug,
+    canonicalUrl,
+    tableCounter: { count: 0 },
+  })
 }
 
 /**

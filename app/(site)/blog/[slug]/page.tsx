@@ -7,6 +7,8 @@ import { Button } from '@/components/ui/button'
 import { EditorialPlate, getPlateForPost } from '@/components/ui/editorial-plate'
 import { NewsletterSignup } from '@/components/site/newsletter-signup'
 import { ArticleShareBar } from '@/components/site/article-share-bar'
+import { ArticleProseEnhancer } from '@/components/site/article-prose-enhancer'
+import { ArticleExplanatoryTool } from '@/components/site/article-explanatory-tool'
 import { ReadingProgress } from '@/components/site/reading-progress'
 import { SITE_CONFIG } from '@/lib/site-config'
 
@@ -260,8 +262,11 @@ export default async function BlogPostPage({ params }: Props) {
             </details>
           )}
 
-          {/* Calm 65ch Prose Body */}
-          <div className="prose mt-10" dangerouslySetInnerHTML={{ __html: post.html }} />
+          {/* Calm 65ch Prose Body With Interactive Matrix & Template Toolbars */}
+          <ArticleProseEnhancer slug={slug} title={post.frontmatter.title} html={post.html} />
+
+          {/* Contextual Interactive Explanatory Workbench */}
+          <ArticleExplanatoryTool slug={slug} track={trackKey} />
 
           {/* Share & Cross-Surface Reference Strip */}
           <div className="mt-10">
