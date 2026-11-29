@@ -132,6 +132,8 @@ describe('MDX-to-Substack converter, Downloadable Products, and Interactive Lead
       expect(pack.emailTouch1.toLowerCase()).not.toContain('mckinsey')
       expect(pack.emailTouch1.toLowerCase()).not.toContain('voice.md')
       expect(pack.emailTouch1.toLowerCase()).not.toContain('brand brain')
+      expect(pack.emailTouch1).not.toMatch(/300\+?\s+(?:operators|trained)/i)
+      expect(pack.linkedinDm).not.toMatch(/300\+?\s+(?:operators|trained)/i)
       expect(pack.linkedinDm).not.toContain('\u2014')
       expect(pack.followUpDay5).not.toContain('\u2014')
       if (seg === 'fractional-cto') {

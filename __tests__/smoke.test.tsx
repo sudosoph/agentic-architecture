@@ -34,6 +34,9 @@ describe('HomePage & AboutPage (Option B Swiss Studio Grid)', () => {
       '/blog/why-team-ai-trainings-fail-and-what-sticks',
       '/sovereign-stack',
     ])
+    const startGrid = startHereStrip.querySelector('.grid')
+    expect(startGrid?.className).not.toContain('sm:divide-x')
+    expect(startHereStrip.querySelector('a')?.className).toContain('sm:border-r')
 
     expect(text).toContain('Agentic Architect Lab')
     expect(text).toContain('Substack')

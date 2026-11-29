@@ -177,7 +177,7 @@ function applyPostSpecificFixes(slug, body) {
     out = out
       .replace(
         'This is the May 2026 dispatch: who is shipping, what to attend, and the Give First culture that makes this scene work.',
-        'Looking back from late 2026 after training 300+ founders and operators live during Boulder Startup Week ([open lab archive](/bsw)), here is who is shipping, where builders meet, and why the Give First culture works.',
+        'Looking back from late 2026 after running 3 live public workflow labs with 300+ participants including Boulder Startup Week ([open lab archive](/bsw)), here is who is shipping, where builders meet, and why the Give First culture works.',
       )
       .replace(
         'I run Agentic Architecture out of Boulder, focused on local-first AI infrastructure for engineers and SMBs.',

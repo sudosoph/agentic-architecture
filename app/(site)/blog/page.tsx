@@ -217,7 +217,7 @@ export default async function BlogPage({
             </span>
             <span className="text-muted hidden sm:inline">Updated as frontier capabilities shift</span>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-border">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
                 badge: '01 · Living Model Guide',
@@ -251,13 +251,21 @@ export default async function BlogPage({
                 plateSlug: 'local-vs-cloud-inference',
                 plateTrack: 'models-rigs' as BlogTrack,
               },
-            ].map(guide => {
+            ].map((guide, idx) => {
               const plate = getPlateForPost(guide.plateSlug, guide.plateTrack)
+              const cellBorders =
+                idx === 0
+                  ? 'border-b sm:border-r lg:border-b-0 border-border'
+                  : idx === 1
+                    ? 'border-b lg:border-b-0 lg:border-r border-border'
+                    : idx === 2
+                      ? 'border-b sm:border-b-0 sm:border-r border-border'
+                      : ''
               return (
                 <Link
                   key={guide.href}
                   href={guide.href}
-                  className="swiss-cell p-5 sm:p-6 flex flex-col justify-between gap-3 group"
+                  className={`swiss-cell p-5 sm:p-6 flex flex-col justify-between gap-3 group ${cellBorders}`}
                 >
                   <div className="space-y-3">
                     <div className="aspect-[16/9] w-full overflow-hidden rounded border border-border bg-bg">

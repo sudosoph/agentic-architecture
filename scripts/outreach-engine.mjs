@@ -75,7 +75,7 @@ Noticed ${company} is ${cleanSignal}.
 
 Most leadership teams I speak with have plenty of chat seats, yet lose 6+ hours per person a week because nobody has standardized departmental SOP rules or human-in-the-loop workflow gates.
 
-After training 300+ operators live at Boulder Startup Week, I lead focused half-day and full-day Applied AI Workflow Labs where non-technical and technical staff leave with working automations on tools you already use.
+After leading dozens of internal AI workshops, training 6+ cross-functional teams, and running 3 live public labs totaling 300+ participants (including Boulder Startup Week), I lead focused half-day and full-day Applied AI Workflow Labs where non-technical and technical staff leave with working automations on tools you already use.
 
 Would a brief 20-minute scoping call next week be useful, or should I send over the 1-page workshop sheet first?
 
@@ -84,7 +84,7 @@ Overview: https://agenticarchitect.ai/boulder
 
 Sophia Stein
 Boulder, CO`,
-      linkedinDm: `Hi ${prospectName}, loved seeing how ${company} is ${cleanSignal}. I run hands-on corporate AI workflow labs out of Boulder (300+ trained at Boulder Startup Week). Happy to share our unlocked 20/80 Bottleneck Readiness Calculator if useful as your team maps priorities: https://agenticarchitect.ai/starter-kit`,
+      linkedinDm: `Hi ${prospectName}, loved seeing how ${company} is ${cleanSignal}. I run hands-on corporate AI workflow labs out of Boulder (dozens of internal workshops led, 6+ teams trained, and 3 live public labs with 300+ participants). Happy to share our unlocked 20/80 Bottleneck Readiness Calculator if useful as your team maps priorities: https://agenticarchitect.ai/starter-kit`,
       followUpDay5: `Subject: Re: Practical AI workflow lab for ${company}
 
 Hi ${prospectName},

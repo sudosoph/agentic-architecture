@@ -111,7 +111,7 @@ export default function TeachingPage() {
       />
 
       {/* Domain-Accurate Speaking & Workshop Track Record */}
-      <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card className="p-5 space-y-1">
           <p className="font-display text-xl font-semibold tracking-[-0.02em] text-fg">
             Dozens of Workshops · 6+ Teams

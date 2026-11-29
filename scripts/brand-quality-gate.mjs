@@ -10,6 +10,9 @@ const DEFAULT_ROOT = path.resolve(__dirname, '..')
 const EMPLOYER_GOOGLE_RE =
   /Google\s*\((?:Boulder|personal|views)|Google\*|\b(?:enablement\s+at|systems\s+&\s+enablement\s+at)\s+Google\b/i
 
+const STALE_WORKSHOP_SLOGAN_RE =
+  /\b(?:train(?:ed|ing)\s+(?:more\s+than\s+)?300\+?\s+(?:founders|operators)|300\+\s+trained\s+(?:live|at))\b/i
+
 const FORBIDDEN_SUBSTRINGS = [
   { token: 'sudosoph', reason: 'Retired personal handle (sudosoph)' },
   { token: 'section.io', reason: 'CV/employer leak (Section.io)' },
@@ -148,6 +151,7 @@ export function runBrandQualityGate(rootDir = DEFAULT_ROOT) {
   for (const absPath of allFiles) {
     const rel = path.relative(rootDir, absPath).replace(/\\/g, '/')
     if (
+      rel === 'scripts/brand-quality-gate.mjs' ||
       rel.endsWith('.generated.ts') ||
       rel.endsWith('.png') ||
       rel.endsWith('.ico') ||
@@ -186,9 +190,24 @@ export function runBrandQualityGate(rootDir = DEFAULT_ROOT) {
       }
     }
 
-    // 3. Employer "Google" leak check
+    // 3. Employer "Google" leak check & stale workshop slogan regex check
     if (EMPLOYER_GOOGLE_RE.test(raw)) {
       violations.push(`${rel}: contains employer/bio "Google" reference`)
+    }
+    if (STALE_WORKSHOP_SLOGAN_RE.test(raw)) {
+      violations.push(`${rel}: contains stale single-event 300+ operators/founders slogan`)
+    }
+  }
+
+  // 3a. Also check scripts/*.mjs (excluding this gate file) against stale workshop slogans
+  const scriptsFiles = []
+  walkFiles(path.join(rootDir, 'scripts'), scriptsFiles)
+  for (const absPath of scriptsFiles) {
+    const rel = path.relative(rootDir, absPath).replace(/\\/g, '/')
+    if (rel === 'scripts/brand-quality-gate.mjs') continue
+    const raw = fs.readFileSync(absPath, 'utf8')
+    if (STALE_WORKSHOP_SLOGAN_RE.test(raw) || raw.toLowerCase().includes('operators trained')) {
+      violations.push(`${rel}: contains stale 300+ operators/founders workshop slogan`)
     }
   }
 

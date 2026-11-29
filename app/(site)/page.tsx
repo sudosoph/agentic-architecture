@@ -225,25 +225,37 @@ export default function HomePage() {
               Written in plain English for business leaders, operators, and engineering leads
             </span>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-border">
-            {START_HERE_QUESTIONS.map(item => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="swiss-cell p-5 sm:p-6 flex flex-col justify-between gap-3 group"
-              >
-                <div className="space-y-1.5">
-                  <span className="font-mono text-[11px] font-medium text-accent">{item.code}</span>
-                  <h2 className="font-display text-base font-semibold tracking-[-0.02em] text-fg group-hover:text-accent transition-colors leading-snug">
-                    {item.question}
-                  </h2>
-                  <p className="text-xs text-muted leading-relaxed">{item.detail}</p>
-                </div>
-                <span className="text-xs font-medium text-fg group-hover:text-accent transition-colors">
-                  Read guide →
-                </span>
-              </Link>
-            ))}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+            {START_HERE_QUESTIONS.map((item, idx) => {
+              const cellBorders =
+                idx === 0
+                  ? 'border-b sm:border-r lg:border-b-0 border-border'
+                  : idx === 1
+                    ? 'border-b lg:border-b-0 lg:border-r border-border'
+                    : idx === 2
+                      ? 'border-b sm:border-b-0 sm:border-r border-border'
+                      : ''
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`swiss-cell p-5 sm:p-6 flex flex-col justify-between gap-3 group ${cellBorders}`}
+                >
+                  <div className="space-y-1.5">
+                    <span className="font-mono text-[11px] font-medium text-accent">
+                      {item.code}
+                    </span>
+                    <h2 className="font-display text-base font-semibold tracking-[-0.02em] text-fg group-hover:text-accent transition-colors leading-snug">
+                      {item.question}
+                    </h2>
+                    <p className="text-xs text-muted leading-relaxed">{item.detail}</p>
+                  </div>
+                  <span className="text-xs font-medium text-fg group-hover:text-accent transition-colors">
+                    Read guide →
+                  </span>
+                </Link>
+              )
+            })}
           </div>
         </section>
 
