@@ -614,7 +614,7 @@ export function StudioVisualLab({
     })
     const pdfBytes = packJpegPagesToPdf(pages)
     triggerDownload(
-      new Blob([pdfBytes], { type: 'application/pdf' }),
+      new Blob([new Uint8Array(pdfBytes)], { type: 'application/pdf' }),
       'linkedin-6-slide-carousel.pdf',
     )
     setStatusNotice('Downloaded 6-slide LinkedIn PDF carousel (upload via Add a document on LinkedIn).')
