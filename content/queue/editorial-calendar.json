@@ -1,0 +1,56 @@
+[
+  {
+    "id": "cal-2026-11-29-substack-issue-trainings",
+    "date": "2026-11-29",
+    "channel": "Substack Issue + Note",
+    "title": "Why 90% of Corporate AI Workshops Evaporate by Friday (And What Sticks)",
+    "targetUrl": "https://agenticarchitect.ai/blog/why-team-ai-trainings-fail-and-what-sticks",
+    "status": "Ready in content/social/why-team-ai-trainings-fail-and-what-sticks/",
+    "draftText": "Last month a COO showed me the folder from an AI training her company had paid an outside speaker to run six weeks earlier. Forty people watched live demos on Tuesday; by Friday, daily habits had not moved an inch.\n\nAfter leading internal AI trainings and workshops at Google, advising enterprise teams at McKinsey, and training 300+ founders at Boulder Startup Week, three rules separate workshops that stick from prompt-trick entertainment:\n\n1. Score real Monday bottlenecks first (skip quarterly edge cases)\n2. Build a shared 3-file folder (rules, real past examples, intake skill) instead of 400-word mega-prompts\n3. Force every draft to print its 2 shakiest assumptions at the very top before the email text\n\nFull playbook + free Claude Project Starter Pack: https://agenticarchitect.ai/blog/why-team-ai-trainings-fail-and-what-sticks"
+  },
+  {
+    "id": "cal-2026-11-30-substack-flagship-routing",
+    "date": "2026-11-30",
+    "channel": "Substack Flagship Issue + LinkedIn",
+    "title": "I Audited Five $200/Month AI Stacks Last Month. Here Is the $32 4-Lane Setup That Beat All of Them.",
+    "targetUrl": "https://agenticarchitect.ai/blog/which-ai-to-use-right-now",
+    "status": "Drafted & Ready",
+    "draftText": "Most teams do not have an AI intelligence problem right now. They have five overlapping $20 to $200 monthly subscriptions and zero shared context.\n\nWhen I map a team's actual Monday workload, six recurring jobs fit cleanly into four lanes:\n- 1 everyday folder workspace (Claude Projects / Cowork)\n- Metered fast workhorse models for 80% of sorting and prep\n- Deep reasoning reserved strictly for the 20% of messy judgment calls\n- Optional private open-weights when client data cannot leave your perimeter\n\nPlain-English model routing guide in the first comment."
+  },
+  {
+    "id": "cal-2026-12-01-substack-note-jagged-agi",
+    "date": "2026-12-01",
+    "channel": "Substack Note",
+    "title": "Jagged Capabilities vs. Rung-2 Draft Gates",
+    "targetUrl": "https://agenticarchitect.ai/blog/the-hitl-standard",
+    "status": "Scheduled Note",
+    "draftText": "Everyone testing the newest frontier models this month is rediscovering the same paradox: a model can architect a clean script in twenty minutes and still misread one subtle pricing exception in a client email.\n\nCapabilities are jagged. That jaggedness is why fully autonomous customer-facing agents keep blowing up in production.\n\nKeep external actions at Rung 2: let the workflow gather context, check your rules, and stage a finished reply in Drafts for a 10-second human check."
+  },
+  {
+    "id": "cal-2026-12-02-linkedin-vendor-liability",
+    "date": "2026-12-02",
+    "channel": "LinkedIn Executive Post",
+    "title": "Vendor Chat-History Liability & Hybrid SaaS Seat Compression",
+    "targetUrl": "https://agenticarchitect.ai/blog/ai-vendor-data-liability-and-seat-compression",
+    "status": "Scheduled LinkedIn",
+    "draftText": "Two shifts every COO, CFO, and General Counsel should factor into Q1 software renewals:\n\n1. State regulators moved to block an AI vendor from selling user chat histories during an acquisition.\n2. Nearly 80% of SaaS vendors have shifted from flat seat pricing to hybrid base-plus-credit models.\n\nLetting five departments buy twenty overlapping AI wrapper seats is now both a data-custody risk and an uncapped credit tax. Keep operating rules in plain folders you own, require Zero-Data-Retention on sensitive work, and route routine tasks directly."
+  },
+  {
+    "id": "cal-2026-12-03-substack-midweek-governance",
+    "date": "2026-12-03",
+    "channel": "Substack Mid-Week Issue",
+    "title": "Why 'We Opted Out of Training' Will Not Protect Your Company's Chat History (And the 30-Minute Fix)",
+    "targetUrl": "https://agenticarchitect.ai/blog/ai-vendor-data-liability-and-seat-compression",
+    "status": "Scheduled Issue",
+    "draftText": "Unchecking 'allow model training' in a consumer chat app does not delete stored chat logs sitting on a vendor's server during a sale or breach. Walk through the Green, Amber, and Red workspace boundary checklist your team can put in place in 30 minutes."
+  },
+  {
+    "id": "cal-2026-12-04-substack-note-mcp-security",
+    "date": "2026-12-04",
+    "channel": "Substack Note + LinkedIn",
+    "title": "MCP Is USB-C for AI (Stop Plugging Unknown USB Sticks Into Your CRM)",
+    "targetUrl": "https://agenticarchitect.ai/blog/mcp-101",
+    "status": "Scheduled Note",
+    "draftText": "People love calling MCP 'USB-C for AI.'\n\nThey forget rule one of security: you do not let teammates plug random USB sticks from the internet into your production CRM.\n\nThree simple rules before wiring workspace connectors:\n1. Read-only scopes by default; create-draft instead of send\n2. Never paste long-lived admin keys into local config files\n3. Put a hard dollar cap on every automated run"
+  }
+]

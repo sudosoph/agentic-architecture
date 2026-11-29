@@ -3,6 +3,7 @@ import {
   checkHumanVoice,
   draftHumanReply,
   draftSituationalReplyOptions,
+  fetchLiveSubstackComments,
   loadReplyQueue,
 } from '../scripts/comment-copilot.mjs'
 import {
@@ -132,5 +133,39 @@ describe('Human Editorial Automator & Non-Robotic Comment Copilot', () => {
     expect(presence.peerThreads.length).toBeGreaterThan(0)
     expect(checkHumanVoice(presence.todayDrafts.substackNote).ok).toBe(true)
     expect(checkHumanVoice(presence.peerThreads[0].suggestedComments.optionA).ok).toBe(true)
+
+    // Verify live Substack comment sync pulls unanswered reader comments & drafts non-robotic replies
+    const syncedComments = await fetchLiveSubstackComments({
+      limitPosts: 1,
+      existingItems: [],
+      fetchImpl: async url => {
+        if (String(url).includes('/api/v1/posts')) {
+          return new Response(
+            JSON.stringify({
+              posts: [{ id: 226474342, slug: 'the-5-levels-of-ai-autonomy-how-smart', title: '5 Levels' }],
+            }),
+            { status: 200 },
+          )
+        }
+        return new Response(
+          JSON.stringify({
+            comments: [
+              {
+                id: 396541631,
+                name: 'Joshua Miller',
+                handle: 'joshhmiller',
+                body: 'People stop reading what they approve when volume is high.',
+                children: [],
+              },
+            ],
+          }),
+          { status: 200 },
+        )
+      },
+    })
+    expect(syncedComments).toHaveLength(1)
+    expect(syncedComments[0].authorName).toBe('Joshua Miller')
+    expect(syncedComments[0].postUrl).toContain('/comment/396541631')
+    expect(checkHumanVoice(syncedComments[0].draftReply).ok).toBe(true)
   })
 })

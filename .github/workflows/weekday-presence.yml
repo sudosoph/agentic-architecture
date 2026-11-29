@@ -20,20 +20,22 @@ jobs:
           node-version: '24'
           cache: 'npm'
 
-      - name: Build 10-minute weekday Substack & peer engagement pack
-        run: node scripts/weekday-presence-queue.mjs
+      - name: Sync incoming Substack reader comments & build 10-minute weekday presence pack
+        run: |
+          node scripts/comment-copilot.mjs --sync
+          node scripts/weekday-presence-queue.mjs
 
       - name: Verify Brand & Human Voice Quality Gate
         run: npm run qc
 
-      - name: Commit updated daily presence queue
+      - name: Commit updated comment & presence queues
         run: |
-          if [ -z "$(git status --porcelain content/queue/daily-presence.json)" ]; then
-            echo "No presence queue changes."
+          if [ -z "$(git status --porcelain content/queue/daily-presence.json content/queue/pending-replies.json)" ]; then
+            echo "No presence or comment queue changes."
             exit 0
           fi
           git config user.name "Agentic Architect Presence Bot"
           git config user.email "actions@users.noreply.github.com"
-          git add content/queue/daily-presence.json
-          git commit -m "chore(presence): refresh weekday Substack Note and peer engagement queue"
+          git add content/queue/daily-presence.json content/queue/pending-replies.json
+          git commit -m "chore(presence): sync Substack comments and weekday presence queue"
           git push origin HEAD:main

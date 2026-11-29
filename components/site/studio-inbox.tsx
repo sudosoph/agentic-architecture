@@ -31,6 +31,27 @@ type RadarItem = {
   linkedinHook: string
 }
 
+type CalendarItem = {
+  id: string
+  date: string
+  channel: string
+  title: string
+  targetUrl: string
+  status: string
+  draftText: string
+}
+
+type PeerThreadItem = {
+  peer: string
+  latestTitle: string
+  url: string
+  suggestedComments: {
+    optionA: string
+    optionB: string
+    optionC: string
+  }
+}
+
 const OWNER_BUYER_FUNNEL_PACKS = [
   {
     id: 'owner-li-bottleneck',
@@ -91,10 +112,14 @@ const HN_REDDIT_LAUNCH_PACKS = [
 export function StudioInbox({
   initialReplies,
   initialRadar,
+  initialCalendar = [],
+  initialPresence = [],
   requireAuth = false,
 }: {
   initialReplies: ReplyItem[]
   initialRadar: RadarItem[]
+  initialCalendar?: CalendarItem[]
+  initialPresence?: PeerThreadItem[]
   requireAuth?: boolean
 }) {
   const [unlocked, setUnlocked] = useState(!requireAuth)
@@ -105,7 +130,10 @@ export function StudioInbox({
 
   const [replies, setReplies] = useState<ReplyItem[]>(initialReplies)
   const [radar, setRadar] = useState<RadarItem[]>(initialRadar)
+  const [calendar, setCalendar] = useState<CalendarItem[]>(initialCalendar)
+  const [presence, setPresence] = useState<PeerThreadItem[]>(initialPresence)
   const [refreshing, setRefreshing] = useState(false)
+  const [syncingComments, setSyncingComments] = useState(false)
   const [copiedId, setCopiedId] = useState<string | null>(null)
 
   // Browser MDX Publisher state (zero local npm)
@@ -159,11 +187,31 @@ export function StudioInbox({
       }
       if (Array.isArray(data.replies)) setReplies(data.replies)
       if (Array.isArray(data.radar?.items)) setRadar(data.radar.items)
+      if (Array.isArray(data.calendar)) setCalendar(data.calendar)
+      if (Array.isArray(data.presence?.peerThreads)) setPresence(data.presence.peerThreads)
       setUnlocked(true)
     } catch {
       setAuthError('Network error verifying credentials.')
     } finally {
       setVerifying(false)
+    }
+  }
+
+  async function handleSyncSubstackComments() {
+    setSyncingComments(true)
+    try {
+      const res = await fetch('/api/studio', {
+        method: 'POST',
+        headers: buildAuthHeaders(),
+        body: JSON.stringify({
+          action: 'sync-substack-comments',
+          commitToGitHub: Boolean(githubPat.trim()),
+        }),
+      })
+      const data = await res.json()
+      if (Array.isArray(data.replies)) setReplies(data.replies)
+    } finally {
+      setSyncingComments(false)
     }
   }
 
@@ -797,16 +845,27 @@ export function StudioInbox({
 
       {/* 1. Comment & Inbound Approval Queue */}
       <section className="space-y-4">
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
-              1. Human-in-the-Loop Engagement
+              1. Incoming Substack &amp; Reader Comments
             </p>
             <h2 className="text-xl font-bold text-fg">Comment &amp; Inbound Reply Queue</h2>
           </div>
-          <Badge variant="online">
-            {replies.filter(r => r.status === 'pending_approval').length} Pending Approval
-          </Badge>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={handleSyncSubstackComments}
+              disabled={syncingComments}
+              className="rounded-lg border border-border bg-white px-3.5 py-1.5 text-xs font-semibold text-fg hover:border-accent cursor-pointer"
+            >
+              {syncingComments ? 'Syncing Substack...' : 'Pull Live Substack Comments ↻'}
+            </button>
+            <Badge variant="online">
+              {replies.filter(r => r.status === 'pending_approval').length} Pending ·{' '}
+              {replies.length} Tracked
+            </Badge>
+          </div>
         </div>
 
         <div className="space-y-4">
@@ -864,6 +923,107 @@ export function StudioInbox({
             </Card>
           ))}
         </div>
+      </section>
+
+      {/* 1B. Upcoming Scheduled Posts & Editorial Calendar + Weekday Peer Presence */}
+      <section className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
+              1B. Future Posts &amp; Editorial Schedule
+            </p>
+            <h2 className="text-xl font-bold text-fg">
+              Upcoming Substack Issues, Notes &amp; LinkedIn Queue ({calendar.length})
+            </h2>
+          </div>
+          <a
+            href="https://agenticarchitectai.substack.com/publish/posts"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs font-semibold text-accent hover:underline"
+          >
+            Open Substack Drafts &amp; Scheduled →
+          </a>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {calendar.map(item => (
+            <Card key={item.id} className="p-5 flex flex-col justify-between space-y-3">
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <span className="font-mono font-semibold text-accent">
+                    {item.date} · {item.channel}
+                  </span>
+                  <Badge variant="tag">{item.status}</Badge>
+                </div>
+                <h3 className="text-sm font-bold text-fg leading-snug">{item.title}</h3>
+                <p className="text-xs text-muted whitespace-pre-line bg-surface border border-border rounded p-3 leading-relaxed">
+                  {item.draftText}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                <button
+                  type="button"
+                  onClick={() => copyText(`cal-${item.id}`, item.draftText)}
+                  className="rounded-md bg-fg px-3 py-1.5 text-xs font-medium text-bg hover:opacity-90 cursor-pointer"
+                >
+                  {copiedId === `cal-${item.id}` ? 'Copied Draft!' : 'Copy Ready Draft'}
+                </button>
+                <a
+                  href={item.targetUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-medium text-muted hover:text-fg underline underline-offset-3"
+                >
+                  Canonical Page →
+                </a>
+              </div>
+            </Card>
+          ))}
+        </div>
+
+        {presence.length > 0 && (
+          <Card className="p-5 bg-surface space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-online">
+                Weekday 7:15 AM Peer Presence Queue (Auto-Synced)
+              </p>
+              <span className="text-xs text-muted">
+                Comment early on 2 peer threads/day to grow Substack subscribers
+              </span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              {presence.map(thread => (
+                <div
+                  key={thread.url || thread.peer}
+                  className="rounded-lg border border-border bg-white p-3.5 flex flex-col justify-between gap-2.5"
+                >
+                  <div className="space-y-1">
+                    <p className="font-mono text-[11px] font-semibold text-accent">{thread.peer}</p>
+                    <a
+                      href={thread.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs font-bold text-fg hover:underline block"
+                    >
+                      {thread.latestTitle} →
+                    </a>
+                    <p className="text-xs text-muted whitespace-pre-line pt-1 leading-relaxed">
+                      {thread.suggestedComments.optionB}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => copyText(`peer-${thread.peer}`, thread.suggestedComments.optionB)}
+                    className="rounded border border-border bg-surface px-2.5 py-1 text-xs font-medium text-fg hover:border-fg/40 cursor-pointer"
+                  >
+                    {copiedId === `peer-${thread.peer}` ? 'Copied Peer Reply!' : 'Copy Peer Comment'}
+                  </button>
+                </div>
+              ))}
+            </div>
+          </Card>
+        )}
       </section>
 
       {/* 2. Trend, Tool Review & SEO/GEO Radar */}

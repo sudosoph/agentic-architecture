@@ -1,5 +1,20 @@
 [
   {
+    "id": "substack-226547090-396863498",
+    "channel": "Substack",
+    "postId": "226547090",
+    "postTitle": "Automate These 6 Back-Office Bottlenecks Before Your Next Operations Hire",
+    "postUrl": "https://agenticarchitectai.substack.com/p/before-you-spend-65000-on-another/comment/396863498",
+    "authorName": "Tamara Ashworth",
+    "authorHandle": "@tamaraashworth",
+    "authorContext": "Substack reader asking which of the 6 back-office workflows should keep a human sign-off",
+    "commentBody": "Treating an agent like a new employee instead of a finished system is what keeps those workflows owned, and the human still manages and checks the output. Which of the six would you keep a sign-off on?",
+    "selectedOption": "A",
+    "status": "pending_approval",
+    "draftReply": "Great way to frame it, Tamara. Of the six, I always keep a hard human sign-off on anything that touches a client inbox, a scope/pricing quote, or money moving (so inbound lead replies, 5-day proposal nudges, and invoice/bookkeeping exceptions always stage as drafts first).\n\nInternal prep like pre-call research dossiers and Friday open-loop summaries can run automatically on a schedule since the worst-case failure is just an imperfect internal note rather than an awkward email to a client.",
+    "updatedAt": "2026-11-28T23:59:30.000Z"
+  },
+  {
     "id": "substack-226474342-joshua-miller",
     "channel": "Substack",
     "postId": "226474342",

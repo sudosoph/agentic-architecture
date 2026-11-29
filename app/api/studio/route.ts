@@ -8,11 +8,14 @@ import {
   draftNewsReaction,
   draftSituationalReplyOptions,
   draftWarmScopingFollowup,
+  fetchLiveSubstackComments,
   loadReplyQueue,
   updateReplyStatus,
 } from '@/scripts/comment-copilot.mjs'
 import pendingRepliesData from '@/content/queue/pending-replies.json'
 import radarLatestData from '@/content/queue/radar-latest.json'
+import editorialCalendarData from '@/content/queue/editorial-calendar.json'
+import dailyPresenceData from '@/content/queue/daily-presence.json'
 
 const PRIVATE_HEADERS = {
   'Cache-Control': 'no-store, private, max-age=0',
@@ -203,7 +206,17 @@ export async function GET(request: Request) {
       ? JSON.parse(fs.readFileSync(radarPath, 'utf8'))
       : radarLatestData
     const replies = loadReplyQueue()
-    return NextResponse.json({ ok: true, mode: auth.mode, radar, replies }, { headers: PRIVATE_HEADERS })
+    return NextResponse.json(
+      {
+        ok: true,
+        mode: auth.mode,
+        radar,
+        replies,
+        calendar: editorialCalendarData,
+        presence: dailyPresenceData,
+      },
+      { headers: PRIVATE_HEADERS },
+    )
   }
 
   return NextResponse.json(
@@ -213,6 +226,8 @@ export async function GET(request: Request) {
       hasGitHubWrite: Boolean(auth.githubPat),
       radar: radarLatestData,
       replies: pendingRepliesData,
+      calendar: editorialCalendarData,
+      presence: dailyPresenceData,
     },
     { headers: PRIVATE_HEADERS },
   )
@@ -244,9 +259,37 @@ export async function POST(request: Request) {
         hasGitHubWrite: Boolean(auth.githubPat),
         radar: radarLatestData,
         replies: pendingRepliesData,
+        calendar: editorialCalendarData,
+        presence: dailyPresenceData,
       },
       { headers: PRIVATE_HEADERS },
     )
+  }
+
+  if (body.action === 'sync-substack-comments') {
+    const base =
+      process.env.NODE_ENV !== 'production'
+        ? loadReplyQueue()
+        : Array.isArray(pendingRepliesData)
+          ? pendingRepliesData
+          : []
+    const synced = await fetchLiveSubstackComments({ existingItems: base })
+
+    if (process.env.NODE_ENV !== 'production') {
+      const qPath = path.join(process.cwd(), 'content/queue/pending-replies.json')
+      fs.mkdirSync(path.dirname(qPath), { recursive: true })
+      fs.writeFileSync(qPath, `${JSON.stringify(synced, null, 2)}\n`, 'utf8')
+    } else if (auth.githubPat && body.commitToGitHub) {
+      await upsertGitHubFile({
+        pat: auth.githubPat,
+        repoFullName: auth.repoFullName,
+        filePath: 'content/queue/pending-replies.json',
+        content: `${JSON.stringify(synced, null, 2)}\n`,
+        message: 'chore(comments): sync live incoming Substack reader comments',
+      })
+    }
+
+    return NextResponse.json({ ok: true, replies: synced }, { headers: PRIVATE_HEADERS })
   }
 
   if (body.action === 'draft-situation') {
