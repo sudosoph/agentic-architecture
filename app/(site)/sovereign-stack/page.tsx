@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { PageHeader } from '@/components/ui/page-header'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
+import { EditorialPlate, EDITORIAL_PLATES } from '@/components/ui/editorial-plate'
 import { OssHardwareSizer } from '@/components/site/oss-hardware-sizer'
 import { NewsletterSignup } from '@/components/site/newsletter-signup'
 import { SITE_CONFIG } from '@/lib/site-config'
@@ -80,6 +81,12 @@ export default function SovereignStackPage() {
           description="A vendor-neutral field monograph on deterministic loop engineering, sizing 512GB M5 Ultra vs. 128GB DGX Spark vs. Ryzen AI Halo nodes over Tailscale, auditing MCP scopes, and cutting SaaS and API run-rates."
         />
 
+        <EditorialPlate
+          {...EDITORIAL_PLATES.hardware}
+          aspectClass="aspect-[21/9]"
+          priority
+        />
+
         {/* Interactive OSS & Hardware Sizer */}
         <OssHardwareSizer />
 
@@ -88,7 +95,7 @@ export default function SovereignStackPage() {
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
               <p className="text-xs font-medium text-muted">Unlocked Field Manuals</p>
-              <h2 className="font-serif text-3xl font-normal tracking-[-0.02em] text-fg mt-1">
+              <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg mt-1">
                 Three copy-paste OSS &amp; hardware reference sheets
               </h2>
             </div>
@@ -102,7 +109,7 @@ export default function SovereignStackPage() {
               <Card key={m.href} className="p-6 flex flex-col justify-between space-y-4">
                 <div className="space-y-2">
                   <span className="text-xs font-medium text-muted tabular-nums">{m.num}</span>
-                  <h3 className="font-serif text-xl font-normal text-fg leading-snug">{m.title}</h3>
+                  <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-fg leading-snug">{m.title}</h3>
                   <p className="text-xs text-muted">{m.meta}</p>
                   <p className="text-sm text-muted leading-relaxed">{m.desc}</p>
                 </div>
@@ -122,7 +129,7 @@ export default function SovereignStackPage() {
         <section className="space-y-6">
           <div>
             <p className="text-xs font-medium text-muted">Read Free Online</p>
-            <h2 className="font-serif text-3xl font-normal tracking-[-0.02em] text-fg mt-1">
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg mt-1">
               Four-part, 12-chapter monograph map
             </h2>
             <p className="text-sm text-muted mt-1 max-w-2xl">
@@ -135,7 +142,7 @@ export default function SovereignStackPage() {
             {SOVEREIGN_STACK_PARTS.map(part => (
               <Card key={part.part} className="p-6 space-y-4">
                 <div>
-                  <h3 className="font-serif text-xl font-normal text-fg">{part.part}</h3>
+                  <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-fg">{part.part}</h3>
                   <p className="text-sm text-muted mt-0.5">{part.summary}</p>
                 </div>
                 <ul className="divide-y divide-border border-t border-border">
@@ -169,12 +176,12 @@ export default function SovereignStackPage() {
         {/* Workshop & Advisory Bridge */}
         <section className="rounded-lg border border-border bg-surface p-6 md:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div className="space-y-1 max-w-xl">
-            <h2 className="font-serif text-2xl font-normal text-fg">
+            <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-fg">
               Planning open-weight routing or private compute for your organization?
             </h2>
             <p className="text-sm text-muted">
-              We run architecture diagnostics and hands-on engineering workshops covering tiered
-              routing, MCP security boundaries, and sovereign compute.
+              I run architecture reviews and hands-on engineering workshops covering tiered model
+              routing, MCP security boundaries, and private compute.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">

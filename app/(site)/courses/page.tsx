@@ -4,6 +4,7 @@ import { PageHeader } from '@/components/ui/page-header'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
+import { EditorialPlate, EDITORIAL_PLATES } from '@/components/ui/editorial-plate'
 import { NewsletterSignup } from '@/components/site/newsletter-signup'
 import {
   CURRICULA,
@@ -26,6 +27,12 @@ export default function CoursesPage() {
         meta="The Agentic Architect Lab · Self-Paced Lessons & Live Community Builds"
         title="Go from casual chat user to confident workflow builder."
         description="Practical courses designed for founders, operators, and builders who want working workflows, lower monthly AI bills, and clear judgment without wading through hype."
+      />
+
+      <EditorialPlate
+        {...EDITORIAL_PLATES.workflow}
+        aspectClass="aspect-[21/9]"
+        priority
       />
 
       {/* 3 Flagship Skool Lab Tracks */}

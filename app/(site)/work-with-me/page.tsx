@@ -4,6 +4,7 @@ import { PageHeader } from '@/components/ui/page-header'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
+import { EditorialPlate, EDITORIAL_PLATES } from '@/components/ui/editorial-plate'
 import { SITE_CONFIG } from '@/lib/site-config'
 
 export const metadata: Metadata = {
@@ -96,7 +97,7 @@ const WORK_FAQS = [
   },
   {
     q: 'Where can my technical lead or leadership team read your work first?',
-    a: 'Browse my published benchmarks, the 12-chapter Sovereign Stack guide, and university syllabi on /research and /teaching.',
+    a: 'Browse my published benchmarks in The Sovereign Stack, essays on Writing, and workshop formats on Speaking & Teaching.',
   },
 ]
 
@@ -141,16 +142,24 @@ export default function WorkWithMePage() {
           description="I'm an AI architect specializing in workflow automation and AI engineering. Drawing on Computer Science at Columbia, enterprise software consulting at McKinsey, and leading internal AI trainings and workshops at Google, I help teams turn scattered demos into calm workflows inside their own accounts."
         />
 
-        {/* 4-Step Process */}
-        <section className="space-y-4">
+        <EditorialPlate
+          {...EDITORIAL_PLATES.seminar}
+          aspectClass="aspect-[21/9]"
+          priority
+        />
+
+        {/* Open 4-Column Swiss Hairline Strip (Zero Nested Card Fatigue) */}
+        <section className="space-y-3">
           <p className="text-xs font-medium text-muted">How Working Together Starts</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-border border border-border rounded-md bg-surface">
             {PROCESS_STEPS.map(item => (
-              <Card key={item.step} className="p-5 space-y-2">
-                <p className="text-xs font-medium text-muted tabular-nums">{item.step}</p>
+              <div key={item.step} className="p-5 space-y-2">
+                <p className="font-mono text-xs font-medium text-accent tabular-nums">
+                  {item.step}
+                </p>
                 <h2 className="text-base font-semibold text-fg">{item.title}</h2>
                 <p className="text-xs text-muted leading-relaxed">{item.body}</p>
-              </Card>
+              </div>
             ))}
           </div>
         </section>

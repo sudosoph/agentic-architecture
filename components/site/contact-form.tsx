@@ -34,6 +34,7 @@ export function ContactForm() {
       email: (form.elements.namedItem('email') as HTMLInputElement).value,
       subject: (form.elements.namedItem('subject') as HTMLInputElement).value,
       message: (form.elements.namedItem('message') as HTMLTextAreaElement).value,
+      website: (form.elements.namedItem('website') as HTMLInputElement | null)?.value ?? '',
       attribution: getStoredAttribution(),
     }
 
@@ -111,6 +112,14 @@ export function ContactForm() {
       className="space-y-5 max-w-xl rounded-lg border border-border bg-surface p-6 md:p-8"
     >
       <p className="text-xs font-semibold text-fg">Send a Written Inquiry</p>
+      <input
+        type="text"
+        name="website"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="hidden"
+      />
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <Field label="Name" name="name" type="text" required placeholder="Your name" />
         <Field label="Email" name="email" type="email" required placeholder="you@company.com" />

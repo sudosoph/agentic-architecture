@@ -24,7 +24,7 @@ Sophia Stein is an AI architect specializing in workflow automation and AI engin
 - /courses/2-1-vertical-ai-build-vs-buy-framework : Unlocked Lesson 2.1 on Buy vs. Build-With vs. Compose In-House across business functions
 - /courses/3-1-production-harnesses-multi-model-routing : Unlocked Lesson 3.1 on connected workflow harnesses and multi-model routing
 - /courses/4-1-open-weights-vs-frontier-economics : Unlocked Lesson 4.1 on unified-memory sizing and open-weight unit economics
-- /teaching : Keynotes, corporate team workshops, and CU Boulder syllabi
+- /teaching : Keynotes, corporate team workshops, and university & executive seminar syllabi
 - /boulder : In-person Boulder, Denver, and Colorado Front Range corporate AI workshops and diagnostics
 - /work-with-me : 20-minute scoping calls, stack diagnostics, Forward Deployed workflow sprints, and team training
 - /fractional-ai-cto : Fractional Chief AI Officer (CAIO) and Fractional AI CTO partnerships

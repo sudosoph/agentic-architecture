@@ -4,6 +4,7 @@ import { PageHeader } from '@/components/ui/page-header'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
+import { EditorialPlate, EDITORIAL_PLATES } from '@/components/ui/editorial-plate'
 import { SITE_CONFIG } from '@/lib/site-config'
 
 export const metadata: Metadata = {
@@ -36,29 +37,29 @@ const KEYNOTES = [
 
 const SYLLABI = [
   {
-    school: 'University of Colorado Boulder · Leeds School of Business / Executive Education',
-    code: 'Graduate & Undergraduate Seminar · 8 or 15 Weeks',
+    school: 'Business School & Executive Education Seminar',
+    code: 'Graduate & Executive Format · 8 or 15 Weeks (or 2-Day Intensive)',
     title: 'Applied AI Workflows, Unit Economics & Governance for Business Leaders',
     summary:
-      'Hands-on seminar equipping future founders, product leaders, and operators to decompose organizational bottlenecks, build no-code/low-code AI workflows, model software and inference unit economics, and establish human-in-the-loop governance.',
+      'Hands-on seminar equipping founders, product leaders, and operators to score organizational bottlenecks, build shared-folder AI workflows, model software and inference unit economics, and establish human-in-the-loop governance.',
     modules: [
-      'Weeks 1 to 3: The 20/80 Task Decomposition Rubric & Portable Organizational Context',
+      'Weeks 1 to 3: The 20/80 Task Readiness Rubric & Shared Organizational Context',
       'Weeks 4 to 7: Designing Research, Intake, and Operations Workflows Without Code',
       'Weeks 8 to 11: AI Unit Economics, Vendor Lock-In, Data Privacy & Compliance Gates',
-      'Weeks 12 to 15: Partner Organization Workflow Audit & Measurable Throughput Capstone',
+      'Weeks 12 to 15: Live Workflow Audit & Measurable Throughput Capstone',
     ],
   },
   {
-    school: 'University of Colorado Boulder · ATLAS Institute & Computer Science',
-    code: 'Technical Studio & Systems Lab · 15 Weeks',
+    school: 'Computer Science & Systems Engineering Studio',
+    code: 'Technical Studio & Lab Seminar · 15 Weeks',
     title: 'Architecting Practical & Sovereign Agentic Systems',
     summary:
-      'Studio engineering course where students design, instrument, and evaluate production agent loops across structured tool protocols, evaluation harnesses, tiered model routing, and private local-first compute.',
+      'Studio engineering course where students design, instrument, and evaluate production workflow systems across structured tool protocols, evaluation suites, tiered model routing, and private local-first compute.',
     modules: [
       'Weeks 1 to 4: Structured Outputs, Tool Protocols (MCP), and State Machines Over Fragile Chains',
-      'Weeks 5 to 8: Evaluation Harnesses, Prompt Caching, and Multi-Tier Cost Routing',
+      'Weeks 5 to 8: Evaluation Suites, Prompt Caching, and Multi-Tier Cost Routing',
       'Weeks 9 to 12: Private & Local-First Inference, Encrypted Mesh Access, and Sandboxing',
-      'Weeks 13 to 15: Open-Source Agent Deployment & Live Failure-Mode Red-Teaming',
+      'Weeks 13 to 15: Open-Source Workflow Deployment & Live Failure-Mode Red-Teaming',
     ],
   },
 ]
@@ -103,12 +104,19 @@ export default function TeachingPage() {
         </Card>
       </section>
 
+      {/* Editorial Workshop Studio Photograph */}
+      <EditorialPlate
+        {...EDITORIAL_PLATES.seminar}
+        aspectClass="aspect-[21/9]"
+        priority
+      />
+
       {/* Signature Keynotes & Corporate Workshops */}
       <section className="space-y-5">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-xs font-medium text-muted">Conferences &amp; Corporate Teams</p>
-            <h2 className="font-serif text-3xl font-normal tracking-[-0.02em] text-fg mt-1">
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg mt-1">
               Signature keynotes &amp; department intensives
             </h2>
           </div>
@@ -131,7 +139,7 @@ export default function TeachingPage() {
             <Card key={talk.title} className="p-6 flex flex-col justify-between space-y-4">
               <div className="space-y-2.5">
                 <Badge variant="tag">{talk.audience}</Badge>
-                <h3 className="font-serif text-xl font-normal text-fg leading-snug">
+                <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-fg leading-snug">
                   {talk.title}
                 </h3>
                 <p className="text-sm text-muted leading-relaxed">{talk.takeaway}</p>
@@ -148,14 +156,14 @@ export default function TeachingPage() {
       <section id="university" className="space-y-5 scroll-mt-20">
         <div>
           <p className="text-xs font-medium text-muted">
-            Executive Education &amp; University Portfolio
+            Academic &amp; Executive Seminar Curricula
           </p>
-          <h2 className="font-serif text-3xl font-normal tracking-[-0.02em] text-fg mt-1">
-            Executive Education &amp; University Courses (CU Boulder &amp; Partner Campuses)
+          <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg mt-1">
+            University &amp; Executive Education Syllabi
           </h2>
           <p className="text-sm text-muted mt-1.5 max-w-3xl leading-relaxed">
-            Based in Boulder, I lead Executive Education intensives for regional leaders and
-            operating partners alongside applied graduate and undergraduate courses backed by
+            Available for visiting guest lectures, executive education intensives, and semester
+            seminar partnerships across business and engineering programs, backed by reproducible
             open-source lab materials.
           </p>
         </div>
@@ -165,11 +173,13 @@ export default function TeachingPage() {
             <Card key={course.title} className="p-6 space-y-4">
               <div className="space-y-1">
                 <p className="text-xs font-medium text-muted">{course.school}</p>
-                <h3 className="font-serif text-xl font-normal text-fg">{course.title}</h3>
+                <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-fg">
+                  {course.title}
+                </h3>
                 <p className="text-xs text-muted">{course.code}</p>
               </div>
               <p className="text-sm text-muted leading-relaxed">{course.summary}</p>
-              <ul className="space-y-1.5 text-xs text-fg/90 bg-bg rounded-md p-4 border border-border">
+              <ul className="space-y-1.5 text-xs text-fg/90 pt-3 border-t border-border">
                 {course.modules.map(m => (
                   <li key={m}>· {m}</li>
                 ))}

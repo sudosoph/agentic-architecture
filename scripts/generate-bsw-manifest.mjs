@@ -24,7 +24,7 @@ const processor = unified()
 
 async function mdToHtml(content) {
   const file = await processor.process(content)
-  return String(file)
+  return String(file).replace(/<table>([\s\S]*?)<\/table>/g, '<div class="table-scroll"><table>$1</table></div>')
 }
 
 function extractTitle(content) {

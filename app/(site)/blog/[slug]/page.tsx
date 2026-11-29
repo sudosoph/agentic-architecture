@@ -4,6 +4,7 @@ import type { Metadata } from 'next'
 import { getAllPosts, getPost, type BlogTrack } from '@/lib/mdx'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
+import { EditorialPlate, getPlateForPost } from '@/components/ui/editorial-plate'
 import { NewsletterSignup } from '@/components/site/newsletter-signup'
 import { ArticleShareBar } from '@/components/site/article-share-bar'
 import { SITE_CONFIG } from '@/lib/site-config'
@@ -155,6 +156,15 @@ export default async function BlogPostPage({ params }: Props) {
             )}
           </div>
 
+          {/* Editorial Photography Plate Breaking Up Briefing & Prose */}
+          <div className="mt-7">
+            <EditorialPlate
+              {...getPlateForPost(slug, trackKey)}
+              aspectClass="aspect-[16/8]"
+              priority
+            />
+          </div>
+
           {/* Mobile TOC */}
           {showToc && (
             <details className="lg:hidden mt-6 rounded-md border border-border bg-surface p-4">
@@ -235,8 +245,8 @@ export default async function BlogPostPage({ params }: Props) {
               </h2>
               <p className="text-sm text-muted leading-relaxed">
                 {trackKey === 'small-business'
-                  ? 'Explore hands-on tracks inside the Agentic Architect Lab on /courses, score your recurring chores with the free 20/80 Kit, or inquire about bespoke builds and workshops.'
-                  : 'Run the unified-memory sizer in The Sovereign Stack, inspect our benchmark archive on /research, or explore Fractional CAIO and AI CTO partnerships.'}
+                  ? 'Explore hands-on tracks inside the Agentic Architect Lab, score your recurring chores with the free 20/80 Kit, or book a 20-minute scoping call for custom builds and workshops.'
+                  : 'Run the unified-memory sizer in The Sovereign Stack, browse my technical notes, or explore Fractional CAIO and AI CTO partnerships.'}
               </p>
             </div>
             <div className="flex flex-wrap gap-3">

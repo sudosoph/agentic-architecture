@@ -40,8 +40,8 @@ const RENAMED_SLUGS: Array<[string, string]> = [
   ['agent-experience', 'mcp-101'],
   ['hackathon-demo-failure', 'eval-harness-catches-regressions'],
   ['marathon-month-recap', 'ai-chief-of-staff'],
-  ['pre-release-vs-prod-doc-agent', 'document-pipeline-agent'],
-  ['self-fixing-docs-agent', 'document-pipeline-agent'],
+  ['pre-release-vs-prod-doc-agent', 'document-ocr-for-agents'],
+  ['self-fixing-docs-agent', 'document-ocr-for-agents'],
   ['seven-conversations', 'hire-ai-agency-vs-in-house'],
   ['three-things-i-got-wrong', 'loop-engineering'],
 ]

@@ -116,26 +116,33 @@ export function StarterKitBuilder() {
     <div className="space-y-14">
       <section className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-serif text-2xl sm:text-3xl font-normal text-fg">
-            1. Instant download pack (4 ready-to-use files)
+          <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg">
+            1. Instant download pack (5 ready-to-use files)
           </h2>
           <Badge variant="tag">Unlocked · Zero Gate</Badge>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {DOWNLOADS.map(d => (
-            <a key={d.href} href={d.href} download className="block group">
+          {DOWNLOADS.map((d, idx) => (
+            <a
+              key={d.href}
+              href={d.href}
+              download
+              className={`block group ${idx === 0 ? 'md:col-span-2' : ''}`}
+            >
               <Card
                 interactive
-                className="p-5 h-full flex flex-col justify-between space-y-3"
+                className={`p-5 h-full flex flex-col justify-between space-y-3 ${
+                  idx === 0 ? 'border-accent/40 bg-bg' : ''
+                }`}
               >
                 <div className="space-y-1">
-                  <p className="text-xs font-medium text-muted">{d.meta}</p>
+                  <p className="text-xs font-medium text-accent">{d.meta}</p>
                   <h3 className="text-base font-semibold text-fg group-hover:text-accent transition-colors">
                     {d.title}
                   </h3>
                   <p className="text-xs text-muted leading-relaxed">{d.desc}</p>
                 </div>
-                <span className="text-xs font-medium text-fg">{d.cta}</span>
+                <span className="text-xs font-medium text-fg">{d.cta} →</span>
               </Card>
             </a>
           ))}
@@ -145,7 +152,7 @@ export function StarterKitBuilder() {
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="font-serif text-2xl font-normal text-fg">
+            <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-fg">
               2. Copy-paste company operating &amp; communication rules
             </h2>
             <p className="text-xs text-muted mt-0.5">

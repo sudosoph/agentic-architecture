@@ -31,11 +31,10 @@ You do not need to know how to code. You'll copy and paste a few commands. If yo
 We're going to:
 
 1. Get an API key from Anthropic.
-2. Clone a small GitHub repo (one command).
-3. Add your API key and your Cal.com link to a file.
-4. Run the app on your laptop.
-5. Use it: paste an email, get a draft, send it.
-6. Customize the tone so it sounds like you.
+2. Get your Cal.com scheduling link.
+3. Scaffold a small local Next.js folder (four terminal commands).
+4. Add your `.env.local`, `operating-rules.md`, and a single draft route.
+5. Run the app on your laptop, paste an email, get a draft, and customize the tone so it sounds like you.
 
 ## Step 1. Get your Anthropic API key
 
@@ -68,9 +67,9 @@ The first two commands create and enter your folder. The third scaffolds a clean
 
 If you get an error like "command not found: npm", you need to install Node.js first. Go to [nodejs.org](https://nodejs.org), download the LTS version, install it, then run the three commands above again.
 
-## Step 4. Add your secrets
+## Step 4. Add your secrets and draft endpoint
 
-In the booking-agent folder, you'll see a file called `.env.example`. Make a copy of it called `.env` (just `.env`, no `example` part). Open `.env` in any text editor (TextEdit on Mac, Notepad on Windows, or VS Code if you have it). It looks like this:
+In the `booking-agent` folder, create a file called `.env.local` in any text editor (TextEdit on Mac, Notepad on Windows, or VS Code if you have it) and paste:
 
 ```bash
 ANTHROPIC_API_KEY=sk-ant-api03-paste-your-key-here
@@ -79,7 +78,34 @@ YOUR_NAME=Sophia
 YOUR_TIMEZONE=America/Denver
 ```
 
-Replace each value with yours. Save the file. That's it for setup.
+Replace each value with yours and save `.env.local`. Next, create `app/api/draft/route.ts` with the 35-line API route that reads `operating-rules.md` and calls Claude Haiku:
+
+```ts
+import fs from 'node:fs'
+import path from 'node:path'
+import Anthropic from '@anthropic-ai/sdk'
+import { NextResponse } from 'next/server'
+
+const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY })
+
+export async function POST(req: Request) {
+  const { emailBody } = await req.json()
+  const rulesPath = path.join(process.cwd(), 'operating-rules.md')
+  const rules = fs.existsSync(rulesPath) ? fs.readFileSync(rulesPath, 'utf8') : ''
+
+  const msg = await client.messages.create({
+    model: 'claude-haiku-4-5',
+    max_tokens: 400,
+    system: `${rules}\nMy name: ${process.env.YOUR_NAME}\nTimezone: ${process.env.YOUR_TIMEZONE}\nScheduling link: ${process.env.CAL_LINK}\nNever invent meeting times; always offer the scheduling link.`,
+    messages: [{ role: 'user', content: `Draft a reply to this scheduling email:\n\n${emailBody}` }],
+  })
+
+  const block = msg.content[0]
+  return NextResponse.json({ body: block?.type === 'text' ? block.text : '' })
+}
+```
+
+Then replace `app/page.tsx` with a minimal paste-and-draft form that posts `{ emailBody }` to `/api/draft` and renders the returned draft text. That's it for setup.
 
 ## Step 5. Run it
 
@@ -107,7 +133,7 @@ Read it. If it's good, click **Copy**, paste it into your email reply, hit send.
 
 ## Step 7. Make it sound like you
 
-The whole personality of the agent lives in one file: `src/operating-rules.md`. Open it. It looks something like this:
+The whole personality of the agent lives in one file in your project root: `operating-rules.md`. Create and open it:
 
 ```markdown
 # How to write replies for me
@@ -144,15 +170,15 @@ For the curious: when you click **Draft reply**, the app sends three things to t
 2. Your Cal.com link, your name, your timezone (basic context).
 3. The pasted email body.
 
-It uses Claude Haiku (the fastest, cheapest Claude model) and asks for a reply in a specific JSON shape: `{ subject, body }`. The app shows you the body. That's the whole pipeline, about 80 lines of code.
+It uses Claude Haiku (the fastest, cheapest Claude model) and returns a ready-to-copy reply body. That's the whole pipeline, under 80 lines of code across `app/api/draft/route.ts` and `app/page.tsx`.
 
-If you're curious what the prompt looks like, open `src/prompt.ts`. It's plain English, not magic. Tweak it and you'll feel exactly how prompt engineering works.
+If you're curious how system instructions steer the reply, edit the `system` string inside `app/api/draft/route.ts`. It's plain English, not magic. Tweak it and you'll feel how context engineering works.
 
 ## What it costs to run
 
 Each drafted reply uses around 800 input tokens and 200 output tokens. On Claude Haiku that's about half a cent per draft. If you draft 100 replies a month, you'll spend less than a dollar. The $5 free credit gets you to ~1,000 drafts.
 
-If you want to upgrade to Claude Sonnet (smarter, better at picking up tone), open `src/draft.ts` and change `model: 'claude-haiku-4-5'` to `model: 'claude-sonnet-4-6'`. Cost goes up to about 2 cents per draft.
+If you want to upgrade to Claude Sonnet (smarter, better at picking up tone), open `app/api/draft/route.ts` and change `model: 'claude-haiku-4-5'` to `model: 'claude-sonnet-4-6'`. Cost goes up to about 2 cents per draft.
 
 ## What V1 doesn't do (and why)
 
@@ -189,7 +215,7 @@ If you're a developer reading this and thinking "I just want the full Gmail inte
 
 **The draft is in a weird tone or makes things up.** Two fixes: (1) make `operating-rules.md` more specific (add example replies you've sent before, show, don't tell), and (2) try Claude Sonnet instead of Haiku (see "What it costs" above). The smarter model picks up subtle tone shifts faster.
 
-**It mentioned a meeting time the sender didn't ask for.** Open `src/prompt.ts` and look for the line that says "Do not invent times". Make it more explicit, e.g., "Never propose a specific time. Always offer the Cal.com link instead."
+**It mentioned a meeting time the sender didn't ask for.** Open `app/api/draft/route.ts` and check the `system` line that says "Never invent meeting times; always offer the scheduling link." Add a rule in `operating-rules.md` reinforcing that specific calendar slots should never be invented.
 
 **I want it to send the reply for me, not just draft it.** Don't, yet. Building trust in the drafts is the load-bearing first step. Once you've sent 50 drafts and you're confident in the agent's judgment, then we wire it up to your inbox. That's the guide after the next one.
 

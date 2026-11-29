@@ -185,17 +185,17 @@ export default async function BlogPage({
   return (
     <div className="-mx-6 sm:-mx-8 -mt-9 sm:-mt-11 -mb-14 sm:-mb-16 divide-y divide-border">
       {/* Swiss Studio Header Block */}
-      <header className="px-6 sm:px-8 py-9 sm:py-11 bg-surface flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div className="px-6 sm:px-8 py-9 sm:py-11 bg-surface flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div className="space-y-3 max-w-2xl">
           <p className="font-mono text-xs text-muted tabular-nums">
-            {allPosts.length} Essays &amp; Field Notes · Updated Weekly
+            {`${allPosts.length} Essays & Field Notes · Updated Weekly`}
           </p>
           <h1 className="font-display text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-fg leading-[1.08]">
             Writing
           </h1>
           <p className="text-base sm:text-[17px] text-muted leading-relaxed">
-            Essays and reference notes on AI workflow design, organizational build-vs-buy strategy,
-            model routing, and sovereign compute.
+            Practical guides and field notes on AI workflow automation, build-vs-buy decisions,
+            smart model routing, and private compute.
           </p>
         </div>
 
@@ -203,9 +203,9 @@ export default async function BlogPage({
           href="/sovereign-stack"
           className="text-xs font-semibold text-fg hover:text-accent underline underline-offset-3 decoration-border shrink-0"
         >
-          Read The Sovereign Stack (12-Chapter Monograph) →
+          Read The Sovereign Stack (12-Chapter Book) →
         </Link>
-      </header>
+      </div>
 
       {/* Two-Tier Swiss Category & Topic Filter Matrix */}
       {effectiveTrack === 'all' && !activeTheme && !tag && !rawQuery && (
@@ -305,8 +305,8 @@ export default async function BlogPage({
               name="q"
               defaultValue={rawQuery}
               aria-label="Search essays"
-              placeholder="Search 36 essays (MCP, Tailscale, SaaS, CFO...)"
-              className="w-full md:w-64 rounded border border-border bg-surface px-3 py-1.5 text-xs text-fg placeholder:text-muted/70 focus:outline-none focus:border-fg"
+              placeholder={`Search ${allPosts.length} essays (workflows, MCP, Tailscale, SaaS...)`}
+              className="w-full md:w-64 rounded border border-border bg-surface px-3 py-1.5 text-xs text-fg placeholder:text-muted focus:border-fg"
             />
             <button
               type="submit"

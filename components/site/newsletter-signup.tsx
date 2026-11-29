@@ -61,11 +61,27 @@ export function NewsletterSignup({
     setState('redirected')
   }
 
+  const fallbackSubstackUrl = `${SITE_CONFIG.substackUrl}/subscribe?utm_source=${encodeURIComponent(source)}${
+    email.trim() ? `&email=${encodeURIComponent(email.trim())}` : ''
+  }`
+
   const formNode =
     state === 'subscribed' ? (
       <p className="rounded-md border border-border bg-surface-elevated px-3.5 py-2.5 text-xs font-medium text-fg">
         {successMessage}
       </p>
+    ) : state === 'redirected' ? (
+      <div className="rounded-md border border-border bg-surface-elevated px-3.5 py-2.5 text-xs text-fg space-y-1.5">
+        <p className="font-medium">Finish confirming your subscription directly on Substack:</p>
+        <a
+          href={fallbackSubstackUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-block font-semibold text-accent underline underline-offset-3"
+        >
+          Complete signup on Substack →
+        </a>
+      </div>
     ) : (
       <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-2 max-w-md">
         <input
@@ -75,7 +91,7 @@ export function NewsletterSignup({
           onChange={e => setEmail(e.target.value)}
           placeholder={placeholder}
           required
-          className="flex-1 rounded-md border border-border bg-surface px-3.5 py-2 text-sm text-fg placeholder:text-muted/70 focus:outline-none focus:border-fg"
+          className="flex-1 rounded-md border border-border bg-surface px-3.5 py-2 text-sm text-fg placeholder:text-muted focus:border-fg"
         />
         <button
           type="submit"

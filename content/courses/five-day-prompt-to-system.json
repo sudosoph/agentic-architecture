@@ -24,13 +24,13 @@
     "day": 4,
     "subject": "Day 4: Vertical AI Platforms vs. Connected In-House Workflows",
     "goal": "Separate durable category platforms from thin SaaS wrappers across Marketing, Finance, Legal, and Ops.",
-    "body": "Before signing six disconnected department tools that cannot share company context, apply our 3-way Build-vs-Buy matrix: when mature vertical platforms earn their seat, when to build on an Agent OS, and how lightweight search, OCR, and webhook connectors replace wrapper bloat. Read Lesson 2.1 free at https://agenticarchitect.ai/courses/2-1-vertical-ai-build-vs-buy-framework.",
+    "body": "Before signing six disconnected department tools that cannot share company context, apply my 3-way Build-vs-Buy matrix: when mature vertical platforms earn their seat, when to build on an Agent OS, and how lightweight search, OCR, and webhook connectors replace wrapper bloat. Read Lesson 2.1 free at https://agenticarchitect.ai/courses/2-1-vertical-ai-build-vs-buy-framework.",
     "ctaUrl": "https://agenticarchitect.ai/courses/2-1-vertical-ai-build-vs-buy-framework"
   },
   {
     "day": 5,
     "subject": "Day 5: Next Steps Across the Lab, Team Workshops, and Bespoke Builds",
-    "goal": "Put the 4-layer architecture into daily operation solo, across your team, or alongside us.",
+    "goal": "Put the 4-layer architecture into daily operation solo, across your team, or together.",
     "body": "You now have the architectural spine behind dependable AI workflows: portable context, right-sized model routing, deterministic checks, and human sign-off gates. Explore the Agentic Architect Lab tracks at https://agenticarchitect.ai/courses, or inquire about team workshops and bespoke systems at https://agenticarchitect.ai/work-with-me.",
     "ctaUrl": "https://agenticarchitect.ai/courses"
   }

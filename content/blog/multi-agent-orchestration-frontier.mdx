@@ -13,7 +13,7 @@ kind: deep-dive
 draft: false
 ---
 
-Few architectural ideas demo better on a Friday afternoon: or fail faster under Monday traffic: than multi-agent swarms.
+Few architectural ideas demo better on a Friday afternoon, or fail faster under Monday traffic, than multi-agent swarms.
 
 Empirical production data anchors the tradeoff clearly: fanning a complex research or coding problem out across parallel subagents can lift recall significantly on broad search tasks while consuming **3.5x to 15x as many tokens** as a single well-contextualized loop. Worse, UC Berkeley's `MAST` audit of more than 1,600 multi-agent traces (`arXiv:2503.13657`, Cemri et al.) demonstrated that **fourteen recurring failure modes stem from specification, handoff context loss, and missing termination verifiers** rather than raw model IQ.
 
@@ -33,7 +33,7 @@ Before splitting a workflow into five conversing personas, ask whether one state
 
 ## Why durable execution matters more than agent persona prompts
 
-When an orchestration pipeline spans twenty tool calls, external webhook waits, and human approval pauses, process restarts and transient 502s are guaranteed. Teams migrating prototypes into production discover quickly that **durable state checkpointing**: resuming from Activity 14 instead of re-billing Activities 1 through 13: decides both reliability and gross margin.
+When an orchestration pipeline spans twenty tool calls, external webhook waits, and human approval pauses, process restarts and transient 502s are guaranteed. Teams migrating prototypes into production discover quickly that **durable state checkpointing** (resuming from Activity 14 instead of re-billing Activities 1 through 13) decides both reliability and gross margin.
 
 Whether you use LangGraph's native persistence or wrap Pydantic AI / SDK steps as Temporal Activities, treat durability and idempotency keys as non-negotiable whenever a run crosses sixty seconds.
 

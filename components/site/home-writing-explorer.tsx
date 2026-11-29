@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import type { BlogTrack, PostMeta } from '@/lib/mdx'
+import { getPlateForPost } from '@/components/ui/editorial-plate'
 
 const TRACK_LABELS: Record<BlogTrack, string> = {
   'small-business': 'Strategy & Operations',
@@ -120,18 +121,32 @@ export function HomeWritingExplorer({ posts }: { posts: PostMeta[] }) {
         </div>
       </div>
 
-      {/* Featured 3-Column Swiss Architectural Cells */}
+      {/* Featured 3-Column Swiss Architectural Cells with Editorial Photography */}
       <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border border-b border-border bg-surface">
         {featuredPosts.map(post => {
           const track = post.track ?? 'engineering'
           const date = formatUtcDate(post.publishedDate)
+          const plate = getPlateForPost(post.slug, track)
           return (
             <article
               key={post.slug}
               className="swiss-cell p-6 sm:p-7 flex flex-col justify-between gap-4"
             >
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between gap-2 text-[11px] tabular-nums">
+              <div className="space-y-3">
+                <Link
+                  href={`/blog/${post.slug}`}
+                  className="block overflow-hidden rounded border border-border bg-bg aspect-[16/9]"
+                >
+                  <img
+                    src={plate.src}
+                    alt={plate.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-300 hover:scale-[1.02]"
+                  />
+                </Link>
+
+                <div className="flex items-center justify-between gap-2 text-[11px] tabular-nums pt-0.5">
                   <Link
                     href={`/blog?track=${track}`}
                     className="font-medium text-accent hover:underline"

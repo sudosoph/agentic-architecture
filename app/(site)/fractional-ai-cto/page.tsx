@@ -145,11 +145,11 @@ export default function FractionalAiCtoPage() {
           />
 
           <div className="flex flex-wrap gap-3 pt-1">
-            <Button variant="primary" size="lg" href={SITE_CONFIG.cal.speaking}>
+            <Button variant="primary" size="lg" href={SITE_CONFIG.cal.scoping}>
               Book Executive Scoping Call
             </Button>
-            <Button variant="outline" size="lg" href="/research">
-              Inspect Benchmarks &amp; Sovereign Stack
+            <Button variant="outline" size="lg" href="/sovereign-stack">
+              Read The Sovereign Stack
             </Button>
             <Button variant="ghost" size="lg" href="/teaching">
               Corporate Workshops &amp; Syllabi
@@ -161,7 +161,7 @@ export default function FractionalAiCtoPage() {
         <section className="space-y-5">
           <div>
             <p className="text-xs font-medium text-muted">Advisory Mandates</p>
-            <h2 className="font-serif text-3xl font-normal tracking-[-0.02em] text-fg mt-1">
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg mt-1">
               Executive strategy, systems rigor, or a bounded diagnostic
             </h2>
           </div>
@@ -171,7 +171,7 @@ export default function FractionalAiCtoPage() {
               <Card key={role.title} className="p-6 flex flex-col justify-between space-y-5">
                 <div className="space-y-3">
                   <Badge variant="tag">{role.badge}</Badge>
-                  <h3 className="font-serif text-2xl font-normal text-fg leading-snug">
+                  <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-fg leading-snug">
                     {role.title}
                   </h3>
                   <p className="text-xs font-medium text-fg/80">{role.audience}</p>
@@ -185,7 +185,7 @@ export default function FractionalAiCtoPage() {
                     ))}
                   </ul>
                 </div>
-                <Button variant="outline" size="sm" href={SITE_CONFIG.cal.speaking}>
+                <Button variant="outline" size="sm" href={SITE_CONFIG.cal.scoping}>
                   {role.ctaLabel}
                 </Button>
               </Card>

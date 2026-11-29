@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { SITE_CONFIG } from '@/lib/site-config'
 
@@ -17,13 +17,28 @@ export function Nav() {
   const [drawerOpen, setDrawerOpen] = useState(false)
   const pathname = usePathname()
 
+  useEffect(() => {
+    if (!drawerOpen) return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') setDrawerOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [drawerOpen])
+
   return (
-    <header className="sticky top-0 z-50 bg-surface/95 backdrop-blur-md border-b border-border">
+    <header className="sticky top-0 z-50">
+      {/* Keep backdrop-blur on <nav> (not <header>) so fixed mobile drawer spans 100dvh */}
       <nav
         aria-label="Primary navigation"
-        className="px-6 sm:px-8 h-15 grid grid-cols-12 items-center"
+        className="px-6 sm:px-8 h-15 flex items-center justify-between gap-4 bg-surface/95 backdrop-blur-md border-b border-border"
       >
-        <div className="col-span-8 md:col-span-4 flex items-center">
+        <div className="flex items-center shrink-0">
           <Link href="/" className="inline-flex items-center gap-2.5 text-fg group press-scale">
             <svg
               width="22"
@@ -70,14 +85,15 @@ export function Nav() {
           </Link>
         </div>
 
-        {/* Desktop Swiss Centered Navigation */}
-        <div className="hidden md:flex md:col-span-5 items-center justify-center gap-6">
+        {/* Desktop & Tablet Swiss Centered Navigation (Flex layout avoids tablet 12-col collision) */}
+        <div className="hidden lg:flex items-center justify-center gap-6">
           {NAV_LINKS.map(({ href, label }) => {
             const active = pathname === href || pathname?.startsWith(`${href}/`)
             return (
               <Link
                 key={href}
                 href={href}
+                aria-current={active ? 'page' : undefined}
                 className={`text-[13px] transition-colors whitespace-nowrap ${
                   active ? 'text-fg font-semibold' : 'text-muted hover:text-fg font-medium'
                 }`}
@@ -89,19 +105,21 @@ export function Nav() {
         </div>
 
         {/* Desktop Right CTA */}
-        <div className="hidden md:flex md:col-span-3 justify-end">
+        <div className="hidden lg:flex items-center justify-end shrink-0">
           <Button variant="primary" size="sm" href="/work-with-me">
             Work With Me
           </Button>
         </div>
 
-        {/* Mobile hamburger */}
-        <div className="col-span-4 flex justify-end md:hidden">
+        {/* Mobile & Small-Tablet Hamburger (44x44px hit target) */}
+        <div className="flex justify-end lg:hidden">
           <button
             type="button"
-            className="text-muted hover:text-fg p-2 rounded-md hover:bg-surface-elevated press-scale cursor-pointer"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center text-muted hover:text-fg rounded-md hover:bg-surface-elevated press-scale cursor-pointer"
             onClick={() => setDrawerOpen(true)}
             aria-label="Open menu"
+            aria-expanded={drawerOpen}
+            aria-controls="mobile-nav-drawer"
           >
             <svg width="20" height="14" viewBox="0 0 20 14" fill="currentColor" aria-hidden="true">
               <rect width="20" height="1.75" rx="0.875" />
@@ -112,34 +130,43 @@ export function Nav() {
         </div>
       </nav>
 
-      {/* Mobile drawer */}
+      {/* Full-Viewport Opaque Mobile Drawer */}
       {drawerOpen && (
-        <div className="fixed inset-0 z-50 md:hidden">
+        <div id="mobile-nav-drawer" className="fixed inset-0 z-50 lg:hidden">
           <div
-            className="absolute inset-0 bg-black/30 backdrop-blur-xs"
+            className="fixed inset-0 bg-black/40"
             onClick={() => setDrawerOpen(false)}
+            aria-hidden="true"
           />
-          <div className="absolute right-0 top-0 h-full w-72 bg-surface border-l border-border p-6 flex flex-col">
+          <div className="fixed right-0 top-0 bottom-0 w-72 max-w-[85vw] bg-surface border-l border-border p-6 shadow-xl flex flex-col">
             <button
               type="button"
-              className="self-end text-muted hover:text-fg mb-6 p-1 text-sm font-medium cursor-pointer"
+              className="self-end inline-flex min-h-11 items-center justify-center px-2 text-muted hover:text-fg mb-4 text-sm font-medium cursor-pointer"
               onClick={() => setDrawerOpen(false)}
               aria-label="Close menu"
             >
               Close
             </button>
-            <div className="flex flex-col gap-4">
-              {NAV_LINKS.map(({ href, label }) => (
-                <Link
-                  key={href}
-                  href={href}
-                  className="text-base font-medium text-fg hover:text-accent transition-colors"
-                  onClick={() => setDrawerOpen(false)}
-                >
-                  {label}
-                </Link>
-              ))}
-              <div className="pt-3 border-t border-border">
+            <div className="flex flex-col gap-2">
+              {NAV_LINKS.map(({ href, label }) => {
+                const active = pathname === href || pathname?.startsWith(`${href}/`)
+                return (
+                  <Link
+                    key={href}
+                    href={href}
+                    aria-current={active ? 'page' : undefined}
+                    className={`rounded-md px-3 py-2.5 text-base transition-colors ${
+                      active
+                        ? 'bg-bg text-accent font-semibold border-l-2 border-accent'
+                        : 'font-medium text-fg hover:bg-bg hover:text-accent'
+                    }`}
+                    onClick={() => setDrawerOpen(false)}
+                  >
+                    {label}
+                  </Link>
+                )
+              })}
+              <div className="pt-4 mt-2 border-t border-border">
                 <Button
                   variant="primary"
                   size="md"

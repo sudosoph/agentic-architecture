@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { PageHeader } from '@/components/ui/page-header'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
+import { EditorialPlate, EDITORIAL_PLATES } from '@/components/ui/editorial-plate'
 import { NewsletterSignup } from '@/components/site/newsletter-signup'
 import { SITE_CONFIG } from '@/lib/site-config'
 
@@ -70,36 +71,46 @@ export default function AboutPage() {
         description="I'm an AI architect specializing in workflow automation and AI engineering, helping founders, operators, and leadership teams turn new AI capabilities into calm, dependable workflows they actually own."
       />
 
-      {/* Editorial Narrative */}
-      <section className="max-w-2xl space-y-5 text-base text-muted leading-relaxed">
-        <p className="text-fg text-lg leading-relaxed">
-          Whenever a major model drops, I see the same pattern play out inside organizations:
-          leadership knows the ground is shifting, teammates sign up for five different chat tools,
-          and very few workflows ever become reliable enough to trust on real client work.
-        </p>
-        <p>
-          I started <strong>Agentic Architect</strong> to close that gap without hype or vendor
-          lock-in. Each week I test new frontier and open-weight models against real operational
-          tasks, write down what breaks, and share repeatable patterns that both non-technical
-          operators and engineering teams can put to work right away.
-        </p>
-        <p>
-          My background combines Computer Science at Columbia, enterprise software consulting at
-          McKinsey, and leading internal AI trainings and workshops at Google. Based in Boulder,
-          Colorado, I have also trained more than 300 founders and operators live at{' '}
-          <Link href="/bsw" className="text-fg underline underline-offset-3 decoration-border hover:decoration-fg">
-            Boulder Startup Week
-          </Link>
-          , spoken for Women Who Code, designed applied business and studio courses on{' '}
-          <Link href="/teaching" className="text-fg underline underline-offset-3 decoration-border hover:decoration-fg">
-            Speaking &amp; Teaching
-          </Link>
-          , and compiled my open-weight and hardware benchmarks in{' '}
-          <Link href="/sovereign-stack" className="text-fg underline underline-offset-3 decoration-border hover:decoration-fg">
-            The Sovereign Stack
-          </Link>
-          .
-        </p>
+      {/* 2-Column Editorial Narrative + Boulder Studio Photograph */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <div className="lg:col-span-7 space-y-5 text-base text-muted leading-relaxed">
+          <p className="text-fg text-lg leading-relaxed">
+            Whenever a major model drops, I see the same pattern play out inside organizations:
+            leadership knows the ground is shifting, teammates sign up for five different chat
+            tools, and very few workflows ever become reliable enough to trust on real client work.
+          </p>
+          <p>
+            I started <strong>Agentic Architect</strong> to close that gap without hype or vendor
+            lock-in. Each week I test new frontier and open-weight models against real operational
+            tasks, write down what breaks, and share repeatable patterns that both non-technical
+            operators and engineering teams can put to work right away.
+          </p>
+          <p>
+            My background combines Computer Science at Columbia, enterprise software consulting at
+            McKinsey, and leading internal AI trainings and workshops at Google. Based in Boulder,
+            Colorado, I have also trained more than 300 founders and operators live at{' '}
+            <Link href="/bsw" className="text-fg underline underline-offset-3 decoration-border hover:decoration-fg">
+              Boulder Startup Week
+            </Link>
+            , spoken for Women Who Code, designed applied business and studio courses on{' '}
+            <Link href="/teaching" className="text-fg underline underline-offset-3 decoration-border hover:decoration-fg">
+              Speaking &amp; Teaching
+            </Link>
+            , and compiled my open-weight and hardware benchmarks in{' '}
+            <Link href="/sovereign-stack" className="text-fg underline underline-offset-3 decoration-border hover:decoration-fg">
+              The Sovereign Stack
+            </Link>
+            .
+          </p>
+        </div>
+
+        <div className="lg:col-span-5">
+          <EditorialPlate
+            {...EDITORIAL_PLATES.desk}
+            aspectClass="aspect-[4/3]"
+            priority
+          />
+        </div>
       </section>
 
       {/* How the Three Surfaces Fit Together */}

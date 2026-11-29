@@ -1,13 +1,13 @@
 {
-  "name": "Agentic Architect - Pre-Call Lead Dossier & Gmail Draft",
+  "name": "Agentic Architect · Pre-Call Lead Dossier + Draft-First Gmail Brief",
   "nodes": [
     {
       "parameters": {
         "httpMethod": "POST",
-        "path": "cal-booking-intake",
+        "path": "cal-scoping-booking",
         "responseMode": "onReceived"
       },
-      "id": "webhook-cal",
+      "id": "cal-webhook",
       "name": "Cal.com Booking Webhook",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
@@ -15,52 +15,82 @@
     },
     {
       "parameters": {
-        "jsCode": "const payload = $input.first().json.payload || $input.first().json;\nconst attendee = (payload.attendees && payload.attendees[0]) || {};\nconst email = attendee.email || '';\nconst domain = email.includes('@') ? email.split('@')[1] : '';\nreturn [{ json: { name: attendee.name || 'Guest', email, domain, eventTitle: payload.title || 'Strategy Session', startTime: payload.startTime || '', notes: payload.additionalNotes || '' } }];"
+        "jsCode": "const payload = $input.first().json.body?.payload || $input.first().json;\nconst attendee = (payload.attendees && payload.attendees[0]) || { email: 'lead@example.com', name: 'Prospect' };\nconst domain = (attendee.email.split('@')[1] || 'example.com').toLowerCase();\nconst bottleneck = payload.responses?.bottleneck?.value || 'recurring workflow bottleneck';\nreturn [{ json: { attendeeName: attendee.name, attendeeEmail: attendee.email, domain, bottleneck, startTime: payload.startTime } }];"
       },
-      "id": "extract-booking",
-      "name": "Extract Attendee & Domain",
+      "id": "extract-lead",
+      "name": "Extract Attendee, Domain & Bottleneck",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [460, 300]
+      "position": [450, 300]
     },
     {
       "parameters": {
-        "method": "GET",
         "url": "=https://r.jina.ai/https://{{ $json.domain }}",
-        "options": { "timeout": 20000 }
+        "options": { "timeout": 10000 }
       },
       "id": "fetch-company-site",
       "name": "Fetch Company Website Markdown",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [700, 300]
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openAiApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"gpt-4o-mini\",\n  \"temperature\": 0.2,\n  \"response_format\": { \"type\": \"json_object\" },\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"You prepare concise pre-call workflow dossiers. Return strict JSON with keys: companySummary, twoAssumptionsToVerify (array of 2 strings), and warmDraftEmail (under 110 words, zero em-dashes).\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"Attendee: \" + $('Extract Attendee, Domain & Bottleneck').item.json.attendeeName + \" (\" + $('Extract Attendee, Domain & Bottleneck').item.json.domain + \")\\nStated bottleneck: \" + $('Extract Attendee, Domain & Bottleneck').item.json.bottleneck + \"\\nWebsite text:\\n\" + String($json.data || $json.body || '').slice(0, 6000)\n    }\n  ]\n}"
+      },
+      "id": "llm-synthesize-dossier",
+      "name": "Synthesize Dossier & Assumption Check (LLM)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [920, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const lead = $('Extract Attendee, Domain & Bottleneck').first().json;\nconst raw = $input.first().json.choices?.[0]?.message?.content || '{}';\nconst parsed = JSON.parse(raw);\nconst assumptions = (parsed.twoAssumptionsToVerify || []).map((a, i) => `${i + 1}. ${a}`).join('\\n');\nreturn [{ json: {\n  toEmail: lead.attendeeEmail,\n  subject: `Quick note ahead of our 20-min workflow chat (${lead.domain})`,\n  draftBody: `[REVIEWER CHECK - 2 ASSUMPTIONS TO VERIFY BEFORE SENDING]\\n${assumptions}\\n\\n---\\n${parsed.warmDraftEmail || ''}`\n} }];"
+      },
+      "id": "format-draft-gate",
+      "name": "Prepend 2-Assumption Human Review Gate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1160, 300]
     },
     {
       "parameters": {
         "resource": "draft",
-        "operation": "create",
-        "subject": "=Looking forward to our {{ $('Extract Attendee & Domain').item.json.eventTitle }}",
-        "message": "=Hi {{ $('Extract Attendee & Domain').item.json.name }},\n\nLooking forward to speaking soon. Ahead of our call, I reviewed {{ $('Extract Attendee & Domain').item.json.domain }} and noted three high-ROI workflow areas we can walk through together.\n\nIf there is one specific bottleneck you want to tackle first, feel free to reply with a one-liner.\n\nSophia",
+        "subject": "={{ $json.subject }}",
+        "message": "={{ $json.draftBody }}",
         "options": {
-          "sendTo": "={{ $('Extract Attendee & Domain').item.json.email }}"
+          "sendTo": "={{ $json.toEmail }}"
         }
       },
-      "id": "create-gmail-draft",
-      "name": "Queue Human-Reviewed Gmail Draft",
+      "id": "stage-gmail-draft",
+      "name": "Stage in Gmail Drafts (Human Sign-Off Gate)",
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.1,
-      "position": [960, 300]
+      "position": [1400, 300]
     }
   ],
   "connections": {
     "Cal.com Booking Webhook": {
-      "main": [[{ "node": "Extract Attendee & Domain", "type": "main", "index": 0 }]]
+      "main": [[{ "node": "Extract Attendee, Domain & Bottleneck", "type": "main", "index": 0 }]]
     },
-    "Extract Attendee & Domain": {
+    "Extract Attendee, Domain & Bottleneck": {
       "main": [[{ "node": "Fetch Company Website Markdown", "type": "main", "index": 0 }]]
     },
     "Fetch Company Website Markdown": {
-      "main": [[{ "node": "Queue Human-Reviewed Gmail Draft", "type": "main", "index": 0 }]]
+      "main": [[{ "node": "Synthesize Dossier & Assumption Check (LLM)", "type": "main", "index": 0 }]]
+    },
+    "Synthesize Dossier & Assumption Check (LLM)": {
+      "main": [[{ "node": "Prepend 2-Assumption Human Review Gate", "type": "main", "index": 0 }]]
+    },
+    "Prepend 2-Assumption Human Review Gate": {
+      "main": [[{ "node": "Stage in Gmail Drafts (Human Sign-Off Gate)", "type": "main", "index": 0 }]]
     }
   }
 }

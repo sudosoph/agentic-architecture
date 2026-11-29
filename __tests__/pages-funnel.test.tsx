@@ -130,14 +130,15 @@ describe('Option A Funnel, Skool Lab, Teaching, Stack, and Redirect Pages', () =
     expect(scopingDownload?.hasAttribute('download')).toBe(true)
   })
 
-  it('renders TeachingPage with 3 keynotes, 2 CU Boulder syllabi, Women Who Code, and 300+ BSW proof', () => {
+  it('renders TeachingPage with 3 keynotes, 2 seminar syllabi, Google/McKinsey/Columbia proof, Women Who Code, and zero premature campus name-dropping', () => {
     const { container } = render(<TeachingPage />)
     const text = container.textContent ?? ''
     expect(text).toContain('Women Who Code')
     expect(text).toContain('300+')
-    expect(text).toMatch(/CU Boulder|University of Colorado/i)
-    expect(text).toMatch(/Leeds/i)
-    expect(text).toMatch(/ATLAS/i)
+    expect(text).toContain('Google')
+    expect(text).toContain('McKinsey')
+    expect(text).toContain('Columbia')
+    expect(text).not.toMatch(/CU Boulder|University of Colorado|Leeds School|ATLAS Institute/i)
   })
 
   it('renders FractionalAiCtoPage with Fractional CAIO + Fractional AI CTO mandates, qualitative trade-off table, Service + FAQPage JSON-LD, and zero salary/CV bravado', () => {

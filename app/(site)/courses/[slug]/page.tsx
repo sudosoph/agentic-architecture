@@ -163,7 +163,7 @@ export default async function CourseModulePage({ params }: Props) {
               <Card className="p-6 md:p-8 space-y-5">
                 <div className="space-y-2">
                   <Badge variant="online">Agentic Architect Lab · Founding Cohort</Badge>
-                  <h2 className="font-serif text-2xl sm:text-3xl font-normal text-fg">
+                  <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg">
                     Join the Founding Lab Waitlist to unlock all full modules and templates
                   </h2>
                   <p className="text-sm text-muted leading-relaxed">
@@ -172,7 +172,7 @@ export default async function CourseModulePage({ params }: Props) {
                     Architect Lab, including full written and screen-share walkthroughs, reusable{' '}
                     <code className="font-mono">SKILL.md</code> configurations, and live build
                     sessions. Join the waitlist below for founding invitations and immediate access
-                    to our 5-day architecture primer.
+                    to my 5-day architecture primer.
                   </p>
                 </div>
 
@@ -201,7 +201,7 @@ export default async function CourseModulePage({ params }: Props) {
               <p className="text-xs font-medium text-muted">
                 Corporate Workshops &amp; Bespoke Systems
               </p>
-              <h2 className="font-serif text-2xl font-normal text-fg">
+              <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-fg">
                 Want your team trained live or want this system engineered with you?
               </h2>
               <p className="text-sm text-muted leading-relaxed">{frontmatter.upsellBridge}</p>
@@ -221,7 +221,7 @@ export default async function CourseModulePage({ params }: Props) {
             <Card className="p-5 space-y-4">
               <div>
                 <p className="text-xs font-medium text-muted">{curriculum.number}</p>
-                <h2 className="font-serif text-lg font-normal text-fg mt-0.5">
+                <h2 className="font-display text-lg font-semibold tracking-[-0.02em] text-fg mt-0.5">
                   {curriculum.title}
                 </h2>
                 <p className="text-xs text-muted mt-1">{curriculum.audience}</p>
