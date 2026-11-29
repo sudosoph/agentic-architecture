@@ -43,7 +43,7 @@ export default function BswHandoutsPage() {
             href={`/bsw/handouts/${slug}`}
             className="editorial-row block group py-5"
           >
-            <h2 className="font-serif text-xl font-normal text-fg group-hover:text-accent transition-colors mb-1">
+            <h2 className="font-display text-xl font-semibold tracking-[-0.02em] text-fg group-hover:text-accent transition-colors mb-1">
               {title}
             </h2>
             <p className="text-sm text-muted leading-relaxed">{description}</p>

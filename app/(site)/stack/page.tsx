@@ -24,7 +24,7 @@ export default function StackPage() {
 
       <section className="rounded-lg border border-border bg-surface p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div className="space-y-1.5 max-w-2xl">
-          <h2 className="font-serif text-2xl font-normal text-fg">
+          <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-fg">
             Want step-by-step blueprints for either setup?
           </h2>
           <p className="text-sm text-muted leading-relaxed">

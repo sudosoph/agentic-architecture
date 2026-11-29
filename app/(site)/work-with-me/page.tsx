@@ -203,16 +203,26 @@ export default function WorkWithMePage() {
         {/* Open 4-Column Swiss Hairline Strip */}
         <section className="space-y-3">
           <p className="text-xs font-medium text-muted">How Working Together Works</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-border border border-border rounded-md bg-surface">
-            {PROCESS_STEPS.map(item => (
-              <div key={item.step} className="p-5 space-y-2">
-                <p className="font-mono text-xs font-medium text-accent tabular-nums">
-                  {item.step}
-                </p>
-                <h2 className="text-base font-semibold text-fg">{item.title}</h2>
-                <p className="text-xs text-muted leading-relaxed">{item.body}</p>
-              </div>
-            ))}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-border rounded-md bg-surface">
+            {PROCESS_STEPS.map((item, idx) => {
+              const cellBorders =
+                idx === 0
+                  ? 'border-b sm:border-r lg:border-b-0 border-border'
+                  : idx === 1
+                    ? 'border-b lg:border-b-0 lg:border-r border-border'
+                    : idx === 2
+                      ? 'border-b sm:border-b-0 sm:border-r border-border'
+                      : ''
+              return (
+                <div key={item.step} className={`p-5 space-y-2 ${cellBorders}`}>
+                  <p className="font-mono text-xs font-medium text-accent tabular-nums">
+                    {item.step}
+                  </p>
+                  <h2 className="text-base font-semibold text-fg">{item.title}</h2>
+                  <p className="text-xs text-muted leading-relaxed">{item.body}</p>
+                </div>
+              )
+            })}
           </div>
         </section>
 

@@ -194,7 +194,7 @@ export default function WhatIsAgenticArchitectPage() {
         <section className="space-y-5">
           <div>
             <p className="text-xs font-medium text-muted">Why the Discipline Emerged</p>
-            <h2 className="font-serif text-3xl font-normal tracking-[-0.02em] text-fg mt-1">
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg mt-1">
               Ad-hoc prompting vs. rigid automation vs. agentic architecture
             </h2>
           </div>
@@ -227,7 +227,7 @@ export default function WhatIsAgenticArchitectPage() {
         <section className="space-y-6">
           <div>
             <p className="text-xs font-medium text-muted">Core Reference Blueprint</p>
-            <h2 className="font-serif text-3xl font-normal tracking-[-0.02em] text-fg mt-1">
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg mt-1">
               The 4-Layer Stack every Agentic Architect designs
             </h2>
             <p className="text-sm md:text-base text-muted mt-2 max-w-3xl leading-relaxed">
@@ -269,7 +269,7 @@ export default function WhatIsAgenticArchitectPage() {
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <Card className="p-6 md:p-7 space-y-4">
             <Badge variant="tag">Track 01 · Operators, Founders &amp; Aspiring Architects</Badge>
-            <h2 className="font-serif text-2xl font-normal text-fg">
+            <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-fg">
               Hands-on courses inside the Agentic Architect Lab
             </h2>
             <p className="text-sm text-muted leading-relaxed">
@@ -311,7 +311,7 @@ export default function WhatIsAgenticArchitectPage() {
 
         {/* FAQ */}
         <section className="space-y-5">
-          <h2 className="font-serif text-3xl font-normal text-fg">
+          <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg">
             Common questions about the Agentic Architect role
           </h2>
 

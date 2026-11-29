@@ -68,14 +68,16 @@ export default function GuidesPage() {
 
       {/* Workflow Templates */}
       <section className="space-y-4">
-        <h2 className="font-serif text-2xl sm:text-3xl font-normal text-fg">Workflow templates</h2>
+        <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg">
+          Workflow templates
+        </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {TEMPLATES_2026.map(item => (
             <Link key={item.slug} href={item.href} className="block group">
               <Card interactive className="p-6 h-full flex flex-col justify-between space-y-3">
                 <div className="space-y-2">
                   <Badge variant="tag">{item.meta}</Badge>
-                  <h3 className="font-serif text-xl font-normal text-fg group-hover:text-accent transition-colors">
+                  <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-fg group-hover:text-accent transition-colors">
                     {item.title}
                   </h3>
                   <p className="text-sm text-muted leading-relaxed">{item.description}</p>
@@ -91,13 +93,15 @@ export default function GuidesPage() {
 
       {/* Live Step-by-Step Guides */}
       <section className="space-y-4">
-        <h2 className="font-serif text-2xl sm:text-3xl font-normal text-fg">Self-paced builds</h2>
+        <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg">
+          Self-paced builds
+        </h2>
         <div className="grid grid-cols-1 gap-5">
           {liveGuides.map(guide => (
             <Link key={guide.slug} href={`/guides/${guide.slug}`} className="block group">
               <Card interactive className="p-6 space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="font-serif text-xl font-normal text-fg group-hover:text-accent transition-colors">
+                  <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-fg group-hover:text-accent transition-colors">
                     {guide.title}
                   </h3>
                   <div className="flex items-center gap-2">
@@ -124,7 +128,7 @@ export default function GuidesPage() {
       {/* Live Briefing CTA */}
       <section className="rounded-lg border border-border bg-surface p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div className="space-y-1.5 max-w-xl">
-          <h2 className="font-serif text-2xl font-normal text-fg">
+          <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-fg">
             Want a live walkthrough instead?
           </h2>
           <p className="text-sm text-muted leading-relaxed">

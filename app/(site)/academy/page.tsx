@@ -95,7 +95,7 @@ export default function AcademyPage() {
         {/* All 5 practitioner modules */}
         <section className="space-y-4">
           <div className="flex items-baseline justify-between gap-2">
-            <h2 className="font-serif text-2xl sm:text-3xl font-normal text-fg">
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg">
               All 5 practitioner modules
             </h2>
             <span className="text-xs text-muted">Module 1.1 open now</span>
@@ -145,7 +145,7 @@ export default function AcademyPage() {
         <Card className="p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
           <div className="space-y-1 max-w-2xl">
             <p className="text-xs font-medium text-muted">Team Workshops &amp; Bespoke Systems</p>
-            <h2 className="font-serif text-2xl font-normal text-fg">
+            <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-fg">
               Want private team enablement or a workflow engineered with your staff?
             </h2>
             <p className="text-sm text-muted leading-relaxed">
@@ -165,7 +165,7 @@ export default function AcademyPage() {
 
         {/* FAQ */}
         <section className="space-y-4">
-          <h2 className="font-serif text-2xl sm:text-3xl font-normal text-fg">
+          <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg">
             Frequently asked questions
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">

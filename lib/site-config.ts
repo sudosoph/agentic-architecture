@@ -13,10 +13,7 @@ export const SITE_CONFIG = {
   cal: {
     hub: 'https://cal.com/sophia-stein',
     masterclass: 'https://cal.com/sophia-stein/masterclass',
-    academy: 'https://cal.com/sophia-stein/academy',
     audit: 'https://cal.com/sophia-stein/scoping',
-    accelerator: 'https://cal.com/sophia-stein/accelerator',
-    cohortKickoff: 'https://cal.com/sophia-stein/cohort-kickoff',
     speaking: 'https://cal.com/sophia-stein/speaking',
     scoping: 'https://cal.com/sophia-stein/scoping',
   },

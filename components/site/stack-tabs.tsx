@@ -172,7 +172,7 @@ export function StackTabs() {
                 <span className="font-medium text-fg">{item.category}</span>
                 <span>{item.cost}</span>
               </div>
-              <h3 className="font-serif text-xl font-normal text-fg">
+              <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-fg">
                 {item.href ? (
                   <a
                     href={item.href}

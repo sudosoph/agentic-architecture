@@ -169,7 +169,7 @@ export default function MasterclassPage() {
         <section className="space-y-5">
           <div className="border-b border-border pb-6 space-y-2">
             <p className="text-xs font-medium text-muted">60-Minute Agenda</p>
-            <h2 className="font-serif text-3xl font-normal tracking-[-0.02em] text-fg">
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg">
               Three practical blocks, zero slide filler
             </h2>
             <p className="text-sm text-muted leading-relaxed max-w-2xl">
@@ -183,7 +183,9 @@ export default function MasterclassPage() {
               <Card key={item.window} className="p-6 flex flex-col justify-between space-y-4">
                 <div className="space-y-2">
                   <span className="text-xs font-medium text-muted tabular-nums">{item.window}</span>
-                  <h2 className="font-serif text-xl font-normal text-fg">{item.title}</h2>
+                  <h2 className="font-display text-xl font-semibold tracking-[-0.02em] text-fg">
+                    {item.title}
+                  </h2>
                   <p className="text-sm text-muted leading-relaxed">{item.detail}</p>
                 </div>
                 <p className="text-xs text-fg/85 pt-3 border-t border-border">{item.outcome}</p>
@@ -195,7 +197,7 @@ export default function MasterclassPage() {
         {/* Next Steps Bridge */}
         <Card className="p-6 md:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
           <div className="space-y-1 max-w-xl">
-            <h2 className="font-serif text-2xl font-normal text-fg">
+            <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-fg">
               Ready to explore structured courses or scope a custom build?
             </h2>
             <p className="text-sm text-muted leading-relaxed">
@@ -228,7 +230,7 @@ export default function MasterclassPage() {
 
         {/* FAQ */}
         <section className="space-y-4">
-          <h2 className="font-serif text-2xl sm:text-3xl font-normal text-fg">
+          <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg">
             Frequently asked questions
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">

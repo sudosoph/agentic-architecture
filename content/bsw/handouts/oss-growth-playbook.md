@@ -1,5 +1,7 @@
 # The OSS Growth Playbook
-## How AI Tools Grow :  and How Your Startup Can Use the Same Playbook
+## How Open-Source AI Tools Grow and How Lean Teams Use the Same Playbook
+
+> Four repeatable distribution and licensing habits shared by the open-source AI tools behind the workshop stack.
 
 **A take-home reference from "Architecting Agentic Workflows for the Lean 2026 Startup"**
 *Boulder Startup Week 2026 · Sophia Stein · AI Architect*

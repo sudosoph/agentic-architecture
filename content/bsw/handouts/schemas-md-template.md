@@ -1,4 +1,4 @@
-# Agent Schemas :  JSON output shapes
+# Agent Schemas: JSON Output Shapes
 
 > Every Claude node returns typed JSON to the next node. Schemas are the contract. Connections that don't break.
 

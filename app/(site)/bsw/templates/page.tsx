@@ -63,7 +63,9 @@ export default function BswTemplatesPage() {
       </div>
 
       <section className="space-y-4">
-        <h2 className="font-serif text-2xl font-normal text-fg">n8n workflows</h2>
+        <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-fg">
+          n8n workflows
+        </h2>
         <div className="divide-y divide-border border-t border-b border-border">
           {TEMPLATES.map(({ slug, title, cost, body, filename }) => (
             <div key={slug} className="py-5">
@@ -85,7 +87,9 @@ export default function BswTemplatesPage() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="font-serif text-2xl font-normal text-fg">Seed files</h2>
+        <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-fg">
+          Seed files
+        </h2>
         <div className="divide-y divide-border border-t border-b border-border">
           {SEED_FILES.map(({ name, body, filename }) => (
             <div key={filename} className="py-5">

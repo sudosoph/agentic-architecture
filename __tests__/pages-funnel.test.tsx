@@ -22,9 +22,13 @@ import FractionalAiCtoPage from '@/app/(site)/fractional-ai-cto/page'
 import StackPage from '@/app/(site)/stack/page'
 import LibraryPage from '@/app/(site)/library/page'
 import BswPage from '@/app/(site)/bsw/page'
+import BswHandoutsPage from '@/app/(site)/bsw/handouts/page'
 import GuidesPage from '@/app/(site)/guides/page'
 import NowPage from '@/app/(site)/now/page'
 import SponsorPage from '@/app/(site)/sponsor/page'
+import ResearchPage from '@/app/(site)/research/page'
+import WhatIsAgenticArchitectPage from '@/app/(site)/what-is-an-agentic-architect/page'
+import { SITE_CONFIG } from '@/lib/site-config'
 import { sanitizeBswMarkdown } from '../scripts/sync-bsw.mjs'
 
 describe('Option A Funnel, Skool Lab, Teaching, Stack, and Redirect Pages', () => {
@@ -39,9 +43,12 @@ describe('Option A Funnel, Skool Lab, Teaching, Stack, and Redirect Pages', () =
       { name: 'FractionalAiCtoPage', Comp: FractionalAiCtoPage },
       { name: 'StackPage', Comp: StackPage },
       { name: 'BswPage', Comp: BswPage },
+      { name: 'BswHandoutsPage', Comp: BswHandoutsPage },
       { name: 'GuidesPage', Comp: GuidesPage },
       { name: 'NowPage', Comp: NowPage },
       { name: 'SponsorPage', Comp: SponsorPage },
+      { name: 'ResearchPage', Comp: ResearchPage },
+      { name: 'WhatIsAgenticArchitectPage', Comp: WhatIsAgenticArchitectPage },
     ]
 
     for (const { name, Comp } of pages) {
@@ -61,6 +68,9 @@ describe('Option A Funnel, Skool Lab, Teaching, Stack, and Redirect Pages', () =
       expect(lower, `${name} brand brain`).not.toContain('brand brain')
       expect(lower, `${name} ai org chart`).not.toContain('ai org chart')
       expect(text, `${name} should have no em-dash`).not.toContain('\u2014')
+      expect(html, `${name} should use font-display instead of legacy font-serif`).not.toContain(
+        'font-serif',
+      )
       unmount()
     }
   })
@@ -151,6 +161,9 @@ describe('Option A Funnel, Skool Lab, Teaching, Stack, and Redirect Pages', () =
     expect(links).toContain('/starter-kit')
 
     const fullText = container.textContent ?? ''
+    expect('accelerator' in SITE_CONFIG.cal).toBe(false)
+    const processGrid = container.querySelector('section .grid')
+    expect(processGrid?.className).not.toContain('sm:divide-x')
     expect(fullText).not.toContain('what to buy off the shelf, what to skip')
     expect(fullText).toContain('two active team sprints per quarter')
     expect(fullText).toContain('Intake, Research & Proposal Triage')
@@ -217,6 +230,7 @@ describe('Option A Funnel, Skool Lab, Teaching, Stack, and Redirect Pages', () =
     expect(text).toContain('McKinsey')
     expect(text).toContain('Columbia')
     expect(text).toContain('Google')
+    expect(text).toContain('(systems')
     expect(text.toLowerCase()).not.toContain('personal capacity')
     expect(text).not.toContain('$250,000')
     expect(text).not.toContain('$450,000')
@@ -247,7 +261,24 @@ describe('Option A Funnel, Skool Lab, Teaching, Stack, and Redirect Pages', () =
       'utf8',
     )
     expect(tutorialMd).not.toContain('architect-audit-bsw')
+    expect(tutorialMd).not.toContain('Sophia Stein/bsw26-agentic-workflows')
     expect(tutorialMd).not.toContain('\u2014')
+
+    const bswSlides = fs.readFileSync(path.join(process.cwd(), 'public/slides/bsw26.html'), 'utf8')
+    expect(bswSlides).not.toContain('github.com/Sophia Stein')
+    expect(bswSlides).not.toContain('reveal.js@5.1.0/plugin/highlight/github.css')
+
+    const masterclassSlides = fs.readFileSync(
+      path.join(process.cwd(), 'public/slides/masterclass-2026.html'),
+      'utf8',
+    )
+    expect(masterclassSlides).not.toContain('Georgia, serif')
+
+    const { container: handoutsContainer } = render(<BswHandoutsPage />)
+    const handoutsText = handoutsContainer.textContent ?? ''
+    expect(handoutsText).not.toContain('**Workshop:**')
+    expect(handoutsText).not.toContain("Sophia's voice")
+    expect(handoutsText).not.toContain(' : ')
 
     const sample =
       '**Office Hours · 5 free 30-min audits for BSW attendees:** [cal.com/sophia-stein/architect-audit-bsw](https://cal.com/sophia-stein/architect-audit-bsw) (capped at 5 bookings)\n**Newsletter:** [agenticarchitect.ai/blog](https://agenticarchitect.ai/blog) — weekly deep-dives'

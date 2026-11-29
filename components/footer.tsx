@@ -10,7 +10,7 @@ const WRITING_LINKS = [
 
 const PRACTICE_LINKS = [
   { href: '/about', label: 'About Sophia' },
-  { href: '/courses', label: 'Courses & Skool Lab' },
+  { href: '/courses', label: 'Courses & The Lab' },
   { href: '/work-with-me', label: 'Work With Me' },
   { href: '/teaching', label: 'Speaking & Teaching' },
 ]

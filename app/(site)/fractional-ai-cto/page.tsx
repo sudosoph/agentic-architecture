@@ -141,7 +141,7 @@ export default function FractionalAiCtoPage() {
 
           <PageHeader
             title="Fractional Chief AI Officer & Fractional AI CTO"
-            description="Part-time executive AI leadership and hands-on workflow engineering in one seat: backed by Computer Science at Columbia, enterprise software consulting at McKinsey, and leading internal AI trainings and workshops at Google."
+            description="Part-time executive AI leadership and hands-on workflow engineering in one seat: combining Computer Science at Columbia (systems architecture), enterprise software consulting at McKinsey (build-vs-buy strategy), and dozens of internal AI workshops led at Google (team adoption)."
           />
 
           <div className="flex flex-wrap gap-3 pt-1">
@@ -195,7 +195,7 @@ export default function FractionalAiCtoPage() {
 
         {/* Qualitative Trade-Off Matrix (Zero Salary Numbers) */}
         <section className="space-y-4">
-          <h2 className="font-serif text-2xl sm:text-3xl font-normal text-fg">
+          <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg">
             Why scaling organizations choose fractional AI leadership
           </h2>
           <div className="overflow-x-auto rounded-lg border border-border bg-surface">
@@ -227,7 +227,7 @@ export default function FractionalAiCtoPage() {
 
         {/* FAQ */}
         <section className="space-y-4">
-          <h2 className="font-serif text-2xl sm:text-3xl font-normal text-fg">
+          <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg">
             Fractional leadership &amp; governance FAQ
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">

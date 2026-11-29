@@ -64,7 +64,7 @@ export default function BoulderPage() {
         <PageHeader
           meta="Based in Boulder, CO · Serving Denver & the Colorado Front Range"
           title="Boulder & Denver Corporate AI Training, Workshops & Advisory"
-          description="In-person AI workshops and workflow automation sprints for Colorado teams, led by an AI architect with experience running internal AI trainings at Google, enterprise software consulting at McKinsey, and Computer Science at Columbia."
+          description="In-person AI workshops and workflow automation sprints for Colorado teams, led by an AI architect combining Computer Science at Columbia (systems design), enterprise software consulting at McKinsey (build-vs-buy strategy), and dozens of internal AI workshops led at Google (team adoption)."
         />
         <div className="flex flex-wrap gap-3 pt-1">
           <Button variant="primary" size="lg" href={SITE_CONFIG.cal.speaking}>
@@ -84,19 +84,25 @@ export default function BoulderPage() {
       </div>
 
       {/* Local Credibility Strip */}
-      <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card className="p-5 space-y-1">
-          <p className="font-serif text-2xl text-fg tabular-nums">300+ Participants</p>
+          <p className="font-display text-2xl font-semibold tracking-[-0.02em] text-fg tabular-nums">
+            300+ Participants
+          </p>
           <p className="text-xs font-medium text-fg">3 Live Labs &amp; Boulder Startup Week</p>
           <p className="text-xs text-muted">Hands-on workflow labs including RegenHub during BSW</p>
         </Card>
         <Card className="p-5 space-y-1">
-          <p className="font-serif text-2xl text-fg">In-Person Across CO</p>
+          <p className="font-display text-2xl font-semibold tracking-[-0.02em] text-fg">
+            In-Person Across CO
+          </p>
           <p className="text-xs font-medium text-fg">Boulder, Denver &amp; Front Range</p>
           <p className="text-xs text-muted">Zero travel overhead for local offsites and office labs</p>
         </Card>
         <Card className="p-5 space-y-1">
-          <p className="font-serif text-2xl text-fg">Owned Workflows</p>
+          <p className="font-display text-2xl font-semibold tracking-[-0.02em] text-fg">
+            Owned Workflows
+          </p>
           <p className="text-xs font-medium text-fg">Built Inside Your Stack</p>
           <p className="text-xs text-muted">Plain-English SOPs, privacy tiers, and human review gates</p>
         </Card>
@@ -104,14 +110,16 @@ export default function BoulderPage() {
 
       {/* Programs Grid */}
       <section className="space-y-5">
-        <h2 className="font-serif text-3xl font-normal text-fg">
+        <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg">
           Front Range training &amp; advisory formats
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {COLORADO_PROGRAMS.map(item => (
             <Card key={item.title} className="p-6 space-y-3">
               <Badge variant="tag">{item.badge}</Badge>
-              <h3 className="font-serif text-xl font-normal text-fg">{item.title}</h3>
+              <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-fg">
+                {item.title}
+              </h3>
               <p className="text-sm text-muted leading-relaxed">{item.body}</p>
             </Card>
           ))}

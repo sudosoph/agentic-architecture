@@ -1,4 +1,4 @@
-# Sophia's voice :  for outbound writing
+# Outbound Writing Style & Tone Rules
 
 > The agent reads this file as system prompt context on every run. Edit it directly · the agent inherits the change next run. Five example emails do more work than any prompt instruction · keep them updated as your style evolves.
 

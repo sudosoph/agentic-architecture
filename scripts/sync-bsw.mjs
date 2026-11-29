@@ -37,6 +37,15 @@ export function sanitizeBswMarkdown(raw) {
     )
     .replace(/https?:\/\/(?:www\.)?github\.com\/[a-z0-9_-]+\/bsw26-agentic-workflows/gi, 'https://agenticarchitect.ai/bsw')
     .replace(/github\.com\/[a-z0-9_-]+\/bsw26-agentic-workflows/gi, 'agenticarchitect.ai/bsw')
+    .replace(/github\.com\/sudo\x73oph\b/gi, 'agenticarchitect.ai/bsw')
+    .replace(
+      /gh repo fork (?:sudo\x73oph|Sophia Stein)\/bsw26-agentic-workflows --clone/gi,
+      'curl -fsSLO https://agenticarchitect.ai/bsw/templates/bsw-growth-agent.json',
+    )
+    .replace(
+      /reveal\.js@5\.1\.0\/plugin\/highlight\/github\.css/g,
+      'gh/highlightjs/cdn-release@11.9.0/build/styles/github.min.css',
+    )
     .replace(/@?sudo\x73oph/gi, 'Sophia Stein')
     .replace(/\bvoice\.md\b/gi, 'operating-rules.md')
     .replace(/\bicp\.md\b/gi, 'qualification-criteria.md')

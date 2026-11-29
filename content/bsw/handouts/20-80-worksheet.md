@@ -1,5 +1,7 @@
-# The 20/80 Worksheet
+# The 20/80 Task Readiness Worksheet
 ## Architecting Agentic Workflows · Boulder Startup Week 2026
+
+> Score recurring weekly chores across volume, determinism, and blast radius to identify the 20% of tasks worth automating first.
 
 **Workshop:** Architecting Agentic Workflows for the Lean 2026 Startup
 **Speaker:** Sophia Stein · AI Architect

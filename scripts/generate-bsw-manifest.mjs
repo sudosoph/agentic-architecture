@@ -27,21 +27,36 @@ async function mdToHtml(content) {
   return String(file).replace(/<table>([\s\S]*?)<\/table>/g, '<div class="table-scroll"><table>$1</table></div>')
 }
 
+function stripInlineMarkdown(str) {
+  return String(str)
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/\*([^*]+)\*/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\s+:\s+/g, ': ')
+    .trim()
+}
+
 function extractTitle(content) {
   const match = content.match(/^#\s+(.+?)\s*$/m)
-  return match ? match[1].trim() : ''
+  return match ? stripInlineMarkdown(match[1]) : ''
 }
 
 function extractDescription(content) {
   // Prefer the first blockquote (most BSW docs lead with one)
   const bq = content.match(/^>\s+(.+?)(?:\n|$)/m)
-  if (bq) return bq[1].trim().replace(/^\*+|\*+$/g, '').trim()
-  // Fallback: first non-heading, non-empty paragraph
+  if (bq) return stripInlineMarkdown(bq[1].trim().replace(/^\*+|\*+$/g, ''))
+  // Fallback: first non-heading, non-empty, non-rule paragraph
   const lines = content.split('\n')
   for (const line of lines) {
     const trimmed = line.trim()
-    if (trimmed && !trimmed.startsWith('#') && !trimmed.startsWith('>')) {
-      return trimmed.slice(0, 200)
+    if (
+      trimmed &&
+      !trimmed.startsWith('#') &&
+      !trimmed.startsWith('>') &&
+      !trimmed.startsWith('---')
+    ) {
+      return stripInlineMarkdown(trimmed).slice(0, 200)
     }
   }
   return ''

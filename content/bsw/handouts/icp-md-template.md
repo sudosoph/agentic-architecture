@@ -1,4 +1,4 @@
-# ICP :  Ideal Customer Profile
+# Ideal Customer Profile (ICP) Template
 
 > The discovery agent reads this file on every run as system context. Edit it monthly as your understanding sharpens. Config-as-files.
 

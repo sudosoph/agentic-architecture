@@ -117,14 +117,13 @@ Right-click `operating-rules.md` → Get link → copy. Save the file ID (betwee
 
 Two options:
 
-**Option A: fork the repo (fastest)**
+**Option A: download the ready-to-import JSON (fastest)**
 ```bash
-# In your terminal
-gh repo fork Sophia Stein/bsw26-agentic-workflows --clone
-cd bsw-growth-agent
+# Download directly from the open workshop archive
+curl -fsSLO https://agenticarchitect.ai/bsw/templates/bsw-growth-agent.json
 ```
 
-Then in n8n: **Workflows → Add → Import from File** → upload `n8n/bsw-growth-agent.json`. The full workflow appears with placeholder credentials. You only need to wire the credentials and replace the placeholder IDs (covered below).
+Then in n8n: **Workflows → Add → Import from File** → upload `bsw-growth-agent.json` (or download both full and free-tier JSONs on [/bsw/templates](/bsw/templates)). The full workflow appears with placeholder credentials. You only need to wire the credentials and replace the placeholder IDs (covered below).
 
 **Option B: build from scratch (this tutorial)**
 Follow the 17 steps below.

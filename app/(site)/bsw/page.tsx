@@ -94,7 +94,7 @@ export default function BswPage() {
 
       {/* Materials Grid */}
       <section className="space-y-4">
-        <h2 className="font-serif text-2xl sm:text-3xl font-normal text-fg">
+        <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg">
           Open workshop materials
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -126,7 +126,7 @@ export default function BswPage() {
 
       {/* Core Takeaways */}
       <section className="space-y-4">
-        <h2 className="font-serif text-2xl sm:text-3xl font-normal text-fg">
+        <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg">
           Three core patterns from the lab
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -142,7 +142,7 @@ export default function BswPage() {
       {/* Next Steps CTA */}
       <section className="rounded-lg border border-border bg-surface p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div className="space-y-1.5 max-w-2xl">
-          <h2 className="font-serif text-2xl font-normal text-fg">
+          <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-fg">
             Missed the live Boulder session or ready to go deeper?
           </h2>
           <p className="text-sm text-muted leading-relaxed">

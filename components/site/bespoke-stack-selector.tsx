@@ -111,7 +111,7 @@ export function BespokeStackSelector() {
     <Card className="p-6 md:p-8 space-y-6">
       <div className="space-y-1.5 max-w-3xl">
         <p className="text-xs font-medium text-muted">Interactive Architecture Matrix</p>
-        <h2 className="font-serif text-2xl sm:text-3xl font-normal text-fg">
+        <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg">
           Model routing, API primitives &amp; Vertical AI build-vs-buy selector
         </h2>
         <p className="text-sm text-muted leading-relaxed">

@@ -66,7 +66,9 @@ export default function SponsorPage() {
           <Card key={tier.name} className="p-6 flex flex-col justify-between space-y-4">
             <div className="space-y-2.5">
               <Badge variant="tag">{tier.tag}</Badge>
-              <h2 className="font-serif text-xl font-normal text-fg">{tier.name}</h2>
+              <h2 className="font-display text-xl font-semibold tracking-[-0.02em] text-fg">
+                {tier.name}
+              </h2>
               <p className="text-xs font-medium text-fg/80">{tier.spec}</p>
               <p className="text-sm text-muted leading-relaxed">{tier.body}</p>
             </div>
@@ -85,7 +87,7 @@ export default function SponsorPage() {
 
       <section className="rounded-lg border border-border bg-surface p-6 md:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div className="space-y-1">
-          <h2 className="font-serif text-2xl font-normal text-fg">
+          <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-fg">
             Request availability &amp; media kit
           </h2>
           <p className="text-sm text-muted">

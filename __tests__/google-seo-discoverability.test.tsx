@@ -125,6 +125,13 @@ describe('Google Discoverability, Technical SEO & Exact-Match Brand Authority', 
     expect(fs.readFileSync(indexNowPath, 'utf8').trim()).toBe(
       'aa8f4d2e9c1b7e6a5d3f0c8b4e2a1d9f',
     )
+
+    const openNextRaw = fs.readFileSync(path.join(process.cwd(), 'open-next.config.ts'), 'utf8')
+    expect(openNextRaw).toContain('static-assets-incremental-cache')
+    expect(openNextRaw).toContain('enableCacheInterception: true')
+
+    const wranglerRaw = fs.readFileSync(path.join(process.cwd(), 'wrangler.jsonc'), 'utf8')
+    expect(wranglerRaw).toContain('"binding": "ASSETS"')
   })
 
   it('declares canonical URLs across homepage, blog hub, blog posts, and pillar page without root canonical override', async () => {

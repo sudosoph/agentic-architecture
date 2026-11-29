@@ -52,6 +52,22 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  async headers() {
+    return [
+      {
+        source: '/downloads/:file*.md',
+        headers: [{ key: 'Content-Type', value: 'text/markdown; charset=utf-8' }],
+      },
+      {
+        source: '/downloads/:file*.csv',
+        headers: [{ key: 'Content-Type', value: 'text/csv; charset=utf-8' }],
+      },
+      {
+        source: '/downloads/:file*.json',
+        headers: [{ key: 'Content-Type', value: 'application/json; charset=utf-8' }],
+      },
+    ]
+  },
   async redirects() {
     return [
       {

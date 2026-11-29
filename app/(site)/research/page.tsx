@@ -64,7 +64,9 @@ export default function ResearchPage() {
           <Card key={item.title} className="p-6 flex flex-col justify-between space-y-4">
             <div className="space-y-2.5">
               <Badge variant="tag">{item.badge}</Badge>
-              <h2 className="font-serif text-xl font-normal text-fg leading-snug">{item.title}</h2>
+              <h2 className="font-display text-xl font-semibold tracking-[-0.02em] text-fg leading-snug">
+                {item.title}
+              </h2>
               <p className="text-sm text-muted leading-relaxed">{item.body}</p>
             </div>
             <div className="pt-3 border-t border-border">
@@ -80,7 +82,7 @@ export default function ResearchPage() {
       <Card className="p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <p className="text-xs font-medium text-muted">Open-Source Lab Curriculum</p>
-          <h2 className="font-serif text-xl font-normal text-fg">
+          <h2 className="font-display text-xl font-semibold tracking-[-0.02em] text-fg">
             Boulder Startup Week: 17-Step Autonomous Workflow Lab
           </h2>
           <p className="text-sm text-muted">
@@ -105,7 +107,7 @@ export default function ResearchPage() {
             <p className="text-xs font-medium text-muted tabular-nums">
               Engineering &amp; Model Benchmarks ({technicalPosts.length} Notes)
             </p>
-            <h2 className="font-serif text-3xl font-normal tracking-[-0.02em] text-fg mt-1">
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg mt-1">
               Production architecture, hardware physics &amp; evaluation harnesses
             </h2>
           </div>
@@ -137,7 +139,7 @@ export default function ResearchPage() {
                         {date} · {post.readingMinutes ?? 6} min
                       </span>
                     </div>
-                    <h3 className="font-serif text-xl font-normal text-fg group-hover:text-accent transition-colors leading-snug">
+                    <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-fg group-hover:text-accent transition-colors leading-snug">
                       {post.title}
                     </h3>
                     <p className="text-xs text-muted leading-relaxed line-clamp-2">

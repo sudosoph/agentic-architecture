@@ -77,7 +77,7 @@ export function OssHardwareSizer() {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <p className="text-xs font-medium text-muted">Interactive Stack &amp; Hardware Sizer</p>
-          <h2 className="font-serif text-2xl sm:text-3xl font-normal text-fg mt-1">
+          <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg mt-1">
             Pick your workload: vendor-neutral hardware physics &amp; margin math
           </h2>
         </div>
@@ -153,7 +153,10 @@ export function OssHardwareSizer() {
           </div>
           <div className="pt-3 mt-3 border-t border-border">
             <p className="text-xs text-muted">Estimated 12-Month Savings</p>
-            <p data-testid="oss-annual-savings" className="font-serif text-3xl text-fg mt-0.5">
+            <p
+              data-testid="oss-annual-savings"
+              className="font-display text-3xl font-semibold tracking-[-0.02em] text-fg mt-0.5"
+            >
               ${annualSavings.toLocaleString('en-US')}/yr
             </p>
           </div>

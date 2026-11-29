@@ -176,7 +176,7 @@ export function StarterKitBuilder() {
       <section className="rounded-lg border border-border bg-surface p-6 md:p-8 space-y-6">
         <div className="space-y-1">
           <p className="text-xs font-medium text-muted">Interactive Diagnostic Tool</p>
-          <h2 className="font-serif text-2xl sm:text-3xl font-normal text-fg">
+          <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg">
             3. Score a workflow with the 20/80 Readiness Calculator
           </h2>
           <p className="text-sm text-muted">
@@ -256,7 +256,10 @@ export function StarterKitBuilder() {
               <Badge variant={verdict.badge}>{verdict.bucket}</Badge>
             </div>
 
-            <p data-testid="readiness-score" className="font-serif text-4xl text-fg">
+            <p
+              data-testid="readiness-score"
+              className="font-display text-4xl font-semibold tracking-[-0.025em] text-fg"
+            >
               {score} <span className="text-lg font-sans text-muted">/ 25</span>
             </p>
 
