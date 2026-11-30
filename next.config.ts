@@ -84,11 +84,7 @@ const nextConfig: NextConfig = {
         headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
       },
       {
-        source: '/bsw/templates/:file*.csv',
-        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
-      },
-      {
-        source: '/bsw/templates/:file*.json',
+        source: '/bsw/templates/:file',
         headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
       },
       {
@@ -96,11 +92,15 @@ const nextConfig: NextConfig = {
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }],
       },
       {
-        source: '/opengraph-image:rest*',
+        source: '/:og(opengraph-image.*)',
         headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
       },
       {
-        source: '/blog/:slug/opengraph-image:rest*',
+        source: '/:section/:og(opengraph-image.*)',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+      },
+      {
+        source: '/blog/:slug/:og(opengraph-image.*)',
         headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
       },
     ]
