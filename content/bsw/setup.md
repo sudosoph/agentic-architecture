@@ -250,10 +250,10 @@ Only the *vendor* of each step changes. **Patterns don't change. Tools do.**
 
 ## Resources
 
-- **Default workflow:** [`n8n/bsw-growth-agent.json`](./n8n/bsw-growth-agent.json) :  Anthropic + Firecrawl
-- **Lite workflow:** [`n8n/bsw-growth-agent-lite.json`](./n8n/bsw-growth-agent-lite.json) :  Groq + Jina (free tier path)
-- **Tutorial:** [TUTORIAL.md](./TUTORIAL.md) :  full 17-step build
-- **Workshop deck:** [`slides/index.html`](./slides/index.html)
+- **Default workflow:** [`bsw-growth-agent.json`](/bsw/templates/bsw-growth-agent.json) :  Anthropic + Firecrawl
+- **Lite workflow:** [`bsw-growth-agent-lite.json`](/bsw/templates/bsw-growth-agent-lite.json) :  Groq + Jina (free tier path)
+- **Tutorial:** [17-Step Tutorial](/bsw/tutorial) :  full 17-step build
+- **Workshop deck:** [Open Workshop Slides](/slides/bsw26)
 
 ---
 

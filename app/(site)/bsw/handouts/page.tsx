@@ -71,7 +71,7 @@ export default function BswHandoutsPage() {
           </li>
           <li>
             <a
-              href="/slides/bsw26.html"
+              href="/slides/bsw26"
               target="_blank"
               rel="noopener noreferrer"
               className="text-fg underline underline-offset-3 decoration-border hover:decoration-fg"

@@ -86,6 +86,9 @@ describe('Google Discoverability, Technical SEO & Exact-Match Brand Authority', 
       ['self-fixing-docs-agent', '/blog/document-ocr-for-agents'],
       ['seven-conversations', '/blog/hire-ai-agency-vs-in-house'],
       ['three-things-i-got-wrong', '/blog/loop-engineering'],
+      ['mcp-security-audit', '/blog/mcp-server-audit-2026'],
+      ['agent-oauth', '/blog/the-4-legged-identity'],
+      ['eval-harness', '/blog/eval-harness-catches-regressions'],
     ]) {
       const rule = redirects.find(r => r.source === `/blog/${oldSlug}`)
       expect(rule?.permanent, `${oldSlug} 308 redirect`).toBe(true)
@@ -95,7 +98,11 @@ describe('Google Discoverability, Technical SEO & Exact-Match Brand Authority', 
     for (const [oldAsset, dest] of [
       ['/book', '/work-with-me'],
       ['/library', '/courses'],
-      ['/favicon.ico', '/icon.svg'],
+      ['/home/me/agent-workspace', '/starter-kit'],
+      ['/bsw/n8n/bsw-growth-agent.json', '/bsw/templates/bsw-growth-agent.json'],
+      ['/bsw/n8n/README.md', '/bsw/setup'],
+      ['/bsw/slides/index.html', '/bsw'],
+      ['/bsw/TUTORIAL.md', '/bsw/tutorial'],
       ['/downloads/icp-and-offer-positioning.md', '/starter-kit'],
       ['/downloads/voice-md-brand-brain-template.md', '/starter-kit'],
     ]) {
@@ -103,6 +110,10 @@ describe('Google Discoverability, Technical SEO & Exact-Match Brand Authority', 
       expect(rule?.permanent, `${oldAsset} 308 redirect`).toBe(true)
       expect(rule?.destination).toBe(dest)
     }
+
+    const faviconPath = path.join(process.cwd(), 'public/favicon.ico')
+    expect(fs.existsSync(faviconPath)).toBe(true)
+    expect(fs.statSync(faviconPath).size).toBeGreaterThan(200)
   })
 
   it('includes Google Search Console verification tag, HTML verification file, and IndexNow key', () => {
@@ -273,5 +284,34 @@ describe('Google Discoverability, Technical SEO & Exact-Match Brand Authority', 
     const ksHtml = await ksRes.text()
     expect(ksHtml).toContain('/studio')
     expect(ksHtml).toContain('KEYSTATIC_GITHUB_CLIENT_ID')
+  })
+
+  it('includes all 20 curriculum modules and fresh lastModified dates in sitemap, sets X-Robots-Tag noindex on raw downloads/feeds/OG routes, and links all static pages internally', async () => {
+    const entries = sitemap()
+    const urlMap = new Map(entries.map(e => [e.url, e]))
+    expect(urlMap.has('https://agenticarchitect.ai/courses/2-3-finance-fpa-deterministic-harnesses')).toBe(true)
+    expect(urlMap.has('https://agenticarchitect.ai/courses/4-4-zero-port-tailscale-mesh-networking')).toBe(true)
+
+    const augPost = urlMap.get('https://agenticarchitect.ai/blog/cold-email-agent')
+    expect(augPost).toBeDefined()
+    expect(new Date(augPost!.lastModified!).getTime()).toBeGreaterThanOrEqual(
+      new Date('2026-11-28T00:00:00Z').getTime(),
+    )
+
+    const headersRaw = fs.readFileSync(path.join(process.cwd(), 'public/_headers'), 'utf8')
+    expect(headersRaw).toContain('X-Robots-Tag: noindex')
+
+    const nextHeaders = await nextConfig.headers!()
+    const hasOgNoindex = nextHeaders.some(
+      h =>
+        h.source.includes('opengraph-image') &&
+        h.headers.some(kv => kv.key === 'X-Robots-Tag' && kv.value.includes('noindex')),
+    )
+    expect(hasOgNoindex).toBe(true)
+
+    const footerRaw = fs.readFileSync(path.join(process.cwd(), 'components/footer.tsx'), 'utf8')
+    for (const r of ['/sponsor', '/research', '/guides', '/boulder', '/now', '/fractional-ai-cto']) {
+      expect(footerRaw).toContain(`'${r}'`)
+    }
   })
 })

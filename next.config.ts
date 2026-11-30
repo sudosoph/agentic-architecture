@@ -44,6 +44,10 @@ const RENAMED_SLUGS: Array<[string, string]> = [
   ['self-fixing-docs-agent', 'document-ocr-for-agents'],
   ['seven-conversations', 'hire-ai-agency-vs-in-house'],
   ['three-things-i-got-wrong', 'loop-engineering'],
+  // Google Search Console legacy 404 blog slugs
+  ['mcp-security-audit', 'mcp-server-audit-2026'],
+  ['agent-oauth', 'the-4-legged-identity'],
+  ['eval-harness', 'eval-harness-catches-regressions'],
 ]
 
 const nextConfig: NextConfig = {
@@ -56,15 +60,48 @@ const nextConfig: NextConfig = {
     return [
       {
         source: '/downloads/:file*.md',
-        headers: [{ key: 'Content-Type', value: 'text/markdown; charset=utf-8' }],
+        headers: [
+          { key: 'Content-Type', value: 'text/markdown; charset=utf-8' },
+          { key: 'X-Robots-Tag', value: 'noindex' },
+        ],
       },
       {
         source: '/downloads/:file*.csv',
-        headers: [{ key: 'Content-Type', value: 'text/csv; charset=utf-8' }],
+        headers: [
+          { key: 'Content-Type', value: 'text/csv; charset=utf-8' },
+          { key: 'X-Robots-Tag', value: 'noindex' },
+        ],
       },
       {
         source: '/downloads/:file*.json',
-        headers: [{ key: 'Content-Type', value: 'application/json; charset=utf-8' }],
+        headers: [
+          { key: 'Content-Type', value: 'application/json; charset=utf-8' },
+          { key: 'X-Robots-Tag', value: 'noindex' },
+        ],
+      },
+      {
+        source: '/downloads/:file*.pdf',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+      },
+      {
+        source: '/bsw/templates/:file*.csv',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+      },
+      {
+        source: '/bsw/templates/:file*.json',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+      },
+      {
+        source: '/slides/:file*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }],
+      },
+      {
+        source: '/opengraph-image:rest*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+      },
+      {
+        source: '/blog/:slug/opengraph-image:rest*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
       },
     ]
   },
@@ -93,6 +130,17 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/contact',
+        has: [
+          {
+            type: 'query',
+            key: 'subject',
+          },
+        ],
+        destination: '/contact',
+        permanent: true,
+      },
+      {
         source: '/agentic-architect',
         destination: '/what-is-an-agentic-architect',
         permanent: true,
@@ -118,8 +166,33 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: '/favicon.ico',
-        destination: '/icon.svg',
+        source: '/home/me/agent-workspace',
+        destination: '/starter-kit',
+        permanent: true,
+      },
+      {
+        source: '/bsw/n8n/bsw-growth-agent.json',
+        destination: '/bsw/templates/bsw-growth-agent.json',
+        permanent: true,
+      },
+      {
+        source: '/bsw/n8n/README.md',
+        destination: '/bsw/setup',
+        permanent: true,
+      },
+      {
+        source: '/bsw/n8n/:file*',
+        destination: '/bsw/templates',
+        permanent: true,
+      },
+      {
+        source: '/bsw/slides/index.html',
+        destination: '/bsw',
+        permanent: true,
+      },
+      {
+        source: '/bsw/TUTORIAL.md',
+        destination: '/bsw/tutorial',
         permanent: true,
       },
       {
@@ -130,6 +203,21 @@ const nextConfig: NextConfig = {
       {
         source: '/downloads/voice-md-brand-brain-template.md',
         destination: '/starter-kit',
+        permanent: true,
+      },
+      {
+        source: '/downloads/corporate-ld-reimbursement-letter.pdf',
+        destination: '/courses',
+        permanent: true,
+      },
+      {
+        source: '/downloads/corporate-ld-reimbursement-letter.md',
+        destination: '/courses',
+        permanent: true,
+      },
+      {
+        source: '/downloads/ld-stipend-approval-letter.md',
+        destination: '/courses',
         permanent: true,
       },
       {

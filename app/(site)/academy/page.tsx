@@ -82,13 +82,6 @@ export default function AcademyPage() {
             <Button variant="outline" size="md" href="/courses">
               View All 3 Skool Lab Tracks
             </Button>
-            <a
-              href="/downloads/ld-stipend-approval-letter.md"
-              download
-              className="press-scale inline-flex items-center justify-center rounded-md border border-border bg-surface px-4 py-2 text-sm font-medium text-fg hover:border-fg/45"
-            >
-              Download L&amp;D Approval Template
-            </a>
           </div>
         </div>
 

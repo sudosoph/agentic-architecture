@@ -113,7 +113,7 @@ export function HomeWritingExplorer({ posts }: { posts: PostMeta[] }) {
           {TOPIC_CLUSTERS.map((cluster, idx) => (
             <span key={cluster.href} className="inline-flex items-center gap-2">
               {idx > 0 && <span className="text-border">·</span>}
-              <Link href={cluster.href} className="hover:text-fg transition-colors">
+              <Link href={cluster.href} rel="nofollow" className="hover:text-fg transition-colors">
                 {cluster.label}
               </Link>
             </span>
@@ -149,6 +149,7 @@ export function HomeWritingExplorer({ posts }: { posts: PostMeta[] }) {
                 <div className="flex items-center justify-between gap-2 text-[11px] tabular-nums pt-0.5">
                   <Link
                     href={`/blog?track=${track}`}
+                    rel="nofollow"
                     className="font-medium text-accent hover:underline"
                   >
                     {TRACK_LABELS[track]}
@@ -212,7 +213,7 @@ export function HomeWritingExplorer({ posts }: { posts: PostMeta[] }) {
                 </div>
 
                 <div className="md:col-span-3 md:text-right text-xs text-muted tabular-nums">
-                  <Link href={`/blog?track=${track}`} className="hover:text-fg">
+                  <Link href={`/blog?track=${track}`} rel="nofollow" className="hover:text-fg">
                     {TRACK_LABELS[track]}
                   </Link>{' '}
                   · {post.readingMinutes ?? 6} min
@@ -231,6 +232,7 @@ export function HomeWritingExplorer({ posts }: { posts: PostMeta[] }) {
         </span>
         <Link
           href={activeTrack === 'all' ? '/blog' : `/blog?track=${activeTrack}`}
+          rel={activeTrack === 'all' ? undefined : 'nofollow'}
           className="font-semibold text-fg hover:text-accent transition-colors"
         >
           Browse all {filtered.length} in {activeCategoryLabel} →

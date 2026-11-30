@@ -122,9 +122,9 @@ export default function MasterclassPage() {
                 Reserve Free Live Seat
               </Button>
               <a
-                href="/slides/masterclass-2026.html"
+                href="/slides/masterclass-2026"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer nofollow"
                 className="press-scale inline-flex items-center justify-center rounded-md border border-border bg-surface px-5 py-2.5 text-sm font-medium text-fg hover:border-fg/45"
               >
                 Preview Briefing Deck

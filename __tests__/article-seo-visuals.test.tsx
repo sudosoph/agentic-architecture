@@ -111,7 +111,9 @@ describe('Article 1:1 Unique Studio Plates, Diagram PNGs, Internal Link Graph & 
       'https://agenticarchitect.ai/images/diagrams/which-ai-to-use-right-now.png',
     )
     expect(breadcrumbNode).toBeDefined()
-    expect(breadcrumbNode.itemListElement.length).toBe(4)
+    expect(breadcrumbNode.itemListElement.length).toBe(3)
+    expect(JSON.stringify(breadcrumbNode)).not.toContain('?track=')
+    expect(articleNode.dateModified).toBeDefined()
 
     // Cite / Embed Diagram backlink button present
     render(<ArticleShareBar slug="which-ai-to-use-right-now" title="Which AI Model and Workspace Setup to Use for Every Job" />)

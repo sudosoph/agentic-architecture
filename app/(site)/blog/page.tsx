@@ -143,14 +143,14 @@ function firstParam(val?: string | string[]): string | undefined {
 export default async function BlogPage({
   searchParams,
 }: {
-  searchParams: Promise<{
+  searchParams?: Promise<{
     track?: string | string[]
     theme?: string | string[]
     tag?: string | string[]
     q?: string | string[]
   }>
 }) {
-  const rawParams = await searchParams
+  const rawParams = (await searchParams) ?? {}
   const trackParam = firstParam(rawParams.track)
   const themeSlug = firstParam(rawParams.theme)
   const tag = firstParam(rawParams.tag)
@@ -323,6 +323,7 @@ export default async function BlogPage({
                 <Link
                   key={tab.key}
                   href={tab.href}
+                  rel={tab.key === 'all' ? undefined : 'nofollow'}
                   className={`press-scale rounded px-3.5 py-1.5 text-xs font-medium border tabular-nums ${
                     active
                       ? 'bg-fg text-bg border-fg'
@@ -365,6 +366,7 @@ export default async function BlogPage({
               <Link
                 key={theme.slug}
                 href={isThemeActive ? '/blog' : `/blog?theme=${theme.slug}`}
+                rel={isThemeActive ? undefined : 'nofollow'}
                 className={`rounded border px-2.5 py-0.5 text-[11px] font-medium transition-colors ${
                   isThemeActive
                     ? 'bg-accent text-white border-accent'
@@ -462,6 +464,7 @@ export default async function BlogPage({
                     </time>
                     <Link
                       href={`/blog?track=${trackKey}`}
+                      rel="nofollow"
                       className="inline-block font-medium text-accent hover:underline"
                     >
                       {TRACK_LABELS[trackKey]}
@@ -485,6 +488,7 @@ export default async function BlogPage({
                         <Link
                           key={t}
                           href={`/blog?tag=${encodeURIComponent(t)}`}
+                          rel="nofollow"
                           className="rounded border border-border bg-bg px-2 py-0.5 font-mono text-[11px] text-muted hover:text-fg hover:border-fg/40 transition-colors"
                         >
                           #{t}

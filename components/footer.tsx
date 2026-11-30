@@ -6,18 +6,24 @@ const WRITING_LINKS = [
   { href: '/what-is-an-agentic-architect', label: 'What Is an Agentic Architect?' },
   { href: '/sovereign-stack', label: 'The Sovereign Stack' },
   { href: '/starter-kit', label: '20/80 Workflow Starter Kit' },
+  { href: '/research', label: 'Research & Benchmarks' },
+  { href: '/guides', label: 'Implementation Guides' },
 ]
 
 const PRACTICE_LINKS = [
   { href: '/about', label: 'About Sophia' },
   { href: '/courses', label: 'Courses & The Lab' },
   { href: '/work-with-me', label: 'Work With Me' },
+  { href: '/fractional-ai-cto', label: 'Fractional CAIO / AI CTO' },
   { href: '/teaching', label: 'Speaking & Teaching' },
+  { href: '/boulder', label: 'Boulder & Colorado' },
 ]
 
 const CONNECT_LINKS = [
   { href: SITE_CONFIG.substackUrl, label: 'Substack Dispatch', external: true },
   { href: SITE_CONFIG.linkedinUrl, label: 'LinkedIn', external: true },
+  { href: '/sponsor', label: 'Sponsor', external: false },
+  { href: '/now', label: 'Now', external: false },
   { href: '/contact', label: 'Contact', external: false },
   { href: '/rss.xml', label: 'RSS Feed', external: false },
 ]

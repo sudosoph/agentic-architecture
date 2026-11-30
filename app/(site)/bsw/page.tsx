@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 import { NewsletterSignup } from '@/components/site/newsletter-signup'
 import { SITE_CONFIG } from '@/lib/site-config'
 
-const SLIDES_URL = '/slides/bsw26.html'
+const SLIDES_URL = '/slides/bsw26'
 
 export const metadata: Metadata = {
   title: 'Boulder Startup Week Workshop Archive',

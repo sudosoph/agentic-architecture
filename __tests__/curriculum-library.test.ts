@@ -31,7 +31,7 @@ describe('Skool Lab Tracks & 4-Syllabus Module Manifest', () => {
     }
   })
 
-  it('returns full HTML for unlocked x.1 modules and strips HTML on gated x.2..x.5 public views', () => {
+  it('returns written architecture HTML for both unlocked x.1 modules and x.2..x.5 module briefs while preserving unlocked flag', () => {
     const openMod = getPublicModuleView('1-1-2026-ai-landscape-model-matrix')
     expect(openMod).not.toBeNull()
     expect(openMod!.frontmatter.unlocked).toBe(true)
@@ -44,7 +44,7 @@ describe('Skool Lab Tracks & 4-Syllabus Module Manifest', () => {
     const gatedMod = getPublicModuleView('1-2-privacy-shadow-ai-security')
     expect(gatedMod).not.toBeNull()
     expect(gatedMod!.frontmatter.unlocked).toBe(false)
-    expect(gatedMod!.html).toBeNull()
+    expect(gatedMod!.html).toContain('<h2')
     expect(gatedMod!.frontmatter.learningOutcomes.length).toBeGreaterThanOrEqual(3)
   })
 

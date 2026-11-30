@@ -51,15 +51,17 @@ describe('Zero-Loom Linux Walkthrough Recorder, Reveal.js Decks & High-Ticket Ki
     expect(stdout).toContain('/usr/bin/ffmpeg')
   })
 
-  it('ships valid Reveal.js HTML decks and clean Corporate, Forward-Deployed, and L&D Stipend kits', () => {
+  it('ships valid Reveal.js HTML decks and clean Corporate and Forward-Deployed kits without premature L&D letter', () => {
     const files = [
       'public/slides/masterclass-2026.html',
       'public/slides/curriculum-01-models-and-landscape.html',
       'public/downloads/corporate-ai-workshop-sheet.md',
       'public/downloads/forward-deployed-ai-scoping-guide.md',
-      'public/downloads/ld-stipend-approval-letter.md',
       'docs/linux-course-recording.md',
     ]
+    expect(
+      fs.existsSync(path.join(process.cwd(), 'public/downloads/ld-stipend-approval-letter.md')),
+    ).toBe(false)
     for (const rel of files) {
       const content = fs.readFileSync(path.join(process.cwd(), rel), 'utf8')
       expect(content.length, rel).toBeGreaterThan(400)

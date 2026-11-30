@@ -139,7 +139,7 @@ describe('38-Essay Flagship Archive & SEO / GEO Assets', () => {
     expect(urls.has('https://agenticarchitect.ai/courses/2-1-vertical-ai-build-vs-buy-framework')).toBe(true)
     expect(urls.has('https://agenticarchitect.ai/courses/3-1-production-harnesses-multi-model-routing')).toBe(true)
     expect(urls.has('https://agenticarchitect.ai/courses/4-1-open-weights-vs-frontier-economics')).toBe(true)
-    expect(urls.has('https://agenticarchitect.ai/courses/1-2-privacy-shadow-ai-security')).toBe(false)
+    expect(urls.has('https://agenticarchitect.ai/courses/1-2-privacy-shadow-ai-security')).toBe(true)
     expect([...urls].some(u => u.includes('/vault/'))).toBe(false)
 
     for (const p of getAllPosts()) {

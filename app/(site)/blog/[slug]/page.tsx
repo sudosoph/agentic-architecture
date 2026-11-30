@@ -24,6 +24,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const post = getPost(slug)
   if (!post) return {}
+  const modifiedDate =
+    post.frontmatter.publishedDate > '2026-11-30'
+      ? post.frontmatter.publishedDate
+      : '2026-11-30'
   return {
     title: post.frontmatter.title,
     description: post.frontmatter.description,
@@ -37,6 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: post.frontmatter.title,
       description: post.frontmatter.description,
       publishedTime: post.frontmatter.publishedDate,
+      modifiedTime: modifiedDate,
       authors: [SITE_CONFIG.authorName],
       tags: post.frontmatter.tags,
     },
@@ -90,6 +95,10 @@ export default async function BlogPostPage({ params }: Props) {
   const canonicalUrl = `${SITE_CONFIG.siteUrl}/blog/${slug}`
   const heroImageUrl = `${SITE_CONFIG.siteUrl}${plate.src}`
   const diagramImageUrl = `${SITE_CONFIG.siteUrl}/images/diagrams/${slug}.png`
+  const modifiedDate =
+    post.frontmatter.publishedDate > '2026-11-30'
+      ? post.frontmatter.publishedDate
+      : '2026-11-30'
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -102,6 +111,7 @@ export default async function BlogPostPage({ params }: Props) {
         url: canonicalUrl,
         mainEntityOfPage: canonicalUrl,
         datePublished: post.frontmatter.publishedDate,
+        dateModified: modifiedDate,
         inLanguage: 'en-US',
         articleSection: TRACK_LABELS[trackKey],
         keywords: post.frontmatter.tags.join(', '),
@@ -139,12 +149,6 @@ export default async function BlogPostPage({ params }: Props) {
           {
             '@type': 'ListItem',
             position: 3,
-            name: TRACK_LABELS[trackKey],
-            item: `${SITE_CONFIG.siteUrl}/blog?track=${trackKey}`,
-          },
-          {
-            '@type': 'ListItem',
-            position: 4,
             name: post.frontmatter.title,
             item: canonicalUrl,
           },
@@ -179,6 +183,7 @@ export default async function BlogPostPage({ params }: Props) {
             <div className="flex flex-wrap items-center gap-2 text-xs text-muted tabular-nums">
               <Link
                 href={`/blog?track=${trackKey}`}
+                rel="nofollow"
                 className="font-semibold text-accent hover:underline"
               >
                 {TRACK_LABELS[trackKey]}
@@ -205,6 +210,7 @@ export default async function BlogPostPage({ params }: Props) {
                   <Link
                     key={t}
                     href={`/blog?tag=${encodeURIComponent(t)}`}
+                    rel="nofollow"
                     className="rounded border border-border bg-bg px-2 py-0.5 font-mono text-[11px] text-muted hover:text-fg hover:border-fg/40 transition-colors"
                   >
                     #{t}
@@ -355,6 +361,7 @@ export default async function BlogPostPage({ params }: Props) {
                 </h2>
                 <Link
                   href={`/blog?track=${trackKey}`}
+                  rel="nofollow"
                   className="text-xs font-medium text-muted hover:text-fg"
                 >
                   View track

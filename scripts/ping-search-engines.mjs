@@ -57,18 +57,14 @@ export function collectCanonicalUrls(rootDir = process.cwd()) {
     : []
 
   const curriculumDir = path.join(rootDir, 'content/curriculum')
-  const unlockedCurriculumSlugs = fs.existsSync(curriculumDir)
+  const curriculumSlugs = fs.existsSync(curriculumDir)
     ? fs
         .readdirSync(curriculumDir)
         .filter(f => f.endsWith('.mdx'))
-        .filter(f => {
-          const raw = fs.readFileSync(path.join(curriculumDir, f), 'utf8')
-          return /^unlocked:\s*true\s*$/m.test(raw)
-        })
         .map(f => `/courses/${f.replace(/\.mdx$/, '')}`)
     : []
 
-  return [...staticPaths, ...unlockedCurriculumSlugs, ...blogSlugs, ...guideSlugs].map(p =>
+  return [...staticPaths, ...curriculumSlugs, ...blogSlugs, ...guideSlugs].map(p =>
     p === '/' ? BASE_URL : `${BASE_URL}${p}`,
   )
 }

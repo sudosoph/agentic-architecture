@@ -166,7 +166,7 @@ export function getPublicModuleView(slug: string): {
   return {
     frontmatter: mod.frontmatter,
     curriculum,
-    html: mod.frontmatter.unlocked ? mod.html : null,
-    toc: mod.frontmatter.unlocked ? mod.toc : [],
+    html: mod.html,
+    toc: mod.toc,
   }
 }

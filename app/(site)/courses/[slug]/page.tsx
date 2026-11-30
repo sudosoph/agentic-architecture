@@ -22,10 +22,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `Module ${view.frontmatter.moduleCode}: ${view.frontmatter.title} · ${view.curriculum.number}`,
     description: view.frontmatter.summary,
-    alternates: view.frontmatter.unlocked ? { canonical: `/courses/${slug}` } : undefined,
-    robots: view.frontmatter.unlocked
-      ? { index: true, follow: true }
-      : { index: false, follow: true },
+    alternates: { canonical: `/courses/${slug}` },
+    robots: { index: true, follow: true },
   }
 }
 
@@ -40,14 +38,17 @@ export default async function CourseModulePage({ params }: Props) {
 
   const { frontmatter, curriculum, html, toc } = view
   const siblingModules = getModulesByCurriculum(curriculum.id)
+  const canonicalUrl = `${SITE_CONFIG.siteUrl}/courses/${slug}`
 
-  const jsonLd = frontmatter.unlocked
-    ? {
-        '@context': 'https://schema.org',
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
         '@type': 'LearningResource',
-        '@id': `${SITE_CONFIG.siteUrl}/courses/${slug}#lesson`,
+        '@id': `${canonicalUrl}#lesson`,
         name: `Module ${frontmatter.moduleCode}: ${frontmatter.title}`,
         description: frontmatter.summary,
+        url: canonicalUrl,
         learningResourceType: 'Lesson',
         isAccessibleForFree: true,
         author: {
@@ -60,19 +61,42 @@ export default async function CourseModulePage({ params }: Props) {
           name: `${curriculum.number}: ${curriculum.title}`,
           url: `${SITE_CONFIG.siteUrl}/courses`,
         },
-      }
-    : null
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${canonicalUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: SITE_CONFIG.siteUrl,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Courses & The Lab',
+            item: `${SITE_CONFIG.siteUrl}/courses`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: `Module ${frontmatter.moduleCode}: ${frontmatter.title}`,
+            item: canonicalUrl,
+          },
+        ],
+      },
+    ],
+  }
 
   return (
     <>
-      {jsonLd && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
-          }}
-        />
-      )}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
+        }}
+      />
 
       <article
         data-article-slug={`course:${slug}`}
@@ -83,7 +107,7 @@ export default async function CourseModulePage({ params }: Props) {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2.5 text-xs text-muted tabular-nums">
               <Badge variant={frontmatter.unlocked ? 'online' : 'tag'}>
-                {frontmatter.unlocked ? 'Unlocked Free Lesson' : 'Syllabus Preview'}
+                {frontmatter.unlocked ? 'Unlocked Free Lesson' : 'Architecture Brief · Lab Module'}
               </Badge>
               <span>
                 {curriculum.number} · Module {frontmatter.moduleCode} · {frontmatter.durationMinutes}{' '}
@@ -119,60 +143,59 @@ export default async function CourseModulePage({ params }: Props) {
               </p>
             </div>
 
-            {frontmatter.unlocked && html ? (
-              <>
-                {toc.length > 1 && (
-                  <Card className="p-5 space-y-2">
-                    <p className="text-xs font-semibold text-fg">In this lesson</p>
-                    <ul className="space-y-1.5 text-sm">
-                      {toc.map(item => (
-                        <li key={item.id}>
-                          <a href={`#${item.id}`} className="text-muted hover:text-fg">
-                            {item.text}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </Card>
-                )}
+            {toc.length > 1 && (
+              <Card className="p-5 space-y-2">
+                <p className="text-xs font-semibold text-fg">In this module</p>
+                <ul className="space-y-1.5 text-sm">
+                  {toc.map(item => (
+                    <li key={item.id}>
+                      <a href={`#${item.id}`} className="text-muted hover:text-fg">
+                        {item.text}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+            )}
 
-                {slug === '1-1-2026-ai-landscape-model-matrix' && (
-                  <Card className="p-5 flex flex-wrap items-center justify-between gap-3">
-                    <div>
-                      <p className="text-sm font-semibold text-fg">
-                        Prefer slide format? Open the presentation deck
-                      </p>
-                      <p className="text-xs text-muted">
-                        Keyboard-navigable HTML slide deck for executive briefings and team reviews.
-                      </p>
-                    </div>
-                    <a
-                      href="/slides/curriculum-01-models-and-landscape.html"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="press-scale inline-flex items-center justify-center rounded-md border border-border bg-surface px-3.5 py-2 text-xs font-medium text-fg hover:border-fg/45 shrink-0"
-                    >
-                      Open Slide Deck
-                    </a>
-                  </Card>
-                )}
+            {slug === '1-1-2026-ai-landscape-model-matrix' && (
+              <Card className="p-5 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p className="text-sm font-semibold text-fg">
+                    Prefer slide format? Open the presentation deck
+                  </p>
+                  <p className="text-xs text-muted">
+                    Keyboard-navigable HTML slide deck for executive briefings and team reviews.
+                  </p>
+                </div>
+                <a
+                  href="/slides/curriculum-01-models-and-landscape"
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  className="press-scale inline-flex items-center justify-center rounded-md border border-border bg-surface px-3.5 py-2 text-xs font-medium text-fg hover:border-fg/45 shrink-0"
+                >
+                  Open Slide Deck
+                </a>
+              </Card>
+            )}
 
-                <div className="prose max-w-none" dangerouslySetInnerHTML={{ __html: html }} />
-              </>
-            ) : (
+            {html && (
+              <div className="prose max-w-none" dangerouslySetInnerHTML={{ __html: html }} />
+            )}
+
+            {!frontmatter.unlocked && (
               <Card className="p-6 md:p-8 space-y-5">
                 <div className="space-y-2">
-                  <Badge variant="online">Agentic Architect Lab · Founding Cohort</Badge>
+                  <Badge variant="online">4-Week Live Cohort &amp; Skool Living Lab</Badge>
                   <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg">
-                    Join the Founding Lab Waitlist to unlock all full modules and templates
+                    Build this deliverable live on your own work
                   </h2>
                   <p className="text-sm text-muted leading-relaxed">
-                    Module {frontmatter.moduleCode} is part of{' '}
-                    <strong className="text-fg">{curriculum.title}</strong> inside the Agentic
-                    Architect Lab, including full written and screen-share walkthroughs, reusable{' '}
-                    <code className="font-mono">SKILL.md</code> configurations, and live build
-                    sessions. Join the waitlist below for founding invitations and immediate access
-                    to my 5-day architecture primer.
+                    The written architecture brief above is open. Join the Founding Lab Waitlist for
+                    first-wave invitations to the 4-Week Live Cohort and Skool Living Lab (including
+                    screen-share build walkthroughs, maintained{' '}
+                    <code className="font-mono">SKILL.md</code> recipe cards, and live office
+                    hours), plus my free 4-part Builder Crash Course.
                   </p>
                 </div>
 
@@ -181,16 +204,16 @@ export default async function CourseModulePage({ params }: Props) {
                   variant="inline"
                   buttonLabel="Join Founding Waitlist"
                   placeholder="Enter your email for Founding Lab invites..."
-                  successMessage="You are on the Founding Lab Waitlist. Check your inbox for Day 1 of the primer."
+                  successMessage="You are on the Founding Lab Waitlist. Check your inbox for Part 1 of the Builder Crash Course."
                 />
 
                 <div className="pt-3 border-t border-border flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
-                  <span>Bringing a team or planning an L&amp;D cohort?</span>
+                  <span>Training 5+ teammates or planning a Private Cohort?</span>
                   <a
-                    href={SITE_CONFIG.cal.scoping}
+                    href={SITE_CONFIG.cal.speaking}
                     className="font-medium text-fg hover:text-accent underline underline-offset-3"
                   >
-                    Schedule a 20-minute team scoping call
+                    Book a Private Team Cohort Fit Call
                   </a>
                 </div>
               </Card>
@@ -199,7 +222,7 @@ export default async function CourseModulePage({ params }: Props) {
             {/* Contextual Team & Advisory Bridge */}
             <Card className="p-6 md:p-8 space-y-4">
               <p className="text-xs font-medium text-muted">
-                Corporate Workshops &amp; Bespoke Systems
+                Private Cohorts, Workshops &amp; Bespoke Systems
               </p>
               <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-fg">
                 Want your team trained live or want this system engineered with you?
@@ -241,7 +264,7 @@ export default async function CourseModulePage({ params }: Props) {
                         <div className="flex items-center justify-between gap-2 text-[11px] tabular-nums">
                           <span>Module {item.frontmatter.moduleCode}</span>
                           <span className={item.frontmatter.unlocked ? 'text-accent font-medium' : ''}>
-                            {item.frontmatter.unlocked ? 'Unlocked' : 'Lab'}
+                            {item.frontmatter.unlocked ? 'Full Lesson' : 'Brief + Lab'}
                           </span>
                         </div>
                         <p className="text-xs text-fg leading-snug">{item.frontmatter.title}</p>
