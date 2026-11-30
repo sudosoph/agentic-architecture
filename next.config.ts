@@ -130,17 +130,6 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: '/contact',
-        has: [
-          {
-            type: 'query',
-            key: 'subject',
-          },
-        ],
-        destination: '/contact',
-        permanent: true,
-      },
-      {
         source: '/agentic-architect',
         destination: '/what-is-an-agentic-architect',
         permanent: true,
