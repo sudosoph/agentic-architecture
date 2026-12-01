@@ -15,6 +15,10 @@ permissions:
   contents: write
   pull-requests: write
 
+concurrency:
+  group: repo-queue-sync
+  cancel-in-progress: false
+
 jobs:
   radar-and-pack:
     runs-on: ubuntu-latest
@@ -79,6 +83,8 @@ jobs:
               exit 0
             fi
             git commit -m "chore(radar): refresh weekly trend radar and book sync [skip ci]"
-            git pull --rebase origin main
-            git push origin HEAD:main
+            for attempt in 1 2 3; do
+              git pull --rebase origin main && git push origin HEAD:main && break
+              sleep 3
+            done
           fi
