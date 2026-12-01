@@ -64,7 +64,7 @@ export default function BoulderPage() {
         <PageHeader
           meta="Based in Boulder, CO · Serving Denver & the Colorado Front Range"
           title="Boulder & Denver Corporate AI Training, Workshops & Advisory"
-          description="In-person AI workshops and workflow automation sprints for Colorado teams, led by an AI architect combining Computer Science at Columbia (systems design), enterprise software consulting at McKinsey (build-vs-buy strategy), and dozens of internal AI workshops led at Google (team adoption)."
+          description="In-person AI workshops, 2-week stack diagnostics, and workflow build sprints for teams across Boulder, Denver, and the Front Range."
         />
         <div className="flex flex-wrap gap-3 pt-1">
           <Button variant="primary" size="lg" href={SITE_CONFIG.cal.speaking}>

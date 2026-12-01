@@ -51,10 +51,11 @@ describe('HomePage & AboutPage (Option B Swiss Studio Grid)', () => {
     expect(modelsTab.getAttribute('aria-selected')).toBe('true')
     expect(container.textContent).toContain('Browse all')
 
-    expect(text).toContain('workflow automation')
     expect(text).toContain('Columbia')
     expect(text).toContain('McKinsey')
     expect(text).toContain('Google')
+    expect(heroText).not.toContain('(systems')
+    expect(heroText).not.toContain('for build-vs-buy strategy')
     expect(text.toLowerCase()).not.toContain('university syllabi')
     expect(text.toLowerCase()).toContain('2-week')
     const homeLinks = Array.from(container.querySelectorAll('a')).map(a => a.getAttribute('href'))
@@ -69,20 +70,18 @@ describe('HomePage & AboutPage (Option B Swiss Studio Grid)', () => {
     expect(text).not.toContain('\u2014')
   })
 
-  it('renders AboutPage 3-surface narrative, Boulder Startup Week, Women Who Code, and concise Columbia/McKinsey/Google anchors without resume minutiae', () => {
+  it('renders AboutPage in concise first-person peer voice (<= 480 words) without parenthetical resume formulas or corporate surface jargon', () => {
     const { container } = render(<AboutPage />)
     const text = container.textContent ?? ''
+    const wordCount = text.trim().split(/\s+/).length
     expect(screen.getByRole('heading', { level: 1, name: /Sophia Stein/i })).toBeTruthy()
-    expect(text).toContain('Three surfaces, one coherent point of view')
-    expect(text).toContain('Two tracks, one quality bar')
+    expect(wordCount).toBeLessThanOrEqual(480)
+    expect(text).not.toContain('(systems')
+    expect(text).not.toContain('Open Invitations & Mandates')
+    expect(text).not.toContain('Three surfaces, one coherent point of view')
     expect(text).toContain('Boulder Startup Week')
     expect(text).toContain('Women Who Code')
-    expect(text).toContain('1 of 80')
-    expect(text).toContain('3,000+')
-    expect(text.toLowerCase()).toContain('local, offline ai')
-    expect(text.toLowerCase()).toContain('dozens of internal')
-    expect(text).toContain('6+')
-    expect(text).toContain('Open Invitations & Mandates')
+    expect(text.toLowerCase()).toContain('local')
     expect(text).toMatch(/Adjunct|Visiting Lecturer/i)
     expect(text).toContain('Columbia')
     expect(text).toContain('McKinsey')

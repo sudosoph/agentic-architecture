@@ -45,44 +45,41 @@ export const SKOOL_LAB_TRACKS: SkoolTrack[] = [
   {
     number: 'Track 01',
     title: 'Claude Superuser & Cowork OS',
-    audience: 'Founders, Operators & Non-Technical Professionals',
+    audience: 'Operators, PMs & Founders',
     summary:
-      'Get out of scattered chat tabs. Set up shared project folders, reusable skill files, and safe workspace connections in Claude without needing a coding background.',
+      'Replace scattered chat tabs with shared project folders, reusable skill files, and human-reviewed workflows without writing code.',
     outcomes: [
-      'Build reusable context folders so you stop repeating yourself in every prompt',
-      'Automate weekly research briefs, call prep, inbox triage, and first drafts',
-      'Connect calendar, docs, and email with a simple human sign-off step',
+      'Reusable context folders so you stop re-explaining your work',
+      'Automated research briefs, call prep, and inbox drafts',
     ],
     freeModuleHref: '/courses/1-1-2026-ai-landscape-model-matrix',
-    freeModuleLabel: 'Read Lesson 1.1 Free',
+    freeModuleLabel: 'Read Sample Lesson',
   },
   {
     number: 'Track 02',
     title: 'Kill the $200/mo AI Subscription Stack',
-    audience: 'Solo Builders, Small Teams & Cost-Conscious Operators',
+    audience: 'Solo Builders & Cost-Conscious Teams',
     summary:
-      'Replace overlapping monthly AI seats and overpriced wrappers with smart model routing, fast open-weight workhorses (DeepSeek, Qwen), and private local setups.',
+      'Cut overlapping AI seats by routing everyday work to fast, low-cost models while keeping sensitive files inside private setups.',
     outcomes: [
-      'Audit your current AI subscriptions and route 80% of everyday work to low-cost models',
-      'Set up open-source workflow tools and private endpoints you control',
-      'Keep sensitive client and financial files inside clear privacy boundaries',
+      'Route 80% of routine work to fast, affordable models',
+      'Run open-source workflow tools and private local endpoints',
     ],
     freeModuleHref: '/courses/4-1-open-weights-vs-frontier-economics',
-    freeModuleLabel: 'Read Lesson 4.1 Free',
+    freeModuleLabel: 'Read Sample Lesson',
   },
   {
     number: 'Track 03',
     title: 'Become an AI Architect',
-    audience: 'Operators Moving Into AI Roles, PMs & Team Leads',
+    audience: 'Technical Leads, PMs & Aspiring Architects',
     summary:
-      'Learn how to spot the right team bottlenecks, decide what software to buy vs. build in-house, test workflows properly, and graduate with a real portfolio.',
+      'Spot high-return bottlenecks, decide what software to buy vs. build in-house, and ship tested workflows your team can maintain.',
     outcomes: [
-      'Score messy team processes using the practical 20/80 workflow rubric',
-      'Know when an off-the-shelf tool beats a custom build across Marketing, Ops, and Finance',
-      'Ship dependable workflows with simple test suites and plain-English handoff docs',
+      'Score team bottlenecks and buy-vs-build trade-offs',
+      'Wire pass/fail test checks and plain-English handoff docs',
     ],
     freeModuleHref: '/courses/2-1-vertical-ai-build-vs-buy-framework',
-    freeModuleLabel: 'Read Lesson 2.1 Free',
+    freeModuleLabel: 'Read Sample Lesson',
   },
 ]
 

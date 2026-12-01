@@ -69,27 +69,27 @@ const HOME_ENTITY_GRAPH_LD = {
 
 const HERO_SURFACES = [
   {
-    index: '01 · Field Guides',
-    meta: 'Free Library',
+    index: '01 · Writing',
+    meta: 'Free',
     title: 'Practical Guides & Benchmarks',
-    body: 'Start with my plain-English guide on which AI model to use right now, when to buy software vs. build your own workflow, and the 12-chapter Sovereign Stack.',
-    cta: 'Read the model guide →',
-    href: '/blog/which-ai-to-use-right-now',
+    body: 'Field notes on model selection, build-vs-buy trade-offs, and private open-weight setups.',
+    cta: 'Browse all essays →',
+    href: '/blog',
   },
   {
-    index: '02 · Advisory & Sprints',
-    meta: 'For Teams',
+    index: '02 · Advisory',
+    meta: 'Teams',
     title: 'Work With Me',
-    body: 'Start with a bounded 2-week stack diagnostic, a Forward Deployed workflow sprint, or a hands-on team workshop built inside your own accounts.',
-    cta: 'Explore team engagements →',
+    body: '2-week stack diagnostics, workflow build sprints, and live workshops inside your accounts.',
+    cta: 'View team engagements →',
     href: '/work-with-me',
   },
   {
     index: '03 · Courses',
-    meta: 'Self-Paced & Live',
+    meta: 'Live & Self-Paced',
     title: 'The Agentic Architect Lab',
-    body: 'Hands-on courses and playbooks for operators and builders designing calm Claude workspaces, smart model routing, and repeatable workflows.',
-    cta: 'Start Lesson 1.1 free →',
+    body: 'Hands-on cohorts and self-paced tracks for operators, PMs, and technical leads.',
+    cta: 'Explore courses →',
     href: '/courses',
   },
 ]
@@ -155,12 +155,9 @@ export default function HomePage() {
               </h1>
 
               <p className="text-base sm:text-[17px] text-muted leading-relaxed max-w-xl">
-                Hi, I&apos;m Sophia, an AI architect specializing in workflow automation and AI
-                engineering. Drawing on Computer Science at Columbia for systems design, enterprise
-                software consulting at McKinsey for build-vs-buy strategy, and dozens of internal AI
-                workshops led at Google for team adoption, I help leaders and teams navigate fast
-                model shifts, pick the right model per job, and build durable workflows past brittle
-                single-model integrations.
+                I&apos;m Sophia Stein. I design and test practical AI workflows, evaluation checks,
+                and private model setups for teams. Previously at Google and McKinsey; CS at
+                Columbia.
               </p>
             </div>
 

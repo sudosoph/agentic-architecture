@@ -148,7 +148,7 @@ describe('MDX-to-Substack converter, Downloadable Products, and Interactive Lead
     expect(bContainer.textContent).toContain('Boulder & Denver Corporate AI Training')
     expect(bContainer.textContent).toContain('300+ Participants')
     expect(bContainer.textContent).toContain('Boulder Startup Week')
-    expect(bContainer.textContent).toContain('(systems')
+    expect(bContainer.textContent).not.toContain('(systems')
     expect(bContainer.innerHTML).not.toContain('font-serif')
     expect(bContainer.textContent).not.toContain('$7,500')
     expect(bContainer.textContent).not.toContain('$15,000')

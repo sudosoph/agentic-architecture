@@ -4,7 +4,6 @@ import { PageHeader } from '@/components/ui/page-header'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import { EditorialPlate, EDITORIAL_PLATES } from '@/components/ui/editorial-plate'
 import { SITE_CONFIG } from '@/lib/site-config'
 
 export const metadata: Metadata = {
@@ -47,8 +46,8 @@ const WORKSHOP_TRACKS = [
 
 const SELECTED_TALKS = [
   {
-    venue: 'Women Who Code · Selected 1 of 80 from 3,000+ Submissions',
-    title: 'Running Private, Local, Offline AI Without Cloud Data Leakage',
+    venue: 'Women Who Code · Technical Track',
+    title: 'Running Private, Local AI Without Cloud Data Leakage',
     summary:
       'Peer-reviewed technical session unpacking local open-weight inference, unified-memory sizing, and practical offline workflows when sensitive files cannot leave your device or perimeter.',
     href: '/sovereign-stack',
@@ -88,7 +87,7 @@ const SYLLABI = [
   },
   {
     school: 'Computer Science & Systems Engineering Studio',
-    code: 'Adjunct / Visiting Studio Course · 15 Weeks (Grounded in CS at Columbia & Production Systems)',
+    code: 'Adjunct / Visiting Studio Course · 15 Weeks',
     title: 'Architecting Practical & Sovereign Agentic Systems',
     summary:
       'Systems engineering studio where students move past shallow API wrappers to design, instrument, and evaluate stateful workflow harnesses, scoped tool protocols, tiered model routing, and private local/offline compute.',
@@ -103,52 +102,40 @@ const SYLLABI = [
 
 export default function TeachingPage() {
   return (
-    <div className="space-y-16">
+    <div className="space-y-12">
       <PageHeader
-        meta="Team Workshops · Conference Keynotes · University Adjunct & Visiting Faculty"
+        meta="Workshops · Keynotes · University Courses"
         title="Speaking & Teaching"
-        description="Practical team workshops, conference keynotes, and university courses that make fast-moving AI shifts clear for non-technical teams while delivering real stack rigor for engineers. Backed by Computer Science at Columbia (systems), enterprise software consulting at McKinsey (strategy), and dozens of internal AI workshops led at Google (team adoption)."
+        description="Hands-on workshops for business and engineering teams, conference talks, and semester-length university courses. Previously led internal AI workshops at Google and enterprise strategy work at McKinsey; CS at Columbia."
       />
 
-      {/* Domain-Accurate Speaking & Workshop Track Record */}
+      {/* Clean Single-Line Track Record Strip */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card className="p-5 space-y-1">
-          <p className="font-display text-xl font-semibold tracking-[-0.02em] text-fg">
-            Dozens of Workshops · 6+ Teams
+          <p className="font-display text-lg font-semibold tracking-[-0.02em] text-fg">
+            Internal Team Workshops
           </p>
-          <p className="text-xs font-medium text-fg">Internal &amp; Cross-Functional Enablement</p>
           <p className="text-xs text-muted">
-            Led internal AI trainings and workshops at Google, training 6+ engineering and business
-            teams hands-on
+            Led dozens of internal AI trainings across engineering and business teams at Google
           </p>
         </Card>
         <Card className="p-5 space-y-1">
-          <p className="font-display text-xl font-semibold tracking-[-0.02em] text-fg tabular-nums">
-            3 Live Labs · 300+ Participants
+          <p className="font-display text-lg font-semibold tracking-[-0.02em] text-fg tabular-nums">
+            300+ Public Lab Participants
           </p>
-          <p className="text-xs font-medium text-fg">Public Hands-On Workflow Workshops</p>
           <p className="text-xs text-muted">
-            Three live public builder workshops with open-source decks and labs, including Boulder
-            Startup Week
+            Open-source live builder labs, including Boulder Startup Week
           </p>
         </Card>
         <Card className="p-5 space-y-1">
-          <p className="font-display text-xl font-semibold tracking-[-0.02em] text-fg tabular-nums">
-            1 of 80 · 3,000+ Submissions
+          <p className="font-display text-lg font-semibold tracking-[-0.02em] text-fg">
+            Women Who Code Speaker
           </p>
-          <p className="text-xs font-medium text-fg">Women Who Code Technical Stage</p>
           <p className="text-xs text-muted">
-            Selected from 3,000+ global submissions to speak on running private, local, offline AI
+            Peer-reviewed technical session on running private, local AI
           </p>
         </Card>
       </section>
-
-      {/* Editorial Workshop Studio Photograph */}
-      <EditorialPlate
-        {...EDITORIAL_PLATES.seminar}
-        aspectClass="aspect-[21/9]"
-        priority
-      />
 
       {/* Bookable Corporate & Team Workshop Tracks (Non-Technical & Technical) */}
       <section className="space-y-5">

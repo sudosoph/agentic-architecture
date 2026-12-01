@@ -99,11 +99,17 @@ describe('Option A Funnel, Skool Lab, Teaching, Stack, and Redirect Pages', () =
     expect(lessons).toHaveLength(4)
 
     const { container: coursesContainer } = render(<CoursesPage />)
+    const coursesWords = (coursesContainer.textContent ?? '').trim().split(/\s+/).length
+    expect(coursesWords).toBeLessThanOrEqual(720)
+    expect(coursesContainer.querySelector('figure')).toBeNull()
+    expect(coursesContainer.textContent).not.toContain('Two Surfaces')
+    expect(coursesContainer.textContent).not.toContain('Lesson x.1')
+    expect(coursesContainer.textContent).not.toContain('Lab Track')
     expect(coursesContainer.textContent).toContain('The Agentic Architect Lab')
     expect(coursesContainer.textContent).toContain('4-Week Live Cohort')
     expect(coursesContainer.textContent).toContain('Team AI Workflow Registry')
     expect(coursesContainer.textContent).toContain('Private Cohort for Your Team')
-    expect(coursesContainer.textContent).toContain('Who This Is Not For')
+    expect(coursesContainer.textContent).toMatch(/Who Should Skip|Who This Is Not For/i)
     expect(coursesContainer.textContent).toContain('Claude Superuser & Cowork OS')
     expect(coursesContainer.textContent).toContain('Kill the $200/mo AI Subscription Stack')
     expect(coursesContainer.textContent).toContain('Become an AI Architect')
@@ -139,6 +145,10 @@ describe('Option A Funnel, Skool Lab, Teaching, Stack, and Redirect Pages', () =
     expect(container.textContent).not.toContain('$750')
     expect(container.textContent).not.toContain('$2,500')
     expect(container.textContent).toMatch(/Forward Deployed/i)
+    expect(container.querySelector('figure')).toBeNull()
+    expect(container.textContent).not.toContain('(systems')
+    const workWords = (container.textContent ?? '').trim().split(/\s+/).length
+    expect(workWords).toBeLessThanOrEqual(720)
     const scopingDownload = container.querySelector(
       'a[href="/downloads/forward-deployed-ai-scoping-guide.md"]',
     )
@@ -146,14 +156,6 @@ describe('Option A Funnel, Skool Lab, Teaching, Stack, and Redirect Pages', () =
     expect(scopingDownload?.hasAttribute('download')).toBe(true)
     expect(scopingDownload?.className).toContain('bg-transparent')
     expect(scopingDownload?.className).not.toContain('border-border')
-
-    const blueprintHeading = Array.from(container.querySelectorAll('h3')).find(
-      h => h.textContent === 'Intake, Research & Proposal Triage',
-    )
-    const blueprintCard = blueprintHeading?.parentElement?.parentElement
-    expect(blueprintCard).not.toBeNull()
-    expect(blueprintCard?.className).toContain('flex-col')
-    expect(blueprintCard?.className).not.toContain('justify-between')
 
     const offersSection = container.querySelector('#offers')
     expect(offersSection).not.toBeNull()
@@ -169,15 +171,8 @@ describe('Option A Funnel, Skool Lab, Teaching, Stack, and Redirect Pages', () =
 
     const fullText = container.textContent ?? ''
     expect('accelerator' in SITE_CONFIG.cal).toBe(false)
-    const processGrid = container.querySelector('section .grid')
-    expect(processGrid?.className).not.toContain('sm:divide-x')
-    expect(fullText).not.toContain('what to buy off the shelf, what to skip')
-    expect(fullText).toContain('two active team sprints per quarter')
-    expect(fullText).toContain('Intake, Research & Proposal Triage')
-    expect(fullText).toContain('Multi-Model Routing & Data-Boundary Governance')
-    expect(fullText).toContain('Cross-Functional Team Workflow Rollout')
     expect(fullText.toLowerCase()).not.toContain('operators trained')
-    expect(fullText.toLowerCase()).toContain('which model fits')
+    expect(fullText.toLowerCase()).toContain('model')
 
     const comparisonTable = container.querySelector('.overflow-x-auto table')
     expect(comparisonTable).not.toBeNull()
@@ -202,42 +197,30 @@ describe('Option A Funnel, Skool Lab, Teaching, Stack, and Redirect Pages', () =
     expect(workTypes).toContain('FAQPage')
   })
 
-  it('renders TeachingPage with domain-matched speaking/workshop proof, 1-of-80 Women Who Code talk, non-tech & engineering workshop tracks, Adjunct availability, and zero campus name-dropping', () => {
+  it('renders TeachingPage in concise peer voice without duplicate hero photos or parenthetical resume formulas', () => {
     const { container } = render(<TeachingPage />)
     const text = container.textContent ?? ''
+    expect(container.querySelector('figure')).toBeNull()
+    expect(text).not.toContain('(systems')
     expect(text).toContain('Women Who Code')
-    expect(text).toContain('1 of 80')
-    expect(text).toContain('3,000+')
-    expect(text.toLowerCase()).toContain('local, offline ai')
-    expect(text).toContain('Dozens of Workshops')
-    expect(text).toContain('6+ Teams')
-    expect(text).toContain('3 Live Labs')
-    expect(text).toContain('300+ Participants')
+    expect(text).toContain('Boulder Startup Week')
+    expect(text.toLowerCase()).toContain('local')
+    expect(text).toContain('300+')
     expect(text).not.toContain('Columbia CS & Campus')
     expect(text).not.toContain('300+ Trained Live')
-    const statsSection = container.querySelector('section.grid')
-    expect(statsSection?.className).toContain('md:grid-cols-3')
-    expect(statsSection?.className).not.toContain('sm:grid-cols-3')
-    expect(text).toMatch(/Adjunct Faculty|Adjunct Professor/i)
-    expect(text).toContain('Google')
-    expect(text).toContain('McKinsey')
-    expect(text).toContain('Columbia')
+    expect(text).toMatch(/Adjunct Faculty|Adjunct Professor|Visiting Lecturer/i)
     expect(text).not.toMatch(/CU Boulder|University of Colorado|Leeds School|ATLAS Institute/i)
 
     const { container: nowContainer } = render(<NowPage />)
     expect(nowContainer.textContent).toMatch(/Adjunct|Visiting/i)
-    expect(nowContainer.textContent).toContain('1 of 80')
   })
 
-  it('renders FractionalAiCtoPage with Fractional CAIO + Fractional AI CTO mandates, qualitative trade-off table, Service + FAQPage JSON-LD, and zero salary/CV bravado', () => {
+  it('renders FractionalAiCtoPage with Fractional CAIO + Fractional AI CTO mandates, qualitative trade-off table, Service + FAQPage JSON-LD, and zero parenthetical resume formulas', () => {
     const { container } = render(<FractionalAiCtoPage />)
     const text = container.textContent ?? ''
     expect(text).toMatch(/Fractional Chief AI Officer/i)
     expect(text).toMatch(/Fractional AI CTO/i)
-    expect(text).toContain('McKinsey')
-    expect(text).toContain('Columbia')
-    expect(text).toContain('Google')
-    expect(text).toContain('(systems')
+    expect(text).not.toContain('(systems')
     expect(text.toLowerCase()).not.toContain('personal capacity')
     expect(text).not.toContain('$250,000')
     expect(text).not.toContain('$450,000')

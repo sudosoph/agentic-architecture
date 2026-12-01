@@ -24,7 +24,7 @@ const PILLARS = [
   {
     badge: 'Seminar Syllabi + Keynotes',
     title: 'University Teaching, Speaking & Open Labs',
-    body: 'Two 15-week university and executive seminar syllabi, Women Who Code technical stage work (1 of 80 talks from 3,000+ submissions on local, offline AI), dozens of internal AI workshops at Google, and my open-source Boulder Startup Week lab.',
+    body: 'Two 15-week university and executive seminar syllabi, technical talks on private local AI at Women Who Code, internal workshops led at Google, and my open-source Boulder Startup Week lab.',
     href: '/teaching',
     cta: 'View Syllabi & Speaking',
   },

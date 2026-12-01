@@ -250,10 +250,12 @@ describe('Google Discoverability, Technical SEO & Exact-Match Brand Authority', 
     }
   })
 
-  it('renders 3-surface positioning on AboutPage, Course/Service/FAQ JSON-LD across funnel pages, and restricted Owner Studio', async () => {
+  it('renders concise peer-voice AboutPage, Course/Service/FAQ JSON-LD across funnel pages, and restricted Owner Studio', async () => {
     const { container: aboutContainer } = render(<AboutPage />)
-    expect(aboutContainer.textContent).toContain('Three surfaces, one coherent point of view')
-    expect(aboutContainer.textContent).toContain('Two tracks, one quality bar')
+    expect(aboutContainer.textContent).toContain('Google')
+    expect(aboutContainer.textContent).toContain('McKinsey')
+    expect(aboutContainer.textContent).toContain('Columbia')
+    expect(aboutContainer.textContent).not.toContain('(systems')
     expect(aboutContainer.textContent?.toLowerCase()).not.toContain('ai org chart')
     expect(aboutContainer.textContent).not.toContain('\u2014')
 

@@ -77,14 +77,13 @@ export default function NowPage() {
             Corporate Labs, Keynotes &amp; Adjunct / Visiting Faculty
           </h2>
           <p className="text-sm text-muted leading-relaxed">
-            Building on dozens of internal AI workshops led, 6+ teams trained, 3 live public labs
-            totaling 300+ participants (including{' '}
+            Running corporate team workshops, conference talks, and open-source builder labs
+            (including{' '}
             <Link href="/bsw" className="text-fg underline underline-offset-3 decoration-border">
               Boulder Startup Week
-            </Link>
-            ), and speaking at Women Who Code (selected 1 of 80 talks from 3,000+ submissions on
-            local, offline AI). Open to corporate team workshops, conference keynotes, and
-            University Adjunct Faculty or Visiting Lecturer appointments via{' '}
+            </Link>{' '}
+            and technical talks on private, local AI at Women Who Code), alongside availability for
+            University Adjunct Faculty or Visiting Lecturer courses via{' '}
             <Link
               href="/teaching"
               className="text-fg underline underline-offset-3 decoration-border"
