@@ -1,4 +1,4 @@
-# The 20/80 Task Readiness Worksheet
+# The Workflow Readiness Worksheet
 ## Architecting Agentic Workflows · Boulder Startup Week 2026
 
 > Score recurring weekly chores across volume, determinism, and blast radius to identify the 20% of tasks worth automating first.

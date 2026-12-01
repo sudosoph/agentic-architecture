@@ -1,30 +1,30 @@
 [
   {
     "day": 1,
-    "subject": "Part 1/4: Your 4-File Shared Context Folder (+ Intake Skill)",
+    "subject": "Set up a shared context folder for your team",
     "goal": "Replace 12-word blank chat prompts with operating-rules.md, qualification-rubric.md, real examples, and an interview-first SKILL.md.",
     "body": "A blank browser tab forces models to invent 85% of your tone, scope rules, and operational exceptions. Store operating-rules.md, qualification-rubric.md, three real finished examples, and a 4-line intake SKILL.md inside one portable folder you own.",
     "ctaUrl": "https://agenticarchitect.ai/starter-kit"
   },
   {
     "day": 2,
-    "subject": "Part 2/4: The 80/15/5 Model Routing Cheat Sheet",
+    "subject": "Send each task to the right kind of model",
     "goal": "Retire overlapping $200/month wrapper seats by routing tasks across Folder Workhorses, Extended Reasoning, Citation Search, and Private Open Weights.",
     "body": "Map recurring work across four lanes: 80% Daily Folder Workhorse, 10% Extended Frontier Reasoning, 5% Citation-Locked Search, and 5% Zero-Data-Retention or Local Open Weights.",
     "ctaUrl": "https://agenticarchitect.ai/courses/1-1-2026-ai-landscape-model-matrix"
   },
   {
     "day": 3,
-    "subject": "Part 3/4: Green/Amber/Red Data Rules & The 10-Second Gate",
-    "goal": "Separate owned folder memory from stateless Zero-Data-Retention APIs and hold external actions behind Rung-2 Draft review.",
+    "subject": "Protect sensitive data and review before anything is sent",
+    "goal": "Separate owned folder memory from stateless Zero-Data-Retention APIs and hold external actions behind draft-first review.",
     "body": "Unchecking model training in a SaaS wrapper does not wipe retained server logs. Enforce Green/Amber/Red data boundaries and stage drafts for a 10-second human review.",
     "ctaUrl": "https://agenticarchitect.ai/courses/3-1-production-harnesses-multi-model-routing"
   },
   {
     "day": 4,
-    "subject": "Part 4/4: The 5-Point Workflow Readiness Check (+ Next Steps)",
+    "subject": "Pick your first workflow and decide what comes next",
     "goal": "Run a 5-point binary pass/fail check on memory portability, tool scopes, 15 real test cases, data tiers, and human sign-off.",
-    "body": "Verify portable Markdown memory, least-privilege connectors, 15 messy real-world test cases, Green/Amber/Red compliance, and Rung-2 human gates before scaling any workflow to a team.",
+    "body": "Verify portable Markdown memory, least-privilege connectors, 15 messy real-world test cases, Green/Amber/Red compliance, and human review gates before scaling any workflow to a team.",
     "ctaUrl": "https://agenticarchitect.ai/courses"
   }
 ]

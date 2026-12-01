@@ -55,5 +55,5 @@ Swipe through the 6-slide routing sheet, and grab the full 45-minute setup guide
 - **Slide 2:** Why One Browser Tab Fails (Blank-thread amnesia + $200/mo wrapper sprawl)
 - **Slide 3:** The 6-Job Routing Matrix (Ops, Strategy, Diligence, Data, Prototypes, Sensitive Docs)
 - **Slide 4:** The 4-File Folder Pattern (`operating-rules.md`, `qualification-rubric.md`, `examples/`, `SKILL.md`)
-- **Slide 5:** Rung-2 Draft Gates (10 minutes of writing -> 10 seconds of review, zero unverified external sends)
+- **Slide 5:** Draft Gates (10 minutes of writing -> 10 seconds of review, zero unverified external sends)
 - **Slide 6:** Start Free in The Agentic Architect Lab (`agenticarchitect.ai/courses` · Module 1.1 Unlocked)

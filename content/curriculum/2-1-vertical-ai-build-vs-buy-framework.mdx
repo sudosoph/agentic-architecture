@@ -1,39 +1,75 @@
 ---
 curriculumId: departments
 moduleCode: "2.1"
-title: "Signal-Driven GTM, Pipeline Velocity & The 2026 Build-vs-Buy Playbook"
-summary: "Scale outbound, account intelligence, and deal preparation without adding headcount, while separating high-ROI platforms (Harvey, Sierra, Ramp, Glean) from thin wrappers you should replace with lean custom workflows."
-durationMinutes: 45
+title: "Buy, Build, or Combine: Choosing AI Tools Your Teams Can Share"
+summary: "How to decide which AI tools to buy, which workflows to build yourself, and how to keep every department's tools working from the same knowledge."
+durationMinutes: 8
 unlocked: true
-artifact: "Signal-to-Pipeline GTM Blueprint + 2026 Vertical AI vs. Custom Scorecard"
-learningOutcomes: ["Move beyond binary Build-vs-Buy into the 2026 3-tier model: Buy Vertical Compliance, Build-With Agent OS, or Compose Bespoke In-House", "Spot thin $50/seat SaaS wrappers before signing annual enterprise contracts", "Prevent the 'Six New AI Silos' trap where Marketing, Sales, Finance, and Legal bots cannot share context"]
-upsellBridge: "Evaluating vendor contracts or designing cross-department interoperability? Scope a 2-Week Architecture & FinOps Diagnostic on /fractional-ai-cto."
+artifact: "Buy-or-Build Scorecard and Vendor Question List"
+learningOutcomes: ["Decide whether to buy a specialist product, build on a managed platform, or build a lean workflow of your own", "Spot AI products that add little beyond a general model before you sign an annual contract", "Keep company knowledge portable so tools in different departments can share it"]
+upsellBridge: "If you want a second opinion on your AI tools and contracts, see how we can work together at /work-with-me."
 ---
 
-## Why Binary "Build vs. Buy" Broke Down in 2026
+Marketing signs up for three AI writing tools. Sales adds an AI note-taker and a prospecting assistant, and legal and finance each buy one more. A year later the company pays for eight AI products that cannot share information, and the sales team still retypes call notes into proposals by hand.
 
-High-growth companies no longer separate revenue velocity from systems architecture. Before signing another `$150/seat` GTM or operations SaaS contract, wire **three signal-to-pipeline engines** that expand output per rep without adding headcount:
+## Three options, not two
 
-1. **Trigger-to-Dossier Account Intelligence:** Monitor live hiring shifts, SEC/earnings filings, product launches, and leadership changes -> synthesize a 1-page account thesis and SPICED discovery brief 30 minutes before every executive call.
-2. **Transcript-to-Proposal Deal Velocity:** Extract exact buyer pain metrics, security constraints, and ROI anchors from call transcripts into a tailored milestone scope ready for human review in 4 minutes instead of 3 days.
-3. **Unified Context Across GTM, Finance & Legal:** Keep deal context portable so Sales, Legal, and Delivery never trap customer intelligence inside six disconnected SaaS silos.
+Most teams frame the decision as "build or buy." In practice there are three options, and most companies end up using all three for different jobs.
 
-Two forces collided across enterprise software in 2026:
-1. Frontier and open-weight inference prices fell precipitously while agentic coding harnesses made spinning up internal tools 5x faster.
-2. At the same time, mature vertical platforms (`Harvey` and `Legora` in legal, `Sierra` in customer operations, `Ramp` in spend/finance, `Glean` in enterprise search) proved that compliance certifications (`SOC2 Type II`, `ISO 42001`), domain-curated reference corpora, and embedded Forward Deployed support carry real value.
+| Option | Choose it when | Watch out for |
+| :--- | :--- | :--- |
+| Buy a specialist product | The work is regulated, needs data you cannot get yourself, or is standard back-office work you need running this quarter | Products that are a thin layer over a general AI model |
+| Build on a managed platform | You want a vendor to run hosting, security, and monitoring, but you want to own the business rules | Rules locked inside a vendor's visual editor that you cannot export |
+| Build your own lean workflow | The work reflects how your company competes, spans several internal systems, or runs at high volume | Rebuilding basics like login or document scanning that you could simply buy |
 
-Smart leaders no longer ask *"Do we build everything or buy everything?"* They segment every capability across **three distinct tiers**:
+### When buying is the right call
 
-| Strategy | When It Wins | Canonical 2026 Examples | Red Flag to Avoid |
-| :--- | :--- | :--- | :--- |
-| **1. Buy Mature Vertical AI** | Heavy regulatory/compliance transfer, proprietary external legal/tax/market databases, commodity back-office plumbing needed live this quarter | `Ramp` (spend & AP audit), `Harvey` / `Legora` (Am Law & high-volume corporate legal), `Glean` (cross-app enterprise search index) | Buying a "vertical AI" startup that has zero proprietary data moat and simply wraps a single frontier API prompt at a 10x per-seat markup |
-| **2. "Build With" Managed Agent OS** | Customer-facing multi-turn agents where you want managed voice/guardrail/observability infrastructure while owning 100% of business logic & brand rules | `Sierra` Agent OS + SDK, cloud enterprise gateways (`Bedrock` / `Vertex` + internal MCP servers) | Letting vendor professional services lock your core domain rules inside proprietary visual flowcharts you cannot export |
-| **3. Build Bespoke In-House Harnesses** | Workflows that encode your core competitive IP, cross multiple internal systems, or run 10x cheaper over direct APIs + open weights | Custom `MCP` + `n8n`/TypeScript harnesses connecting CRM, Postgres, OCR, Search, and codified `SKILL.md` rules | Building custom observability, SSO, or OCR parsers from scratch instead of snapping together best-of-breed primitives |
+Specialist products earn their price when they carry something you cannot easily recreate. That might be a licensed database of case law or tax rules, security and compliance certifications your customers require, or a vendor team that has already solved the hard problems in your industry. Expense management, contract review in a regulated field, and company-wide search are common areas where buying usually wins.
 
-## Avoiding the "Six Disconnected AI Silos" Trap
+### When building is the right call
 
-The single costliest enterprise mistake in 2026 is letting Marketing buy 3 AI SaaS apps, Sales buy 2, Legal buy 1, and Finance buy 2, **each trapping company context inside a walled garden that cannot talk to the others**.
+Building makes sense when the workflow is specific to how you operate. If the value comes from your pricing logic, your customer history, or the way your team scopes projects, a generic product will never quite fit, and you will pay per seat for something your people work around. AI coding tools have made small internal tools much faster to build, so the bar for "worth building" is lower than it was two years ago. The [comparison of specialist AI products and custom workflows](/blog/vertical-ai-vs-bespoke-api-harnesses) goes deeper.
 
-Enforce **two non-negotiable procurement rules** before signing any vertical AI contract:
-1. **API & MCP Interoperability Required:** Every vendor tool must expose clean webhooks/REST APIs (or an MCP server) so upstream and downstream systems can read structured outputs programmatically.
-2. **Portable Context & Zero Lock-In Exit Clause:** Your prompts, evaluation rubrics, clause playbooks, and historical traces belong to your company in exportable JSON/Markdown, never held hostage on renewal day.
+The middle option, a managed platform, suits customer-facing assistants where you want reliable hosting and safety controls but need the answers to follow your rules and sound like your brand.
+
+## How to spot a thin wrapper
+
+A wrapper is a product that mostly passes your text to the same general AI model you could use directly, adds a tidy interface, and charges per seat. Some wrappers are worth it for the convenience. Many are not, and in a polished demo they are hard to tell apart.
+
+Ask the vendor these questions before signing an annual contract:
+
+- What data or expertise do you have that we cannot get by using a general AI model ourselves?
+- Which AI models do you use, and what happens to our data when you send it to them?
+- Can we export our instructions, settings, and history in a standard format if we leave?
+- Can other systems read your outputs automatically, or only through your screens?
+- What does the product do that a capable person with a general AI tool and a good template could not do in an afternoon?
+
+If the honest answers are "nothing special," "we'd rather not say," and "no," you are looking at a wrapper. The [vendor audit guide](/blog/ai-vendor-data-liability-and-seat-compression) covers data liability questions in more detail.
+
+## Keep your company's knowledge portable
+
+The most expensive mistake is rarely one bad purchase. It is a dozen reasonable purchases that each trap company knowledge in a separate tool. Sales learns that a customer cares deeply about security reviews, but legal's tool never hears about it. Marketing's tool knows your brand voice, but the sales assistant writes in a different one.
+
+Two rules prevent most of this. First, every AI product must offer an API, meaning a standard way for other software to send it information and read its results automatically. Second, everything your team creates inside the tool, such as instructions, templates, review checklists, and past outputs, must be exportable in a common format like plain text or spreadsheets. Put both in the contract, not just in the sales conversation.
+
+A simple habit helps too. Keep one shared folder of company context (product descriptions, pricing rules, brand voice, customer stories) that every tool and workflow draws from. When something changes, you update it once.
+
+## A worked example: from sales call to proposal
+
+Here is an illustrative case. A 25-person consulting firm wrote every proposal by hand. After a discovery call, a senior consultant spent most of a day rereading call notes, digging up similar past proposals, and drafting a scope. The firm was considering a proposal-writing product priced per seat for the whole sales team.
+
+Instead, they built a lean workflow in about two weeks. Their existing note-taker already produced call transcripts. A general AI model, given the transcript, three of their best past proposals, and a one-page description of their pricing rules, drafted a proposal with the client's problems, constraints, and goals pulled out in the client's own words. A consultant then reviewed and edited the draft before anything went out.
+
+After two months, drafting time fell from about six hours to about one hour of review per proposal. The AI usage cost a few dollars per proposal, a small fraction of the annual contract they had been evaluating. They did buy one thing: a specialist contract and e-signature tool, because its legal compliance was not worth recreating.
+
+Nothing here was clever. The value came from using their own best work as the template, which no generic product would have had.
+
+## Try this on Monday
+
+1. List every AI product your company pays for, who uses it, and what it costs per year.
+2. For each one, ask whether it holds data or expertise you could not get yourselves. Mark the ones where the answer is no.
+3. Check whether each product lets you export your work and connect it to other systems. Note any that do not.
+4. Pick one repetitive, company-specific task, such as proposals, onboarding emails, or weekly reports, and sketch how a general AI model plus your best past examples could draft it.
+5. Bring the list to your next leadership meeting, well before any renewal date.
+
+If you are weighing outside help for this kind of work, [this comparison of agencies, in-house training, and short sprints](/blog/hire-ai-agency-vs-in-house) can help you decide.

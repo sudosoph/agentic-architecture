@@ -21,7 +21,7 @@
     "id": "cal-2026-12-01-substack-note-jagged-agi",
     "date": "2026-12-01",
     "channel": "Substack Note",
-    "title": "Jagged Capabilities vs. Rung-2 Draft Gates",
+    "title": "Jagged Capabilities vs. Draft Gates",
     "targetUrl": "https://agenticarchitect.ai/blog/the-hitl-standard",
     "status": "Scheduled Note",
     "draftText": "Everyone testing the newest frontier models this month is rediscovering the same paradox: a model can architect a clean script in twenty minutes and still misread one subtle pricing exception in a client email.\n\nCapabilities are jagged. That jaggedness is why fully autonomous customer-facing agents keep blowing up in production.\n\nKeep external actions at Rung 2: let the workflow gather context, check your rules, and stage a finished reply in Drafts for a 10-second human check."

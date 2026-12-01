@@ -38,7 +38,7 @@ Instead of stacking more SaaS wrappers, split your week's work across four clean
 
 - **Minutes 00 to 15:** Pick one high-frequency recurring chore using the 4-axis readiness score (pre-call dossiers and inbox triage almost always win first).
 - **Minutes 15 to 30:** Put three real sent examples and five hard "never promise this" rules into one shared project folder.
-- **Minutes 30 to 45:** Keep outbound emails and invites at **Rung-2 Draft-First sign-off**. Ten minutes of blank-page writing drops to ten seconds of human review.
+- **Minutes 30 to 45:** Keep outbound emails and invites at **Draft-First sign-off**. Ten minutes of blank-page writing drops to ten seconds of human review.
 
 What is the single recurring task on your calendar right now where you still catch yourself re-explaining your own business rules to a chat window every week? Hit reply or drop it in the comments: I read every one.
 

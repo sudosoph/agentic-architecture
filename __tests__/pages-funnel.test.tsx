@@ -100,19 +100,15 @@ describe('Option A Funnel, Skool Lab, Teaching, Stack, and Redirect Pages', () =
 
     const { container: coursesContainer } = render(<CoursesPage />)
     const coursesWords = (coursesContainer.textContent ?? '').trim().split(/\s+/).length
-    expect(coursesWords).toBeLessThanOrEqual(720)
+    expect(coursesWords).toBeLessThanOrEqual(520)
     expect(coursesContainer.querySelector('figure')).toBeNull()
-    expect(coursesContainer.textContent).not.toContain('Two Surfaces')
+    expect(coursesContainer.textContent).not.toMatch(/waitlist/i)
     expect(coursesContainer.textContent).not.toContain('Lesson x.1')
-    expect(coursesContainer.textContent).not.toContain('Lab Track')
-    expect(coursesContainer.textContent).toContain('The Agentic Architect Lab')
-    expect(coursesContainer.textContent).toContain('4-Week Live Cohort')
-    expect(coursesContainer.textContent).toContain('Team AI Workflow Registry')
-    expect(coursesContainer.textContent).toContain('Private Cohort for Your Team')
-    expect(coursesContainer.textContent).toMatch(/Who Should Skip|Who This Is Not For/i)
-    expect(coursesContainer.textContent).toContain('Claude Superuser & Cowork OS')
-    expect(coursesContainer.textContent).toContain('Kill the $200/mo AI Subscription Stack')
-    expect(coursesContainer.textContent).toContain('Become an AI Architect')
+    expect(coursesContainer.textContent).toContain('Free lessons')
+    expect(coursesContainer.textContent).toContain('Free email course')
+    expect(coursesContainer.textContent).toContain('Coming next: a live cohort')
+    expect(coursesContainer.textContent).toContain('Private course for your team')
+    expect(coursesContainer.textContent).not.toMatch(/20\/80|80\/15\/5|Rung-2/)
     expect(coursesContainer.textContent).not.toContain('Manager L&D Approval')
     for (const lesson of lessons) {
       expect(coursesContainer.textContent).toContain(lesson.subject)
@@ -138,13 +134,14 @@ describe('Option A Funnel, Skool Lab, Teaching, Stack, and Redirect Pages', () =
     const { container } = render(<WorkWithMePage />)
     const links = Array.from(container.querySelectorAll('a')).map(a => a.getAttribute('href'))
     expect(links).toContain('/courses')
-    expect(links).toContain('https://cal.com/sophia-stein/speaking')
+    expect(links).toContain('/teaching')
+    expect(links).toContain('/fractional-ai-cto')
     expect(links).toContain('https://cal.com/sophia-stein/scoping')
     expect(links).not.toContain('https://cal.com/sophia-stein/audit')
     expect(links).not.toContain('https://cal.com/sophia-stein/office-hours')
     expect(container.textContent).not.toContain('$750')
     expect(container.textContent).not.toContain('$2,500')
-    expect(container.textContent).toMatch(/Forward Deployed/i)
+    expect(container.textContent).toMatch(/Fractional Chief AI Officer/i)
     expect(container.querySelector('figure')).toBeNull()
     expect(container.textContent).not.toContain('(systems')
     const workWords = (container.textContent ?? '').trim().split(/\s+/).length
@@ -162,9 +159,9 @@ describe('Option A Funnel, Skool Lab, Teaching, Stack, and Redirect Pages', () =
     expect(container.textContent).not.toMatch(/fee-credit|money-back/i)
     const offerHeadings = Array.from(offersSection!.querySelectorAll('h3')).map(h => h.textContent)
     expect(offerHeadings).toEqual([
-      'Private Team Cohort & Executive Workflow Lab',
-      '2-Week Stack Diagnostic & Working Workflow Slice',
-      'Forward Deployed Sprint & Fractional CAIO / CTO',
+      'Fractional AI Leadership',
+      'Two-Week AI Diagnostic',
+      'Build Sprint',
     ])
     expect(offersSection!.textContent).not.toContain('Free Starter Kit')
     expect(links).toContain('/starter-kit')
@@ -172,21 +169,9 @@ describe('Option A Funnel, Skool Lab, Teaching, Stack, and Redirect Pages', () =
     const fullText = container.textContent ?? ''
     expect('accelerator' in SITE_CONFIG.cal).toBe(false)
     expect(fullText.toLowerCase()).not.toContain('operators trained')
-    expect(fullText.toLowerCase()).toContain('model')
+    expect(fullText.toLowerCase()).toContain('fractional')
 
-    const comparisonTable = container.querySelector('.overflow-x-auto table')
-    expect(comparisonTable).not.toBeNull()
-    expect(comparisonTable?.className).toContain('min-w-[600px]')
-    expect(comparisonTable?.querySelectorAll('th[scope="col"]')).toHaveLength(3)
-    const firstBodyRow = comparisonTable?.querySelector('tbody tr')
-    expect(firstBodyRow?.className).toContain('align-top')
-    const firstCell = firstBodyRow?.querySelector('td')
-    expect(firstCell?.className).not.toContain('whitespace-nowrap')
-    const tableText = comparisonTable!.textContent ?? ''
-    expect(tableText).toContain('Internal DIY Chat Tabs')
-    expect(tableText).toContain('Slide-Deck Strategy Firms')
-    expect(tableText).toContain('Black-Box Automation Agencies')
-    expect(tableText).toContain('Agentic Architect (In-Repo & Team-Owned)')
+    expect(container.querySelector('table')).toBeNull()
 
     const workLdScript = container.querySelector('script[type="application/ld+json"]')
     expect(workLdScript).not.toBeNull()
@@ -203,9 +188,10 @@ describe('Option A Funnel, Skool Lab, Teaching, Stack, and Redirect Pages', () =
     expect(container.querySelector('figure')).toBeNull()
     expect(text).not.toContain('(systems')
     expect(text).toContain('Women Who Code')
-    expect(text).toContain('Boulder Startup Week')
+    expect(text).not.toContain('Boulder Startup Week')
+    expect(text).not.toContain('300+')
     expect(text.toLowerCase()).toContain('local')
-    expect(text).toContain('300+')
+    expect(text).toContain('currently lead AI workshops')
     expect(text).not.toContain('Columbia CS & Campus')
     expect(text).not.toContain('300+ Trained Live')
     expect(text).toMatch(/Adjunct Faculty|Adjunct Professor|Visiting Lecturer/i)

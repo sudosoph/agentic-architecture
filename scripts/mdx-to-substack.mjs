@@ -49,7 +49,7 @@ const EDITORIAL_PLATES = {
   ledger: {
     src: '/images/ledger-cost-control.jpg',
     alt: 'Minimalist matte black calculator, silver drafting pen, and clean graph cards on sunlit white oak',
-    caption: '20/80 Task Readiness · Scoring recurring operational bottlenecks before writing automation code.',
+    caption: 'Workflow Readiness · Scoring recurring operational bottlenecks before writing automation code.',
   },
   security: {
     src: '/images/security-vault-keys.jpg',
@@ -206,6 +206,16 @@ const EDITORIAL_PLATES = {
     alt: 'Clear acrylic museum cube protecting a minimalist white-oak, brass, and forest-emerald geometric structure on travertine',
     caption: 'Pre-Production Simulation Sandboxes · Stress-testing tool calls against synthetic fixtures before live rollout.',
   },
+  confSf: {
+    src: "/images/conf-sf-production-ai.jpg",
+    alt: "Overhead travertine flat-lay with a blank conference badge on a charcoal lanyard, sketched box-and-arrow index cards, an emerald-capped pen, and a blank ticket stub",
+    caption: "AI Dev SF · Notes on reliability, context quality, and agent security from the conference floor.",
+  },
+  confNyc: {
+    src: "/images/conf-nyc-agents.jpg",
+    alt: "Window-lit walnut cafe table with an open charcoal notebook of geometric sketches, an emerald ribbon bookmark, a blank badge on a black lanyard, and an espresso",
+    caption: "AI Agent Conference NYC · Notes on trust, review, and the work below the waterline.",
+  },
   stressTestBench: {
     src: '/images/workflow-stress-test-bench.jpg',
     alt: 'Overhead sunlit travertine workbench with four architectural workflow index cards, mechanical stopwatch, emerald fountain pen, and brushed-aluminum compute module',
@@ -253,6 +263,8 @@ const POST_PLATE_MAP = {
   'vibe-coding-for-founders': 'founderScaleModel',
   'why-every-agent-needs-a-simulation-sandbox': 'sandboxCube',
   'seven-workflow-model-stress-test': 'stressTestBench',
+  'ai-dev-sf-takeaways': 'confSf',
+  'ai-agent-conf-nyc-takeaways': 'confNyc',
 }
 
 function getEditorialPlate(slug, track, plateKeyOverride) {
@@ -606,7 +618,7 @@ function buildDispatchSignoffBlocks(canonicalUrl) {
         },
         {
           type: 'text',
-          text: 'free 20/80 Starter Kit',
+          text: 'free Workflow Starter Kit',
           marks: [
             {
               type: 'link',

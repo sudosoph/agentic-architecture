@@ -4,11 +4,11 @@ By Sophia Stein (https://agenticarchitect.ai)
 
 > Working technical monograph compiled from vendor-neutral hardware benchmarks, tiered open-weight routing recipes, and deterministic loop-engineering playbooks.
 
-## Part I · Portable Context & Human-in-the-Loop Governance
+## Part I · Context and Human Review
 
-Separating organizational operating rules and qualification criteria from models and enforcing explicit autonomy gates.
+Write down how your team works, decide what AI should handle, and keep people in charge of anything that leaves the building.
 
-### Chapter 1: Plain-English SOP Folders Over Isolated Chat Tabs
+### Chapter 1: Shared Operating Rules Instead of Chat Tabs
 
 *Canonical web edition: https://agenticarchitect.ai/blog/easy-ai-brand-and-workflow-setup*
 
@@ -26,7 +26,7 @@ Pair your context rules with a separate `qualification-criteria.md` sheet defini
 
 ### Copy-paste company-context.md starter template
 
-Use this single starter file alongside three to five real client emails or proposals from our [20/80 Task Readiness and SOP Kit](/starter-kit):
+Use this single starter file alongside three to five real client emails or proposals from our [Workflow Starter Kit](/starter-kit):
 
 ```markdown
 # company-context.md
@@ -69,7 +69,7 @@ When an automation hits a broken URL or an ambiguous booking form, never let it 
 
 ## Wire three high-return workflows in sequence
 
-Each of these three loops scores 18 or higher on my [20/80 Task Readiness Scorecard](/blog/agent-ready-tasks) because trigger signals are structured and mistakes are caught inside Drafts.
+Each of these three loops scores 18 or higher on my [Workflow Readiness Scorecard](/blog/agent-ready-tasks) because trigger signals are structured and mistakes are caught inside Drafts.
 
 ### Workflow 1: Calendar booking to pre-call dossier
 
@@ -104,7 +104,7 @@ Once these three loops run smoothly, see how they expand into a full [AI Chief o
 
 ---
 
-### Chapter 2: The 20/80 Task Readiness Scorecard
+### Chapter 2: Deciding Which Work AI Should Handle
 
 *Canonical web edition: https://agenticarchitect.ai/blog/agent-ready-tasks*
 
@@ -116,7 +116,7 @@ G2's 2026 enterprise survey ([report summary](https://www.g2.com/reports/agentic
 
 Anthropic's guide on [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) and Eugene Yan's [Patterns for Building LLM-based Systems](https://eugeneyan.com/writing/llm-patterns/) reach the same practical conclusion. Simple, composable workflows consistently outperform sprawling autonomous frameworks, and choosing the right task matters far more than picking a model.
 
-Fixing task selection requires neither a new SaaS subscription nor an executive offsite. It takes 90 honest minutes with the people who run your weekly queues, using the worksheet in my [20/80 Task Readiness Kit](/starter-kit).
+Fixing task selection requires neither a new SaaS subscription nor an executive offsite. It takes 90 honest minutes with the people who run your weekly queues, using the worksheet in my [Workflow Starter Kit](/starter-kit).
 
 
 
@@ -183,7 +183,7 @@ Once your top three tasks emerge, wire them using the patterns in [The 6-Workflo
 
 ---
 
-### Chapter 3: The 5 Levels of Autonomy and Human Sign-Off Gates
+### Chapter 3: How Much Autonomy to Give AI, and When
 
 *Canonical web edition: https://agenticarchitect.ai/blog/the-hitl-standard*
 
@@ -201,7 +201,7 @@ A reliable architecture never asks whether a model *can* call an external tool. 
 
 ## How the five-rung autonomy ladder maps to error consequence
 
-Every workflow in your business belongs on a specific rung determined by reversibility rather than raw model intelligence, building directly on my [20/80 Task Readiness Scorecard](/blog/agent-ready-tasks):
+Every workflow in your business belongs on a specific rung determined by reversibility rather than raw model intelligence, building directly on my [Workflow Readiness Scorecard](/blog/agent-ready-tasks):
 
 | Autonomy Rung | Operating Pattern | Promotion Gate From Prior Rung | Production Examples |
 |---|---|---|---|
@@ -256,18 +256,18 @@ Buttons: [ Approve and Send ]  [ Edit Draft ]  [ Escalate to Manual ]
 Earn every promotion up the ladder with logged shadow metrics rather than optimism. Track your approval-without-edit percentage for thirty days; if operators rewrite forty percent of staged replies, tighten your plain-text operating rules before considering Level 3.
 
 ## Questions teams ask first
-**Why does Rung-2 Draft-First beat fully autonomous customer agents?**
+**Why does Draft-First beat fully autonomous customer agents?**
 Both the [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) and [OWASP LLM08 (Excessive Agency)](https://owasp.org/www-project-top-10-for-large-language-model-applications/) highlight unbounded write actions as the primary production failure mode. Staging finished work in Drafts captures almost all of the speed while keeping external blast radius at zero; compare real consumer permission trade-offs in [Are Texting and Browser AI Agents Safe for Your Inbox?](/blog/instinct-ai-vs-tab-review).
 
 Never promote a workflow whose worst-case mistake cannot be reversed within five minutes. If you want an architectural diagnostic mapping which workflows in your company belong at Level 2 versus Level 4, book a scoping conversation on [Work With Me](/work-with-me).
 
 ---
 
-## Part II · Audited Workspace Agents & Signal Pipelines
+## Part II · Agents Inside Your Accounts
 
-Isolating credentials outside LLM context windows, staging draft-first inbox workflows, and running scheduled intelligence.
+Keep credentials out of the model, draft before anything is sent, and run research on a schedule.
 
-### Chapter 4: Auditing Personal & Browser Agents: OAuth Vaults vs. All-Access Scopes
+### Chapter 4: Auditing Personal and Browser Agents
 
 *Canonical web edition: https://agenticarchitect.ai/blog/instinct-ai-vs-tab-review*
 
@@ -337,7 +337,7 @@ To set up portable local operating rules without handing away inbox keys, grab t
 
 ---
 
-### Chapter 5: Draft-First Inbox Triage Without Handing Over Send Keys
+### Chapter 5: Draft-First Inbox Triage
 
 *Canonical web edition: https://agenticarchitect.ai/blog/the-zero-inbox-agent*
 
@@ -415,7 +415,7 @@ To see why narrow Draft-First Gmail scopes ([OWASP LLM08 Excessive Agency](https
 
 ---
 
-### Chapter 6: Scheduled Research and Market Signal Pipelines
+### Chapter 6: Scheduled Research and Market Signals
 
 *Canonical web edition: https://agenticarchitect.ai/blog/automated-competitive-intelligence*
 
@@ -500,11 +500,11 @@ If you run outbound sales, you can pipe these verified weekly competitor diffs s
 
 ---
 
-## Part III · Unified Memory Physics, Open-Weight Routing & Tailscale
+## Part III · Private Hardware and Open Models
 
-Vendor-neutral hardware benchmarks across 512GB M5 Ultra, 128GB DGX Spark, Ryzen AI Halo nodes, encrypted meshes, and 3-tier routing.
+Choosing desk hardware, reaching it securely from anywhere, and routing work between frontier and open models.
 
-### Chapter 7: 512GB Desk Nodes: M5 Ultra vs. DGX Spark vs. Ryzen AI Halo
+### Chapter 7: Choosing Desk Hardware for Local AI
 
 *Canonical web edition: https://agenticarchitect.ai/blog/mac-studio-512gb-vs-dgx-spark*
 
@@ -576,7 +576,7 @@ Test your own workload numbers inside the interactive hardware sizer on [The Sov
 
 ---
 
-### Chapter 8: Zero-Exposed-Port Private AI Rigs Over Tailscale
+### Chapter 8: A Private AI Server You Can Reach From Anywhere
 
 *Canonical web edition: https://agenticarchitect.ai/blog/autonomous-ai-rig-tailscale-guide*
 
@@ -658,13 +658,13 @@ Once your private node is online, pair it with the three-tier model routing rule
 
 ---
 
-### Chapter 9: Three-Tier Frontier & Open-Weight Model Routing
+### Chapter 9: Routing Work Between Frontier and Open Models
 
 *Canonical web edition: https://agenticarchitect.ai/blog/gemini-4-neon-vs-deepseek-v4*
 
 Every time frontier labs and open-weight teams drop major checkpoints in the same month, CTOs message me asking which single model ID should win their production config. Last month I ran Google's `Gemini 4` lineup (`Neon`, `Carbon`, and `Hydrogen`) alongside `Claude` head-to-head against `DeepSeek V4.1 Flash`, `Kimi K3.1 Pro`, and local `Qwen 3.8-27B` across my own live workflows.
 
-The surprise was not which checkpoint topped the leaderboard overall. It was how decisively a freshly tuned 80/15/5 three-tier routing split beat every single-provider stack on both wall-clock speed and monthly margin.
+The surprise was not which checkpoint topped the leaderboard overall. It was how decisively a freshly tuned three-tier routing split beat every single-provider stack on both wall-clock speed and monthly margin.
 
 ## What surprised me in live workflow benchmarks
 
@@ -682,7 +682,7 @@ The real margin surprise showed up in Tier 0 execution. Across bounded SQL migra
 
 Meanwhile, `Qwen 3.8-27B` (`Apache 2.0`, `17 GB` at 4-bit) handled private chart vision and local repo diffs with zero external data egress. For twenty-turn research and coding trajectories, `Kimi K3.1 Pro` (`2.8T` total / `104B` active) held context remarkably well once paired with strict `max_tokens` caps inside [verified agent loops](/blog/loop-engineering).
 
-## How I rerouted my daily 80/15/5 stack
+## How I rerouted my daily routing stack
 
 Instead of crowning one universal winner, I rewired my gateway so eighty percent of routine turns run near-free, fifteen percent hit cached multimodal orchestrators, and five percent escalate to deep planners:
 
@@ -714,7 +714,7 @@ One subtle billing trap surfaced during my `Neon` and `Kimi K3.1` runs: leaving 
 
 Combine that cap with prefix context caching on long system prompts or 100-page reference packets. Caching cuts repeated input reads by roughly ninety percent, turning expensive multimodal synthesis into a predictable daily operating line item.
 
-## Steal this starter spec: 80/15/5 routing rulebook
+## Steal this starter spec: model routing rulebook
 
 Drop this configuration directly into your gateway or service config to mirror my current three-tier setup:
 
@@ -739,11 +739,11 @@ Model your own monthly token volume inside [The Sovereign Stack](/sovereign-stac
 
 ---
 
-## Part IV · Loop Engineering, MCP Security & Regression Suites
+## Part IV · Reliable Agents in Production
 
-Isolated git worktrees, deterministic schema/test verifiers, token circuit breakers, and least-privilege MCP delegation.
+Isolated workspaces, automatic checks, spending limits, and safe tool access for agents that run unattended.
 
-### Chapter 10: Loop Engineering in Production: Worktrees, Deterministic Verifiers & Cost Ceilings
+### Chapter 10: Loop Engineering: Agents That Do Not Break Your Code
 
 *Canonical web edition: https://agenticarchitect.ai/blog/loop-engineering*
 
@@ -852,7 +852,7 @@ To build production harnesses hands-on, explore [Courses](/courses) or book an a
 
 ---
 
-### Chapter 11: Auditing MCP Servers: Least Privilege and the Trusted Set
+### Chapter 11: Auditing MCP Servers Before You Trust Them
 
 *Canonical web edition: https://agenticarchitect.ai/blog/mcp-server-audit-2026*
 
@@ -932,7 +932,7 @@ For pre-vetted local templates and architecture reviews, grab the [Starter Kit](
 
 ---
 
-### Chapter 12: The 6-Layer Regression Eval Harness
+### Chapter 12: Catching Silent Regressions With Evals
 
 *Canonical web edition: https://agenticarchitect.ai/blog/eval-harness-catches-regressions*
 

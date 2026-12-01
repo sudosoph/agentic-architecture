@@ -1,48 +1,82 @@
 ---
 curriculumId: foundations
 moduleCode: "1.1"
-title: "The 2026 Frontier Capability Map: Which Model & Tool Wins Every Business Job"
-summary: "Spot what brand-new frontier reasoning, deep research, multimodal, and local Cowork releases unlock for your job this week, and pick the exact model class for strategy, decks, analysis, and automation."
-durationMinutes: 45
+title: "How to Pick the Right AI Model for Each Job"
+summary: "A plain guide to the four kinds of AI models, what each does well, and how to match everyday work to the cheapest model that does it reliably."
+durationMinutes: 8
 unlocked: true
-artifact: "2026 Business Capability Cheat Sheet & Task-to-Model Selector"
-learningOutcomes: ["Separate reasoning, high-throughput workhorse, multimodal, and open-weight model classes by task fit rather than leaderboard hype", "Evaluate late-2026 workspace shifts including Claude Enterprise unified Chat + Cowork local folder execution and governed .mcpb extensions", "Price workflows on cost-per-completed-verified-task instead of raw input token rates"]
-upsellBridge: "Mapping model choices across an entire leadership team? Bring Curriculum 01 live to your organization or book a 90-Minute Architecture Roadmap."
+artifact: "Business Task-to-Model Cheat Sheet"
+learningOutcomes: ["Tell the four main kinds of AI models apart and know which everyday jobs each one handles well", "Split a recurring workflow into steps and match each step to the cheapest model that does it reliably", "Judge AI spending by the cost of each finished, checked task instead of the advertised price"]
+upsellBridge: "If you want help matching models to work across a whole team, see how we can work together at /work-with-me."
 ---
 
-## Why Model Selection Changed Completely in Late 2026
+A 40-person operations team gives everyone the same premium AI chat subscription and uses it for everything: rewriting emails, summarizing supplier contracts, sorting support tickets. Six months later the bill has tripled, the contract summaries still miss important clauses, and nobody can say which uses are worth the money. The problem is not the tool. It is treating every job as if it needs the same model.
 
-Welcome to Lesson 1.1. When I run internal AI workshops or audit a company's software stack, I almost always see the same habit: teams buy AI as if it were still 2024, picking one chat subscription, pasting random questions into an empty browser tab, and wondering why analytical tasks guess wrong while everyday formatting costs ten times too much.
+## Stop asking which model is smartest
 
-Two structural shifts in late 2026 rewrote the playbook:
+When I run AI workshops with engineering and business teams, the first question is almost always "Which AI is the best?" It is a fair question with an unhelpful answer, because the best model for drafting a board memo is a wasteful choice for tagging 3,000 support tickets.
 
-1. **Chat and agentic workspaces merged.** With releases such as Anthropic's unified **Chat + Cowork** architecture inside Claude Enterprise (combining everyday conversation, isolated cloud sandboxes, local directory access via Desktop MCP hosts, and single-click `.mcpb` extensions) alongside terminal/repo harnesses like Claude Code, OpenAI Codex, and OpenCode, models no longer just emit paragraphs. They read folders, run scripts, query databases, and return finished artifacts.
-2. **Open-weight models closed the workhorse gap.** While frontier deliberative models still hold an edge on novel cross-domain synthesis, permissive open-weight releases in late 2026 handle 80% of structured extraction, classification, and routine code/ops turns at a fraction of closed API cost, or inside private boundaries where third-party cloud egress is off the table.
+A better question is: what does this specific step of the work need? Some steps need careful judgment on messy, ambiguous material. Others are repetitive sorting, where speed and price matter far more than brilliance. Most real workflows contain both kinds of steps, which means most teams should use more than one model.
 
-## The Four Functional Model Tiers (And What to Use for What)
+This lesson gives you a simple way to sort the work and match it to the right kind of model. You do not need to follow benchmark charts or release announcements to do it well.
 
-Stop asking *"Which model is smartest?"* Instead, classify every step of a business or engineering workflow into one of four operational tiers and measure **cost per verified completed task**:
+## The four kinds of models you will actually use
 
-| Tier | Representative Late-2026 Models | Typical API Rate (In / Out per 1M) | Where It Wins | Where It Wastes Money or Fails |
-| :--- | :--- | :--- | :--- | :--- |
-| **Tier 1: Frontier Deep Reasoning** | `GPT-6.2 Astra`, `Claude Fable 5.2`, `Gemini 4 Carbon` | `$3` to `$8` / `$15` to `$40` | Ambiguous legal/financial edge cases, multi-repo architecture specs, root-cause synthesis, adversarial red-teaming | Routine classification, high-volume triage, or ungrounded creative writing without context files |
-| **Tier 2: High-Throughput Enterprise Workhorse** | `GPT-6.2 Sol`, `Gemini 4 Neon`, `Qwen 4 Max` | `$1.50` to `$3` / `$4.50` to `$15` | Multi-step tool orchestration, document synthesis, daily operator Cowork tasks, coding loops | Paying Tier-1 prices when a clear schema + Tier-2 model hits 99% parity |
-| **Tier 3: Ultra-Fast Adaptive Subagent** | `Claude Haiku 5.5` (1M ctx), `Gemini 4 Hydrogen`, `DeepSeek V4.1-Flash-1017` | `$0.10` to `$1.50` / `$0.50` to `$7.50` | High-volume inbox/ticket routing, JSON schema extraction, parallel map-reduce scans over 500 documents | Open-ended strategic planning without explicit rubric constraints |
-| **Tier 4: Self-Hosted / VPC Open Weights** | `Qwen 3.8` / `Qwen 3.6-27B` (Apache 2.0), `DeepSeek V4.1` (MIT), `Mistral Large 4` (1T MoE), `Kimi K3.1 Pro` (2.8T) | Hardware amortization or `$0.15` to `$0.80` hosted | Zero-egress PHI/legal/M&A workloads, predictable flat-cost batch pipelines, local `OpenCode` / `vLLM` loops | Running unquantized 2T+ weights without sizing memory bandwidth first |
+AI providers release new versions constantly, and the names change every few months. The categories underneath change much more slowly. Nearly every model you will come across fits one of four groups.
 
-## Licensing Literacy Leaders Cannot Ignore
+| Kind of model | Good at | Poor fit | Relative cost |
+| :--- | :--- | :--- | :--- |
+| Frontier reasoning model | Ambiguous problems, strategy, tricky analysis, catching subtle errors | High-volume routine sorting | Highest |
+| Everyday workhorse model | Drafting, summarizing, multi-step tasks with tools | Rare, very hard edge cases | Medium |
+| Fast lightweight model | Sorting, tagging, pulling details out of documents at scale | Open-ended planning | Low |
+| Open-weight model you run yourself | Sensitive data that must stay in-house, steady high-volume jobs | Teams with no one to maintain it | Hardware and staff time |
 
-Not every "open" model carries the same commercial rights. Before an engineering or legal team deploys weights internally or inside a customer-facing product, verify the exact license class:
+A frontier reasoning model is the most capable model a provider offers. It works through a problem longer before answering, which makes it slower and more expensive, and worth it only when the problem is genuinely hard.
 
-- **True Permissive Open Source (`Apache 2.0` / `MIT`):** Models such as `Qwen 3.6-27B` / `Qwen 3.8` (`Apache 2.0`) and `DeepSeek V4.1` (`MIT`) permit unrestricted commercial internal use, fine-tuning, and product embedding.
-- **Ecosystem / Revenue-Capped Open Weights:** Late-2026 giants like `Kimi K3.1 Pro` (`2.8T` parameters) ship downloadable weights for `vLLM` and `llama.cpp`, yet carry specific Model-as-a-Service (MaaS) and commercial revenue-threshold clauses. Similarly, `Mistral Large 4` uses the Mistral Ecosystem Open-Weight license. Always match legal terms to whether your workload is internal operations versus commercial resale.
+An everyday workhorse handles most knowledge work: summarizing a report, drafting a proposal from notes, working through a checklist. For many teams it should be the default.
 
-## Lab Exercise: Audit Five Weekly Workflows Against the Matrix
+A fast lightweight model is built for volume. If you need to read 500 invoices and pull out the vendor name, date, and total, this is the right tool, and it can cost a small fraction of what the larger models charge.
 
-Take five recurring workflows in your company today and assign each sub-step to its lowest-cost reliable tier:
+### A quick word on "open" models
 
-1. **Ingest & Parse** (Tier 3 fast model or dedicated OCR API)
-2. **Draft & Cross-Reference Against Company Rules** (Tier 2 workhorse inside a workspace harness)
-3. **High-Stakes Exception Escalation** (Tier 1 deep reasoning triggered *only* when confidence drops or contract value exceeds your threshold)
+An open-weight model is one whose underlying files you can download and run on your own computers or private cloud, so your data stays under your control. Not all of them carry the same rights. Some use permissive licenses such as Apache 2.0 or MIT, which allow broad commercial use. Others add conditions, such as limits once your company passes a revenue threshold or restrictions on reselling the model as a service. Have someone read the license before you build a product on one. The [sovereign stack overview](/sovereign-stack) covers when running your own models makes sense.
 
-That three-step cascade routinely cuts token and seat spend by **65% to 84%** while improving accuracy because frontier reasoning budget is concentrated strictly on hard edge cases.
+## Chat tools now do the work, not just the talking
+
+The second big change is that AI tools no longer just write paragraphs. Desktop agent tools such as Claude Cowork, and coding tools that work inside a software project, can open folders, read spreadsheets, carry out steps in order, and hand back a finished file.
+
+That changes what good use looks like. A chat window rewards clever questions. A tool that does work rewards good instructions and good inputs: a short file describing your company's rules, examples of finished work you liked, and clear limits on what it may touch.
+
+It also changes the risk. A tool that can edit files can edit the wrong ones. Start with read-only access, keep a person reviewing anything that leaves the building, and widen permissions as trust builds. The [guide to levels of human review](/blog/the-hitl-standard) walks through how much oversight different tasks need.
+
+## Price the finished task, not the word
+
+AI providers charge by the token, which is roughly three quarters of a word. Prices are listed per million tokens, and those numbers make cheap models look like obvious bargains and expensive models look like luxuries. Both impressions can mislead.
+
+What matters is the cost of each finished, checked task. A cheap model that gets a contract summary wrong 30% of the time is expensive once you count the hours people spend catching and fixing its mistakes. An expensive model used to sort simple emails wastes money on every message.
+
+So track two numbers for any recurring job: what the AI costs per completed item, and how often a person has to correct it. Together they tell you whether to move a step to a cheaper model or a stronger one. The [post on why AI bills spike](/blog/token-budgeting-for-startups) has practical spending controls.
+
+## A worked example: the weekly invoice review
+
+Here is an illustrative case based on a common pattern. A finance operations team at a 60-person company reviews about 400 vendor invoices a week. Before, one analyst pasted each invoice into a premium chat tool and asked it to check the total against the purchase order. It took most of two days, and the AI bill for that one job ran around $900 a month.
+
+They split the job into three steps.
+
+1. **Read and extract.** A fast lightweight model pulls the vendor, date, line items, and total from each invoice into a spreadsheet.
+2. **Compare and flag.** An everyday workhorse model compares each invoice with its purchase order and the company's payment rules, and marks anything that does not match.
+3. **Escalate the hard ones.** Only flagged invoices with an unusual problem, or anything over a set dollar amount, go to a frontier reasoning model for a written explanation. A person makes the final call.
+
+After a month, roughly 85% of invoices cleared at step two with no human attention. About 50 a week were flagged, and about 10 went on to step three. The AI cost for the job dropped to around $250 a month, and the analyst's time on it fell from two days to half a day, mostly spent on the genuinely odd cases.
+
+Your numbers will differ. The pattern holds: cheap models handle volume, expensive models handle judgment, and people handle decisions.
+
+## Try this on Monday
+
+1. List five tasks your team does with AI every week, or wants to.
+2. For each one, write down its steps in plain words, such as "read," "sort," "draft," "check," and "decide."
+3. Next to each step, write which of the four kinds of model fits, using the table above. Mark any step that involves sensitive data.
+4. Pick the task with the most volume and estimate what each finished item costs today, including the time people spend fixing errors.
+5. Read the [guide to which AI to use for each job](/blog/which-ai-to-use-right-now), then try running that task's simplest step on a smaller, cheaper model for a week.
+
+If you are not sure which task to start with, the free workflow readiness scorecard in the [starter kit](/starter-kit) helps you choose.

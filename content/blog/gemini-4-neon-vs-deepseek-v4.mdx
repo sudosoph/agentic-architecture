@@ -2,7 +2,7 @@
 title: "Gemini 4 Neon vs. DeepSeek V4.1: How I Rerouted My 3-Tier Stack"
 slug: gemini-4-neon-vs-deepseek-v4
 publishedDate: "2026-10-25"
-subtitle: "Live benchmarks across six frontier and open models, plus my new 80/15/5 split."
+subtitle: "Live benchmarks across six frontier and open models, plus my new routing split."
 description: "What happened when I benchmarked Gemini 4 Neon, Carbon, and Hydrogen against DeepSeek V4.1, Kimi K3.1 Pro, and Qwen 3.8 across my live stack."
 briefing:
   - "Benchmarking Gemini 4 Neon, Carbon, and Hydrogen against DeepSeek V4.1, Kimi K3.1, and Qwen 3.8 proves no single model should own 100% of traffic."
@@ -16,7 +16,7 @@ draft: false
 
 Every time frontier labs and open-weight teams drop major checkpoints in the same month, CTOs message me asking which single model ID should win their production config. Last month I ran Google's `Gemini 4` lineup (`Neon`, `Carbon`, and `Hydrogen`) alongside `Claude` head-to-head against `DeepSeek V4.1 Flash`, `Kimi K3.1 Pro`, and local `Qwen 3.8-27B` across my own live workflows.
 
-The surprise was not which checkpoint topped the leaderboard overall. It was how decisively a freshly tuned 80/15/5 three-tier routing split beat every single-provider stack on both wall-clock speed and monthly margin.
+The surprise was not which checkpoint topped the leaderboard overall. It was how decisively a freshly tuned three-tier routing split beat every single-provider stack on both wall-clock speed and monthly margin.
 
 ## What surprised me in live workflow benchmarks
 
@@ -34,7 +34,7 @@ The real margin surprise showed up in Tier 0 execution. Across bounded SQL migra
 
 Meanwhile, `Qwen 3.8-27B` (`Apache 2.0`, `17 GB` at 4-bit) handled private chart vision and local repo diffs with zero external data egress. For twenty-turn research and coding trajectories, `Kimi K3.1 Pro` (`2.8T` total / `104B` active) held context remarkably well once paired with strict `max_tokens` caps inside [verified agent loops](/blog/loop-engineering).
 
-## How I rerouted my daily 80/15/5 stack
+## How I rerouted my daily routing stack
 
 Instead of crowning one universal winner, I rewired my gateway so eighty percent of routine turns run near-free, fifteen percent hit cached multimodal orchestrators, and five percent escalate to deep planners:
 
@@ -51,7 +51,7 @@ Instead of crowning one universal winner, I rewired my gateway so eighty percent
     <text x="174" y="152" fill="#15181E" font-size="12" font-weight="600">Tier 2 · Deep Architectural Escalation (~5% of turns)</text>
     <text x="174" y="168" fill="#5D6472" font-size="10">Gemini 4 Carbon · Claude Opus (invoked after 2x verifier failure)</text>
   </svg>
-  <figcaption>Figure 1: My 80/15/5 cascade routes routine extraction to permissive open weights while saving frontier multimodal and reasoning tiers for hard ambiguity.</figcaption>
+  <figcaption>Figure 1: My routing cascade routes routine extraction to permissive open weights while saving frontier multimodal and reasoning tiers for hard ambiguity.</figcaption>
 </figure>
 
 Here is the exact workload-to-tier mapping running in my stack today:
@@ -80,7 +80,7 @@ One subtle billing trap surfaced during my `Neon` and `Kimi K3.1` runs: leaving 
 
 Combine that cap with prefix context caching on long system prompts or 100-page reference packets. Caching cuts repeated input reads by roughly ninety percent, turning expensive multimodal synthesis into a predictable daily operating line item.
 
-## Steal this starter spec: 80/15/5 routing rulebook
+## Steal this starter spec: model routing rulebook
 
 Drop this configuration directly into your gateway or service config to mirror my current three-tier setup:
 

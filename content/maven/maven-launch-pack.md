@@ -16,8 +16,8 @@ Everything below is calibrated to the top-converting 2026-2027 Maven + Skool pee
 - **Subtitle:** `Live 30-minute teardown showing when a plain Markdown folder beats a brittle agent, and how to wire 10-second human review gates.`
 - **3 Learning Outcomes:**
   1. **The Complexity Ladder:** Exactly when to use a single prompt, a 4-file Shared Context Folder (`SKILL.md`), a scheduled workflow, or a multi-step harness.
-  2. **The 80/15/5 Routing Split:** How operators and tech leads retire overlapping SaaS wrappers without sacrificing reasoning quality on hard problems.
-  3. **Live 12-Minute Build:** Watch one messy recurring bottleneck turn into an interview-first folder skill with Rung-2 Draft-First review.
+  2. **The Routing Split:** How operators and tech leads retire overlapping SaaS wrappers without sacrificing reasoning quality on hard problems.
+  3. **Live 12-Minute Build:** Watch one messy recurring bottleneck turn into an interview-first folder skill with Draft-First review.
 
 ---
 
@@ -39,7 +39,7 @@ Everything below is calibrated to the top-converting 2026-2027 Maven + Skool pee
 
 ### 4-Week Live Syllabus
 - **Week 1 · From Blank Chat Tabs to Owned Markdown Context Folders:** Build `operating-rules.md`, `qualification-rubric.md`, gold examples, and interview-first `SKILL.md` skills on your #1 recurring bottleneck.
-- **Week 2 · 80/15/5 Model Routing, Cost Controls & Green/Amber/Red Data Boundaries:** Match jobs across folder workhorses, extended reasoning, citation search, and Zero-Data-Retention / local open weights.
+- **Week 2 · Model Routing, Cost Controls & Green/Amber/Red Data Boundaries:** Match jobs across folder workhorses, extended reasoning, citation search, and Zero-Data-Retention / local open weights.
 - **Week 3 · Split Hands-On Implementation Labs:**
   - *Leader / Operator Lab:* No-code pre-call dossiers, 4-bucket Draft-First inbox triage, and spreadsheet/brief synthesis.
   - *Technical Builder Lab:* Scoped MCP connectors, canonical webhooks, 4-legged OAuth boundaries, and spend circuit breakers.

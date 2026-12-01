@@ -184,59 +184,30 @@ export default async function CourseModulePage({ params }: Props) {
             )}
 
             {!frontmatter.unlocked && (
-              <Card className="p-6 md:p-8 space-y-5">
-                <div className="space-y-2">
-                  <Badge variant="online">4-Week Live Cohort &amp; Skool Living Lab</Badge>
-                  <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg">
-                    Build this deliverable live on your own work
-                  </h2>
-                  <p className="text-sm text-muted leading-relaxed">
-                    The written architecture brief above is open. Join the Founding Lab Waitlist for
-                    first-wave invitations to the 4-Week Live Cohort and Skool Living Lab (including
-                    screen-share build walkthroughs, maintained{' '}
-                    <code className="font-mono">SKILL.md</code> recipe cards, and live office
-                    hours), plus my free 4-part Builder Crash Course.
-                  </p>
-                </div>
-
+              <Card className="p-6 space-y-3 bg-bg">
+                <h2 className="font-display text-lg font-semibold tracking-[-0.02em] text-fg">
+                  This lesson is a preview
+                </h2>
+                <p className="text-sm text-muted leading-relaxed">
+                  The full lesson is still being written. Get the free email course to hear when new
+                  lessons and the live cohort open.
+                </p>
                 <NewsletterSignup
                   source={`course-module:${slug}`}
                   variant="inline"
-                  buttonLabel="Join Founding Waitlist"
-                  placeholder="Enter your email for Founding Lab invites..."
-                  successMessage="You are on the Founding Lab Waitlist. Check your inbox for Part 1 of the Builder Crash Course."
+                  buttonLabel="Get the email course"
+                  placeholder="you@company.com"
+                  successMessage="You are in. The first email is on its way."
                 />
-
-                <div className="pt-3 border-t border-border flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
-                  <span>Training 5+ teammates or planning a Private Cohort?</span>
-                  <a
-                    href={SITE_CONFIG.cal.speaking}
-                    className="font-medium text-fg hover:text-accent underline underline-offset-3"
-                  >
-                    Book a Private Team Cohort Fit Call
-                  </a>
-                </div>
               </Card>
             )}
 
-            {/* Contextual Team & Advisory Bridge */}
-            <Card className="p-6 md:p-8 space-y-4">
-              <p className="text-xs font-medium text-muted">
-                Private Cohorts, Workshops &amp; Bespoke Systems
-              </p>
-              <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-fg">
-                Want your team trained live or want this system engineered with you?
-              </h2>
-              <p className="text-sm text-muted leading-relaxed">{frontmatter.upsellBridge}</p>
-              <div className="flex flex-wrap gap-3">
-                <Button variant="primary" size="md" href={curriculum.upsellHref}>
-                  {curriculum.upsellLabel}
-                </Button>
-                <Button variant="outline" size="md" href="/work-with-me">
-                  Bespoke Systems &amp; Advisory
-                </Button>
-              </div>
-            </Card>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border pt-5 text-sm">
+              <span className="text-muted">{frontmatter.upsellBridge}</span>
+              <Link href="/work-with-me" className="font-medium text-fg underline underline-offset-3">
+                Work with me
+              </Link>
+            </div>
           </div>
 
           {/* Syllabus Rail */}
@@ -264,7 +235,7 @@ export default async function CourseModulePage({ params }: Props) {
                         <div className="flex items-center justify-between gap-2 text-[11px] tabular-nums">
                           <span>Module {item.frontmatter.moduleCode}</span>
                           <span className={item.frontmatter.unlocked ? 'text-accent font-medium' : ''}>
-                            {item.frontmatter.unlocked ? 'Full Lesson' : 'Brief + Lab'}
+                            {item.frontmatter.unlocked ? 'Free' : 'Preview'}
                           </span>
                         </div>
                         <p className="text-xs text-fg leading-snug">{item.frontmatter.title}</p>
@@ -275,11 +246,8 @@ export default async function CourseModulePage({ params }: Props) {
               </ul>
 
               <div className="pt-2 border-t border-border flex flex-col gap-2">
-                <Button variant="primary" size="sm" href="/courses#waitlist">
-                  Join Founding Waitlist
-                </Button>
                 <Button variant="outline" size="sm" href="/courses">
-                  All Tracks &amp; Syllabi
+                  All courses
                 </Button>
               </div>
             </Card>

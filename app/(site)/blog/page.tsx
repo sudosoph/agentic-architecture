@@ -229,7 +229,7 @@ export default async function BlogPage({
               },
               {
                 badge: '02 · Stack Architecture',
-                title: 'What Is an Agentic Architect? The 4-Layer Stack',
+                title: 'What Is an Agentic Architect? The Workflow Stack',
                 desc: 'Why single-model connector chains break, and how shared context folders, routing, checks, and human gates hold up.',
                 href: '/what-is-an-agentic-architect',
                 plateSlug: 'loop-engineering',
@@ -425,7 +425,7 @@ export default async function BlogPage({
           </Card>
         </div>
       ) : (
-        <div className="divide-y divide-border bg-surface">
+        <div className="bg-surface px-6 sm:px-8 py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
           {posts.map(post => {
             const date = new Date(post.publishedDate).toLocaleDateString('en-US', {
               year: 'numeric',
@@ -434,69 +434,44 @@ export default async function BlogPage({
               timeZone: 'UTC',
             })
             const trackKey: BlogTrack = post.track ?? 'engineering'
-            const rowPlate = getPlateForPost(post.slug, trackKey)
+            const cardPlate = getPlateForPost(post.slug, trackKey)
             return (
-              <article
-                key={post.slug}
-                className="swiss-cell px-6 sm:px-8 py-6 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 items-start"
-              >
-                <div className="md:col-span-3 text-xs tabular-nums space-y-2">
+              <article key={post.slug} className="group flex flex-col gap-3">
+                <Link
+                  href={`/blog/${post.slug}`}
+                  aria-hidden="true"
+                  tabIndex={-1}
+                  className="block aspect-[16/10] w-full overflow-hidden rounded-md border border-border bg-bg"
+                >
+                  <img
+                    src={cardPlate.src}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
+                  />
+                </Link>
+                <div className="flex items-center gap-2 text-xs text-muted tabular-nums">
                   <Link
-                    href={`/blog/${post.slug}`}
-                    aria-hidden="true"
-                    tabIndex={-1}
-                    className="block aspect-[16/9] w-36 md:w-full max-w-[180px] overflow-hidden rounded border border-border bg-bg"
+                    href={`/blog?track=${trackKey}`}
+                    rel="nofollow"
+                    className="font-medium text-accent hover:underline"
                   >
-                    <img
-                      src={rowPlate.src}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover object-center"
-                    />
+                    {TRACK_LABELS[trackKey]}
                   </Link>
-                  <div className="space-y-0.5">
-                    <time
-                      dateTime={post.publishedDate}
-                      className="block font-mono font-medium text-fg/85"
-                    >
-                      {date}
-                    </time>
-                    <Link
-                      href={`/blog?track=${trackKey}`}
-                      rel="nofollow"
-                      className="inline-block font-medium text-accent hover:underline"
-                    >
-                      {TRACK_LABELS[trackKey]}
-                    </Link>
-                    <span className="block text-muted">{post.readingMinutes ?? 5} min read</span>
-                  </div>
+                  <span>·</span>
+                  <time dateTime={post.publishedDate}>{date}</time>
+                  <span>·</span>
+                  <span>{post.readingMinutes ?? 5} min</span>
                 </div>
-
-                <div className="md:col-span-9 space-y-2">
-                  <Link href={`/blog/${post.slug}`} className="block group">
-                    <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.024em] text-fg group-hover:text-accent transition-colors leading-snug">
-                      {post.title}
-                    </h2>
-                  </Link>
-                  <p className="text-sm text-muted leading-relaxed max-w-2xl">
-                    {post.subtitle ?? post.description}
-                  </p>
-                  {post.tags.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {post.tags.slice(0, 4).map(t => (
-                        <Link
-                          key={t}
-                          href={`/blog?tag=${encodeURIComponent(t)}`}
-                          rel="nofollow"
-                          className="rounded border border-border bg-bg px-2 py-0.5 font-mono text-[11px] text-muted hover:text-fg hover:border-fg/40 transition-colors"
-                        >
-                          #{t}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </div>
+                <Link href={`/blog/${post.slug}`} className="block">
+                  <h2 className="font-display text-lg font-semibold tracking-[-0.02em] text-fg group-hover:text-accent transition-colors leading-snug text-balance">
+                    {post.title}
+                  </h2>
+                </Link>
+                <p className="text-sm text-muted leading-relaxed text-pretty">
+                  {post.subtitle ?? post.description}
+                </p>
               </article>
             )
           })}

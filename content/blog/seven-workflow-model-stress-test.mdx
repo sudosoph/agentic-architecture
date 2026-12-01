@@ -38,7 +38,7 @@ Two things stood out right away. First, default single-tab chat failed silently 
     <text x="392" y="50" fill="#15181E" font-size="11.5" font-weight="600">Step 03 · Scheduled Loop</text>
     <text x="392" y="72" fill="#5D6472" font-size="10.5">Fixed-cadence prep work</text>
     <text x="392" y="92" fill="#5D6472" font-size="10.5">- Scoped MCP read/draft</text>
-    <text x="392" y="110" fill="#5D6472" font-size="10.5">- Rung-2 human review</text>
+    <text x="392" y="110" fill="#5D6472" font-size="10.5">- human review</text>
     <text x="392" y="150" fill="#5D6472" font-size="10.5">Cost: $0.10 to $0.35</text>
     <text x="392" y="168" fill="#15181E" font-size="10.5" font-weight="600">Requires 15-case eval</text>
     <line x1="538" y1="108" x2="558" y2="108" stroke="#15181E" stroke-width="1.4" />
@@ -62,7 +62,7 @@ Every test below used messy production-shaped artifacts rather than clean tutori
 | **1. 38-Page Vendor MSA Redline** | Fast chat model skipped a buried auto-renewal indemnity carve-out on page 19 | Extended-reasoning frontier tier + `qualification-rubric.md` | **$0.42** | Mandatory section-number + verbatim quote schema |
 | **2. 4,200-Row RevOps CSV Cleanup** | Prose summarization hallucinated regional ARR subtotals by 11% | Folder workspace executing sandboxed Python pandas script | **$0.06** | Row-count + column-checksum assertion before output |
 | **3. Pre-Call Account Dossier** | Unconnected model invented a Series B round from 2024 memory | Citation-locked search + `SKILL.md` brief template staged in Docs | **$0.14** | HTTP 200 source URL + verbatim snippet requirement |
-| **4. Morning 4-Bucket Inbox Triage** | Unscoped browser bot drafted an eager commitment on a misaligned request | Folder workhorse + scoped Gmail `create-draft` ([The HITL Standard](/blog/the-hitl-standard)) | **$0.08** | Rung-2 Draft-First human 10-second review |
+| **4. Morning 4-Bucket Inbox Triage** | Unscoped browser bot drafted an eager commitment on a misaligned request | Folder workhorse + scoped Gmail `create-draft` ([The HITL Standard](/blog/the-hitl-standard)) | **$0.08** | Draft-First human 10-second review |
 | **5. Multi-File Webhook Regression** | Copy-pasting snippets lost TypeScript type boundaries by turn three | Repo harness in isolated worktree running `vitest` ([Loop Engineering](/blog/loop-engineering)) | **$0.65** | Deterministic `tsc` + binary test pass gate |
 | **6. Red-Tier Board Margin Packet** | Uploading raw payroll/margin sheets to a SaaS wrapper violated data policy | Local 32B open-weight node ([The Sovereign Stack](/sovereign-stack)) | **$0.00 marginal** | Zero-egress local execution + formula diff |
 | **7. 12-Vendor Pricing Audit** | Uncapped dynamic workflow looped 29 times on a broken PDF, burning **$14.20** | Parallel search fan-out with a 3-retry cap and **$0.75** circuit breaker | **$0.38** | Per-run token ceiling ([Token Budgeting](/blog/token-budgeting-for-startups)) |
@@ -70,6 +70,8 @@ Every test below used messy production-shaped artifacts rather than clean tutori
 ### Why workflow #7 burned $14.20 in four minutes
 
 Modern agent harnesses make it dangerously easy to spawn subagents, scheduled loops, and deep-research chains on tasks that have not earned them. In test seven, one vendor's pricing PDF returned an HTML login wall instead of binary PDF bytes. Without a deterministic MIME-type check and retry cap, the subagent dutifully rewrote its search query twenty-nine times at full frontier context rates. Adding a three-line content-type check and a hard **$0.75** budget ceiling dropped median cost to **$0.38**.
+
+![Every test used messy, real inputs and a check that could catch a confident wrong answer.](/images/inline-stress-test-workbench.jpg)
 
 ## Skills vs. subagents vs. dynamic workflows: the one question to ask
 
@@ -97,4 +99,4 @@ High-performing teams keep one plain-text **Team AI Workflow Registry** inside t
 ```
 
 ## Where to test this on Monday
-Want live build practice wiring evaluated `SKILL.md` folders and your own **Team AI Workflow Registry**? Join the next 4-Week Live Cohort or ongoing Skool Living Lab on [Courses](/courses), copy the four starter templates free in the [20/80 Starter Kit](/starter-kit), or [book a private cohort or 2-week diagnostic call](/work-with-me) for your team.
+Want live build practice wiring evaluated `SKILL.md` folders and your own **Team AI Workflow Registry**? Join the next 4-Week Live Cohort or ongoing Skool Living Lab on [Courses](/courses), copy the four starter templates free in the [Workflow Starter Kit](/starter-kit), or [book a private cohort or 2-week diagnostic call](/work-with-me) for your team.

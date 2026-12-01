@@ -123,6 +123,11 @@ async function mdxToHtml(content) {
   html = html
     .replace(/<table>/g, '<div class="table-scroll"><table>')
     .replace(/<\/table>/g, '</table></div>')
+    .replace(
+      /<p><img src="([^"]+)" alt="([^"]*)"\s*\/?><\/p>/g,
+      (_m, src, alt) =>
+        `<figure class="article-photo"><img src="${src}" alt="${alt}" loading="lazy" decoding="async"><figcaption>${alt}</figcaption></figure>`,
+    )
   return html
 }
 

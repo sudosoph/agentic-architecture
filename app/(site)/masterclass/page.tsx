@@ -48,7 +48,7 @@ const MASTERCLASS_FAQS = [
   },
   {
     q: 'What if our organization already has a concrete workflow bottleneck to scope?',
-    a: 'Open the unlocked 20/80 Task Readiness Kit immediately on /starter-kit or book a 20-minute scoping call on /work-with-me.',
+    a: 'Open the unlocked Workflow Starter Kit immediately on /starter-kit or book a 20-minute scoping call on /work-with-me.',
   },
 ]
 
@@ -148,7 +148,7 @@ export default function MasterclassPage() {
               </li>
               <li className="space-y-1">
                 <p className="font-semibold text-fg">
-                  2. Unlocked 20/80 Task Readiness Kit &amp; Lead Dossier Blueprint
+                  2. Unlocked Workflow Starter Kit &amp; Lead Dossier Blueprint
                 </p>
                 <p className="text-xs text-muted leading-relaxed">
                   Score your highest-leverage recurring workflow in ten minutes before the session

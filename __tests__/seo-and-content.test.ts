@@ -40,10 +40,10 @@ const KNOWN_STATIC_PATHS = new Set([
   '/rss.xml',
 ])
 
-describe('38-Essay Flagship Archive & SEO / GEO Assets', () => {
-  it('places flagship governance, stress-test, training, routing guide, Bespoke API, FDE, and Chief of Staff essays at the top of the 38-post archive', () => {
+describe('40-Essay Flagship Archive & SEO / GEO Assets', () => {
+  it('places flagship governance, stress-test, training, routing guide, Bespoke API, FDE, and Chief of Staff essays at the top of the 40-post archive', () => {
     const posts = getAllPosts()
-    expect(posts).toHaveLength(38)
+    expect(posts).toHaveLength(40)
     const topTenSlugs = new Set(posts.slice(0, 10).map(p => p.slug))
     for (const slug of [
       'ai-vendor-data-liability-and-seat-compression',
@@ -152,13 +152,13 @@ describe('38-Essay Flagship Archive & SEO / GEO Assets', () => {
     expect(indexNowUrls.has('https://agenticarchitect.ai/research')).toBe(true)
   })
 
-  it('serves updated Atom feed at /rss.xml with Agentic Architect branding and 38 entries', async () => {
+  it('serves updated Atom feed at /rss.xml with Agentic Architect branding and 40 entries', async () => {
     const res = await getRss()
     const xml = await res.text()
     expect(xml).toContain('<title>Agentic Architect</title>')
     expect(xml).not.toContain('Local-First AI')
     expect(xml).not.toContain('\u2014')
-    expect((xml.match(/<entry>/g) ?? []).length).toBe(38)
+    expect((xml.match(/<entry>/g) ?? []).length).toBe(40)
   })
 
   it('keeps all guides free of retired localfirstai Substack branding', () => {

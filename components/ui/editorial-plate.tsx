@@ -45,6 +45,8 @@ export type PlateKey =
   | 'founderScaleModel'
   | 'sandboxCube'
   | 'stressTestBench'
+  | 'confSf'
+  | 'confNyc'
 
 export const EDITORIAL_PLATES: Record<PlateKey, EditorialPlateSpec> = {
   desk: {
@@ -75,7 +77,7 @@ export const EDITORIAL_PLATES: Record<PlateKey, EditorialPlateSpec> = {
   ledger: {
     src: '/images/ledger-cost-control.jpg',
     alt: 'Minimalist matte black calculator, silver drafting pen, and clean graph cards on sunlit white oak',
-    caption: '20/80 Task Readiness · Scoring recurring operational bottlenecks before writing automation code.',
+    caption: 'Workflow Readiness · Scoring recurring operational bottlenecks before writing automation code.',
   },
   security: {
     src: '/images/security-vault-keys.jpg',
@@ -171,6 +173,16 @@ export const EDITORIAL_PLATES: Record<PlateKey, EditorialPlateSpec> = {
     src: '/images/local-cloud-breakeven.jpg',
     alt: 'Compact brushed-aluminum desktop workstation cube on a sunlit white-oak credenza beside a window overlooking crisp sky',
     caption: 'Inference Break-Even Economics · Knowing exactly when sustained token volume justifies dedicated hardware.',
+  },
+  confSf: {
+    src: "/images/conf-sf-production-ai.jpg",
+    alt: "Overhead travertine flat-lay with a blank conference badge on a charcoal lanyard, sketched box-and-arrow index cards, an emerald-capped pen, and a blank ticket stub",
+    caption: "AI Dev SF · Notes on reliability, context quality, and agent security from the conference floor.",
+  },
+  confNyc: {
+    src: "/images/conf-nyc-agents.jpg",
+    alt: "Window-lit walnut cafe table with an open charcoal notebook of geometric sketches, an emerald ribbon bookmark, a blank badge on a black lanyard, and an espresso",
+    caption: "AI Agent Conference NYC · Notes on trust, review, and the work below the waterline.",
   },
   stressTestBench: {
     src: '/images/workflow-stress-test-bench.jpg',
@@ -279,6 +291,8 @@ const POST_PLATE_MAP: Record<string, PlateKey> = {
   'vibe-coding-for-founders': 'founderScaleModel',
   'why-every-agent-needs-a-simulation-sandbox': 'sandboxCube',
   'seven-workflow-model-stress-test': 'stressTestBench',
+  'ai-dev-sf-takeaways': 'confSf',
+  'ai-agent-conf-nyc-takeaways': 'confNyc',
 }
 
 export function getPlateForPost(slug: string, track?: BlogTrack): EditorialPlateSpec {

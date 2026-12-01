@@ -1,13 +1,17 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { PageHeader } from '@/components/ui/page-header'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import { EditorialPlate, EDITORIAL_PLATES } from '@/components/ui/editorial-plate'
 import { OssHardwareSizer } from '@/components/site/oss-hardware-sizer'
 import { NewsletterSignup } from '@/components/site/newsletter-signup'
 import { SITE_CONFIG } from '@/lib/site-config'
-import { SOVEREIGN_STACK_PARTS } from '@/scripts/compile-book-and-freebies.mjs'
+import {
+  BOOK_CHAPTERS,
+  BOOK_CHAPTER_COUNT,
+  BOOK_TITLE,
+  formatReadingTime,
+  getBookTableOfContents,
+} from '@/lib/sovereign-stack-book'
 
 const CANONICAL_URL = `${SITE_CONFIG.siteUrl}/sovereign-stack`
 
@@ -24,8 +28,8 @@ const FREEBIE_MANUALS = [
   {
     num: 'Manual 01',
     title: 'Cut Your AI & SaaS Bill by 84%',
-    meta: 'Markdown Manual · Open-Source Stack + 3-Tier Model Routing',
-    desc: 'Single-node Caddy + Cal.com + n8n + PostHog/Umami blueprint paired with three-tier model routing.',
+    meta: 'Markdown Manual · Open-Source Stack + Tiered Model Routing',
+    desc: 'Single-node Caddy + Cal.com + n8n + PostHog/Umami blueprint paired with tiered model routing.',
     href: '/downloads/cut-your-ai-bill-84-percent-manual.md',
   },
   {
@@ -39,12 +43,15 @@ const FREEBIE_MANUALS = [
     num: 'Manual 03',
     title: 'Loop Verifiers, Credential Vaults & MCP Audit',
     meta: 'Markdown Manual · Git Worktrees, Circuit Breakers & Least Privilege',
-    desc: 'Closed-loop verifier checklist, personal agent OAuth hygiene, and 6-layer evaluation harness.',
+    desc: 'Closed-loop verifier checklist, personal agent OAuth hygiene, and a layered evaluation harness.',
     href: '/downloads/trusted-mcp-and-eval-checklist.md',
   },
 ]
 
 export default function SovereignStackPage() {
+  const { parts, totalReadingMinutes } = getBookTableOfContents()
+  const firstChapter = BOOK_CHAPTERS[0]
+
   const bookLd = {
     '@context': 'https://schema.org',
     '@type': 'Book',
@@ -58,11 +65,18 @@ export default function SovereignStackPage() {
     url: CANONICAL_URL,
     bookFormat: 'https://schema.org/EBook',
     inLanguage: 'en-US',
+    isAccessibleForFree: true,
     publisher: {
       '@type': 'Organization',
       '@id': `${SITE_CONFIG.siteUrl}/#organization`,
       name: SITE_CONFIG.siteName,
     },
+    hasPart: BOOK_CHAPTERS.map(ch => ({
+      '@type': 'Chapter',
+      position: ch.number,
+      name: ch.title,
+      url: `${SITE_CONFIG.siteUrl}${ch.href}`,
+    })),
   }
 
   return (
@@ -75,32 +89,127 @@ export default function SovereignStackPage() {
       />
 
       <div className="space-y-16">
-        <PageHeader
-          meta="Open Technical Monograph · 12 Live Chapters + 3 Field Manuals"
-          title="The Sovereign Stack"
-          description="A vendor-neutral field monograph on deterministic loop engineering, sizing 512GB M5 Ultra vs. 128GB DGX Spark vs. Ryzen AI Halo nodes over Tailscale, auditing MCP scopes, and cutting SaaS and API run-rates."
-        />
+        {/* Book cover block */}
+        <header className="border-b border-border pb-9 pt-1">
+          <p
+            data-testid="page-header-meta"
+            className="text-xs font-medium text-muted tabular-nums mb-2.5"
+          >
+            Free open book · {BOOK_CHAPTER_COUNT} chapters in {parts.length} parts ·{' '}
+            {formatReadingTime(totalReadingMinutes)} of reading
+          </p>
+          <h1 className="font-display text-3xl sm:text-4xl md:text-[2.75rem] font-semibold tracking-[-0.03em] text-fg leading-[1.1]">
+            {BOOK_TITLE}
+          </h1>
+          <p
+            data-testid="page-header-description"
+            className="mt-4 max-w-2xl text-base text-muted leading-relaxed"
+          >
+            I wrote this book to show how I run AI work on context, hardware, and accounts I
+            control, from shared operating rules and review gates to private desk machines and
+            tested agent loops. Every chapter is free to read here, in order or on its own.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <Button variant="primary" size="lg" href={firstChapter.href}>
+              Start reading: Chapter 1
+            </Button>
+            <Button variant="outline" size="lg" href="#contents">
+              Table of contents
+            </Button>
+            <a
+              href="/downloads/the-sovereign-stack-full-book.md"
+              download
+              className="text-sm font-medium text-muted hover:text-fg underline underline-offset-3"
+            >
+              Download the full book
+            </a>
+          </div>
+        </header>
 
-        <EditorialPlate
-          {...EDITORIAL_PLATES.hardware}
-          aspectClass="aspect-[21/9]"
-          priority
-        />
+        {/* Table of Contents */}
+        <section id="contents" aria-labelledby="toc-heading" className="space-y-8 scroll-mt-24">
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <h2
+              id="toc-heading"
+              className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg"
+            >
+              Contents
+            </h2>
+            <p className="text-sm text-muted tabular-nums" data-testid="book-total-reading-time">
+              Total reading time: {formatReadingTime(totalReadingMinutes)}
+            </p>
+          </div>
 
-        {/* Interactive OSS & Hardware Sizer */}
+          <div className="space-y-10">
+            {parts.map(part => (
+              <div key={part.title} className="space-y-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-border pb-3">
+                  <div className="min-w-0">
+                    <p className="text-xs font-medium text-muted">{part.label}</p>
+                    <h3 className="font-display text-lg sm:text-xl font-semibold tracking-[-0.02em] text-fg mt-0.5">
+                      {part.name}
+                    </h3>
+                    <p className="text-sm text-muted mt-1 max-w-2xl leading-relaxed">
+                      {part.summary}
+                    </p>
+                  </div>
+                  <span className="text-xs text-muted tabular-nums shrink-0">
+                    {formatReadingTime(part.readingMinutes)}
+                  </span>
+                </div>
+
+                <ol className="space-y-1">
+                  {part.chapters.map(ch => (
+                    <li key={ch.slug}>
+                      <Link
+                        href={ch.href}
+                        className="group grid grid-cols-[5.5rem_1fr_auto] items-baseline gap-x-4 rounded-md px-2 py-3 -mx-2 hover:bg-surface transition-colors"
+                      >
+                        <span className="text-xs font-medium text-muted tabular-nums">
+                          Chapter {ch.number}
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block text-base font-semibold text-fg group-hover:text-accent leading-snug">
+                            {ch.title}
+                          </span>
+                          {ch.blurb && (
+                            <span className="block text-sm text-muted mt-1 leading-relaxed">
+                              {ch.blurb}
+                            </span>
+                          )}
+                        </span>
+                        <span className="text-xs text-muted tabular-nums whitespace-nowrap">
+                          {ch.readingMinutes} min
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            <Button variant="primary" size="md" href={firstChapter.href}>
+              Begin with Chapter 1: {firstChapter.title}
+            </Button>
+          </div>
+        </section>
+
+        {/* Interactive OSS & Hardware Sizer (companion tool, below the contents) */}
         <OssHardwareSizer />
 
-        {/* 3 Unlocked Field Manuals */}
+        {/* Field Manuals */}
         <section className="space-y-4">
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
-              <p className="text-xs font-medium text-muted">Unlocked Field Manuals</p>
+              <p className="text-xs font-medium text-muted">Field manuals</p>
               <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg mt-1">
-                Three copy-paste OSS &amp; hardware reference sheets
+                Three copy-paste reference sheets
               </h2>
             </div>
             <Link href="/starter-kit" className="text-xs font-medium text-muted hover:text-fg">
-              Need the non-technical 20/80 Task Readiness Kit instead?
+              Need the non-technical Workflow Starter Kit instead?
             </Link>
           </div>
 
@@ -120,54 +229,6 @@ export default function SovereignStackPage() {
                 >
                   Download Markdown Manual
                 </a>
-              </Card>
-            ))}
-          </div>
-        </section>
-
-        {/* Full 12-Chapter Table of Contents */}
-        <section className="space-y-6">
-          <div>
-            <p className="text-xs font-medium text-muted">Read Free Online</p>
-            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg mt-1">
-              Four-part, 12-chapter monograph map
-            </h2>
-            <p className="text-sm text-muted mt-1 max-w-2xl">
-              Every chapter below is published openly with reproducible tables, architecture
-              diagrams, and failure postmortems.
-            </p>
-          </div>
-
-          <div className="space-y-5">
-            {SOVEREIGN_STACK_PARTS.map(part => (
-              <Card key={part.part} className="p-6 space-y-4">
-                <div>
-                  <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-fg">{part.part}</h3>
-                  <p className="text-sm text-muted mt-0.5">{part.summary}</p>
-                </div>
-                <ul className="divide-y divide-border border-t border-border">
-                  {part.chapters.map(ch => (
-                    <li key={ch.slug} className="py-3 flex items-center justify-between gap-4">
-                      <div className="flex items-baseline gap-3 min-w-0">
-                        <span className="font-mono text-xs text-muted tabular-nums shrink-0">
-                          Ch. {String(ch.num).padStart(2, '0')}
-                        </span>
-                        <Link
-                          href={`/blog/${ch.slug}`}
-                          className="text-sm font-medium text-fg hover:text-accent truncate"
-                        >
-                          {ch.title}
-                        </Link>
-                      </div>
-                      <Link
-                        href={`/blog/${ch.slug}`}
-                        className="text-xs font-medium text-muted hover:text-fg shrink-0"
-                      >
-                        Read
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
               </Card>
             ))}
           </div>

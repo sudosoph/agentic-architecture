@@ -15,63 +15,40 @@ export const metadata: Metadata = {
 
 const FRACTIONAL_ROLES = [
   {
-    badge: 'Executive & Operational Mandate',
+    badge: 'Business & operations',
     title: 'Fractional Chief AI Officer (CAIO)',
-    audience: 'For CEOs, COOs, Regulated Practices & Multi-Department Firms',
-    body: 'Most organizations have purchased chat licenses while fewer than five percent have governed workflows moving operating margin. As your Fractional CAIO, I guide departmental build-vs-buy strategy across Sales, Operations, Finance, and Delivery, rationalize overlapping vendor spend, set clear privacy tiers, and upskill internal champions.',
+    audience: 'For CEOs, COOs, and multi-department companies',
+    body: 'I help leadership decide where AI should change the business, which tools to keep or cut, what data rules to set, and who internally should own each workflow.',
     deliverables: [
-      'Department build-vs-buy & software rationalization across GTM, Finance, Legal & Ops',
-      'Zero-retention data policies, compliance boundaries & L1-L5 human approval gates',
-      'Enabling internal AI champions and establishing measurable workflow telemetry',
+      'Department-by-department build vs. buy decisions',
+      'Data and privacy rules, with human approval where it matters',
+      'Trained internal owners and simple progress tracking',
     ],
     ctaLabel: 'Scope Fractional CAIO Fit',
   },
   {
-    badge: 'Engineering & Product Mandate',
+    badge: 'Engineering & product',
     title: 'Fractional AI CTO & Architecture Advisor',
-    audience: 'For CTOs, VPs of Engineering, Scaling Product Teams & Investors',
-    body: 'Slide-only consultancies rarely verify production code, while dev shops build whatever is requested regardless of unit economics. I partner with leadership and engineering leads to review harness architecture, build binary evaluation suites, harden OAuth/MCP scopes, and cut inference spend through tiered model routing.',
+    audience: 'For CTOs, engineering leaders, and investors',
+    body: 'I review your AI architecture, set up evaluation and cost controls, tighten permissions, and help your engineers ship AI features that hold up in production.',
     deliverables: [
-      'Architecture design reviews, threat modeling & least-privilege MCP/OAuth boundaries',
-      'Deterministic regression harnesses & per-run cost/latency circuit breakers',
-      'Vendor-neutral model routing and technical AI due diligence for leadership & boards',
+      'Architecture and security reviews',
+      'Evaluation suites and cost limits per run',
+      'Vendor-neutral model choices and technical due diligence',
     ],
     ctaLabel: 'Scope Fractional AI CTO Fit',
   },
   {
-    badge: 'Bounded Starting Engagement',
-    title: '2-Week AI Architecture Diagnostic & Leadership Lab',
-    audience: 'Begin With a Defined Deliverable Before Any Ongoing Cadence',
-    body: 'Every fractional relationship can start with a contained two-week engagement: an end-to-end architecture, security, and workflow audit across your stack, paired with a leadership alignment lab.',
+    badge: 'Starting point',
+    title: 'Two-Week AI Diagnostic',
+    audience: 'A defined deliverable before any ongoing commitment',
+    body: 'A contained review of your stack, risks, and best opportunities, with a written plan. Many fractional engagements start here.',
     deliverables: [
-      'Written 90-day build-vs-buy charter & subscription spend teardown',
-      'Data-boundary & permission audit across workspace and API integrations',
-      'Optional transition into ongoing monthly Fractional CAIO or AI CTO oversight',
+      'A written 90-day plan and a review of AI tool spend',
+      'A data and permissions audit across your tools',
+      'Optional move into monthly fractional support',
     ],
     ctaLabel: 'Book 2-Week Diagnostic Call',
-  },
-]
-
-const COMPARISON_ROWS = [
-  {
-    path: 'Full-Time Executive Search',
-    cadence: 'Multi-quarter search & onboarding',
-    fit: 'High fixed overhead before your organization has validated which workflows merit permanent headcount',
-  },
-  {
-    path: 'Slide-Only Strategy Consultancy',
-    cadence: 'Multi-week deck engagement',
-    fit: 'High-level recommendations disconnected from real model routing, tool permissions, and eval rigor',
-  },
-  {
-    path: 'Black-Box Automation Vendor',
-    cadence: 'Project outsourcing',
-    fit: 'Delivers brittle workflows your internal team cannot audit, maintain, or adapt as models evolve',
-  },
-  {
-    path: 'Fractional CAIO / AI CTO (Agentic Architect)',
-    cadence: '2-Week Diagnostic or Monthly Advisory Cadence',
-    fit: 'Commercial governance and production systems architecture in one seat, transferring capability directly to your staff',
   },
 ]
 
@@ -132,37 +109,31 @@ export default function FractionalAiCtoPage() {
       />
       <div className="space-y-16">
         <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
-            <span>Executive &amp; Organizational Advisory · Boulder, CO &amp; Remote</span>
-            <NextLink href="/courses" className="hover:text-fg underline underline-offset-3">
-              Looking for hands-on courses instead? Visit the Lab
-            </NextLink>
-          </div>
-
           <PageHeader
+            meta="Part-time AI leadership"
             title="Fractional Chief AI Officer & Fractional AI CTO"
-            description="Part-time executive AI leadership and hands-on architecture for scaling teams: vendor rationalization, multi-model routing, data boundaries, and evaluation suites."
+            description="An experienced AI lead for your leadership team, a few days a month: direction, architecture, and governance without a full-time hire."
           />
 
-          <div className="flex flex-wrap gap-3 pt-1">
+          <div className="flex flex-wrap items-center gap-3 pt-1">
             <Button variant="primary" size="lg" href={SITE_CONFIG.cal.scoping}>
-              Book Executive Scoping Call
+              Book a scoping call
             </Button>
-            <Button variant="outline" size="lg" href="/sovereign-stack">
-              Read The Sovereign Stack
-            </Button>
-            <Button variant="ghost" size="lg" href="/teaching">
-              Corporate Workshops &amp; Syllabi
-            </Button>
+            <NextLink
+              href="/work-with-me"
+              className="text-sm font-medium text-muted hover:text-fg underline underline-offset-3"
+            >
+              All ways to work together
+            </NextLink>
           </div>
         </div>
 
         {/* 3 Mandates */}
         <section className="space-y-5">
           <div>
-            <p className="text-xs font-medium text-muted">Advisory Mandates</p>
+            
             <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg mt-1">
-              Executive strategy, systems rigor, or a bounded diagnostic
+              Three ways to work together
             </h2>
           </div>
 
@@ -193,42 +164,10 @@ export default function FractionalAiCtoPage() {
           </div>
         </section>
 
-        {/* Qualitative Trade-Off Matrix (Zero Salary Numbers) */}
-        <section className="space-y-4">
-          <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg">
-            Why scaling organizations choose fractional AI leadership
-          </h2>
-          <div className="overflow-x-auto rounded-lg border border-border bg-surface">
-            <table className="w-full text-left text-sm">
-              <thead className="bg-surface-elevated border-b border-border text-xs text-muted">
-                <tr>
-                  <th className="p-4 font-semibold text-fg">Approach</th>
-                  <th className="p-4 font-semibold text-fg">Engagement Shape</th>
-                  <th className="p-4 font-semibold text-fg">Architectural &amp; Operational Reality</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {COMPARISON_ROWS.map((row, idx) => (
-                  <tr
-                    key={row.path}
-                    className={
-                      idx === COMPARISON_ROWS.length - 1 ? 'bg-surface-elevated/60 font-medium' : ''
-                    }
-                  >
-                    <td className="p-4 font-medium text-fg">{row.path}</td>
-                    <td className="p-4 text-xs text-muted">{row.cadence}</td>
-                    <td className="p-4 text-muted">{row.fit}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
         {/* FAQ */}
         <section className="space-y-4">
           <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg">
-            Fractional leadership &amp; governance FAQ
+            Questions
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {FRACTIONAL_FAQS.map(faq => (

@@ -7,109 +7,75 @@ import { Badge } from '@/components/ui/badge'
 import { SITE_CONFIG } from '@/lib/site-config'
 
 export const metadata: Metadata = {
-  title: 'Work With Sophia · AI Diagnostics, Sprints & Team Workshops',
+  title: 'Work With Sophia · Fractional AI Leadership, Diagnostics & Build Sprints',
   description:
-    '2-week AI stack diagnostics, Forward Deployed workflow sprints, Fractional CAIO / AI CTO advisory, and private team cohorts.',
+    'Fractional Chief AI Officer and Fractional AI CTO support, two-week AI diagnostics, and embedded build sprints for companies that want AI systems their teams own.',
   alternates: { canonical: '/work-with-me' },
 }
 
-const ENGAGEMENT_PATHS = [
+const OFFERS = [
   {
-    tag: 'Team Training · 1 Day or 4 Weeks',
-    title: 'Private Team Cohort & Executive Workflow Lab',
+    tag: 'Ongoing · Part-time',
+    title: 'Fractional AI Leadership',
     detail:
-      'Hands-on training built around your real Monday bottlenecks. Run as a 1-day intensive or a 4-week private cohort with separate tracks for business leads and engineers.',
-    deliverable: 'Leaves your team with shared model-routing rules and working folder workflows.',
-    href: SITE_CONFIG.cal.speaking,
-    cta: 'Book Team Lab Call',
-    secondaryHref: '/downloads/sophia-stein-executive-speaking-and-workshops.pdf',
-    secondaryCta: 'Workshop PDF →',
-    download: true,
-  },
-  {
-    tag: 'Diagnostic · 2 Weeks',
-    title: '2-Week Stack Diagnostic & Working Workflow Slice',
-    detail:
-      'Audit overlapping AI SaaS seats and vendor data retention, clarify which model fits each job, and wire one working workflow slice inside your own accounts by Friday of Week 2.',
-    deliverable: 'Includes seat & privacy audit, 1 live workflow slice, and build-vs-buy spec.',
+      'A part-time AI lead for your leadership team. We decide where AI should change the business, which tools to keep or cut, and how to roll changes out safely. Available as Fractional Chief AI Officer or Fractional AI CTO.',
     href: SITE_CONFIG.cal.scoping,
-    cta: 'Book Diagnostic Call',
-    secondaryHref: '/downloads/forward-deployed-ai-scoping-guide.md',
-    secondaryCta: 'Scoping Guide →',
-    download: true,
-  },
-  {
-    tag: 'Implementation & Advisory',
-    title: 'Forward Deployed Sprint & Fractional CAIO / CTO',
-    detail:
-      '2-to-4 week engineering sprints shipping multi-model routing and pass/fail evaluation suites, or ongoing Fractional CAIO / AI CTO architecture leadership.',
-    deliverable: 'Every repo, skill folder, and test suite ships inside your own accounts.',
-    href: SITE_CONFIG.cal.scoping,
-    cta: 'Scope a Sprint',
+    cta: 'Discuss fractional leadership',
     secondaryHref: '/fractional-ai-cto',
-    secondaryCta: 'Fractional CTO →',
+    secondaryCta: 'How it works',
+    download: false,
+  },
+  {
+    tag: 'Fixed scope · 2 weeks',
+    title: 'Two-Week AI Diagnostic',
+    detail:
+      'A focused review of your tools, data risks, and highest-value workflows. You get a written plan and one working workflow inside your own accounts.',
+    href: SITE_CONFIG.cal.scoping,
+    cta: 'Book a diagnostic call',
+    secondaryHref: '/downloads/forward-deployed-ai-scoping-guide.md',
+    secondaryCta: 'Scoping guide',
+    download: true,
+  },
+  {
+    tag: 'Hands-on · 2 to 4 weeks',
+    title: 'Build Sprint',
+    detail:
+      'I work inside your team to ship one production workflow with tests, documentation, and a clean handoff, so your people can run and change it.',
+    href: SITE_CONFIG.cal.scoping,
+    cta: 'Scope a sprint',
+    secondaryHref: '/blog/forward-deployed-ai-engineering',
+    secondaryCta: 'Read the approach',
     download: false,
   },
 ]
 
-const PROCESS_STEPS = [
+const STEPS = [
   {
-    step: '01 · Intake',
-    title: 'Share One Bottleneck',
-    body: 'Answer three brief questions when booking so I can review your stack ahead of time.',
+    title: 'A 20-minute call',
+    body: 'You describe the goal and constraints. We decide together whether I am the right fit.',
   },
   {
-    step: '02 · 20-Min Call',
-    title: 'Check Scope & Fit',
-    body: 'Confirm privacy constraints and whether a team lab, 2-week diagnostic, or sprint fits.',
+    title: 'A clear starting scope',
+    body: 'Most work starts with the diagnostic, so there is a written plan before larger commitments.',
   },
   {
-    step: '03 · Diagnose',
-    title: 'Map Before Building',
-    body: 'Start with a bounded review or working slice before committing to larger engineering work.',
-  },
-  {
-    step: '04 · Handoff',
-    title: 'Owned by Your Team',
-    body: 'Everything ships in your accounts with plain-English docs and pass/fail test checks.',
-  },
-]
-
-const ALTERNATIVES_ROWS = [
-  {
-    option: 'Internal DIY Chat Tabs',
-    typical: 'Everyone prompts from scratch in isolated tabs; context vanishes when tabs close.',
-    tradeoff: 'Fast to try, inconsistent for real client or operational work.',
-  },
-  {
-    option: 'Slide-Deck Strategy Firms',
-    typical: 'Weeks of interviews ending in a 60-slide PDF disconnected from your tools.',
-    tradeoff: 'Your internal team still has to figure out permissions, routing, and evals.',
-  },
-  {
-    option: 'Black-Box Automation Agencies',
-    typical: 'Webhook chains hosted in agency accounts without documentation or eval gates.',
-    tradeoff: 'Permanent lock-in whenever an upstream API or model changes.',
-  },
-  {
-    option: 'Agentic Architect (In-Repo & Team-Owned)',
-    typical: 'Bounded diagnostic plus plain-text context folders and evals inside your accounts.',
-    tradeoff: 'Focused quarterly sprint capacity so every handoff stays hands-on.',
+    title: 'Everything stays yours',
+    body: 'Code, prompts, tests, and documentation live in your accounts from day one.',
   },
 ]
 
 const WORK_FAQS = [
   {
-    q: 'Why start with a 2-week diagnostic or workshop before a sprint?',
-    a: 'Half of the workflows teams ask to automate are solved faster by cutting overlapping tools or tightening one shared context folder. Two weeks gives you a working slice and a clear spec first.',
+    q: 'How do I choose between fractional leadership and a diagnostic?',
+    a: 'If you need someone accountable for AI direction over several months, start with fractional leadership. If you want a defined answer and a working example first, start with the two-week diagnostic.',
   },
   {
-    q: 'Do we need dedicated AI engineers on staff to maintain what gets built?',
-    a: 'No. Every engagement ships inside your existing accounts with plain-English runbooks, pass/fail checks, and live team handoff.',
+    q: 'Do we need AI engineers on staff to maintain what gets built?',
+    a: 'No. Everything ships with plain-language documentation and simple tests, and I train the people who will own it.',
   },
   {
-    q: 'Can we test your approach on our own before booking?',
-    a: 'Yes. Score a recurring bottleneck free with the 20/80 Starter Kit or read the open guides on /blog.',
+    q: 'Can we try your approach before talking?',
+    a: 'Yes. The free Workflow Starter Kit and the essays on this site use the same methods I use with clients.',
   },
 ]
 
@@ -120,7 +86,7 @@ export default function WorkWithMePage() {
       {
         '@type': 'Service',
         '@id': `${SITE_CONFIG.siteUrl}/work-with-me#service`,
-        name: '2-Week AI Stack Diagnostics, Forward Deployed Workflow Sprints & Team Workshops',
+        name: 'Fractional AI Leadership, Two-Week AI Diagnostics & Build Sprints',
         provider: {
           '@type': 'Organization',
           '@id': `${SITE_CONFIG.siteUrl}/#organization`,
@@ -147,27 +113,18 @@ export default function WorkWithMePage() {
           __html: JSON.stringify(workLd).replace(/</g, '\\u003c'),
         }}
       />
-      <div className="space-y-12">
-        <div className="space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
-            <span>Boulder, CO &amp; Remote</span>
-            <Link href="/courses" className="hover:text-fg underline underline-offset-3">
-              Looking for individual courses? Visit the Lab →
-            </Link>
-          </div>
+      <div className="space-y-14">
+        <PageHeader
+          meta="Boulder, CO & remote"
+          title="Work with me"
+          description="I work with a small number of companies as a part-time AI lead, through focused diagnostics, and on hands-on build sprints."
+        />
 
-          <PageHeader
-            title="Work with me"
-            description="I help leadership, operations, and engineering teams cut overlapping AI tools, set clean data boundaries, and ship workflows their own staff can run."
-          />
-        </div>
-
-        {/* 3 Engagement Cards: Immediately Above the Fold */}
         <section id="offers" className="grid grid-cols-1 lg:grid-cols-3 gap-5 scroll-mt-20">
-          {ENGAGEMENT_PATHS.map((offer, index) => (
+          {OFFERS.map((offer, index) => (
             <Card
               key={offer.title}
-              className={`p-6 flex flex-col justify-between space-y-5 ${
+              className={`p-6 flex flex-col justify-between gap-6 ${
                 index === 0 ? 'border-accent/55' : ''
               }`}
             >
@@ -175,15 +132,12 @@ export default function WorkWithMePage() {
                 <div>
                   <Badge variant={index === 0 ? 'accent' : 'tag'}>{offer.tag}</Badge>
                 </div>
-                <h3 className="font-display text-lg sm:text-xl font-semibold tracking-[-0.02em] text-fg leading-snug">
+                <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-fg">
                   {offer.title}
                 </h3>
                 <p className="text-sm text-muted leading-relaxed">{offer.detail}</p>
-                <p className="pt-2.5 border-t border-border text-xs text-fg/85 leading-relaxed">
-                  {offer.deliverable}
-                </p>
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <Button variant={index === 0 ? 'primary' : 'outline'} size="sm" href={offer.href}>
                   {offer.cta}
                 </Button>
@@ -208,88 +162,51 @@ export default function WorkWithMePage() {
           ))}
         </section>
 
-        {/* Compact 4-Step Process Strip */}
-        <section className="space-y-3">
-          <h2 className="font-display text-lg font-semibold tracking-[-0.02em] text-fg">
-            How we work together
+        <p className="text-sm text-muted -mt-6">
+          Looking for a team workshop or a talk instead?{' '}
+          <Link href="/teaching" className="text-fg font-medium underline underline-offset-3">
+            See speaking and teaching
+          </Link>
+          . Want to learn on your own?{' '}
+          <Link href="/courses" className="text-fg font-medium underline underline-offset-3">
+            See courses
+          </Link>
+          .
+        </p>
+
+        <section className="space-y-5">
+          <h2 className="font-display text-2xl font-semibold tracking-[-0.025em] text-fg">
+            How it works
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-border rounded-md bg-surface">
-            {PROCESS_STEPS.map((item, idx) => {
-              const cellBorders =
-                idx === 0
-                  ? 'border-b sm:border-r lg:border-b-0 border-border'
-                  : idx === 1
-                    ? 'border-b lg:border-b-0 lg:border-r border-border'
-                    : idx === 2
-                      ? 'border-b sm:border-b-0 sm:border-r border-border'
-                      : ''
-              return (
-                <div key={item.step} className={`p-4 sm:p-5 space-y-1.5 ${cellBorders}`}>
-                  <p className="font-mono text-xs font-medium text-accent tabular-nums">
-                    {item.step}
-                  </p>
-                  <h3 className="text-sm font-semibold text-fg">{item.title}</h3>
-                  <p className="text-xs text-muted leading-relaxed">{item.body}</p>
-                </div>
-              )
-            })}
-          </div>
+          <ol className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {STEPS.map((s, i) => (
+              <li key={s.title} className="space-y-1.5 border-t border-border pt-4">
+                <p className="text-xs font-medium text-accent">Step {i + 1}</p>
+                <h3 className="text-base font-semibold text-fg">{s.title}</h3>
+                <p className="text-sm text-muted leading-relaxed">{s.body}</p>
+              </li>
+            ))}
+          </ol>
         </section>
 
-        {/* Clean Qualitative Comparison Table */}
-        <section className="space-y-3">
-          <h2 className="font-display text-lg font-semibold tracking-[-0.02em] text-fg">
-            How this compares to common alternatives
+        <section className="space-y-5">
+          <h2 className="font-display text-2xl font-semibold tracking-[-0.025em] text-fg">
+            Questions
           </h2>
-          <div className="overflow-x-auto rounded-md border border-border bg-surface">
-            <table className="w-full min-w-[600px] text-left text-xs border-collapse">
-              <thead>
-                <tr className="border-b border-border bg-bg text-fg">
-                  <th scope="col" className="p-3.5 font-semibold">
-                    Option
-                  </th>
-                  <th scope="col" className="p-3.5 font-semibold">
-                    What Usually Happens
-                  </th>
-                  <th scope="col" className="p-3.5 font-semibold">
-                    Trade-Off
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {ALTERNATIVES_ROWS.map(row => (
-                  <tr key={row.option} className="align-top">
-                    <td className="p-3.5 font-semibold text-fg">{row.option}</td>
-                    <td className="p-3.5 text-muted leading-relaxed">{row.typical}</td>
-                    <td className="p-3.5 text-muted leading-relaxed">{row.tradeoff}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        {/* Concise FAQs + Self-Serve Starter Kit Link */}
-        <section className="space-y-4 pt-2 border-t border-border">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="font-display text-lg font-semibold tracking-[-0.02em] text-fg">
-              Common questions
-            </h2>
-            <Link
-              href="/starter-kit"
-              className="text-xs font-medium text-muted hover:text-fg underline underline-offset-3"
-            >
-              Score one workflow yourself first with the 20/80 Starter Kit →
-            </Link>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="divide-y divide-border border-y border-border">
             {WORK_FAQS.map(faq => (
-              <Card key={faq.q} className="p-5 space-y-2">
-                <h3 className="text-sm font-semibold text-fg leading-snug">{faq.q}</h3>
-                <p className="text-xs text-muted leading-relaxed">{faq.a}</p>
-              </Card>
+              <div key={faq.q} className="py-4 space-y-1">
+                <h3 className="text-base font-semibold text-fg">{faq.q}</h3>
+                <p className="text-sm text-muted leading-relaxed max-w-3xl">{faq.a}</p>
+              </div>
             ))}
           </div>
+          <Link
+            href="/starter-kit"
+            className="inline-block text-sm font-medium text-fg underline underline-offset-3"
+          >
+            Get the free Workflow Starter Kit
+          </Link>
         </section>
       </div>
     </>

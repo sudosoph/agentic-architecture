@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og'
 import { SITE_CONFIG } from '@/lib/site-config'
 
-export const alt = 'What Is an Agentic Architect? Role, 4-Layer Stack & Reference Guide'
+export const alt = 'What Is an Agentic Architect? Role, Workflow Stack & Reference Guide'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 

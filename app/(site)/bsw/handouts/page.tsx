@@ -6,7 +6,7 @@ import { getBswHandouts } from '@/lib/bsw-manifest.generated'
 export const metadata: Metadata = {
   title: 'Workshop Handouts · Boulder Startup Week',
   description:
-    'Printable templates and reference worksheets from the Boulder Startup Week workshop: the 20/80 worksheet, operating rules, qualification criteria, JSON schemas, and OSS growth playbook.',
+    'Printable templates and reference worksheets from the Boulder Startup Week workshop: the workflow readiness worksheet, operating rules, qualification criteria, JSON schemas, and OSS growth playbook.',
   alternates: { canonical: '/bsw/handouts' },
 }
 

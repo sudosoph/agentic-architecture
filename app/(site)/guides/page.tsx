@@ -17,9 +17,9 @@ export const metadata: Metadata = {
 const TEMPLATES_2026 = [
   {
     slug: 'starter-kit',
-    title: '20/80 Bottleneck Readiness Calculator & SOP Starter Kit',
+    title: 'Workflow Readiness Scorecard & SOP Starter Kit',
     description:
-      'Company operating rules, buyer qualification criteria, and interactive 20/80 Task Readiness Scorer for ranking your highest-ROI workflow.',
+      'Company operating rules, buyer qualification criteria, and interactive Workflow Readiness Scorecard for ranking your highest-ROI workflow.',
     meta: 'Core Kit · SOP + CSV',
     href: '/starter-kit',
   },
@@ -41,7 +41,7 @@ const TEMPLATES_2026 = [
   },
   {
     slug: 'reference-stack',
-    title: 'The 4-Layer Agentic Architect Reference Blueprint',
+    title: 'The Agentic Architect Reference Blueprint',
     description:
       'Vendor-neutral guide to structuring portable context, least-privilege tool scopes, evaluation loops, and human approval checkpoints.',
     meta: 'Architecture Guide',

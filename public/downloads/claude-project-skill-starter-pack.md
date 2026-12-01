@@ -6,7 +6,7 @@ Use this single file to turn a standard Claude Project (or shared team folder) i
 ---
 
 ## Step 1: Create One Dedicated Project Folder Per Recurring Workflow
-Do not create one giant "Company AI" project. Pick **one recurring task** that scored `14+` on the 20/80 Readiness Calculator (for example: *Pre-Call Research Briefs*, *Weekly Client Status Updates*, or *Inbound Lead Triage*) and upload three plain-text files into Project Knowledge:
+Do not create one giant "Company AI" project. Pick **one recurring task** that scored `14+` on the Workflow Readiness Scorecard (for example: *Pre-Call Research Briefs*, *Weekly Client Status Updates*, or *Inbound Lead Triage*) and upload three plain-text files into Project Knowledge:
 
 1. `01-operating-rules.md` (how your company communicates and what never ships without human review)
 2. `02-good-examples.md` (2 to 3 real past outputs you were proud to send, anonymized if needed)

@@ -89,7 +89,7 @@ async function buildLinkedInBanner() {
   <text x="1148" y="138" fill="#5D6472" font-size="10.5">Plain Markdown SOPs, rubrics &amp; gold examples</text>
 
   <rect x="1132" y="158" width="388" height="46" rx="5" fill="#FFFFFF" stroke="#1E6B52" stroke-width="1.2" />
-  <text x="1148" y="178" fill="#15181E" font-size="11.5" font-weight="700">02 · Right-Sized 80/15/5 Routing</text>
+  <text x="1148" y="178" fill="#15181E" font-size="11.5" font-weight="700">02 · Right-Sized Routing</text>
   <text x="1148" y="194" fill="#5D6472" font-size="10.5">Workhorses, citation search, frontier &amp; ZDR compute</text>
 
   <rect x="1132" y="214" width="388" height="46" rx="5" fill="#F7F8FA" stroke="#E2E5EC" />
@@ -97,7 +97,7 @@ async function buildLinkedInBanner() {
   <text x="1148" y="250" fill="#5D6472" font-size="10.5">Read-only MCP defaults, token caps &amp; 25-case checks</text>
 
   <rect x="1132" y="270" width="388" height="46" rx="5" fill="#F7F8FA" stroke="#15181E" stroke-width="1" />
-  <text x="1148" y="290" fill="#15181E" font-size="11.5" font-weight="700">04 · Rung-2 Human Review Gate</text>
+  <text x="1148" y="290" fill="#15181E" font-size="11.5" font-weight="700">04 · Human Review Gate</text>
   <text x="1148" y="306" fill="#5D6472" font-size="10.5">10-second human sign-off on every external draft</text>
 </svg>`
 
@@ -331,7 +331,7 @@ function buildCarousels() {
       bullets: [
         '<strong>Min 0-15:</strong> Score 3 weekly team chores on volume, structure, and reversibility.',
         '<strong>Min 15-30:</strong> Drop operating-rules.md + 3 real examples into one shared folder.',
-        '<strong>Min 30-45:</strong> Wire a Rung-2 Draft gate so 10m of writing becomes 10s of review.',
+        '<strong>Min 30-45:</strong> Wire a draft-first review gate so 10m of writing becomes 10s of review.',
       ],
     },
     {
@@ -562,7 +562,7 @@ function buildSpeakerOneSheetPdf() {
       <div class="card">
         <div class="card-tag">Flagship Keynote (45 to 60 Min)</div>
         <h3>Beyond Chat Tabs &amp; Fragile Wrappers: Building AI Systems Teams Actually Own</h3>
-        <p>Why 90% of per-seat AI pilots stall before reaching operating margin, and the 4-layer harness (Owned Context, 80/15/5 Routing, Scoped Tools, Rung-2 Gates) high-output organizations use instead.</p>
+        <p>Why 90% of per-seat AI pilots stall before reaching operating margin, and the 4-layer harness (Owned Context, Routing, Scoped Tools, Approval Gates) high-output organizations use instead.</p>
       </div>
       <div class="card">
         <div class="card-tag">Technical &amp; Governance Keynote</div>
@@ -578,7 +578,7 @@ function buildSpeakerOneSheetPdf() {
         <div class="card-tag">Business School &amp; Executive Education (8 or 15 Weeks / 2-Day Exec)</div>
         <h3>Applied AI Workflows, Model Economics &amp; Organizational Governance</h3>
         <ul>
-          <li>Models vs. Apps vs. Harnesses &amp; the 20/80 Task Readiness Rubric</li>
+          <li>Models vs. Apps vs. Harnesses &amp; the Workflow Readiness Rubric</li>
           <li>Folder-Backed Research, Intake &amp; Operations Workflows Without Code</li>
           <li>Department Build-vs-Buy Economics, Vendor Liability &amp; Privacy Tiers</li>
           <li>Cross-Functional Capstone: Live Workflow + Human Verification Gate</li>
@@ -648,8 +648,8 @@ Everything below is formatted for direct paste into **https://maven.com** (\`$0/
 - **Subtitle:** \`How operators and leaders replace 5 disconnected chat subscriptions with 4 plain Markdown files, right-sized routing, and 10-second Draft gates.\`
 - **What Students Will Learn (3 Bullets for Maven Landing Page):**
   1. **The 4-File Shared Context Folder:** How to structure \`operating-rules.md\`, qualification rubrics, gold examples, and an interview-first \`SKILL.md\` so you never re-explain your business in a blank chat tab.
-  2. **The 80/15/5 Model Routing Matrix:** Exactly which weekly tasks belong on a daily folder workhorse, citation-locked search, extended frontier reasoning, or Zero-Data-Retention / local open weights.
-  3. **Rung-2 Human Review Gates:** How to turn 15 minutes of manual blank-page writing into a 10-second human sign-off in Gmail or Docs with zero reputational blast radius.
+  2. **The Model Routing Matrix:** Exactly which weekly tasks belong on a daily folder workhorse, citation-locked search, extended frontier reasoning, or Zero-Data-Retention / local open weights.
+  3. **human review gates:** How to turn 15 minutes of manual blank-page writing into a 10-second human sign-off in Gmail or Docs with zero reputational blast radius.
 
 ---
 

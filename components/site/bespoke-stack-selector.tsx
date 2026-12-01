@@ -199,8 +199,8 @@ export function BespokeStackSelector() {
           Read Unlocked Lesson ({d.moduleLabel})
         </Link>
         <div className="flex flex-wrap gap-2.5">
-          <Button variant="outline" size="sm" href="/courses#waitlist">
-            Join Lab Waitlist
+          <Button variant="outline" size="sm" href="/courses">
+            Free lessons &amp; email course
           </Button>
           <Button variant="primary" size="sm" href="/work-with-me">
             Scope Bespoke Build

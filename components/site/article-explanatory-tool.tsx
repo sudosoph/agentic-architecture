@@ -126,7 +126,7 @@ export function ArticleExplanatoryTool({
     const annualSaved = Math.max(0, (currentMonthly - routedMonthly) * 12)
     const pctSaved =
       currentMonthly > 0 ? Math.max(0, Math.round(((currentMonthly - routedMonthly) / currentMonthly) * 100)) : 0
-    const memo = `4-Lane Routing Estimate (${teamSeats} seats, ${dailyRuns} runs/day): Replace $${currentMonthly.toLocaleString('en-US')}/mo in overlapping wrappers with $${routedMonthly.toLocaleString('en-US')}/mo (1 core folder seat + 80/15/5 metered routing), reclaiming $${annualSaved.toLocaleString('en-US')}/yr (${pctSaved}% reduction).`
+    const memo = `4-Lane Routing Estimate (${teamSeats} seats, ${dailyRuns} runs/day): Replace $${currentMonthly.toLocaleString('en-US')}/mo in overlapping wrappers with $${routedMonthly.toLocaleString('en-US')}/mo (1 core folder seat + metered routing), reclaiming $${annualSaved.toLocaleString('en-US')}/yr (${pctSaved}% reduction).`
 
     return (
       <Card data-testid="article-explanatory-workbench" className="mt-10 p-6 space-y-5 bg-bg">
@@ -206,7 +206,7 @@ export function ArticleExplanatoryTool({
             <p className="text-lg font-semibold text-fg">${currentMonthly.toLocaleString('en-US')}/mo</p>
           </div>
           <div>
-            <p className="text-[11px] text-muted">4-Lane Routed Stack (80/15/5)</p>
+            <p className="text-[11px] text-muted">Routed Model Stack</p>
             <p className="text-lg font-semibold text-fg">${routedMonthly.toLocaleString('en-US')}/mo</p>
           </div>
           <div>
@@ -230,12 +230,12 @@ export function ArticleExplanatoryTool({
 
     const rungVerdict =
       actionScope === 'write' && dataTier === 'red'
-        ? 'Block Autonomous Write -> Enforce Rung 2 Human Sign-Off + Immutable Audit Log'
+        ? 'Block Autonomous Write -> Enforce Human Sign-Off + Immutable Audit Log'
         : actionScope === 'write'
-          ? 'Require Rung 3 Shadow Eval (>=98% pass on 25 golden cases) + 5-Minute Rollback'
+          ? 'Require Shadow Eval (>=98% pass on 25 golden cases) + 5-Minute Rollback'
           : actionScope === 'draft'
-            ? 'Rung 2 Draft-First Gate (stage in Drafts/PRs; 10-second human review; zero external blast radius)'
-            : 'Rung 1 Read-Only Synthesis (pin MCP commit SHA + per-run token ceiling)'
+            ? 'Draft-First Gate (stage in Drafts/PRs; 10-second human review; zero external blast radius)'
+            : 'Read-Only Synthesis (pin MCP commit SHA + per-run token ceiling)'
 
     const memo = `Governance & Autonomy Spec (${dataTier.toUpperCase()} data, ${actionScope.toUpperCase()} action): Compute = ${computeRule}. Execution Gate = ${rungVerdict}.`
 
@@ -335,7 +335,7 @@ export function ArticleExplanatoryTool({
     const netHoursSaved = Math.round(manualHoursPerYear * 0.82)
     const readinessVerdict =
       reversibility >= 4
-        ? 'Ship Rung-2 Draft Loop This Week (shared Markdown folder + 10-second review)'
+        ? 'Ship Draft-First Loop This Week (shared Markdown folder + 10-second review)'
         : reversibility >= 2
           ? 'Decompose Into 2 Steps (automate dossier prep; keep outbound decision human)'
           : 'High Blast Radius: Document SOP checklist first before wiring model calls'
@@ -350,7 +350,7 @@ export function ArticleExplanatoryTool({
               INTERACTIVE EXPLANATORY WORKBENCH
             </p>
             <h3 className="font-display text-xl font-semibold text-fg mt-0.5">
-              20/80 Workflow Capacity &amp; Readiness Calculator
+              Workflow Capacity &amp; Readiness Calculator
             </h3>
           </div>
           <button

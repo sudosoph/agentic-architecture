@@ -10,7 +10,7 @@ import { SITE_CONFIG } from '@/lib/site-config'
 const CANONICAL_URL = `${SITE_CONFIG.siteUrl}/what-is-an-agentic-architect`
 
 export const metadata: Metadata = {
-  title: 'What Is an Agentic Architect? Role & 4-Layer Stack',
+  title: 'What Is an Agentic Architect? Role & Workflow Stack',
   description:
     'What an Agentic Architect actually designs: the vendor-neutral 4-layer stack, governance rules, role vs. prompt engineering, and runnable workflows by Sophia Stein.',
   alternates: {
@@ -58,7 +58,7 @@ const FOUR_LAYERS = [
     summary:
       'Before choosing models or orchestration frameworks, an Agentic Architect codifies how the organization operates: qualification criteria, escalation boundaries, and plain-text SOP checklists.',
     linkHref: '/starter-kit',
-    linkLabel: 'Open the 20/80 Task Readiness Kit',
+    linkLabel: 'Open the Workflow Starter Kit',
     secondaryHref: '/blog/ai-back-office',
     secondaryLabel: 'Read the 6-Workflow Back-Office Guide',
   },
@@ -119,7 +119,7 @@ const PILLAR_JSON_LD = {
     {
       '@type': 'TechArticle',
       '@id': `${CANONICAL_URL}#article`,
-      headline: 'What Is an Agentic Architect? The Role, 4-Layer Stack, and Practical Playbook',
+      headline: 'What Is an Agentic Architect? The Role, Workflow Stack, and Practical Playbook',
       description:
         'A vendor-neutral practitioner guide to what an Agentic Architect designs: portable context, scoped tool boundaries, task readiness scoring, evaluation harnesses, and human-in-the-loop governance.',
       url: CANONICAL_URL,
@@ -172,7 +172,7 @@ export default function WhatIsAgenticArchitectPage() {
       <div className="space-y-16">
         <PageHeader
           meta="Cornerstone Guide · By Sophia Stein"
-          title="What Is an Agentic Architect? The Role, 4-Layer Stack, and Practical Playbook"
+          title="What Is an Agentic Architect? The Role, Workflow Stack, and Practical Playbook"
           description="I work as an AI architect specializing in workflow automation and AI engineering. Here is how the role bridges raw models and dependable daily operations across four simple layers your team owns."
         />
 
@@ -223,12 +223,12 @@ export default function WhatIsAgenticArchitectPage() {
           </div>
         </section>
 
-        {/* The 4-Layer Stack */}
+        {/* The Workflow Stack */}
         <section className="space-y-6">
           <div>
             <p className="text-xs font-medium text-muted">Core Reference Blueprint</p>
             <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg mt-1">
-              The 4-Layer Stack every Agentic Architect designs
+              The workflow stack every Agentic Architect designs
             </h2>
             <p className="text-sm md:text-base text-muted mt-2 max-w-3xl leading-relaxed">
               Whether you are automating a lean advisory firm or governing production pipelines
@@ -274,7 +274,7 @@ export default function WhatIsAgenticArchitectPage() {
             </h2>
             <p className="text-sm text-muted leading-relaxed">
               You do not need custom microservices to think like an Agentic Architect. Score your
-              recurring bottlenecks with the 20/80 Scorecard, master Claude Cowork folders and
+              recurring bottlenecks with the Workflow Readiness Scorecard, master Claude Cowork folders and
               reusable Skills, and wire human-approved workflows.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
@@ -282,7 +282,7 @@ export default function WhatIsAgenticArchitectPage() {
                 Explore the Lab &amp; Courses
               </Button>
               <Button variant="outline" size="sm" href="/starter-kit">
-                Open Free 20/80 Kit
+                Open Free Workflow Starter Kit
               </Button>
             </div>
           </Card>

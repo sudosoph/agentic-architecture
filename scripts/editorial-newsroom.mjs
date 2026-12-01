@@ -118,7 +118,7 @@ export function buildFourFormatEditorialPack({
       '',
       '## Next steps',
       '',
-      `- **Hands-On Courses & Free Unlocked Lessons:** Explore the Agentic Architect Lab on [/courses](/courses) or score a workflow with the [20/80 Task Readiness Kit](/starter-kit).`,
+      `- **Hands-On Courses & Free Unlocked Lessons:** Explore the Agentic Architect Lab on [/courses](/courses) or score a workflow with the [Workflow Starter Kit](/starter-kit).`,
       `- **Corporate Workshops & University Syllabi:** Review live team intensives on [/teaching](/teaching).`,
       `- **Bespoke Systems & Fractional CAIO / AI CTO:** Inquire about an architecture sprint on [/work-with-me](/work-with-me).`,
     ].join('\n'),

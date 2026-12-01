@@ -84,7 +84,7 @@ Overview: https://agenticarchitect.ai/boulder
 
 Sophia Stein
 Boulder, CO`,
-      linkedinDm: `Hi ${prospectName}, loved seeing how ${company} is ${cleanSignal}. I run hands-on corporate AI workflow labs out of Boulder (dozens of internal workshops led, 6+ teams trained, and 3 live public labs with 300+ participants). Happy to share our unlocked 20/80 Bottleneck Readiness Calculator if useful as your team maps priorities: https://agenticarchitect.ai/starter-kit`,
+      linkedinDm: `Hi ${prospectName}, loved seeing how ${company} is ${cleanSignal}. I run hands-on corporate AI workflow labs out of Boulder (dozens of internal workshops led, 6+ teams trained, and 3 live public labs with 300+ participants). Happy to share our unlocked Workflow Readiness Scorecard if useful as your team maps priorities: https://agenticarchitect.ai/starter-kit`,
       followUpDay5: `Subject: Re: Practical AI workflow lab for ${company}
 
 Hi ${prospectName},
@@ -119,7 +119,7 @@ Open to a 30-to-45 minute episode or live community workshop next month?
 
 Sophia Stein
 Boulder, CO`,
-      linkedinDm: `Hi ${prospectName}, really enjoy ${company}. Put together an ungated 20/80 AI Bottleneck Readiness Calculator after running 3 live workflow workshops with 300+ participants (including Boulder Startup Week), and thought a practical live teardown could be a great fit for your audience. Happy to send 3 topic bullets if you are booking guests.`,
+      linkedinDm: `Hi ${prospectName}, really enjoy ${company}. Put together an ungated Workflow Readiness Scorecard after running 3 live workflow workshops with 300+ participants (including Boulder Startup Week), and thought a practical live teardown could be a great fit for your audience. Happy to send 3 topic bullets if you are booking guests.`,
       followUpDay5: `Subject: Re: Guest workshop / episode idea for ${company}
 
 Hi ${prospectName},
@@ -176,14 +176,14 @@ Hi ${prospectName},
 
 Saw that ${company} is ${cleanSignal}.
 
-I just unlocked our interactive 20/80 Bottleneck Readiness Calculator and Pre-Call Lead Dossier blueprint that we use to help business owners recover 8 to 15 hours a week across lead intake, pre-call research, and draft-first inbox follow-up without hiring or coding:
+I just unlocked our interactive Workflow Readiness Scorecard and Pre-Call Lead Dossier blueprint that we use to help business owners recover 8 to 15 hours a week across lead intake, pre-call research, and draft-first inbox follow-up without hiring or coding:
 https://agenticarchitect.ai/starter-kit
 
 I am also hosting a free live 60-minute screen-share build walking through how to wire a working AI Chief of Staff workflow step by step. Save a free seat (or grab the replay) here:
 https://cal.com/sophia-stein/masterclass
 
 Sophia`,
-    linkedinDm: `Hi ${prospectName}, loved seeing ${company} ${cleanSignal}. Unlocked our interactive 20/80 AI Bottleneck Calculator free at https://agenticarchitect.ai/starter-kit and running a free 60-min live non-coder build soon (https://cal.com/sophia-stein/masterclass) if you want to join.`,
+    linkedinDm: `Hi ${prospectName}, loved seeing ${company} ${cleanSignal}. Unlocked our interactive Workflow Readiness Scorecard free at https://agenticarchitect.ai/starter-kit and running a free 60-min live non-coder build soon (https://cal.com/sophia-stein/masterclass) if you want to join.`,
     followUpDay5: `Subject: Re: Quick workflow idea for ${company}
 
 Hi ${prospectName},

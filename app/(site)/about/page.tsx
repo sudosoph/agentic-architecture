@@ -3,12 +3,11 @@ import type { Metadata } from 'next'
 import { PageHeader } from '@/components/ui/page-header'
 import { Card } from '@/components/ui/card'
 import { NewsletterSignup } from '@/components/site/newsletter-signup'
-import { SITE_CONFIG } from '@/lib/site-config'
 
 export const metadata: Metadata = {
   title: 'About Sophia Stein',
   description:
-    'AI engineer and systems architect in Boulder, CO. Previously at Google and McKinsey; CS at Columbia.',
+    'AI engineer and systems architect in Boulder, CO. I lead AI workshops for engineering and business teams and help companies build AI systems they own.',
   alternates: {
     canonical: '/about',
   },
@@ -16,28 +15,22 @@ export const metadata: Metadata = {
 
 const WHERE_TO_START = [
   {
-    label: '01 · Writing',
-    title: 'Essays & Benchmarks',
-    detail:
-      'Weekly field notes on model selection, workflow design, evaluation checks, and private open-weight hardware.',
+    title: 'Read the writing',
+    detail: 'Field notes on choosing models, designing workflows, and running AI privately.',
     href: '/blog',
-    cta: 'Browse essays →',
+    cta: 'Browse essays',
   },
   {
-    label: '02 · Courses',
-    title: 'The Agentic Architect Lab',
-    detail:
-      '4-week live cohorts and self-paced tracks for operators, PMs, and technical leads building on real work.',
-    href: '/courses',
-    cta: 'Explore courses →',
+    title: 'Read the free book',
+    detail: 'The Sovereign Stack: twelve chapters on open models, private hardware, and costs.',
+    href: '/sovereign-stack',
+    cta: 'Open the book',
   },
   {
-    label: '03 · Teams & Universities',
-    title: 'Diagnostics, Workshops & Teaching',
-    detail:
-      '2-week stack diagnostics, team build sprints, corporate workshops, and Adjunct or Visiting Lecturer courses.',
+    title: 'Work together',
+    detail: 'Fractional AI leadership, a two-week diagnostic, or a hands-on team workshop.',
     href: '/work-with-me',
-    cta: 'Work with me →',
+    cta: 'See how I help',
   },
 ]
 
@@ -47,71 +40,60 @@ export default function AboutPage() {
       <PageHeader
         meta="Boulder, Colorado"
         title="Sophia Stein"
-        description="I'm an AI engineer and systems architect helping leadership, operations, and engineering teams build workflows they actually own."
+        description="I'm an AI engineer and systems architect. I help companies figure out where AI should change their work, then build systems their own teams can run."
       />
 
-      {/* Focused First-Person Bio + At-a-Glance Sidebar */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-        <div className="lg:col-span-7 space-y-4 text-base text-muted leading-relaxed">
+        <div className="lg:col-span-7 space-y-4 text-base text-muted leading-relaxed text-pretty">
           <p className="text-fg">
-            Before going independent, I led internal AI workshops across engineering and business
-            teams at Google, advised software and enterprise leaders at McKinsey, and studied
-            Computer Science at Columbia.
+            I currently lead AI workshops for engineering and business teams at Google. I&apos;ve
+            also worked on enterprise software strategy at McKinsey, and I studied Computer Science
+            at Columbia.
           </p>
           <p>
-            Most teams I meet are stuck between two frustrating defaults: everyone prompting from
-            scratch in isolated chat tabs, or an outside vendor wiring a brittle automation nobody
-            in-house knows how to maintain. My work sits in the middle: shared Markdown operating
-            rules, right-sized model routing, simple pass/fail checks, and human approval gates.
+            My work is about closing the gap between what AI can now do and what organizations
+            actually run day to day. The models change every few weeks. Most teams either stall in
+            pilots or bolt a new tool onto an old process. I help leaders see what has genuinely
+            become possible, decide which work should change, and build reliable systems their own
+            people understand and control, without getting locked into a single vendor.
           </p>
           <p>
-            Each week I test new frontier and open-weight releases on real operational tasks,
-            publish the benchmarks in{' '}
+            Each week I test new models on real tasks and write up what holds up. I also publish{' '}
             <Link
               href="/sovereign-stack"
               className="text-fg underline underline-offset-3 decoration-border hover:decoration-fg"
             >
               The Sovereign Stack
             </Link>
-            , and teach hands-on labs, including open-source sessions at{' '}
-            <Link
-              href="/bsw"
-              className="text-fg underline underline-offset-3 decoration-border hover:decoration-fg"
-            >
-              Boulder Startup Week
-            </Link>{' '}
-            and technical talks on private, local AI at Women Who Code.
+            , a free book on running AI privately, and I teach university and executive courses on
+            applied AI.
           </p>
         </div>
 
         <Card className="lg:col-span-5 p-6 space-y-4 bg-bg">
-          <p className="font-mono text-xs font-medium text-fg">At a glance</p>
-          <dl className="space-y-2.5 text-xs leading-relaxed">
+          <p className="text-xs font-semibold text-fg">At a glance</p>
+          <dl className="space-y-2.5 text-sm leading-relaxed">
             <div className="flex justify-between gap-4 border-b border-border pb-2">
               <dt className="text-muted">Based in</dt>
               <dd className="font-medium text-fg text-right">Boulder, CO</dd>
             </div>
             <div className="flex justify-between gap-4 border-b border-border pb-2">
-              <dt className="text-muted">Previously</dt>
-              <dd className="font-medium text-fg text-right">Google, McKinsey</dd>
+              <dt className="text-muted">Currently</dt>
+              <dd className="font-medium text-fg text-right">Leading AI workshops, Google</dd>
+            </div>
+            <div className="flex justify-between gap-4 border-b border-border pb-2">
+              <dt className="text-muted">Earlier</dt>
+              <dd className="font-medium text-fg text-right">McKinsey</dd>
             </div>
             <div className="flex justify-between gap-4 border-b border-border pb-2">
               <dt className="text-muted">Education</dt>
               <dd className="font-medium text-fg text-right">CS, Columbia University</dd>
             </div>
-            <div className="flex justify-between gap-4 border-b border-border pb-2">
-              <dt className="text-muted">Open book</dt>
-              <dd className="font-medium text-fg text-right">
-                <Link href="/sovereign-stack" className="hover:text-accent underline underline-offset-3">
-                  The Sovereign Stack (12 ch.)
-                </Link>
-              </dd>
-            </div>
             <div className="flex justify-between gap-4">
-              <dt className="text-muted">Academic</dt>
+              <dt className="text-muted">Teaching</dt>
               <dd className="font-medium text-fg text-right">
-                <Link href="/teaching#university" className="hover:text-accent underline underline-offset-3">
-                  Adjunct &amp; Visiting Lecturer
+                <Link href="/teaching" className="hover:text-accent underline underline-offset-3">
+                  Adjunct &amp; visiting lecturer
                 </Link>
               </dd>
             </div>
@@ -119,35 +101,30 @@ export default function AboutPage() {
         </Card>
       </section>
 
-      {/* Single Clean 3-Card Orientation */}
-      <section className="space-y-4 pt-4 border-t border-border">
+      <section className="space-y-4 pt-6 border-t border-border">
         <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.024em] text-fg">
           Where to start
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {WHERE_TO_START.map(item => (
-            <Card key={item.title} className="p-5 flex flex-col justify-between space-y-4">
-              <div className="space-y-2">
-                <p className="font-mono text-[11px] font-medium text-accent">{item.label}</p>
-                <h3 className="font-display text-base font-semibold tracking-[-0.018em] text-fg">
-                  {item.title}
-                </h3>
-                <p className="text-xs text-muted leading-relaxed">{item.detail}</p>
-              </div>
-              <Link
-                href={item.href}
-                className="text-xs font-medium text-fg hover:text-accent transition-colors"
-              >
-                {item.cta}
-              </Link>
-            </Card>
+            <Link key={item.title} href={item.href} className="group block">
+              <Card interactive className="p-5 h-full flex flex-col justify-between gap-4">
+                <div className="space-y-1.5">
+                  <h3 className="font-display text-base font-semibold tracking-[-0.018em] text-fg group-hover:text-accent transition-colors">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-muted leading-relaxed">{item.detail}</p>
+                </div>
+                <span className="text-xs font-medium text-fg group-hover:text-accent">
+                  {item.cta} →
+                </span>
+              </Card>
+            </Link>
           ))}
         </div>
       </section>
 
-      <div className="pt-2">
-        <NewsletterSignup source="about-page" />
-      </div>
+      <NewsletterSignup source="about-page" />
     </div>
   )
 }

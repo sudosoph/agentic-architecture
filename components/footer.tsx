@@ -5,7 +5,7 @@ const WRITING_LINKS = [
   { href: '/blog', label: 'Essays & Playbooks' },
   { href: '/what-is-an-agentic-architect', label: 'What Is an Agentic Architect?' },
   { href: '/sovereign-stack', label: 'The Sovereign Stack' },
-  { href: '/starter-kit', label: '20/80 Workflow Starter Kit' },
+  { href: '/starter-kit', label: 'Workflow Starter Kit' },
   { href: '/research', label: 'Research & Benchmarks' },
   { href: '/guides', label: 'Implementation Guides' },
 ]

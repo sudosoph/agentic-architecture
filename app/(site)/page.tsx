@@ -155,9 +155,9 @@ export default function HomePage() {
               </h1>
 
               <p className="text-base sm:text-[17px] text-muted leading-relaxed max-w-xl">
-                I&apos;m Sophia Stein. I design and test practical AI workflows, evaluation checks,
-                and private model setups for teams. Previously at Google and McKinsey; CS at
-                Columbia.
+                I&apos;m Sophia Stein. I help companies decide where AI should change their work,
+                then build systems their own teams can run. I currently lead AI workshops at Google;
+                earlier at McKinsey; CS at Columbia.
               </p>
             </div>
 
@@ -274,7 +274,7 @@ export default function HomePage() {
             </p>
             <div className="flex flex-wrap gap-3 pt-1">
               <Button variant="primary" size="md" href="/what-is-an-agentic-architect">
-                Read the 4-Layer Guide
+                Read the Workflow Stack Guide
               </Button>
               <Button variant="outline" size="md" href="/starter-kit">
                 Score One Workflow Free

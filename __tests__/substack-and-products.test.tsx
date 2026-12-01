@@ -53,7 +53,7 @@ describe('MDX-to-Substack converter, Downloadable Products, and Interactive Lead
 
     const cornerstone = convertCustomMarkdownToSubstackPayload({
       slug: 'what-is-an-agentic-architect',
-      title: 'What Is an Agentic Architect? The Role, 4-Layer Stack, and Practical Playbook',
+      title: 'What Is an Agentic Architect? The Role, Workflow Stack, and Practical Playbook',
       subtitle: 'Why glue-code bots break, and the four-layer stack that holds up.',
       briefing: [
         'Point one',
@@ -98,7 +98,7 @@ describe('MDX-to-Substack converter, Downloadable Products, and Interactive Lead
     expect(headersRaw).toContain('Content-Type: text/markdown; charset=utf-8')
   })
 
-  it('renders StarterKitBuilder with 4 clean business download cards and updates 20/80 readiness score interactively', () => {
+  it('renders StarterKitBuilder with 4 clean business download cards and updates workflow readiness score interactively', () => {
     const { container } = render(<StarterKitBuilder />)
     expect(screen.getByTestId('readiness-score').textContent).toContain('21')
     expect(container.textContent).toContain('Ship Now')

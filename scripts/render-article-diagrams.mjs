@@ -85,7 +85,7 @@ function buildCornerstoneSvg() {
     <line x1="532" y1="110" x2="556" y2="110" stroke="#15181E" stroke-width="1.5" />
     <rect x="556" y="18" width="148" height="184" rx="6" fill="#FFFFFF" stroke="#15181E" stroke-width="1.5" />
     <text x="570" y="46" fill="#15181E" font-size="11" font-weight="700">LAYER 04 · GATE</text>
-    <text x="570" y="68" fill="#15181E" font-size="12" font-weight="600">Rung-2 Sign-Off</text>
+    <text x="570" y="68" fill="#15181E" font-size="12" font-weight="600">Human Sign-Off</text>
     <text x="570" y="92" fill="#5D6472" font-size="10.5">- Staged in Drafts</text>
     <text x="570" y="110" fill="#5D6472" font-size="10.5">- Source spans intact</text>
     <text x="570" y="128" fill="#5D6472" font-size="10.5">- 10s human approval</text>

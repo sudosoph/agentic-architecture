@@ -43,7 +43,7 @@ export const CURATED_BUYER_SUBSTACKS = [
     feedUrl: 'https://askachiefofstaff.substack.com/feed',
     readerProfile: 'Chiefs of Staff, EAs, and VPs of Operations supporting founders and CEOs',
     commentAngle:
-      'Share practical Rung-2 patterns (pre-call dossiers 30m ahead + commitment tracking in Drafts) that make a CoS 3x faster.',
+      'Share practical draft-first patterns (pre-call dossiers 30m ahead + commitment tracking in Drafts) that make a CoS 3x faster.',
   },
   {
     id: 7398645,

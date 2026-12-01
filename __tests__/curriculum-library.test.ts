@@ -17,7 +17,7 @@ describe('Skool Lab Tracks & 4-Syllabus Module Manifest', () => {
     expect(CURRICULA).toHaveLength(4)
     for (const c of CURRICULA) {
       expect('priceUsd' in c).toBe(false)
-      expect(c.waitlistHref).toBe('/courses#waitlist')
+      expect(c.waitlistHref).toBe('/courses')
     }
 
     const all = getAllCurriculumModules()

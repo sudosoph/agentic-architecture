@@ -28,8 +28,6 @@ const RENAMED_SLUGS: Array<[string, string]> = [
   ['productive-friction-interview-ai', 'easy-ai-brand-and-workflow-setup'],
   ['self-hosting-ai-stack-hetzner', 'autonomous-ai-rig-tailscale-guide'],
   ['boulders-ai-frontier', 'ai-chief-of-staff'],
-  ['ai-agent-conf-nyc-takeaways', 'forward-deployed-ai-engineering'],
-  ['ai-dev-sf-takeaways', 'loop-engineering'],
   ['the-monorepo-advantage', 'coding-agent-infrastructure'],
   ['self-healing-cicd', 'coding-agent-infrastructure'],
   ['the-40k-token-wall', 'long-term-memory-for-agents'],

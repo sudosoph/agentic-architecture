@@ -61,7 +61,7 @@ Explain what goes wrong when operators try to solve this with ad-hoc chat prompt
 
 ## Step-by-step setup
 
-1. Score your highest-friction workflow with the [Free 20/80 Bottleneck Scorecard](/starter-kit).
+1. Score your highest-friction workflow with the [Free Workflow Readiness Scorecard](/starter-kit).
 2. Connect the calendar, form, or inbox trigger to your output draft queue.
 3. Verify against the [90-minute readiness rubric](/blog/agent-ready-tasks) and keep a [human approval gate](/blog/the-hitl-standard).
 
@@ -83,7 +83,7 @@ Join the next [Free 60-Min Live Build](/masterclass) to watch these workflows bu
 Open with a 3-line personal story from a recent workshop or client build, paste the core framework and table from \`content/blog/${slug}.mdx\`, and close with one clean invitation:
 
 - Save a free seat for the next 60-minute live build: https://agenticarchitect.ai/masterclass
-- Or run the unlocked 20/80 Bottleneck Scorecard & SOP Kit: https://agenticarchitect.ai/starter-kit
+- Or run the unlocked Workflow Starter Kit: https://agenticarchitect.ai/starter-kit
 
 ## Substack Note #1 (Framework Hook)
 Most teams lose hours every week re-explaining their business to a blank chat box instead of automating a real operational handoff.
@@ -122,7 +122,7 @@ Three changes fix 80% of the friction:
 - Slide 4: Step 2 - Connecting existing workspace tools at $0 software bloat
 - Slide 5: Step 3 - The 10-second human approval gate
 - Slide 6: Real weekly hours & margin math
-- Slide 7: Run the free 20/80 Bottleneck Scorer at agenticarchitect.ai/starter-kit
+- Slide 7: Run the free Workflow Readiness Scorecard at agenticarchitect.ai/starter-kit
 
 ## Short-Form 4-Post Thread
 1/ ${title}

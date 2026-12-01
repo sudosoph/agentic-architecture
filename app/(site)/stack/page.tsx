@@ -33,7 +33,7 @@ export default function StackPage() {
               href="/starter-kit"
               className="text-fg underline underline-offset-3 decoration-border"
             >
-              20/80 Task Readiness Kit
+              Workflow Starter Kit
             </Link>{' '}
             for the lean team stack, or read our hardware and routing notes on{' '}
             <Link

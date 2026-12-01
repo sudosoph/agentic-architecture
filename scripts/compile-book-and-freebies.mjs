@@ -4,43 +4,43 @@ import path from 'node:path'
 
 export const SOVEREIGN_STACK_PARTS = [
   {
-    part: 'Part I · Portable Context & Human-in-the-Loop Governance',
+    part: "Part I · Context and Human Review",
     summary:
-      'Separating organizational operating rules and qualification criteria from models and enforcing explicit autonomy gates.',
+      "Write down how your team works, decide what AI should handle, and keep people in charge of anything that leaves the building.",
     chapters: [
-      { num: 1, slug: 'easy-ai-brand-and-workflow-setup', title: 'Plain-English SOP Folders Over Isolated Chat Tabs' },
-      { num: 2, slug: 'agent-ready-tasks', title: 'The 20/80 Task Readiness Scorecard' },
-      { num: 3, slug: 'the-hitl-standard', title: 'The 5 Levels of Autonomy and Human Sign-Off Gates' },
+      { num: 1, slug: "easy-ai-brand-and-workflow-setup", title: "Shared Operating Rules Instead of Chat Tabs" },
+      { num: 2, slug: "agent-ready-tasks", title: "Deciding Which Work AI Should Handle" },
+      { num: 3, slug: "the-hitl-standard", title: "How Much Autonomy to Give AI, and When" },
     ],
   },
   {
-    part: 'Part II · Audited Workspace Agents & Signal Pipelines',
+    part: "Part II · Agents Inside Your Accounts",
     summary:
-      'Isolating credentials outside LLM context windows, staging draft-first inbox workflows, and running scheduled intelligence.',
+      "Keep credentials out of the model, draft before anything is sent, and run research on a schedule.",
     chapters: [
-      { num: 4, slug: 'instinct-ai-vs-tab-review', title: 'Auditing Personal & Browser Agents: OAuth Vaults vs. All-Access Scopes' },
-      { num: 5, slug: 'the-zero-inbox-agent', title: 'Draft-First Inbox Triage Without Handing Over Send Keys' },
-      { num: 6, slug: 'automated-competitive-intelligence', title: 'Scheduled Research and Market Signal Pipelines' },
+      { num: 4, slug: "instinct-ai-vs-tab-review", title: "Auditing Personal and Browser Agents" },
+      { num: 5, slug: "the-zero-inbox-agent", title: "Draft-First Inbox Triage" },
+      { num: 6, slug: "automated-competitive-intelligence", title: "Scheduled Research and Market Signals" },
     ],
   },
   {
-    part: 'Part III · Unified Memory Physics, Open-Weight Routing & Tailscale',
+    part: "Part III · Private Hardware and Open Models",
     summary:
-      'Vendor-neutral hardware benchmarks across 512GB M5 Ultra, 128GB DGX Spark, Ryzen AI Halo nodes, encrypted meshes, and 3-tier routing.',
+      "Choosing desk hardware, reaching it securely from anywhere, and routing work between frontier and open models.",
     chapters: [
-      { num: 7, slug: 'mac-studio-512gb-vs-dgx-spark', title: '512GB Desk Nodes: M5 Ultra vs. DGX Spark vs. Ryzen AI Halo' },
-      { num: 8, slug: 'autonomous-ai-rig-tailscale-guide', title: 'Zero-Exposed-Port Private AI Rigs Over Tailscale' },
-      { num: 9, slug: 'gemini-4-neon-vs-deepseek-v4', title: 'Three-Tier Frontier & Open-Weight Model Routing' },
+      { num: 7, slug: "mac-studio-512gb-vs-dgx-spark", title: "Choosing Desk Hardware for Local AI" },
+      { num: 8, slug: "autonomous-ai-rig-tailscale-guide", title: "A Private AI Server You Can Reach From Anywhere" },
+      { num: 9, slug: "gemini-4-neon-vs-deepseek-v4", title: "Routing Work Between Frontier and Open Models" },
     ],
   },
   {
-    part: 'Part IV · Loop Engineering, MCP Security & Regression Suites',
+    part: "Part IV · Reliable Agents in Production",
     summary:
-      'Isolated git worktrees, deterministic schema/test verifiers, token circuit breakers, and least-privilege MCP delegation.',
+      "Isolated workspaces, automatic checks, spending limits, and safe tool access for agents that run unattended.",
     chapters: [
-      { num: 10, slug: 'loop-engineering', title: 'Loop Engineering in Production: Worktrees, Deterministic Verifiers & Cost Ceilings' },
-      { num: 11, slug: 'mcp-server-audit-2026', title: 'Auditing MCP Servers: Least Privilege and the Trusted Set' },
-      { num: 12, slug: 'eval-harness-catches-regressions', title: 'The 6-Layer Regression Eval Harness' },
+      { num: 10, slug: "loop-engineering", title: "Loop Engineering: Agents That Do Not Break Your Code" },
+      { num: 11, slug: "mcp-server-audit-2026", title: "Auditing MCP Servers Before You Trust Them" },
+      { num: 12, slug: "eval-harness-catches-regressions", title: "Catching Silent Regressions With Evals" },
     ],
   },
 ]
@@ -182,6 +182,7 @@ Full deep dives:
   fs.writeFileSync(path.join(downloadsDir, 'cut-your-ai-bill-84-percent-manual.md'), freebieCost, 'utf8')
   fs.writeFileSync(path.join(downloadsDir, 'private-hardware-and-tailscale-rig-guide.md'), freebieHardware, 'utf8')
   fs.writeFileSync(path.join(downloadsDir, 'trusted-mcp-and-eval-checklist.md'), freebieSecurity, 'utf8')
+  fs.writeFileSync(path.join(downloadsDir, 'the-sovereign-stack-full-book.md'), manuscriptText, 'utf8')
 
   return {
     compiledChapters,

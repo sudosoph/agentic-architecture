@@ -124,14 +124,14 @@ export default function AcademyPage() {
           </div>
         </section>
 
-        {/* Founding Lab Waitlist */}
+        {/* Email course signup */}
         <NewsletterSignup
           source="academy-waitlist"
-          headline="Join the Founding Lab Waitlist"
+          headline="Get the free email course"
           sub="Get early invitations to the Agentic Architect Lab on Skool plus immediate access to the 5-day applied architecture primer."
-          buttonLabel="Join Founding Waitlist"
+          buttonLabel="Start the course"
           placeholder="Enter your email for Lab access..."
-          successMessage="You are on the Founding Lab Waitlist. Check your inbox for Day 1 of the primer."
+          successMessage="You are in. The first lesson is on its way."
         />
 
         {/* Corporate & Custom Bridge */}

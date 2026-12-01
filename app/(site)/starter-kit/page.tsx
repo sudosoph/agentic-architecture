@@ -6,7 +6,7 @@ import { NewsletterSignup } from '@/components/site/newsletter-signup'
 import { SITE_CONFIG } from '@/lib/site-config'
 
 export const metadata: Metadata = {
-  title: 'Free 20/80 Bottleneck Readiness Calculator & Workflow Starter Kit',
+  title: 'Free Workflow Readiness Scorecard & Workflow Starter Kit',
   description:
     'Score your weekly operational bottlenecks live and download 5 ready-to-use templates, including the Claude Project & SKILL.md Starter Pack, Task Audit CSV, and Lead Dossier workflow.',
   alternates: { canonical: '/starter-kit' },
@@ -17,7 +17,7 @@ export default function StarterKitPage() {
     <div className="space-y-16">
       <PageHeader
         meta="Unlocked Toolkit · 5 Starter Files + Interactive Readiness Scorer"
-        title="The 20/80 Bottleneck Readiness Calculator & Workflow Kit"
+        title="The Workflow Readiness Scorecard & Workflow Kit"
         description="Score which recurring process in your organization to automate first, and download five ready-to-use Claude Project, SOP, qualification, scorecard, and dossier templates."
       />
 

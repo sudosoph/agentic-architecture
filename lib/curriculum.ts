@@ -91,7 +91,7 @@ export const CURRICULA: CurriculumMeta[] = [
     subtitle:
       'Test new models quickly, replace one-off prompts with reusable skill files, and automate recurring research, inbox, and document work without writing Python.',
     audience: 'Operators, Managers, Founders & Non-Technical Professionals',
-    waitlistHref: '/courses#waitlist',
+    waitlistHref: '/courses',
     upsellLabel: 'Ask About a Team Workshop',
     upsellHref: '/teaching',
   },
@@ -102,7 +102,7 @@ export const CURRICULA: CurriculumMeta[] = [
     subtitle:
       'Separate tools worth paying for from thin wrappers, design practical GTM and operations workflows, and roll AI out across a team cleanly.',
     audience: 'Founders, Functional Leads & COOs',
-    waitlistHref: '/courses#waitlist',
+    waitlistHref: '/courses',
     upsellLabel: 'Book Team Workshop Call',
     upsellHref: SITE_CONFIG.cal.speaking,
   },
@@ -113,7 +113,7 @@ export const CURRICULA: CurriculumMeta[] = [
     subtitle:
       'Connect search, document reading, voice, and workspace APIs with smart model routing, safe permissions, and simple pass/fail test suites.',
     audience: 'Builders, Product Managers & Internal AI Leads',
-    waitlistHref: '/courses#waitlist',
+    waitlistHref: '/courses',
     upsellLabel: 'Scope a Custom Build',
     upsellHref: '/work-with-me',
   },
@@ -124,7 +124,7 @@ export const CURRICULA: CurriculumMeta[] = [
     subtitle:
       'Size unified-memory workstations, run open-weight models over private Tailscale networks, and protect sensitive client data.',
     audience: 'CTOs, Technical Leads & Regulated Teams',
-    waitlistHref: '/courses#waitlist',
+    waitlistHref: '/courses',
     upsellLabel: 'Explore Fractional Leadership',
     upsellHref: '/fractional-ai-cto',
   },

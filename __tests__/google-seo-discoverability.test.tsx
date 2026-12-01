@@ -189,7 +189,7 @@ describe('Google Discoverability, Technical SEO & Exact-Match Brand Authority', 
         name: /What Is an Agentic Architect/i,
       }),
     ).toBeTruthy()
-    expect(container.textContent).toContain('4-Layer')
+    expect(container.textContent).toContain('Workflow Stack')
     expect(container.textContent?.toLowerCase()).not.toContain('voice.md')
     expect(container.textContent).not.toContain('\u2014')
 

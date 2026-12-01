@@ -54,13 +54,13 @@ const MATERIALS: Material[] = [
   },
   {
     label: 'Printable SOP & Qualification Handouts',
-    body: 'Plain-English SOP sheet, buyer qualification criteria, JSON schemas, and the 20/80 task readiness worksheet.',
+    body: 'Plain-English SOP sheet, buyer qualification criteria, JSON schemas, and the workflow readiness worksheet.',
     href: '/bsw/handouts',
     external: false,
     cta: 'Open handouts',
   },
   {
-    label: '20/80 Interactive Readiness Scorer',
+    label: 'Interactive Readiness Scorecard',
     body: 'Score your own recurring bottlenecks directly in the browser and download the updated templates.',
     href: '/starter-kit',
     external: false,

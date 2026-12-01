@@ -45,7 +45,7 @@ const DOWNLOADS = [
     cta: 'Download Qualification Sheet',
   },
   {
-    title: '20/80 AI Task Readiness Scorecard',
+    title: 'Workflow Readiness Scorecard',
     meta: 'CSV for Google Sheets / Excel',
     desc: 'Pre-built 7-row scoring sheet to rank your team’s weekly chores by ROI and reversibility.',
     href: '/downloads/20-80-ai-task-audit-scorecard.csv',
@@ -177,7 +177,7 @@ export function StarterKitBuilder() {
         <div className="space-y-1">
           <p className="text-xs font-medium text-muted">Interactive Diagnostic Tool</p>
           <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg">
-            3. Score a workflow with the 20/80 Readiness Calculator
+            3. Score a workflow with the Workflow Readiness Scorecard
           </h2>
           <p className="text-sm text-muted">
             Type any recurring chore on your calendar and slide the four axes to see whether to ship

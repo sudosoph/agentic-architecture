@@ -9,6 +9,7 @@ import { ArticleShareBar } from '@/components/site/article-share-bar'
 import { ArticleProseEnhancer } from '@/components/site/article-prose-enhancer'
 import { ArticleExplanatoryTool } from '@/components/site/article-explanatory-tool'
 import { ReadingProgress } from '@/components/site/reading-progress'
+import { BookChapterNav } from '@/components/site/book-chapter-nav'
 import { SITE_CONFIG } from '@/lib/site-config'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -230,7 +231,7 @@ export default async function BlogPostPage({ params }: Props) {
             <EditorialPlate
               src={plate.src}
               alt={plate.alt}
-              aspectClass="aspect-[2.6/1] max-h-[200px]"
+              aspectClass="aspect-[21/9]"
               priority
             />
           </div>
@@ -296,7 +297,7 @@ export default async function BlogPostPage({ params }: Props) {
               </Link>
               , grab the{' '}
               <Link href="/starter-kit" className="font-medium text-fg hover:text-accent underline underline-offset-3 decoration-border">
-                free 20/80 Starter Kit
+                free Workflow Starter Kit
               </Link>
               , or{' '}
               <Link href="/work-with-me" className="font-medium text-fg hover:text-accent underline underline-offset-3 decoration-border">
@@ -305,6 +306,8 @@ export default async function BlogPostPage({ params }: Props) {
               .
             </p>
           </div>
+
+          <BookChapterNav slug={slug} />
 
           {/* 3. Related Cluster Essays */}
           {relatedPosts.length > 0 && (
@@ -392,7 +395,7 @@ export default async function BlogPostPage({ params }: Props) {
                 <ul className="space-y-1.5 text-muted">
                   <li>
                     <Link href="/what-is-an-agentic-architect" className="hover:text-fg">
-                      4-Layer Reference Guide
+                      Workflow Stack Guide
                     </Link>
                   </li>
                   <li>
@@ -402,7 +405,7 @@ export default async function BlogPostPage({ params }: Props) {
                   </li>
                   <li>
                     <Link href="/starter-kit" className="hover:text-fg">
-                      20/80 Task Readiness Kit
+                      Workflow Starter Kit
                     </Link>
                   </li>
                 </ul>

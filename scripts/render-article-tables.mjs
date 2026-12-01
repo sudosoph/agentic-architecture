@@ -260,7 +260,7 @@ export async function renderAllArticleTables() {
       ],
       [
         '04. Human Gate',
-        'Rung-2 Draft-First staging in Gmail, Docs, Linear, or Git PRs for a 10-second human review',
+        'Draft-First staging in Gmail, Docs, Linear, or Git PRs for a 10-second human review',
         'Autonomous external mistakes reaching clients or regulators',
       ],
     ],

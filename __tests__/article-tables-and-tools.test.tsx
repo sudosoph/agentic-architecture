@@ -11,7 +11,7 @@ import BlogPostPage from '@/app/(site)/blog/[slug]/page'
 describe('Article 2x Table Cards, Interactive Table/Code Toolbar & Contextual Explanatory Tools', () => {
   it('renders crisp 2x PNG comparison table cards on disk for web download while formatting Substack tables as mobile-readable bullet lists', () => {
     const posts = getAllPosts()
-    expect(posts.length).toBe(38)
+    expect(posts.length).toBe(40)
 
     for (const post of posts) {
       const tablePng = path.join(process.cwd(), 'public', 'images', 'tables', `${post.slug}-table-1.png`)
