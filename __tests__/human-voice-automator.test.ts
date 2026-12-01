@@ -168,4 +168,17 @@ describe('Human Editorial Automator & Non-Robotic Comment Copilot', () => {
     expect(syncedComments[0].postUrl).toContain('/comment/396541631')
     expect(checkHumanVoice(syncedComments[0].draftReply).ok).toBe(true)
   })
+
+  it('installs npm dependencies in every GitHub Actions workflow and guards gh pr create against permission failures', () => {
+    const wfDir = path.join(process.cwd(), '.github', 'workflows')
+    const wfFiles = fs.readdirSync(wfDir).filter(f => f.endsWith('.yml'))
+    expect(wfFiles.length).toBeGreaterThanOrEqual(5)
+    for (const file of wfFiles) {
+      const raw = fs.readFileSync(path.join(wfDir, file), 'utf8')
+      expect(raw, `${file} missing npm ci`).toContain('npm ci')
+      if (raw.includes('gh pr create')) {
+        expect(raw, `${file} unguarded gh pr create`).toContain('|| echo')
+      }
+    }
+  })
 })

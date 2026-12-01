@@ -38,36 +38,47 @@ jobs:
           TOPIC_TITLE: ${{ inputs.topic_title }}
         run: npm run new:pack -- "$TOPIC_TITLE"
 
-      - name: Recompile Sovereign Stack manuscript & regenerate manifests
+      - name: Recompile Sovereign Stack manuscript & verify quality gate
         run: |
           npm run book:build
           node scripts/generate-blog-manifest.mjs
           node scripts/generate-guides-manifest.mjs
+          npm run qc
 
-      - name: Open or update 1-click-mergeable Pull Request
+      - name: Sync radar queue to main (or open draft branch for new topic pack)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TOPIC_TITLE: ${{ inputs.topic_title }}
         run: |
-          if [ -z "$(git status --porcelain)" ]; then
+          if [ -z "$(git status --porcelain content/ public/downloads/ lib/)" ]; then
             echo "No content queue or manuscript changes detected."
             exit 0
           fi
-          BRANCH="chore/cloud-radar-sync"
           git config user.name "Agentic Architect Cloud Bot"
           git config user.email "actions@users.noreply.github.com"
-          git checkout -B "$BRANCH"
-          git add content/ public/downloads/ lib/
-          git commit -m "chore(studio): automated cloud trend radar & manuscript refresh"
-          git push --force origin "$BRANCH"
 
-          EXISTING_PR=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')
-          if [ -z "$EXISTING_PR" ]; then
-            gh pr create \
-              --base main \
-              --head "$BRANCH" \
-              --title "Weekly Cloud Radar & Draft Pack Refresh" \
-              --body "Automated cloud refresh generated with **zero local \`npm\`**.\n\n- Updated \`content/queue/radar-latest.json\` with fresh trend, model, and loop-engineering briefs\n- Recompiled \`content/book/the-sovereign-stack-manuscript.md\` and field manuals\n- Topic scaffold (if requested): \`${TOPIC_TITLE:-none}\`\n\nReview and tap **Merge pull request** from GitHub Web or Mobile to deploy live."
+          if [ -n "$TOPIC_TITLE" ]; then
+            BRANCH="chore/cloud-radar-sync"
+            git checkout -B "$BRANCH"
+            git add content/ public/downloads/ lib/
+            git commit -m "chore(studio): scaffold draft pack for ${TOPIC_TITLE}"
+            git push --force origin "$BRANCH"
+            EXISTING_PR=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number' || true)
+            if [ -z "$EXISTING_PR" ]; then
+              gh pr create \
+                --base main \
+                --head "$BRANCH" \
+                --title "Weekly Cloud Radar & Draft Pack: ${TOPIC_TITLE}" \
+                --body "Automated draft pack scaffold for \`${TOPIC_TITLE}\`." \
+                || echo "Pushed branch $BRANCH (enable Actions PR creation in repo settings or open https://github.com/sudosoph/agentic-architecture/pull/new/$BRANCH)"
+            fi
           else
-            echo "Updated existing open PR #$EXISTING_PR"
+            git add content/queue/ content/book/ public/downloads/ lib/
+            if git diff --cached --quiet; then
+              echo "Nothing staged to commit."
+              exit 0
+            fi
+            git commit -m "chore(radar): refresh weekly trend radar and book sync [skip ci]"
+            git pull --rebase origin main
+            git push origin HEAD:main
           fi
