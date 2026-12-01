@@ -58,8 +58,8 @@ const FRACTIONAL_FAQS = [
     a: 'Choose Fractional CAIO when your priority is operational execution across business functions (Operations, GTM, Intake, Finance, Compliance). Choose Fractional AI CTO when your engineering team is shipping AI product features or internal agent pipelines that require architecture, evaluation, security, and inference-cost oversight.',
   },
   {
-    q: 'How does this relate to your self-paced courses and single-workflow sprints?',
-    a: 'Individual operators and founders upskilling hands-on start in the Agentic Architect Lab (/courses), while focused project builds live on /work-with-me. Fractional CAIO and Fractional AI CTO engagements are dedicated executive partnerships for multi-department and scaling organizations.',
+    q: 'How does this relate to your courses and single-workflow sprints?',
+    a: 'Individual operators and builders start with the free lessons and email course (/courses), while focused project builds live on /work-with-me. Fractional CAIO and Fractional AI CTO engagements are dedicated executive partnerships for multi-department and scaling organizations.',
   },
   {
     q: 'How do we explore fit without an open-ended commitment?',

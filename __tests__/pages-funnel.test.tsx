@@ -82,10 +82,11 @@ describe('Option A Funnel, Skool Lab, Teaching, Stack, and Redirect Pages', () =
     expect(links).toContain('/courses')
   })
 
-  it('renders Skool Lab tracks, unlocked lessons, Founding Waitlist, and 5-day email sequence on CoursesPage & AcademyPage', () => {
+  it('renders honest free lessons and 4-part email course on CoursesPage & AcademyPage without Skool or waitlist bloat', () => {
     const { container: academyContainer } = render(<AcademyPage />)
-    expect(academyContainer.textContent).toContain('Claude Superuser')
-    expect(academyContainer.textContent).toContain('Become an AI Architect')
+    expect(academyContainer.textContent).toContain('AI Workflow Foundations')
+    expect(academyContainer.textContent).toContain('Four free lessons')
+    expect(academyContainer.textContent).not.toContain('Skool')
     expect(academyContainer.textContent).not.toContain('$297')
 
     const rawLessons = fs.readFileSync(
@@ -100,9 +101,9 @@ describe('Option A Funnel, Skool Lab, Teaching, Stack, and Redirect Pages', () =
 
     const { container: coursesContainer } = render(<CoursesPage />)
     const coursesWords = (coursesContainer.textContent ?? '').trim().split(/\s+/).length
-    expect(coursesWords).toBeLessThanOrEqual(520)
+    expect(coursesWords).toBeLessThanOrEqual(360)
     expect(coursesContainer.querySelector('figure')).toBeNull()
-    expect(coursesContainer.textContent).not.toMatch(/waitlist/i)
+    expect(coursesContainer.textContent).not.toMatch(/waitlist|Skool|Full syllabus/i)
     expect(coursesContainer.textContent).not.toContain('Lesson x.1')
     expect(coursesContainer.textContent).toContain('Free lessons')
     expect(coursesContainer.textContent).toContain('Free email course')

@@ -13,10 +13,12 @@ describe('HomePage & AboutPage (Option B Swiss Studio Grid)', () => {
     const heroText = hero.textContent ?? ''
     const guidesIdx = heroText.indexOf('Practical Guides & Benchmarks')
     const workIdx = heroText.indexOf('Work With Me')
-    const labIdx = heroText.indexOf('The Agentic Architect Lab')
+    const coursesIdx = heroText.indexOf('Free Lessons & Email Course')
     expect(guidesIdx).toBeGreaterThan(-1)
     expect(workIdx).toBeGreaterThan(guidesIdx)
-    expect(labIdx).toBeGreaterThan(workIdx)
+    expect(coursesIdx).toBeGreaterThan(workIdx)
+    expect(heroText).toContain('Fractional AI leadership')
+    expect(heroText).not.toContain('Agentic Architect Lab')
     expect(heroText).not.toContain('$200/mo')
 
     const ldScript = container.querySelector('script[type="application/ld+json"]')
@@ -38,7 +40,8 @@ describe('HomePage & AboutPage (Option B Swiss Studio Grid)', () => {
     expect(startGrid?.className).not.toContain('sm:divide-x')
     expect(startHereStrip.querySelector('a')?.className).toContain('sm:border-r')
 
-    expect(text).toContain('Agentic Architect Lab')
+    expect(text).toContain('Free Lessons & Email Course')
+    expect(text).not.toContain('Skool Lab')
     expect(text).toContain('Substack')
     expect(text).toContain('Strategy & Operations')
     expect(text).toContain('Models & Infrastructure')

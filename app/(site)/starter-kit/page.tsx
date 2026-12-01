@@ -28,20 +28,20 @@ export default function StarterKitPage() {
         <div className="space-y-1">
           <p className="text-xs font-medium text-muted">Next Step</p>
           <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg">
-            Build your top-scoring workflow solo in the Lab or scope it together
+            Build your top-scoring workflow on your own or scope it together
           </h2>
           <p className="text-sm text-muted max-w-2xl leading-relaxed">
-            Read free unlocked lessons in the Agentic Architect Lab, join my next 60-minute live
-            briefing, or book a 20-minute scoping call for a custom workflow sprint.
+            Read the four free lessons and sign up for the short email course, or book a 20-minute
+            scoping call for fractional AI leadership, a diagnostic, or a build sprint.
           </p>
         </div>
 
         <div className="flex flex-wrap gap-3">
           <Button variant="primary" size="md" href="/courses">
-            Explore Courses &amp; Lab
+            Free Lessons &amp; Email Course
           </Button>
-          <Button variant="outline" size="md" href="/masterclass">
-            Free 60-Min Live Briefing
+          <Button variant="outline" size="md" href="/work-with-me">
+            Fractional AI &amp; Sprints
           </Button>
           <Button variant="ghost" size="md" href={SITE_CONFIG.cal.scoping}>
             20-Min Scoping Call

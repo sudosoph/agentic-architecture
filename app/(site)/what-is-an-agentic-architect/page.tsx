@@ -12,7 +12,7 @@ const CANONICAL_URL = `${SITE_CONFIG.siteUrl}/what-is-an-agentic-architect`
 export const metadata: Metadata = {
   title: 'What Is an Agentic Architect? Role & Workflow Stack',
   description:
-    'What an Agentic Architect actually designs: the vendor-neutral 4-layer stack, governance rules, role vs. prompt engineering, and runnable workflows by Sophia Stein.',
+    'What an Agentic Architect actually designs: the vendor-neutral workflow stack, governance rules, role vs. prompt engineering, and runnable workflows by Sophia Stein.',
   alternates: {
     canonical: CANONICAL_URL,
   },
@@ -268,18 +268,18 @@ export default function WhatIsAgenticArchitectPage() {
         {/* Two Tracks */}
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <Card className="p-6 md:p-7 space-y-4">
-            <Badge variant="tag">Track 01 · Operators, Founders &amp; Aspiring Architects</Badge>
+            <Badge variant="tag">Operators, Founders &amp; Builders</Badge>
             <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-fg">
-              Hands-on courses inside the Agentic Architect Lab
+              Free lessons and email course
             </h2>
             <p className="text-sm text-muted leading-relaxed">
               You do not need custom microservices to think like an Agentic Architect. Score your
-              recurring bottlenecks with the Workflow Readiness Scorecard, master Claude Cowork folders and
-              reusable Skills, and wire human-approved workflows.
+              recurring bottlenecks with the Workflow Readiness Scorecard, build shared context
+              folders, and wire human-approved workflows.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <Button variant="primary" size="sm" href="/courses">
-                Explore the Lab &amp; Courses
+                Free Lessons &amp; Email Course
               </Button>
               <Button variant="outline" size="sm" href="/starter-kit">
                 Open Free Workflow Starter Kit
@@ -288,15 +288,14 @@ export default function WhatIsAgenticArchitectPage() {
           </Card>
 
           <Card className="p-6 md:p-7 space-y-4">
-            <Badge variant="tag">Track 02 · Executives, CTOs &amp; Organizations</Badge>
+            <Badge variant="tag">Executives, CTOs &amp; Organizations</Badge>
             <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-fg">
-              Fractional CAIO / AI CTO, Governance &amp; Team Labs
+              Fractional AI Leadership, Diagnostics &amp; Workshops
             </h2>
             <p className="text-sm text-muted leading-relaxed">
               For multi-department, regulated, and technical teams, I draw on Computer Science at
-              Columbia, enterprise software consulting at McKinsey, and leading internal AI
-              workshops at Google to partner on workflow sprints, Fractional CAIO/CTO oversight, and
-              live training.
+              Columbia, enterprise software strategy at McKinsey, and leading AI workshops at Google
+              to partner on Fractional CAIO/CTO oversight, diagnostics, build sprints, and training.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <Button variant="primary" size="sm" href="/fractional-ai-cto">

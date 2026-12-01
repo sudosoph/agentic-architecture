@@ -55,7 +55,7 @@ export default function OpenGraphImage() {
               </span>
             </div>
             <span style={{ fontSize: '17px', color: '#5D6472', fontWeight: 500 }}>
-              Essays · Skool Lab · Advisory
+              Essays · Courses · Fractional AI
             </span>
           </div>
 

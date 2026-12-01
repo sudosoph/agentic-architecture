@@ -37,7 +37,8 @@ export default async function CourseModulePage({ params }: Props) {
   if (!view) notFound()
 
   const { frontmatter, curriculum, html, toc } = view
-  const siblingModules = getModulesByCurriculum(curriculum.id)
+  const freeLessons = getAllCurriculumModules().filter(m => m.frontmatter.unlocked)
+  const railModules = frontmatter.unlocked ? freeLessons : getModulesByCurriculum(curriculum.id)
   const canonicalUrl = `${SITE_CONFIG.siteUrl}/courses/${slug}`
 
   const jsonLd = {
@@ -75,7 +76,7 @@ export default async function CourseModulePage({ params }: Props) {
           {
             '@type': 'ListItem',
             position: 2,
-            name: 'Courses & The Lab',
+            name: 'Courses',
             item: `${SITE_CONFIG.siteUrl}/courses`,
           },
           {
@@ -107,21 +108,20 @@ export default async function CourseModulePage({ params }: Props) {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2.5 text-xs text-muted tabular-nums">
               <Badge variant={frontmatter.unlocked ? 'online' : 'tag'}>
-                {frontmatter.unlocked ? 'Unlocked Free Lesson' : 'Architecture Brief · Lab Module'}
+                {frontmatter.unlocked ? 'Free Lesson' : 'Lesson Preview'}
               </Badge>
               <span>
-                {curriculum.number} · Module {frontmatter.moduleCode} · {frontmatter.durationMinutes}{' '}
-                mins
+                {frontmatter.durationMinutes} min read
               </span>
             </div>
             <Link href="/courses" className="text-xs font-medium text-muted hover:text-fg">
-              Back to Courses &amp; Lab
+              ← All courses
             </Link>
           </div>
 
           <PageHeader
-            meta={`${curriculum.title} · Deliverable: ${frontmatter.artifact}`}
-            title={`Module ${frontmatter.moduleCode}: ${frontmatter.title}`}
+            meta={`Free Lesson · ${frontmatter.durationMinutes} min read`}
+            title={frontmatter.title}
             description={frontmatter.summary}
           />
         </div>
@@ -210,19 +210,20 @@ export default async function CourseModulePage({ params }: Props) {
             </div>
           </div>
 
-          {/* Syllabus Rail */}
+          {/* Lesson Navigation Rail */}
           <aside className="lg:col-span-4 lg:sticky lg:top-24 space-y-4">
             <Card className="p-5 space-y-4">
               <div>
-                <p className="text-xs font-medium text-muted">{curriculum.number}</p>
+                <p className="text-xs font-medium text-muted">
+                  {frontmatter.unlocked ? 'Free Lessons' : curriculum.number}
+                </p>
                 <h2 className="font-display text-lg font-semibold tracking-[-0.02em] text-fg mt-0.5">
-                  {curriculum.title}
+                  {frontmatter.unlocked ? 'All 4 free lessons' : curriculum.title}
                 </h2>
-                <p className="text-xs text-muted mt-1">{curriculum.audience}</p>
               </div>
 
               <ul className="divide-y divide-border border-t border-border">
-                {siblingModules.map(item => {
+                {railModules.map(item => {
                   const active = item.slug === slug
                   return (
                     <li key={item.slug} className="py-2.5">
@@ -232,13 +233,10 @@ export default async function CourseModulePage({ params }: Props) {
                           active ? 'text-fg font-semibold' : 'text-muted hover:text-fg'
                         }`}
                       >
-                        <div className="flex items-center justify-between gap-2 text-[11px] tabular-nums">
-                          <span>Module {item.frontmatter.moduleCode}</span>
-                          <span className={item.frontmatter.unlocked ? 'text-accent font-medium' : ''}>
-                            {item.frontmatter.unlocked ? 'Free' : 'Preview'}
-                          </span>
-                        </div>
                         <p className="text-xs text-fg leading-snug">{item.frontmatter.title}</p>
+                        <p className="text-[11px] text-muted tabular-nums">
+                          {item.frontmatter.durationMinutes} min read
+                        </p>
                       </Link>
                     </li>
                   )
@@ -247,7 +245,7 @@ export default async function CourseModulePage({ params }: Props) {
 
               <div className="pt-2 border-t border-border flex flex-col gap-2">
                 <Button variant="outline" size="sm" href="/courses">
-                  All courses
+                  All courses &amp; email course
                 </Button>
               </div>
             </Card>

@@ -16,9 +16,9 @@ import {
 const CANONICAL_URL = `${SITE_CONFIG.siteUrl}/sovereign-stack`
 
 export const metadata: Metadata = {
-  title: 'The Sovereign Stack · Hardware Physics, Model Routing & 12-Chapter Monograph',
+  title: 'The Sovereign Stack · Free Open Book on Private AI & Model Routing',
   description:
-    'Read all 12 live chapters of The Sovereign Stack free online, size 512GB M5 Ultra vs DGX Spark vs Ryzen AI Halo nodes, and download 3 Markdown field manuals.',
+    'Read all 12 chapters of The Sovereign Stack free online, size private hardware setups, and download the full book in Markdown.',
   alternates: {
     canonical: CANONICAL_URL,
   },
@@ -26,23 +26,23 @@ export const metadata: Metadata = {
 
 const FREEBIE_MANUALS = [
   {
-    num: 'Manual 01',
-    title: 'Cut Your AI & SaaS Bill by 84%',
-    meta: 'Markdown Manual · Open-Source Stack + Tiered Model Routing',
-    desc: 'Single-node Caddy + Cal.com + n8n + PostHog/Umami blueprint paired with tiered model routing.',
+    num: 'Reference 01',
+    title: 'Self-Hosted Ops & Tiered Model Routing',
+    meta: 'Markdown Guide · Open-Source Stack + Routing',
+    desc: 'Single-node Caddy + Cal.com + n8n + Umami blueprint paired with tiered model routing.',
     href: '/downloads/cut-your-ai-bill-84-percent-manual.md',
   },
   {
-    num: 'Manual 02',
-    title: '512GB & 128GB Hardware + Tailscale Cheatsheet',
-    meta: 'Markdown Manual · M5 Ultra (1.2 TB/s) vs DGX Spark vs Ryzen Halo',
-    desc: 'Vendor-neutral memory-bandwidth vs sparse-MoE sizing math and zero-port Tailscale Serve setup.',
+    num: 'Reference 02',
+    title: 'Private Hardware & Tailscale Setup',
+    meta: 'Markdown Guide · Mac Studio vs DGX Spark vs Ryzen Halo',
+    desc: 'Vendor-neutral memory-bandwidth sizing math and zero-port Tailscale Serve setup.',
     href: '/downloads/private-hardware-and-tailscale-rig-guide.md',
   },
   {
-    num: 'Manual 03',
+    num: 'Reference 03',
     title: 'Loop Verifiers, Credential Vaults & MCP Audit',
-    meta: 'Markdown Manual · Git Worktrees, Circuit Breakers & Least Privilege',
+    meta: 'Markdown Guide · Git Worktrees, Circuit Breakers & Least Privilege',
     desc: 'Closed-loop verifier checklist, personal agent OAuth hygiene, and a layered evaluation harness.',
     href: '/downloads/trusted-mcp-and-eval-checklist.md',
   },

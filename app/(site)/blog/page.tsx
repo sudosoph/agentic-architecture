@@ -213,14 +213,14 @@ export default async function BlogPage({
         <section aria-label="Start here essential guides" className="bg-surface">
           <div className="px-6 sm:px-8 py-3 bg-bg border-b border-border flex items-center justify-between text-xs">
             <span className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-accent">
-              Start Here · Essential Reference Franchises
+              Start Here · Core Guides
             </span>
             <span className="text-muted hidden sm:inline">Updated as frontier capabilities shift</span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
-                badge: '01 · Living Model Guide',
+                badge: 'Model Guide',
                 title: 'Which AI Model and Workspace Setup to Use for Every Job',
                 desc: 'Updated quarterly: separate models, chat apps, and harnesses across fast workhorses, deep planners, and private compute.',
                 href: '/blog/which-ai-to-use-right-now',
@@ -228,7 +228,7 @@ export default async function BlogPage({
                 plateTrack: 'small-business' as BlogTrack,
               },
               {
-                badge: '02 · Stack Architecture',
+                badge: 'Architecture',
                 title: 'What Is an Agentic Architect? The Workflow Stack',
                 desc: 'Why single-model connector chains break, and how shared context folders, routing, checks, and human gates hold up.',
                 href: '/what-is-an-agentic-architect',
@@ -236,7 +236,7 @@ export default async function BlogPage({
                 plateTrack: 'engineering' as BlogTrack,
               },
               {
-                badge: '03 · Team Rollout',
+                badge: 'Team Rollout',
                 title: 'Why Most Team AI Trainings Fail by Friday (And What Sticks)',
                 desc: 'How to roll AI out across non-technical and technical teams using shared workspaces and real Monday bottlenecks.',
                 href: '/blog/why-team-ai-trainings-fail-and-what-sticks',
@@ -244,7 +244,7 @@ export default async function BlogPage({
                 plateTrack: 'small-business' as BlogTrack,
               },
               {
-                badge: '04 · Local & Private AI',
+                badge: 'Private AI',
                 title: 'The Sovereign Stack: Private & Open-Weight Economics',
                 desc: 'When zero-retention cloud APIs suffice, and when private local or offline models earn their keep.',
                 href: '/sovereign-stack',

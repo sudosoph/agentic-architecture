@@ -291,17 +291,17 @@ export default async function BlogPostPage({ params }: Props) {
               <Link href="/about" className="font-medium text-fg hover:text-accent underline underline-offset-3 decoration-border">
                 {SITE_CONFIG.authorName}
               </Link>{' '}
-              in {SITE_CONFIG.location}. Want live build practice or hands-on help for your team? Explore the{' '}
+              in {SITE_CONFIG.location}. Want practical guides or hands-on help for your team? Read the{' '}
               <Link href="/courses" className="font-medium text-fg hover:text-accent underline underline-offset-3 decoration-border">
-                4-Week Live Cohort &amp; Living Lab
+                free lessons &amp; email course
               </Link>
               , grab the{' '}
               <Link href="/starter-kit" className="font-medium text-fg hover:text-accent underline underline-offset-3 decoration-border">
-                free Workflow Starter Kit
+                Workflow Starter Kit
               </Link>
-              , or{' '}
+              , or explore{' '}
               <Link href="/work-with-me" className="font-medium text-fg hover:text-accent underline underline-offset-3 decoration-border">
-                book a scoping call
+                fractional AI &amp; consulting
               </Link>
               .
             </p>
@@ -400,12 +400,12 @@ export default async function BlogPostPage({ params }: Props) {
                   </li>
                   <li>
                     <Link href="/courses" className="hover:text-fg">
-                      Agentic Architect Lab
+                      Free Courses &amp; Drip
                     </Link>
                   </li>
                   <li>
-                    <Link href="/starter-kit" className="hover:text-fg">
-                      Workflow Starter Kit
+                    <Link href="/work-with-me" className="hover:text-fg">
+                      Fractional AI &amp; Advisory
                     </Link>
                   </li>
                 </ul>

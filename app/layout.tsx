@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_CONFIG.siteName}`,
   },
   description:
-    'Essays on AI systems architecture and executive strategy, weekly field notes on Substack, hands-on courses inside the Agentic Architect Lab, and bespoke advisory by Sophia Stein.',
+    'Essays on AI systems architecture and strategy, weekly field notes on Substack, free applied AI lessons, and fractional AI advisory by Sophia Stein.',
   metadataBase: new URL(SITE_CONFIG.siteUrl),
   alternates: {
     types: {

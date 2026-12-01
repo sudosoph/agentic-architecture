@@ -92,48 +92,6 @@ export default function CoursesPage() {
           Private course for your team
         </Button>
       </section>
-
-      <details id="syllabus" className="group rounded-lg border border-border bg-surface p-5 sm:p-6 scroll-mt-24">
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-4">
-          <div>
-            <h2 className="font-display text-lg font-semibold tracking-[-0.02em] text-fg">
-              Full syllabus
-            </h2>
-            <p className="text-xs text-muted mt-0.5">
-              All 20 planned lessons. The four free lessons are complete; the rest are previews.
-            </p>
-          </div>
-          <span className="font-mono text-xs text-muted group-open:rotate-180 transition-transform">
-            ▼
-          </span>
-        </summary>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-5 mt-5 border-t border-border">
-          {CURRICULA.map(curr => (
-            <div key={curr.id} className="space-y-2">
-              <h3 className="text-sm font-semibold text-fg">{curr.title}</h3>
-              <ul className="divide-y divide-border border-y border-border">
-                {getModulesByCurriculum(curr.id).map(m => (
-                  <li key={m.slug} className="py-2 flex items-center justify-between gap-3">
-                    <Link
-                      href={`/courses/${m.slug}`}
-                      className="text-xs text-fg hover:text-accent transition-colors"
-                    >
-                      {m.frontmatter.title}
-                    </Link>
-                    <span
-                      className={`text-[11px] shrink-0 ${
-                        m.frontmatter.unlocked ? 'text-accent font-semibold' : 'text-muted'
-                      }`}
-                    >
-                      {m.frontmatter.unlocked ? 'Free' : 'Preview'}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </details>
     </div>
   )
 }

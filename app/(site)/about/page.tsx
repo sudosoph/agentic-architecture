@@ -51,11 +51,11 @@ export default function AboutPage() {
             at Columbia.
           </p>
           <p>
-            My work is about closing the gap between what AI can now do and what organizations
-            actually run day to day. The models change every few weeks. Most teams either stall in
-            pilots or bolt a new tool onto an old process. I help leaders see what has genuinely
-            become possible, decide which work should change, and build reliable systems their own
-            people understand and control, without getting locked into a single vendor.
+            My focus is the gap between what new AI can actually do and what organizations run day
+            to day. Capabilities shift every few weeks, yet most companies either stay stuck in
+            demos or bolt an AI tool onto an unchanged process. I help leadership and engineering
+            teams see what has genuinely become possible, rethink the workflows that matter most,
+            and ship dependable systems their own people understand and own.
           </p>
           <p>
             Each week I test new models on real tasks and write up what holds up. I also publish{' '}

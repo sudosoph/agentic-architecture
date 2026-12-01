@@ -20,7 +20,7 @@ const OFFERS = [
     detail:
       'A part-time AI lead for your leadership team. We decide where AI should change the business, which tools to keep or cut, and how to roll changes out safely. Available as Fractional Chief AI Officer or Fractional AI CTO.',
     href: SITE_CONFIG.cal.scoping,
-    cta: 'Discuss fractional leadership',
+    cta: 'Discuss fractional fit',
     secondaryHref: '/fractional-ai-cto',
     secondaryCta: 'How it works',
     download: false,

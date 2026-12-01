@@ -4,33 +4,33 @@ import { PageHeader } from '@/components/ui/page-header'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { NewsletterSignup } from '@/components/site/newsletter-signup'
-import { getModulesByCurriculum } from '@/lib/curriculum'
+import { CURRICULA, getModulesByCurriculum } from '@/lib/curriculum'
 import { SITE_CONFIG } from '@/lib/site-config'
 
 export const metadata: Metadata = {
-  title: 'Claude Superuser & AI-Native Work Track · Agentic Architect Lab',
+  title: 'AI Workflow Foundations · Free Lessons & Email Course',
   description:
-    'Hands-on foundations track for operators, founders, and managers: master the model matrix, privacy boundaries, reusable SKILL.md workflows, and folder-based AI Chief of Staff workspaces without coding.',
+    'Free plain-English lessons for operators, founders, and team leads covering model selection, build vs. buy, reliable AI setups, and running models privately.',
   alternates: { canonical: '/academy' },
 }
 
 const ACADEMY_FAQS = [
   {
     q: 'Do non-technical founders, managers, and operators need coding experience?',
-    a: 'No. Every module teaches clear systems architecture in plain English: choosing the right model class, setting Green/Amber/Red privacy boundaries, writing structured intake skills that prevent hallucinations, and running folder-based AI Chief of Staff workflows without Python.',
+    a: 'No. Every lesson is written in plain English: choosing the right model for each job, setting clear data boundaries, building shared folder workflows, and reviewing outputs safely without writing code.',
   },
   {
-    q: 'How does this track fit into the broader Agentic Architect Lab?',
-    a: 'Foundations & Claude Superuser OS builds your daily workspace habits first. Inside the Lab on /courses, you can also explore Kill the $200/mo AI Subscription Stack (open-weight & smart routing) and Become an AI Architect (department build-vs-buy, bespoke APIs, and evaluation suites).',
+    q: 'What is available right now?',
+    a: 'Four complete free lessons and a free four-part email course on /courses. A live cohort is in development, and email course subscribers will hear first when dates are set.',
   },
   {
-    q: 'Can we bring this curriculum to an entire team or department?',
-    a: 'Yes. Organizations book private half-day or full-day team workshops or custom implementation sprints via /teaching and /work-with-me.',
+    q: 'Can we bring this training to an entire team or department?',
+    a: 'Yes. Organizations book private half-day or full-day team workshops via /teaching or scoped build sprints via /work-with-me.',
   },
 ]
 
 export default function AcademyPage() {
-  const foundationsModules = getModulesByCurriculum('foundations')
+  const freeLessons = CURRICULA.map(curr => getModulesByCurriculum(curr.id)[0]).filter(Boolean)
 
   const ld = {
     '@context': 'https://schema.org',
@@ -38,9 +38,9 @@ export default function AcademyPage() {
       {
         '@type': 'Course',
         '@id': `${SITE_CONFIG.siteUrl}/academy#course`,
-        name: 'Claude Superuser & AI-Native Work Foundations',
+        name: 'Applied AI Workflow Foundations',
         description:
-          '5-module foundations curriculum for leaders and non-technical operators covering the model matrix, privacy boundaries, structured SKILL.md workflows, and folder-based workspaces.',
+          'Plain-English lessons and a four-part email course covering model selection, build vs. buy decisions, workflow setup, and private open-weight models.',
         provider: {
           '@type': 'Organization',
           '@id': `${SITE_CONFIG.siteUrl}/#organization`,
@@ -70,96 +70,57 @@ export default function AcademyPage() {
       <div className="space-y-14">
         <div className="space-y-4">
           <PageHeader
-            meta="Track 01 · 5 Practitioner Modules · Module 1.1 Unlocked Free"
-            title="Claude Superuser & AI-Native Work Foundations"
-            description="Break the browser search-bar habit, build folder-based workflows (your real AI Chief of Staff) that handle recurring research, prep, and drafts without coding, and turn personal wins into team velocity."
+            meta="Foundations · Free Lessons"
+            title="AI Workflow Foundations for Operators & Team Leads"
+            description="Move past blank chat tabs and build shared workflows your team can actually run, without needing to write code."
           />
 
           <div className="flex flex-wrap gap-3 pt-1">
             <Button variant="primary" size="md" href="/courses/1-1-2026-ai-landscape-model-matrix">
-              Read Module 1.1 Free
+              Start Lesson 1 Free
             </Button>
             <Button variant="outline" size="md" href="/courses">
-              View All 3 Skool Lab Tracks
+              See All Free Courses
             </Button>
           </div>
         </div>
 
-        {/* All 5 practitioner modules */}
         <section className="space-y-4">
-          <div className="flex items-baseline justify-between gap-2">
-            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg">
-              All 5 practitioner modules
-            </h2>
-            <span className="text-xs text-muted">Module 1.1 open now</span>
-          </div>
+          <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg">
+            Four free lessons
+          </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {foundationsModules.map(mod => (
-              <Card key={mod.slug} interactive className="p-5 flex flex-col justify-between space-y-3">
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between gap-2 text-xs tabular-nums">
-                    <span className="font-medium text-fg">
-                      Module {mod.frontmatter.moduleCode} · {mod.frontmatter.durationMinutes} mins
-                    </span>
-                    <Link
-                      href={`/courses/${mod.slug}`}
-                      className={
-                        mod.frontmatter.unlocked
-                          ? 'text-accent font-semibold hover:underline'
-                          : 'text-muted hover:text-fg'
-                      }
-                    >
-                      {mod.frontmatter.unlocked ? 'Read Free' : 'Outline'}
-                    </Link>
+            {freeLessons.map(mod => (
+              <Link key={mod.slug} href={`/courses/${mod.slug}`} className="group block">
+                <Card interactive className="p-5 h-full flex flex-col justify-between space-y-3">
+                  <div className="space-y-2">
+                    <h3 className="text-base font-semibold text-fg group-hover:text-accent transition-colors">
+                      {mod.frontmatter.title}
+                    </h3>
+                    <p className="text-xs text-muted leading-relaxed">{mod.frontmatter.summary}</p>
                   </div>
-                  <h3 className="text-base font-semibold text-fg">{mod.frontmatter.title}</h3>
-                  <p className="text-xs text-muted leading-relaxed">{mod.frontmatter.summary}</p>
-                </div>
-                <p className="text-[11px] text-muted pt-2 border-t border-border">
-                  Deliverable: {mod.frontmatter.artifact}
-                </p>
-              </Card>
+                  <span className="text-xs font-medium text-fg group-hover:text-accent pt-2 border-t border-border">
+                    Read lesson · {mod.frontmatter.durationMinutes} min →
+                  </span>
+                </Card>
+              </Link>
             ))}
           </div>
         </section>
 
-        {/* Email course signup */}
         <NewsletterSignup
-          source="academy-waitlist"
-          headline="Get the free email course"
-          sub="Get early invitations to the Agentic Architect Lab on Skool plus immediate access to the 5-day applied architecture primer."
+          source="courses-email-course"
+          headline="Get the free 4-part email course"
+          sub="One practical note every two days, with templates you can use immediately."
           buttonLabel="Start the course"
-          placeholder="Enter your email for Lab access..."
+          placeholder="you@company.com"
           successMessage="You are in. The first lesson is on its way."
         />
 
-        {/* Corporate & Custom Bridge */}
-        <Card className="p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
-          <div className="space-y-1 max-w-2xl">
-            <p className="text-xs font-medium text-muted">Team Workshops &amp; Bespoke Systems</p>
-            <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-fg">
-              Want private team enablement or a workflow engineered with your staff?
-            </h2>
-            <p className="text-sm text-muted leading-relaxed">
-              Bring this curriculum live to your organization or schedule a 20-minute scoping call
-              to architect custom workflows inside your existing workspace.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3 shrink-0">
-            <Button variant="primary" size="md" href={SITE_CONFIG.cal.scoping}>
-              Schedule Scoping Call
-            </Button>
-            <Button variant="outline" size="md" href="/work-with-me">
-              Work With Me
-            </Button>
-          </div>
-        </Card>
-
-        {/* FAQ */}
         <section className="space-y-4">
           <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg">
-            Frequently asked questions
+            Questions
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {ACADEMY_FAQS.map(faq => (

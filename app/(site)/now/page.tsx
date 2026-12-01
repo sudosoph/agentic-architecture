@@ -52,20 +52,20 @@ export default function NowPage() {
         </Card>
 
         <Card className="p-6 space-y-2">
-          <p className="text-xs font-medium text-muted">Courses &amp; Skool Lab</p>
+          <p className="text-xs font-medium text-muted">Courses &amp; Free Lessons</p>
           <h2 className="font-display text-xl font-semibold tracking-[-0.02em] text-fg">
-            The Agentic Architect Lab
+            Free Lessons &amp; Email Course
           </h2>
           <p className="text-sm text-muted leading-relaxed">
-            Recording hands-on walkthroughs for non-technical operators and builders across Claude
-            Superuser &amp; Cowork OS, smart multi-model routing, and practical workflow design on{' '}
+            Publishing plain-English lessons and a four-part email course on model selection,
+            build-vs-buy trade-offs, reliable setups, and private models on{' '}
             <Link
               href="/courses"
               className="text-fg underline underline-offset-3 decoration-border"
             >
               /courses
             </Link>
-            .
+            , while developing a four-week live cohort.
           </p>
         </Card>
 
@@ -74,16 +74,12 @@ export default function NowPage() {
             Speaking, Team Workshops &amp; Academic Appointments
           </p>
           <h2 className="font-display text-xl font-semibold tracking-[-0.02em] text-fg">
-            Corporate Labs, Keynotes &amp; Adjunct / Visiting Faculty
+            Team Workshops, Keynotes &amp; Adjunct / Visiting Faculty
           </h2>
           <p className="text-sm text-muted leading-relaxed">
-            Running corporate team workshops, conference talks, and open-source builder labs
-            (including{' '}
-            <Link href="/bsw" className="text-fg underline underline-offset-3 decoration-border">
-              Boulder Startup Week
-            </Link>{' '}
-            and technical talks on private, local AI at Women Who Code), alongside availability for
-            University Adjunct Faculty or Visiting Lecturer courses via{' '}
+            Currently leading AI workshops for engineering and business teams at Google, alongside
+            private company workshops, technical talks (including Women Who Code), and availability
+            for University Adjunct Faculty or Visiting Lecturer courses via{' '}
             <Link
               href="/teaching"
               className="text-fg underline underline-offset-3 decoration-border"
