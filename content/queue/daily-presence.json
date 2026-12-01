@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T23:45:36.174Z",
+  "generatedAt": "2026-12-01T04:26:20.482Z",
   "tenMinuteHabit": [
     "1. Reply to 1 reader comment on your own Substack (see pending-replies.json or /studio)",
     "2. Leave 2 thoughtful, non-robotic peer comments on Substack Notes/Issues below",
@@ -7,16 +7,16 @@
   ],
   "todayDrafts": {
     "situation": "news",
-    "headline": "Fable 5.2 and Jagged AGI",
-    "substackNote": "Been testing what changes after \"Fable 5.2 and Jagged AGI\" (Ethan Mollick (One Useful Thing)).\n\nThe real story is not benchmark points. It is which recurring workflow steps just got cheap enough to run every morning, and where you still want a human reading the assumptions before anything goes out.\n\nIf you run a lean team, the practical move this week is simple: keep one frontier model for messy judgment calls, route routine sorting to a fast low-cost model, and keep a human check on anything client-facing.",
-    "newsletterColdOpen": "Everyone is arguing about benchmarks around Fable 5.2 and Jagged AGI. When I tested how it actually changes Monday-morning work, a much simpler lesson stood out: The real story is not benchmark points. It is which recurring workflow steps just got cheap enough to run every morning, and where you still want a human reading the assumptions before anything goes out.",
-    "linkedinPost": "Quick field note on Fable 5.2 and Jagged AGI.\n\nMost teams react to AI news in one of two ways: ignore it completely, or buy another overlapping monthly tool.\n\nThe real story is not benchmark points. It is which recurring workflow steps just got cheap enough to run every morning, and where you still want a human reading the assumptions before anything goes out.\n\nWhat I'd check in your stack this week:\n1. Which manual prep step takes 30 minutes of copy-pasting?\n2. Can a fast, cheap model draft 80% of it from a shared folder?\n3. Where does a human still need to sign off before it ships?"
+    "headline": "The Organizational AI Gap",
+    "substackNote": "Been testing what changes after \"The Organizational AI Gap\" (Ethan Mollick (One Useful Thing)).\n\nThe real story is not benchmark points. It is which recurring workflow steps just got cheap enough to run every morning, and where you still want a human reading the assumptions before anything goes out.\n\nIf you run a lean team, the practical move this week is simple: keep one frontier model for messy judgment calls, route routine sorting to a fast low-cost model, and keep a human check on anything client-facing.",
+    "newsletterColdOpen": "Everyone is arguing about benchmarks around The Organizational AI Gap. When I tested how it actually changes Monday-morning work, a much simpler lesson stood out: The real story is not benchmark points. It is which recurring workflow steps just got cheap enough to run every morning, and where you still want a human reading the assumptions before anything goes out.",
+    "linkedinPost": "Quick field note on The Organizational AI Gap.\n\nMost teams react to AI news in one of two ways: ignore it completely, or buy another overlapping monthly tool.\n\nThe real story is not benchmark points. It is which recurring workflow steps just got cheap enough to run every morning, and where you still want a human reading the assumptions before anything goes out.\n\nWhat I'd check in your stack this week:\n1. Which manual prep step takes 30 minutes of copy-pasting?\n2. Can a fast, cheap model draft 80% of it from a shared folder?\n3. Where does a human still need to sign off before it ships?"
   },
   "peerThreads": [
     {
       "peer": "Ethan Mollick (One Useful Thing)",
-      "latestTitle": "Fable 5.2 and Jagged AGI",
-      "url": "https://www.oneusefulthing.org/p/fable-52-and-jagged-agi",
+      "latestTitle": "The Organizational AI Gap",
+      "url": "https://www.oneusefulthing.org/p/the-organizational-ai-gap",
       "suggestedComments": {
         "optionA": "Appreciate the thoughtful note, Ethan. That tension between keeping workflows fast and keeping someone genuinely accountable is where most rollouts either click or stall.\n\nHow is this showing up in your own day-to-day work right now: are you keeping a manual check in the loop or letting routine runs go straight through?",
         "optionB": "Curious where you've seen this break first in practice, Ethan: on the handoff between tools, or when teammates have to review the output?",
@@ -25,18 +25,18 @@
     },
     {
       "peer": "Simon Willison",
-      "latestTitle": "Code-driven AI illustrations are more useful than images from dedicated image models",
-      "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+      "latestTitle": "Week Progress",
+      "url": "https://simonwillison.net/2026/Nov/30/week-progress/",
       "suggestedComments": {
-        "optionA": "That matches what I'm seeing in team audits right now, Simon. Most of the waste sits in paying frontier seat prices for routine sorting and formatting that a fast workhorse model handles for pennies.\n\nKeeping frontier reasoning for the 20% of tasks with real ambiguity usually cuts the bill without anyone noticing a quality drop.",
-        "optionB": "Curious how you're splitting tasks right now, Simon: are you routing mostly through APIs or keeping a few frontier chat seats around for messy exploratory work?",
-        "optionC": "The seat math gets upside down fast once whole departments get added by default, Simon. Splitting everyday extraction from deep reasoning is usually the cleanest fix."
+        "optionA": "Appreciate the thoughtful note, Simon. That tension between keeping workflows fast and keeping someone genuinely accountable is where most rollouts either click or stall.\n\nHow is this showing up in your own day-to-day work right now: are you keeping a manual check in the loop or letting routine runs go straight through?",
+        "optionB": "Curious where you've seen this break first in practice, Simon: on the handoff between tools, or when teammates have to review the output?",
+        "optionC": "Good question to test against real volume, Simon. Starting with one narrow workflow and a clear draft-first check usually surfaces the real edge cases within a week."
       }
     },
     {
       "peer": "Latent Space",
-      "latestTitle": "[AINews] Inside the exploding Coding Data Market",
-      "url": "https://latent.space/p/ainews-inside-the-exploding-coding-data-market/",
+      "latestTitle": "[AINews] Situational Awareness: 2 years in to &quot;The Decade Ahead&quot;",
+      "url": "https://latent.space/p/ainews-situational-awareness-2-years-in-to-the-decade-ahead/",
       "suggestedComments": {
         "optionA": "Appreciate the thoughtful note, Latent. That tension between keeping workflows fast and keeping someone genuinely accountable is where most rollouts either click or stall.\n\nHow is this showing up in your own day-to-day work right now: are you keeping a manual check in the loop or letting routine runs go straight through?",
         "optionB": "Curious where you've seen this break first in practice, Latent: on the handoff between tools, or when teammates have to review the output?",
