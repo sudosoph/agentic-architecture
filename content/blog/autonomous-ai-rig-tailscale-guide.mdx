@@ -2,6 +2,7 @@
 title: "Run a Private AI Server From Anywhere in 20 Minutes With Tailscale"
 slug: autonomous-ai-rig-tailscale-guide
 publishedDate: "2026-09-25"
+subtitle: "Reach a quiet desk AI node from your phone with zero open router ports."
 description: "Turn a quiet desk workstation or mini-PC into an encrypted private AI server over Tailscale with zero open router ports and full mobile control."
 briefing:
   - "Forwarding home or office router ports (`11434` or `8080`) exposes unauthenticated local model servers to internet scanners within minutes."
@@ -17,7 +18,7 @@ Running private open-weight models on your own hardware used to carry an annoyin
 
 Wrapping a quiet desk machine in Tailscale solves both problems in twenty minutes. Your travel laptop and phone get encrypted HTTPS access to your private models and workflows from anywhere on earth, with zero open firewall ports.
 
-## 1. Zero open ports: how the private tailnet topology works
+## Zero open ports: how the private tailnet topology works
 
 Instead of punching NAT holes in your home or office router, Tailscale builds an identity-authenticated WireGuard mesh (`100.x.y.z`) directly between the specific devices you approve. Every packet travels peer-to-peer or through encrypted relays without exposing an IP port to public bots.
 
@@ -62,7 +63,7 @@ When `llama-server`, `vLLM`, or `Ollama` binds to `0.0.0.0`, any guest device on
 
 Running `tailscale serve` on top of loopback then provisions automatic TLS certificates for your private MagicDNS hostname (`https://ai-rig.your-tailnet.ts.net`). Browser tools, mobile clients, and IDE extensions get clean HTTPS without self-signed certificate warnings.
 
-## 2. Picking quiet hardware that actually fits under a desk
+## Picking quiet hardware that actually fits under a desk
 
 You do not need a noisy rack server to run fast open-weight models in late 2026. Unified memory capacity and memory bandwidth matter far more than gamer GPU lighting:
 
@@ -74,7 +75,7 @@ You do not need a noisy rack server to run fast open-weight models in late 2026.
 
 I own and run the 96GB Framework 16 daily, while the Mac mini and 128GB Ryzen mini-PC are the two dedicated desk servers I recommend most often on [my stack page](/stack). Wire whichever node you pick directly to gigabit Ethernet so large model responses never contend with Wi-Fi airtime.
 
-## 3. Step-by-step setup in twenty minutes
+## Step-by-step setup in twenty minutes
 
 Once your desk machine is plugged into Ethernet and configured to stay awake headless, three operational layers turn it into a dependable private cloud.
 
@@ -94,7 +95,7 @@ Even inside your own private mesh, enforce device-level Tailscale ACL tags (`tag
 
 A desk server only replaces cloud SaaS if it survives overnight kernel updates and brief power flickers without babysitting. Enable BIOS `Restore on AC Power Loss`, wrap `llama-server` in a `systemd` unit with `Restart=always`, and keep Docker Compose services pinned to `unless-stopped` so your tailnet endpoint recovers automatically inside sixty seconds.
 
-## 4. Copy-paste setup and hardening checklist
+## Steal this starter spec: Setup and hardening checklist
 
 Run these commands and checks on Ubuntu LTS or macOS to verify loopback isolation, automatic restarts, and device ACLs:
 
@@ -118,6 +119,6 @@ tailscale serve status
 # [ ] Confirm zero open WAN ports from mobile cellular (off Wi-Fi)
 ```
 
-Networking reference: lock private node ingress using [Tailscale Serve and tailnet ACL rules](https://tailscale.com/kb/1312/serve) so local [llama.cpp](https://github.com/ggml-org/llama.cpp) endpoints never expose public ports.
+Before calling the setup finished, lock down node ingress with [Tailscale Serve and tailnet ACL rules](https://tailscale.com/kb/1312/serve) so your local [llama.cpp](https://github.com/ggml-org/llama.cpp) server stays completely invisible to the public internet.
 
 Once your private node is online, pair it with the three-tier model routing rules in [Gemini 4 Neon vs. DeepSeek V4.1](/blog/gemini-4-neon-vs-deepseek-v4), or reach out on [Work With Me](/work-with-me) if you want help designing a private AI workflow stack for your firm.

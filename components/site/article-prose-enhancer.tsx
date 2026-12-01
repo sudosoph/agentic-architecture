@@ -71,7 +71,7 @@ export function ArticleProseEnhancer({ slug, title, html }: ArticleProseEnhancer
 
       const badge = document.createElement('span')
       badge.className = 'font-mono text-[11px] font-medium text-muted shrink-0'
-      badge.textContent = `Matrix 0${tableNum}`
+      badge.textContent = `Table 0${tableNum}`
       leftGroup.appendChild(badge)
 
       const tbodyRows =

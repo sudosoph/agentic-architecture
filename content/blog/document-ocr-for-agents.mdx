@@ -2,6 +2,7 @@
 title: "How to Extract Clean Data From Messy PDFs, Invoices, and Contracts"
 slug: document-ocr-for-agents
 publishedDate: "2026-08-06"
+subtitle: "Why raw PDFs fool vision models, and the checksum pipeline that catches mistakes."
 description: "Why feeding raw PDFs to frontier vision models fails silently, and the hybrid layout-OCR plus verification pipeline I deploy in production."
 briefing:
   - "Sending raw multi-column PDFs or scanned invoices straight into generic chunking or vision prompts corrupts financial numbers silently."
@@ -16,7 +17,7 @@ Roughly ninety percent of operational business data sits locked inside PDFs, sca
 
 The production pipeline I build splits extraction into three strict stages: deterministic layout vision, region-specific parsers, and mathematical verification before any record touches your database.
 
-## 1. Why raw PDFs break naive RAG and vision prompts
+## Why raw PDFs break naive RAG and vision prompts
 
 Most document automation prototypes look magical on three clean sample files and collapse the week they meet real vendor paperwork. That happens because developers treat a PDF like structured HTML when it is actually closer to a canvas of painted coordinates.
 
@@ -32,7 +33,7 @@ Vision-language models read handwriting, skewed scans, and embedded charts far b
 
 Turning up reasoning budgets adds latency and invoice cost without fixing misread digits on a smudged tax line. Frontier models are trained to sound helpful and decisive, which makes silent numerical errors your primary operational risk.
 
-## 2. The three-stage hybrid extraction pipeline
+## The three-stage hybrid extraction pipeline
 
 Pure classical OCR handles clean text cheaply but shatters on messy edge cases, while pure vision-model extraction burns tokens and invents numbers quietly. Combining both around explicit region contracts gives you auditability and accuracy at a fraction of monolithic API spend.
 
@@ -81,7 +82,7 @@ Each region on the page routes to the narrowest tool built for that exact struct
 | **Charts and diagrams** | Cropped VLM (`Qwen 3.8` or `Gemini`) | Lost axis labels in plain OCR | Scoped strictly to figure pixels |
 | **Handwritten notes and initials** | Bounding-box VLM + confidence score | Illegible margin edits skipped | Paid only on flagged boxes |
 
-## 3. Deterministic verification that catches silent hallucinations
+## Deterministic verification that catches silent hallucinations
 
 Extraction is only half the architecture. In financial, legal, and [back-office operations](/blog/ai-back-office), the verification harness sitting between extraction and database writes is what makes the pipeline trustworthy.
 
@@ -97,7 +98,7 @@ If you keep sensitive documents in-house, pairing LlamaIndex `LiteParse` or `Mar
 
 When benchmarking managed parsers like `Reducto` or `LlamaParse` against `ParseBench`, measure each stage separately rather than trusting a single end-to-end number. Knowing whether layout segmentation or table math failed saves days of blind prompt tweaking.
 
-## 4. Copy-paste invoice schema and verification gate
+## Steal this starter spec: Invoice schema and verification gate
 
 Drop this schema and deterministic verifier contract directly into your ingestion worker. Pair it with a [regression harness](/blog/eval-harness-catches-regressions) of twenty ugly historical PDFs before enabling live ERP writes:
 
@@ -137,6 +138,6 @@ export function verifyInvoice(doc: ExtractedInvoice) {
 }
 ```
 
-Standards reference: validate bounding-box coordinates and embedded text layers against the [ISO 32000 PDF specification](https://pdfa.org/resource/iso-32000-pdf/) before passing extracted tables to downstream accounting or legal workflows.
+When auditing tricky multi-column filings, always validate bounding-box coordinates and embedded text layers against the [ISO 32000 PDF specification](https://pdfa.org/resource/iso-32000-pdf/) before handing extracted figures to downstream accounting or legal systems.
 
 If you are deciding which document-heavy processes in your company should be automated first, score them with the free [20/80 Task Readiness Kit](/starter-kit) or reach out on [Work With Me](/work-with-me) to scope a production ingestion audit.

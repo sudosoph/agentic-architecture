@@ -2,6 +2,7 @@
 title: "How Fast-Shipping Engineering Teams Run Coding Agents Daily"
 slug: coding-agent-infrastructure
 publishedDate: "2026-06-27"
+subtitle: "Writing code is fast now. Reviewing diffs and keeping state clean is the real work."
 description: "Generating code is no longer the bottleneck. Here is the review pipeline, skill library, and nightly cron harness fast teams run daily."
 briefing:
   - "Code generation is now cheap, shifting the real engineering bottleneck to PR filtering, onboarding speed, and unattended verification."
@@ -14,7 +15,7 @@ draft: false
 
 When OpenAI Codex, Linear, and Graphite shared the stage at AI Agent Conference NYC, every engineering leader reported the same shift. Generating a working multi-file diff is no longer the bottleneck; reviewing and merging thirty agent pull requests daily without breaking production is. Across my advisory sprints, fast teams invest in the harness around the agent rather than chasing model releases.
 
-## 1. Why the bottleneck moved from writing diffs to reviewing systems
+## Why the bottleneck moved from writing diffs to reviewing systems
 
 Two years ago, watching an agent produce a clean bug fix felt like a research demo. Today, Claude Code, Cursor, and Codex handle multi-file refactors routinely, which moves the constraint downstream onto human reviewers. Asking a senior engineer to read thirty machine-generated pull requests a day is a faster path to burnout than writing those diffs by hand.
 
@@ -28,7 +29,7 @@ Treat your review agent like product code rather than static configuration. Ever
 
 Coding agents already handle single-file syntax and local type safety well. Human review time belongs strictly on cross-file blast radius: broken API contracts, missing integration tests, and downstream callers that silent behavior changes could break. Teams that automate local checks and filter noise hit a five-minute median review turnaround, while everyone else stalls past four hours.
 
-## 2. How versioned skill files compress engineer onboarding
+## How versioned skill files compress engineer onboarding
 
 When existing engineers ship twice as fast, new hires have half as much time to ramp up. At OpenAI, Derrick Choi described onboarding every new engineer onto ten core repository skills during week one rather than teaching brittle CLI flags from scratch.
 
@@ -46,7 +47,7 @@ Each skill is a versioned Markdown file paired with a deterministic script that 
 
 This extends the [authoring constraints pattern](/blog/vibe-coding-for-founders) to the entire engineering organization. Your `AGENTS.md` rules and `SKILL.md` workflows become durable team assets in Git, while the underlying coding model stays completely interchangeable.
 
-## 3. Reactive chat sessions vs. scheduled daily maintenance crons
+## Reactive chat sessions vs. scheduled daily maintenance crons
 
 Most teams only invoke coding agents reactively when a developer types a prompt in an IDE sidebar. As Graphite's Tomas Reimers noted, the highest-leverage engineering teams run background agents on a daily schedule inside Ring 2 of [loop engineering](/blog/loop-engineering), where agents propose verified diffs and humans approve merges.
 
@@ -60,7 +61,7 @@ Most teams only invoke coding agents reactively when a developer types a prompt 
 
 Scheduled crons shine on maintenance work humans chronically postpone. Nightly agents catch passing tests whose underlying behavior drifted, regenerate stale API examples on every merge, and evaluate whether Dependabot bumps actually break callers before proposing a safe merge.
 
-## 4. Building a cost-effective harness that compounds
+## Building a cost-effective harness that compounds
 
 <figure class="editorial-figure">
 <svg viewBox="0 0 720 200" role="img" aria-label="Daily coding agent harness pipeline from skill triggers to isolated worktrees, filtered review gates, and human merge">
@@ -115,6 +116,6 @@ Drop this checklist into your engineering repo before turning on unattended main
 - [ ] First-party Linear MCP (read/triage scoped) connected for ticket context
 ```
 
-Related engineering playbooks: pair worktree sandboxes with tiered model routing from [How to Cut AI Agent Costs by 70% Without Losing Accuracy](/blog/cost-quality-pareto-coding-agents) and update team mentorship standards using [How AI Workflows Are Reshaping Engineering Hiring and Onboarding](/blog/death-of-the-junior-dev).
+As this harness matures, most engineering leads pair disposable worktrees with the three-tier model cascade in [How to Cut AI Agent Costs by 70% Without Losing Accuracy](/blog/cost-quality-pareto-coding-agents) and reshape code-review mentorship around [How AI Workflows Are Reshaping Engineering Hiring and Onboarding](/blog/death-of-the-junior-dev).
 
 If you want to benchmark your model routing numbers or build this harness with your engineering leads, explore [The Sovereign Stack](/sovereign-stack) or reach out on [Work With Me](/work-with-me).

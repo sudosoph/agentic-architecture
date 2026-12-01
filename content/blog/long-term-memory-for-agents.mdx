@@ -2,6 +2,7 @@
 title: "How AI Agents Remember Context Without Corrupting State"
 slug: long-term-memory-for-agents
 publishedDate: "2026-06-17"
+subtitle: "Why dumping chat logs into one vector database rots agent behavior by turn fifty."
 description: "Stuffing chat history into a single vector store corrupts agent state. Here is the 4-layer memory architecture I deploy in production."
 briefing:
   - "Appending raw chat transcripts or dumping every turn into one vector database degrades retrieval precision past 40,000 tokens."
@@ -14,7 +15,7 @@ draft: false
 
 Most AI agents greet you every Monday morning as if they have never seen your codebase or operating rules before. Teams usually try to cure that amnesia by stuffing raw chat transcripts into one vector index, which quietly corrupts state past 40,000 tokens. The architecture I run in production separates memory into four distinct stores with strict eviction rules.
 
-## 1. Why single-store agent memory degrades after fifty turns
+## Why single-store agent memory degrades after fifty turns
 
 Every model API call starts stateless, knowing only the tokens loaded into the active turn. Appending full conversation history works for ten turns and breaks by fifty as older decisions get compressed into noise. At Unblocked, Brandon Waselnuk named the companion failure "satisfaction-of-search bias": the agent grabs one vaguely matching vector chunk and stops, missing newer rules that superseded it.
 
@@ -27,7 +28,7 @@ Reading from memory is the easy half; deciding what to write, version, and evict
 | **Semantic** | Durable system facts and entity relations | Property graph (Neo4j) | Graph traversal + entity match | Extract with provenance; 5% 30-day decay |
 | **Session** | Active prompt, scoped tools, current turns | In-context model window | Direct attention in active turn | Aggressive eviction past 15K-40K tokens |
 
-## 2. Separating the four memory layers by storage and lifecycle
+## Separating the four memory layers by storage and lifecycle
 
 <figure class="editorial-figure">
 <svg viewBox="0 0 720 200" role="img" aria-label="Four-layer agent memory architecture routing procedural skills, episodic logs, and semantic graph facts into a tight session window">
@@ -76,13 +77,13 @@ Semantic memory holds durable facts that outlive any single ticket, such as whic
 
 Session memory is whatever currently occupies the active context window and disappears the moment the run finishes. Keep this window sharp by summarizing older turns, subsetting external schemas via an [audited MCP toolset](/blog/mcp-server-audit-2026), and dropping retrieved chunks that did not contribute to the current step.
 
-## 3. Tracing a four-layer retrieval under 15,000 tokens
+## Tracing a four-layer retrieval under 15,000 tokens
 
 Watch what happens when an engineer asks an agent to *"fix the same checkout pool timeout we hit last Tuesday."* First, the harness loads `debug/SKILL.md` from procedural disk storage so the agent follows your team's root-cause checklist. Second, an episodic query pulls three timestamped `JSONL` traces from Tuesday afternoon.
 
 Third, a semantic graph lookup retrieves linked architectural facts showing the checkout worker uses Postgres `pgvector` behind PgBouncer transaction pooling. Finally, the session manager injects only the highest-signal 5,000 tokens into the active prompt, keeping total context under 15,000 tokens. That discipline pairs directly with [token budgeting](/blog/token-budgeting-for-startups) and keeps [closed-loop verification](/blog/loop-engineering) fast and accurate.
 
-## 4. Write-side guardrails and a copy-paste memory block schema
+## Write-side guardrails and a copy-paste memory block schema
 
 ### Three state-corruption traps to block on day one
 

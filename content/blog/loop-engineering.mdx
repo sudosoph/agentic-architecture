@@ -2,6 +2,7 @@
 title: "Loop Engineering: How Production AI Agents Run Without Breaking Code"
 slug: loop-engineering
 publishedDate: "2026-10-20"
+subtitle: "Isolated git worktrees, deterministic tests, and hard dollar caps that stop chaos."
 description: "Naive while-true agent loops burn budgets and break code. Here is how isolated worktrees, verifiers, and circuit breakers fix them."
 briefing:
   - "Unbounded agent retry loops amplify hallucinations, dirty shared working trees, and burn runaway API spend overnight."
@@ -15,7 +16,7 @@ draft: false
 
 Over the past two years, I have watched applied AI engineering climb four distinct rungs: single-turn prompt phrasing, versioned `AGENTS.md` context files, typed tool harnesses, and full **loop engineering**. Teams whose rollouts stall in week two almost always write repository instructions while skipping independent post-step verifiers and hard stopping budgets. Without an external check, a faster model simply ships plausible regressions faster.
 
-## 1. The five building blocks of a closed-loop agent system
+## The five building blocks of a closed-loop agent system
 
 <figure class="editorial-figure">
 <svg viewBox="0 0 720 200" role="img" aria-label="Closed-loop engineering pipeline with scoped trigger, isolated git worktree, deterministic external verifier, and draft PR">
@@ -61,7 +62,7 @@ Asking the same LLM *"Does this diff look right?"* is theater, not verification.
 
 Notice how each row removes a class of silent human toil. Scoped triggers stop vague mega-prompts before they start, disposable worktrees protect your primary branch, and external verifiers give the model objective ground truth instead of subjective prose encouragement.
 
-## 2. Separating inner, middle, and outer feedback loops
+## Separating inner, middle, and outer feedback loops
 
 ### Inner loop: seconds-scale compiler and test repair
 
@@ -73,7 +74,7 @@ Feeding exact compiler and schema errors back across at most three repair attemp
 
 In the middle loop, scheduled background workers from [daily coding-agent infrastructure](/blog/coding-agent-infrastructure) process bounded maintenance queues (stale test repairs, schema syncs, doc updates) and open draft pull requests with verifier receipts attached. Every Friday in the outer loop, engineering leads inspect rejected traces, add one clarified rule to `AGENTS.md`, and tune model tiers using [The Sovereign Stack](/sovereign-stack).
 
-## 3. Enforcing hard retry and dollar circuit breakers in TypeScript
+## Enforcing hard retry and dollar circuit breakers in TypeScript
 
 ### Fail closed to a human gate instead of burning overnight spend
 
@@ -116,7 +117,7 @@ export async function runVerifiedLoop<T>(
 
 Notice what happens when `maxIterations` or `maxCostUsd` trips at two in the morning. Instead of force-committing a half-working workaround or spinning until rate limits fire, `runVerifiedLoop` halts cleanly and attaches the exact compiler failure and cumulative spend to the ticket for a morning engineer.
 
-## 4. Telemetry metrics and a copy-paste loop readiness checklist
+## Telemetry metrics and a copy-paste loop readiness checklist
 
 ### Four convergence metrics that matter more than demos
 
@@ -140,6 +141,6 @@ Verify every item below before enabling unattended agent loops in CI:
 - [ ] Review failed weekly traces every Friday to add one `AGENTS.md` rule or golden test fixture
 ```
 
-Architectural references: align durable state checkpoints with [Cloudflare Agents durable execution patterns](https://developers.cloudflare.com/agents/), compare single-owner state machines against [Why Multi-Agent Swarms Fail in Production](/blog/multi-agent-orchestration-frontier), and route inner-loop retries using [How to Cut AI Agent Costs by 70%](/blog/cost-quality-pareto-coding-agents).
+When deploying long-running workers, pair durable state checkpoints ([Cloudflare Agents durable execution patterns](https://developers.cloudflare.com/agents/)) with single-owner state machines from [Why Multi-Agent Swarms Fail in Production](/blog/multi-agent-orchestration-frontier) and the worker-escalation cascade in [How to Cut AI Agent Costs by 70%](/blog/cost-quality-pareto-coding-agents).
 
 To build production harnesses hands-on, explore [Courses](/courses) or book an architecture review on [Work With Me](/work-with-me).

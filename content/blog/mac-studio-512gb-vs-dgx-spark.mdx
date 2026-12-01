@@ -2,6 +2,7 @@
 title: "512GB Mac Studio vs. DGX Spark vs. 128GB Mini-PCs for Local AI"
 slug: mac-studio-512gb-vs-dgx-spark
 publishedDate: "2026-10-05"
+subtitle: "Memory bandwidth physics and honest payback math across four local AI rigs."
 description: "A vendor-neutral hardware physics and payback guide comparing 512GB M5 Ultra Mac Studio, NVIDIA DGX Spark, and 128GB Ryzen AI Halo mini-PCs."
 briefing:
   - "Local LLM generation speed is governed by memory bandwidth (`GB/s`), making dense 405B checkpoints sluggish even when they fit in 512GB RAM."
@@ -17,7 +18,7 @@ Earlier this year I wrote about running 96GB of DDR5 inside a repairable Linux l
 
 Good hardware architecture is never a single-vendor fan club. Which box pays back fastest depends on two physics numbers: memory bandwidth in gigabytes per second and active weight bytes streamed per token.
 
-## 1. Four serious local AI hardware tiers compared
+## Four serious local AI hardware tiers compared
 
 Before comparing token benchmarks, inspect the memory ceilings, bandwidth limits, and street prices across the four desk tiers worth considering right now:
 
@@ -30,7 +31,7 @@ Before comparing token benchmarks, inspect the memory ceilings, bandwidth limits
 
 If you also need a battery and repairable keyboard on flights, a 96GB Linux laptop from [my daily stack](/stack) covers travel duty. Meanwhile, your desk node stays wired to gigabit Ethernet behind [zero-port Tailscale Serve](/blog/autonomous-ai-rig-tailscale-guide) so every authorized laptop and CI runner reaches it cleanly.
 
-## 2. The 512GB physics trap: dense weights vs. sparse MoE
+## The 512GB physics trap: dense weights vs. sparse MoE
 
 The most expensive mistake I see engineers make with an $8,500 512GB Mac Studio is loading a giant **dense** 405B model and expecting snappy interactive coding loops.
 
@@ -64,7 +65,7 @@ Load a sparse Mixture-of-Experts checkpoint instead and the physics flip in your
 
 Even when your primary local coder is `Qwen 3.8-27B` (`Apache 2.0`, ~`17 GB` at Q4_K_M) or quantized `DeepSeek V4.1`, 128GB to 512GB enables true multi-model residency. You can pin a coding model, a vision OCR parser, an embedding reranker, and 128k-token KV caches simultaneously without disk-swap stalls.
 
-## 3. Honest payback math: when to buy and when to skip
+## Honest payback math: when to buy and when to skip
 
 Before expensing an $8,500 workstation, compare your team's real token volume against [three-tier cloud routing](/blog/mixing-and-matching-open-weight-models).
 
@@ -78,7 +79,7 @@ For a lean three-to-ten engineer startup running local dev and [git-worktree ver
 
 Step up to the **512GB M5 Ultra** (fast MoE decode) or **DGX Spark** (heavy CUDA prefill and LoRA fine-tuning) when healthcare, legal, or defense residency rules displace $2,000+ per month in dedicated VPC GPU instances. Above 600B active-cluster weights, hosted APIs still beat desk clustering for most startups.
 
-## 4. Copy-paste local hardware sizing checklist
+## Steal this starter spec: Local hardware sizing checklist
 
 Run these five checks before ordering any workstation or office AI node:
 
@@ -91,8 +92,7 @@ Run these five checks before ordering any workstation or office AI node:
 - [ ] Network lockdown: Bind inference to 127.0.0.1:8080 and publish exclusively via `tailscale serve`.
 ```
 
-## Common questions
-
+## Questions teams ask first
 **Why does memory bandwidth matter more than raw compute FLOPS for local agents?**
 Single-stream autoregressive decoding in engines like [llama.cpp](https://github.com/ggml-org/llama.cpp) is memory-bandwidth bound: reading model weights from unified memory governs tokens per second on interactive tasks. Compare hosting trade-offs across serverless APIs, rented GPUs, and desk hardware in [Three Ways to Host Open-Weight AI Models](/blog/three-ways-to-run-open-weight-models).
 

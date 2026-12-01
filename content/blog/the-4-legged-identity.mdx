@@ -2,6 +2,7 @@
 title: "OAuth Was Built for Three Actors. AI Agents Are the Fourth."
 slug: the-4-legged-identity
 publishedDate: "2026-06-22"
+subtitle: "How RFC 8693 token exchange restores per-user audit trails when agents call APIs."
 description: "Classical OAuth breaks when an AI agent acts between users and APIs. Here is how RFC 8693 token exchange restores per-user auditability."
 briefing:
   - "Handing an AI agent a shared service key erases user identity at downstream APIs and grants every prompt-injected turn union permissions."
@@ -14,7 +15,7 @@ draft: false
 
 Classical OAuth solved three-party authorization between a user, an application, and an identity provider cleanly for a decade. Adding an autonomous agent and an MCP server introduces a fourth actor, causing downstream APIs to see a shared bot credential instead of the originating human. Fixing that blind spot with [RFC 8693](https://datatracker.ietf.org/doc/html/rfc8693) token exchange is what separates regulated deployments from stalled pilots.
 
-## 1. Why adding an AI agent breaks classical three-legged OAuth
+## Why adding an AI agent breaks classical three-legged OAuth
 
 In classical three-legged OAuth, a user authorizes an app, the identity provider (IdP) mints a user-scoped token, and the downstream API sees both who is acting and which app called it. Insert an AI orchestrator and a remote [Model Context Protocol server](/blog/mcp-101) into the middle, and the triangle turns into a four-actor chain: User to Agent to MCP Server to Downstream API.
 
@@ -26,7 +27,7 @@ When an MCP server authenticates downstream using a single static service creden
 
 Most teams initially reach for one of three flawed shortcuts. Static client credentials erase user identity completely; upfront pre-injected token bundles fail whenever an agent selects tools dynamically at runtime; and out-of-band login popups wreck multi-step workflows with constant browser interrupts. Per-hop token exchange is the only architecture that scales cleanly.
 
-## 2. How RFC 8693 delegated token exchange preserves user lineage
+## How RFC 8693 delegated token exchange preserves user lineage
 
 <figure class="editorial-figure">
 <svg viewBox="0 0 720 200" role="img" aria-label="Four-actor OAuth token exchange flow binding human subject token and agent actor token into an audience-scoped API credential">
@@ -68,7 +69,7 @@ Rather than duplicating OAuth cryptography inside twenty separate tool servers, 
 
 When a hospital scheduling agent or fintech reconciliation workflow runs behind that broker, downstream row-level security policies continue working unchanged. Every database read and API mutation reflects the exact permissions of the logged-in clinician or analyst rather than a god-mode service key, satisfying security teams without slowing developer velocity.
 
-## 3. Identity provider support matrix in 2026
+## Identity provider support matrix in 2026
 
 Token exchange has been an IETF standard since 2020, yet vendor support remains uneven across enterprise identity stacks:
 
@@ -82,7 +83,7 @@ Token exchange has been an IETF standard since 2020, yet vendor support remains 
 | **Auth0** | Custom Actions required | Custom token shaping | Viable with an explicit broker service |
 | **AWS Cognito** | Not supported | None | Place Keycloak or an auth broker in front |
 
-## 4. When simple credentials suffice vs. when to ship full delegation
+## When simple credentials suffice vs. when to ship full delegation
 
 ### Matching auth investment to blast radius and compliance rules
 
@@ -103,6 +104,6 @@ Run through this seven-item checklist before granting any multi-user agent acces
 - [ ] Log `sub`, `act`, tool name, and target resource URI together in an immutable audit sink
 ```
 
-Identity references: combine [RFC 8693 OAuth 2.0 Token Exchange](https://datatracker.ietf.org/doc/html/rfc8693) with practical inbox permission boundaries in [Are Texting and Browser AI Agents Safe for Your Inbox?](/blog/instinct-ai-vs-tab-review).
+Read the full [RFC 8693 OAuth 2.0 Token Exchange](https://datatracker.ietf.org/doc/html/rfc8693) spec alongside my consumer agent teardown in [Are Texting and Browser AI Agents Safe for Your Inbox?](/blog/instinct-ai-vs-tab-review) before approving any workspace integration that asks for broad delegation.
 
 If you are architecting enterprise agent identity for a regulated customer rollout, explore [Fractional AI CTO advisory](/fractional-ai-cto) or get in touch on [Work With Me](/work-with-me).

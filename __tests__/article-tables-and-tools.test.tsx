@@ -9,7 +9,7 @@ import { ArticleProseEnhancer } from '@/components/site/article-prose-enhancer'
 import BlogPostPage from '@/app/(site)/blog/[slug]/page'
 
 describe('Article 2x Table Cards, Interactive Table/Code Toolbar & Contextual Explanatory Tools', () => {
-  it('renders crisp 2x PNG comparison table cards on disk for all 38 blog essays and embeds them into Substack payloads', () => {
+  it('renders crisp 2x PNG comparison table cards on disk for web download while formatting Substack tables as mobile-readable bullet lists', () => {
     const posts = getAllPosts()
     expect(posts.length).toBe(38)
 
@@ -25,7 +25,10 @@ describe('Article 2x Table Cards, Interactive Table/Code Toolbar & Contextual Ex
       .filter((n: { type: string }) => n.type === 'captionedImage')
       .map((n: { content: Array<{ attrs?: { src?: string } }> }) => n.content[0]?.attrs?.src)
 
-    expect(imageSrcs).toContain('https://agenticarchitect.ai/images/tables/ai-back-office-table-1.png')
+    // Substack converts dense tables into native mobile-readable bullet_list blocks instead of tiny 5-col PNGs
+    expect(imageSrcs).not.toContain('https://agenticarchitect.ai/images/tables/ai-back-office-table-1.png')
+    const bulletLists = doc.content.filter((n: { type: string }) => n.type === 'bullet_list')
+    expect(bulletLists.length).toBeGreaterThanOrEqual(1)
   })
 
   it('maps every single blog slug across all 5 interactive explanatory tool modes and updates live calculations on user input', () => {

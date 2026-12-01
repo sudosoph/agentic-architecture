@@ -2,6 +2,7 @@
 title: "Are Texting and Browser AI Agents Safe for Your Inbox?"
 slug: instinct-ai-vs-tab-review
 publishedDate: "2026-09-30"
+subtitle: "Why broad Gmail OAuth bots fail security audits, and how scoped sandboxes fix it."
 description: "A security audit of Instinct, Tab, Dots, and agentic browsers: why full Gmail OAuth scopes risk account exfiltration and how microVM vaults fix it."
 briefing:
   - "Consumer texting and browser agents often request all-or-nothing Gmail, Drive, and session-cookie permissions while storing tokens in vendor clouds."
@@ -17,7 +18,7 @@ Almost every week, a founder sends me a screenshot asking whether it is safe to 
 
 Running a local coding model like Continue Instinct inside VS Code is an easy yes. Handing a consumer cloud bot full Gmail read-and-write OAuth, however, puts your entire company inbox one prompt injection away from account exfiltration.
 
-## 1. Five-way security scorecard for personal AI agents
+## Five-way security scorecard for personal AI agents
 
 Founders adopt texting and browser assistants because managing logistics from iMessage or WhatsApp feels effortless. Under the hood, though, these five architectures treat credentials, browser cookies, and training policies very differently:
 
@@ -35,7 +36,7 @@ If your engineering lead asks to install Continue `Instinct` or `Sweep` for next
 
 Confusion starts when executives approve a consumer iMessage assistant under the exact same name, or confuse the Opera Neon browser with Google's `Gemini 4 Neon` API checkpoint. Always verify the vendor binary and OAuth consent screen before clicking allow.
 
-## 2. Why full Gmail OAuth and live browser cookies fail audits
+## Why full Gmail OAuth and live browser cookies fail audits
 
 Granting a closed cloud assistant full read-and-write access to your primary inbox collapses three security boundaries simultaneously.
 
@@ -49,7 +50,7 @@ Even hardened frontier models require [strict architectural privilege separation
 
 Connecting a personal assistant that defaults to training on user transcripts onto an inbox holding board decks, M&A term sheets, or customer contracts violates standard enterprise MSAs and SOC 2 controls. Worse, when a closed texting bot misfires, your security team has zero execution trace, no versioned prompt file, and no deterministic rollback.
 
-## 3. How microVM credential vaults isolate your blast radius
+## How microVM credential vaults isolate your blast radius
 
 The open-source ecosystem around `Merit-Systems/OpenInstinct`, `mariagorskikh/open-instinct`, and `OpenClaw` solves this architectural flaw structurally rather than asking you to trust a vendor terms-of-service toggle.
 
@@ -94,7 +95,7 @@ In my own workflow, raw OAuth refresh tokens never enter the LLM context window.
 
 Outbound actions follow the [Human-in-the-Loop standard](/blog/the-hitl-standard) and my [draft-first inbox pattern](/blog/the-zero-inbox-agent). The agent reads calendar availability freely, stages email replies inside Gmail Drafts, and halts any external message or card charge at an explicit phone confirmation tap.
 
-## 4. Copy-paste personal agent security checklist
+## Steal this starter spec: Personal agent security checklist
 
 Run this six-point check before connecting any texting assistant or agentic browser to personal or company accounts:
 

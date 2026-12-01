@@ -267,7 +267,10 @@ p, li {
   border: 1px solid var(--color-border);
   border-left: 3px solid var(--color-accent);
   border-radius: 0.375rem;
-  padding: 1.1rem 1.25rem;
+  padding: 0.65rem 1rem;
+}
+.briefing-box summary::-webkit-details-marker {
+  display: none;
 }
 .prose .table-scroll {
   overflow-x: auto;

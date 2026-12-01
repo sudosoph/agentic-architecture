@@ -2,6 +2,7 @@
 title: "How to Build an AI Chief of Staff in One Afternoon"
 slug: ai-chief-of-staff
 publishedDate: "2026-11-19"
+subtitle: "Pre-call briefs, staged replies, and Friday open-loop checks in one afternoon."
 description: "Stand up a folder-connected AI Chief of Staff in one afternoon to assemble pre-call briefs, stage inbox replies, and track open commitments safely."
 briefing:
   - "Consumer AI assistants demand broad inbox write permissions while forcing you to re-explain your priorities in an empty browser tab."
@@ -43,7 +44,7 @@ A production AI Chief of Staff is a connected folder and workflow setup inside a
   <figcaption>Figure 1: An AI Chief of Staff unifies calendar, transcript, and inbox signals against one portable executive context folder.</figcaption>
 </figure>
 
-## 1. Why chat tabs and consumer bots fail busy executives
+## Why chat tabs and consumer bots fail busy executives
 
 A basic chat tab waits for you to paste an email thread, summarizes one document in isolation, and forgets what you promised a client last Tuesday. By contrast, consumer browser bots ask for sweeping read-and-write access across your corporate Drive and Gmail before you have defined a single rule.
 
@@ -60,7 +61,7 @@ Before granting OAuth access to a new app, compare the four architectures I eval
 
 If a teammate has already asked to connect an autonomous browser assistant to company mail, read my security audit of [consumer desktop agents](/blog/instinct-ai-vs-tab-review) first.
 
-## 2. Four steps to wire the workflow in one afternoon
+## Four steps to wire the workflow in one afternoon
 
 You do not need custom backend engineering to stand up eighty-five percent of this system between lunch and 5:00 PM.
 
@@ -72,15 +73,15 @@ Create a dedicated workspace folder holding three short Markdown or Google Docs 
 
 Wire your calendar (Cal.com or Google Calendar) through a clean webhook or n8n flow so every external booking generates a one-page brief thirty minutes ahead. Pair that with our [Zero-Inbox Agent pattern](/blog/the-zero-inbox-agent) using strictly `read` plus `create-draft` permissions rather than raw `send_email` scopes.
 
-### Step 3: Enforce Draft-First inbox triage and transcript extraction
+### Step 3: Turn call transcripts into owned action items
 
-Pair your inbox with our [Zero-Inbox Agent pattern](/blog/the-zero-inbox-agent) using strictly `read` plus `create-draft` permissions rather than raw `send_email` scopes. Whenever a call transcript lands, extract decisions, named owners, and due dates into your tracker while staging the follow-up email in Gmail Drafts with any shaky assumption flagged on line one.
+Whenever a meeting transcript lands in your drive folder, extract decisions, named owners, and due dates into your tracker while staging the follow-up email in Gmail Drafts with any shaky assumption flagged on line one.
 
 ### Step 4: Run a Friday fifteen-minute open-loop audit
 
 Great human Chiefs of Staff protect executives from silent relationship drift. Schedule one recurring Friday afternoon digest that compares the week's calendar commitments and sent proposals against actual inbox replies, surfacing the three highest-priority threads that need a two-sentence Monday nudge.
 
-## 3. Copy-paste operating-rules.md and 7:30 AM Brief template
+## Steal this starter spec: Operating-rules.md and 7:30 AM Brief template
 
 Drop this starter file directly into your executive workspace folder so both your morning brief and staged email drafts follow identical boundaries:
 
@@ -104,7 +105,7 @@ Drop this starter file directly into your executive workspace folder so both you
 4. Calendar Drift Alert (Meetings Today That Conflict With Q4 Priorities)
 ```
 
-## 4. Three security boundaries I never negotiate on
+## Three security boundaries I never negotiate on
 
 Executive context is the highest-leverage data in your firm, which also makes it the highest-value target. Keep three non-negotiable guardrails around your setup.
 
@@ -116,6 +117,6 @@ First, block broad-scope consumer bots from corporate workspaces holding board d
 
 Third, keep outbound emails, calendar invites, and financial approvals human-gated under [The 5 Levels of AI Autonomy](/blog/the-hitl-standard). Review connected OAuth tokens once a quarter so retired prototypes never retain lingering read access to executive mail or board folders.
 
-Further reading: combine daily executive triage with weekly market tracking from [Replace Google Alerts With a Weekly AI Competitor Briefing](/blog/automated-competitive-intelligence), protect founder judgment using [What Lean $1M Teams Automate](/blog/solo-founder-1m-arr), and enforce [OWASP GenAI excessive-agency guardrails](https://owasp.org/www-project-top-10-for-large-language-model-applications/) on every connected calendar and inbox tool.
+Once daily inbox triage runs smoothly, many principals pair it with a Monday market scan from [Replace Google Alerts With a Weekly AI Competitor Briefing](/blog/automated-competitive-intelligence), keep high-trust decisions human using [What Lean $1M Teams Automate](/blog/solo-founder-1m-arr), and audit tool scopes against [OWASP GenAI excessive-agency guardrails](https://owasp.org/www-project-top-10-for-large-language-model-applications/).
 
 Ready to wire your own folder setup? Walk through the companion guide on [wiring a company context folder](/blog/easy-ai-brand-and-workflow-setup), start the hands-on modules in [The Agentic Architect Lab](/courses), or explore [Fractional CAIO and AI CTO advisory](/fractional-ai-cto) on [Work With Me](/work-with-me).

@@ -2,6 +2,7 @@
 title: "How I Route Workflows Across Frontier and Open-Weight Models"
 slug: mixing-and-matching-open-weight-models
 publishedDate: "2026-09-15"
+subtitle: "Pairing fast open workhorses with frontier planners to cut inference spend 80%."
 description: "How I pair a sub-50ms classifier, open-weight 27B-to-MoE workhorses, and frontier escalations to cut inference spend by 80% without quality drop."
 briefing:
   - "No single checkpoint wins simultaneously on sub-second routing, strict JSON extraction, desk-node memory footprint, and deep cross-repo reasoning."
@@ -17,7 +18,7 @@ The highest-margin AI systems I build never pick one cheap model and pray users 
 
 Because `vLLM`, `SGLang`, `llama-server`, and cloud gateways all speak the exact same OpenAI-compatible `/v1/chat/completions` contract, wiring this router takes under fifty lines of code.
 
-## 1. The Planner, Workhorse, and Verifier cascade
+## The Planner, Workhorse, and Verifier cascade
 
 Most teams overspend because they burn a flagship reasoning call just to figure out what an inbound webhook or ticket is asking. Separating classification, execution, deterministic verification, and escalation gives each model class one crisp responsibility:
 
@@ -64,7 +65,7 @@ Here is how traffic divides across those three tiers in production:
 | **T1 · Workhorse** | `80% to 88%` | `Under 1.5 s` TTFT | `Qwen 3.8-27B` (Apache 2.0), `DeepSeek V4.1 Flash` (MIT) | Schema extraction, bounded PR diffs, draft triage |
 | **T2 · Escalation** | `12% to 20%` | Deliberate | `Claude Sonnet/Opus`, `Gemini 4 Neon/Carbon`, `Kimi K3.1 Pro` | Multi-service plans, executive memos, failed-check recovery |
 
-## 2. Four production routing patterns I run weekly
+## Four production routing patterns I run weekly
 
 Once that three-tier spine is live, four repeatable recipes handle the vast majority of engineering, support, and document operations I deploy.
 
@@ -86,7 +87,7 @@ On high-blast-radius legal or clinical summaries, single-checkpoint blind spots 
 
 Because those two checkpoints trained on different corpora and post-training recipes, correlated hallucinations drop sharply. Reviewers spend thirty seconds inspecting highlighted disagreements rather than re-reading forty pages line by line.
 
-## 3. Five situations where model routing is a trap
+## Five situations where model routing is a trap
 
 Multi-model routing is not free, so skip the router whenever maintenance costs more than the API delta:
 
@@ -98,7 +99,7 @@ Multi-model routing is not free, so skip the router whenever maintenance costs m
 
 Before turning any cascade loose on production webhooks, benchmark your candidate T0 and T1 weights against twenty-five real edge cases in a [regression harness](/blog/eval-harness-catches-regressions) so you catch schema regressions before customers do.
 
-## 4. Copy-paste TypeScript router with verifier fallback
+## Steal this starter spec: TypeScript router with verifier fallback
 
 Drop this minimal OpenAI-compatible router into your gateway to enforce local privacy overrides, deterministic schema checks, and automatic frontier escalation:
 
@@ -132,6 +133,6 @@ export async function routeTask<T>(input: {
 }
 ```
 
-Primary tooling reference: pair quantized local execution in [llama.cpp](https://github.com/ggml-org/llama.cpp) with Zero-Data-Retention cloud fallbacks via [OpenRouter provider routing](https://openrouter.ai/docs/features/provider-routing).
+On my own desk, quantized local execution in [llama.cpp](https://github.com/ggml-org/llama.cpp) handles routine extraction while [OpenRouter provider routing](https://openrouter.ai/docs/features/provider-routing) enforces Zero-Data-Retention fallbacks whenever local queues saturate.
 
 Next, compare infrastructure bills across serverless APIs, rented GPUs, and desk rigs in [Three Ways to Host Open-Weight AI Models](/blog/three-ways-to-run-open-weight-models) and [Local LLMs vs. Cloud APIs](/blog/local-vs-cloud-inference), or run your numbers in [The Sovereign Stack](/sovereign-stack).

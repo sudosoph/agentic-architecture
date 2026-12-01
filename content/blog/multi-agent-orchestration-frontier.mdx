@@ -2,6 +2,7 @@
 title: "Why Multi-Agent Swarms Fail in Production (And What Works Instead)"
 slug: multi-agent-orchestration-frontier
 publishedDate: "2026-09-10"
+subtitle: "What 1,600 failed traces reveal about chat swarms, and why state machines win."
 description: "Freeform chat swarms burn 3.5x to 15x more tokens and drift in production. Here is the state-machine orchestration pattern that works."
 briefing:
   - "Peer-to-peer chat swarms where multiple personas debate in unstructured prose multiply latency, cost, and context drift."
@@ -15,7 +16,7 @@ draft: false
 
 Few architectural patterns demo better on Friday afternoon or collapse faster under Monday traffic than multi-agent chat swarms. When I audit stalled enterprise prototypes, five LLM personas debating in freeform prose routinely burn 3.5x to 15x more tokens than one clean state machine. Here is why freeform swarms fail and what works instead in production.
 
-## 1. What 1,600 failed traces reveal about freeform chat swarms
+## What 1,600 failed traces reveal about freeform chat swarms
 
 Splitting a workflow across parallel subagents genuinely improves recall when exploring wide, independent search partitions. That recall comes with a steep economic tax: multi-agent runs consume 3.5x to 15x as many tokens as a single well-contextualized loop. Before adding a second agent, ask whether cleaner context and deterministic tools solve the bottleneck first.
 
@@ -62,7 +63,7 @@ Reserve multi-agent fan-out strictly for workloads where five independent reposi
 <figcaption>Figure 1: Replace freeform persona debates with a checkpointed state machine dispatching read-scoped workers that return typed JSON.</figcaption>
 </figure>
 
-## 2. Comparing production orchestration frameworks in 2026
+## Comparing production orchestration frameworks in 2026
 
 When parallel subagents genuinely earn their cost, pick an orchestration layer that matches your team's primary language and durability needs rather than chasing demo hype:
 
@@ -76,7 +77,7 @@ When parallel subagents genuinely earn their cost, pick an orchestration layer t
 | **Sandboxed Code Steps** | **smolagents** | Compact ~1,000-line Python code-action runner | Thin out-of-the-box enterprise governance |
 | **Durable Substrate** | **Temporal** | Checkpointing cuts retry compute ~60% on crashes | Unnecessary for sub-30-second sync calls |
 
-## 3. Durable checkpointing and the three MAST guardrails
+## Durable checkpointing and the three MAST guardrails
 
 ### Resume from Activity 14 instead of re-billing Activities 1 to 13
 
@@ -88,7 +89,7 @@ First, eliminate peer-to-peer prose debates; pass strict `Pydantic` or `Zod` pay
 
 Third, never treat two LLMs agreeing with each other as verification. Terminate every fan-out pipeline at an independent compiler, SQL reconciliation check, or [six-layer eval harness](/blog/eval-harness-catches-regressions), paired with [Level-2 human approval](/blog/the-hitl-standard) before any external write fires.
 
-## 4. Typed subagent handoff schema you can copy into production
+## Typed subagent handoff schema you can copy into production
 
 ### Designing a strict orchestrator-to-worker contract
 

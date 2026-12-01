@@ -2,6 +2,7 @@
 title: "Model Context Protocol (MCP): What Works in Production and What Breaks"
 slug: mcp-101
 publishedDate: "2026-07-07"
+subtitle: "Where Model Context Protocol shines in production, and where plain CLIs win."
 description: "An honest production guide to MCP: how JSON-RPC capabilities work, when direct CLIs win, and how to scope servers safely."
 briefing:
   - "Model Context Protocol (MCP) standardizes how hosts connect to tools, readable resources, and prompts over JSON-RPC 2.0."
@@ -14,7 +15,7 @@ draft: false
 
 Model Context Protocol (MCP) is not magic middleware; it is JSON-RPC 2.0 over `stdio` or streamable HTTP with a bilateral capability handshake. Because it behaves like OS device drivers for AI hosts, teams regularly attach ten servers on day one and watch token bills triple while accuracy stalls. Here is what works in production, where MCP breaks, and when a plain CLI wins.
 
-## 1. How MCP works beneath the hype: drivers, primitives, and transport
+## How MCP works beneath the hype: drivers, primitives, and transport
 
 Think of your AI host (Claude Code, Cursor, or Zed) as an operating-system kernel and each MCP server as a device driver exposing external state. During the `2025-11-25` spec handshake, client and server negotiate capabilities bilaterally and emit `listChanged` notifications whenever tools change dynamically. A static function-calling endpoint cannot push live catalog updates mid-session.
 
@@ -28,7 +29,7 @@ On a single developer workstation, the MCP spec explicitly recommends skipping O
 
 One practical wrinkle remains on local rigs: Ollama exposes an OpenAI-shaped tool API rather than speaking MCP natively. Until local engines merge first-party MCP support, lightweight bridges like `mcp-client-for-ollama` read your standard `mcpServers` config, flatten `tools/list` schemas, and route tool calls cleanly at zero API spend.
 
-## 2. MCP servers vs. direct CLI and REST wrappers
+## MCP servers vs. direct CLI and REST wrappers
 
 Before wiring up a third-party MCP package, weigh its per-turn schema token cost against tools your model already knows from pretraining. GitHub's official MCP server exposes over eighty tools, burning thousands of context tokens every turn unless subsetted, whereas calling the `gh` CLI directly costs zero schema tokens.
 
@@ -41,7 +42,7 @@ Before wiring up a third-party MCP package, weigh its per-turn schema token cost
 
 When internal workflows span multiple editors, writing a thirty-line `FastMCP` server in Python or TypeScript pays off immediately. Instead of mirroring twenty low-level REST endpoints, expose three business-intent tools like `lookup_customer_ledger` or `stage_invoice_draft` with strict input validation and concise JSON responses.
 
-## 3. Three places naive MCP deployments break in production
+## Three places naive MCP deployments break in production
 
 <figure class="editorial-figure">
 <svg viewBox="0 0 720 200" role="img" aria-label="Scoped MCP production boundary showing host kernel routing to local stdio roots, OAuth-gated HTTP servers, and zero-token CLI tools">
@@ -86,7 +87,7 @@ Classical OAuth assumes a user, an application, and an identity provider. Adding
 
 Early community packages (`servers-archived`) have been superseded by vendor-maintained releases, yet one-click `.mcpb` bundles and unpinned `npx` commands still execute arbitrary local code. Worse, malicious tool descriptions can smuggle hidden prompt instructions, making a formal [MCP server security audit](/blog/mcp-server-audit-2026) mandatory before connecting company credentials.
 
-## 4. Production MCP server configuration checklist
+## Production MCP server configuration checklist
 
 Start locally with containerized `stdio` servers (`docker/cagent`) and verify your custom `FastMCP` server across at least two hosts (such as Claude Code and Cursor) so you never depend on client quirks. Copy this pre-flight checklist into your repository before enabling any new MCP server:
 

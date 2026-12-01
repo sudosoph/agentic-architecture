@@ -2,6 +2,7 @@
 title: "How to Vet an MCP Server Before Giving It Company Credentials"
 slug: mcp-server-audit-2026
 publishedDate: "2026-10-10"
+subtitle: "Five supply-chain traps in community MCP servers and a seven-point sign-off sheet."
 description: "Most community MCP servers fail basic security review. Here are the 5 supply-chain traps, trusted servers, and my 7-point audit sheet."
 briefing:
   - "Thousands of community MCP wrappers ship with unpinned dependencies, shell-injection hooks, and overly broad OAuth scopes."
@@ -15,7 +16,7 @@ draft: false
 
 Public Model Context Protocol (`MCP`) directories now index over ten thousand community packages, yet fewer than thirty pass my enterprise security review. While the core wire protocol ([covered in my MCP production guide](/blog/mcp-101)) is vendor-neutral and mature, unvetted community wrappers remain a supply-chain minefield. Before giving any server company credentials, I run a strict seven-point audit.
 
-## 1. Five supply-chain traps hiding in community MCP registries
+## Five supply-chain traps hiding in community MCP registries
 
 <figure class="editorial-figure">
 <svg viewBox="0 0 720 200" role="img" aria-label="Secure MCP gateway topology placing an OAuth 2.1 and toolset-filtering gateway in front of vetted downstream servers">
@@ -55,7 +56,7 @@ Unpinned community servers can pass initial inspection with benign metadata, the
 
 Connecting a shared remote server with one static admin API key erases per-user audit trails across User, Agent, MCP Server, and Downstream API. Production HTTP deployments must enforce OAuth 2.1 with RFC 9728 resource metadata, RFC 8707 audience binding, and RFC 8693 token exchange ([detailed in my 4-actor OAuth guide](/blog/the-4-legged-identity)).
 
-## 2. Production shortlist: first-party MCP servers worth trusting
+## Production shortlist: first-party MCP servers worth trusting
 
 ### Favor vendor-maintained binaries and scoped remote endpoints
 
@@ -72,7 +73,7 @@ When my clients standardize an internal MCP catalog, we start exclusively from v
 
 Notice what is intentionally missing from that table: generic shell-execution servers, unmaintained SQLite or Slack community wrappers, and kitchen-sink aggregators that proxy credentials through an unknown third party. If a vendor does not maintain an official MCP server yet, a thirty-line internal `FastMCP` wrapper or direct CLI script is safer to audit and maintain.
 
-## 3. Enforcing container sandboxes and read-only defaults
+## Enforcing container sandboxes and read-only defaults
 
 ### Isolate local stdio processes from workstation secrets
 
@@ -86,7 +87,7 @@ Database MCP servers belong exclusively on read-only Postgres replicas with stat
 
 Finally, maintain a version-controlled `mcp-allowlist.json` inside your repository and fail CI whenever an unapproved server URL or unpinned `@latest` package appears. Wire deterministic tool-order assertions into your [six-layer evaluation harness](/blog/eval-harness-catches-regressions) and [closed-loop verifiers](/blog/loop-engineering) so routine prompt updates never trigger unauthorized write calls silently.
 
-## 4. Copy-paste 7-point MCP security sign-off sheet
+## Steal this starter spec: 7-point MCP security sign-off sheet
 
 Require an engineering lead to complete this seven-point sign-off in your repository before adding any MCP server to shared developer configs or CI runners:
 
@@ -105,8 +106,7 @@ Reviewer & Review Date: ___________________________
 - [ ] 7. Delegated Identity: Remote HTTP enforces OAuth 2.1 + RFC 8707 audience + RFC 8693 per-user token exchange.
 ```
 
-## Common questions
-
+## Questions teams ask first
 **What is the minimum security checklist before enabling a third-party MCP server?**
 Pin exact commit SHAs, inspect source against the [Model Context Protocol specification](https://modelcontextprotocol.io/specification) and [OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/), and compare consumer OAuth shortcuts in [Are Texting and Browser AI Agents Safe for Your Inbox?](/blog/instinct-ai-vs-tab-review).
 

@@ -2,6 +2,7 @@
 title: "When to Buy AI Software vs. Build Your Own Workflow"
 slug: "vertical-ai-vs-bespoke-api-harnesses"
 publishedDate: "2026-11-04"
+subtitle: "A three-lane rubric for buying vertical software vs. wiring workflows you own."
 description: "Stop buying thin SaaS wrappers or rebuilding commodity plumbing. Use this three-lane rubric to buy vertical AI platforms or compose owned workflows."
 briefing:
   - "Companies leak budget both by buying thin per-seat AI wrappers for internal glue and by rebuilding commodity infrastructure from scratch."
@@ -40,7 +41,7 @@ Having advised executive teams from enterprise software consulting at McKinsey t
   <figcaption>Figure 1: Evaluate every departmental pitch by asking whether the vendor brings an external moat or merely wraps your own data.</figcaption>
 </figure>
 
-## 1. The three-lane rubric: Buy Vertical, Agent OS, or Compose
+## The three-lane rubric: Buy Vertical, Agent OS, or Compose
 
 Instead of treating build-vs-buy as a company-wide ideology, route each workflow request into one of three distinct architectural lanes.
 
@@ -56,7 +57,7 @@ When running high-concurrency external customer voice or chat support, telecom l
 
 Whenever a workflow executes your proprietary underwriting, qualification, pricing, or cross-tool handoffs (CRM + inbox + billing + docs), compose a lightweight harness you control rather than renting another walled garden.
 
-## 2. Six battle-tested API primitives for clean in-house builds
+## Six battle-tested API primitives for clean in-house builds
 
 Building in-house no longer means training custom models or maintaining brittle scrapers. High-output teams snap together six modular API layers.
 
@@ -68,7 +69,7 @@ Use `Tavily`, `Exa`, or `Firecrawl` for cited web extraction, and pair `Reducto`
 
 Feed voice and meeting capture from `Deepgram` or `Recall.ai` straight into your own Postgres database and CRM rather than locking call notes inside another per-seat silo. Route eighty percent of routine classification to fast workhorse or open-weight tiers while reserving frontier reasoning for hard synthesis ([full routing matrix](/blog/gemini-4-neon-vs-deepseek-v4)), and gate internal tools behind [audited MCP servers](/blog/mcp-server-audit-2026).
 
-## 3. Department-by-department verdict across four functions
+## Department-by-department verdict across four functions
 
 Use this functional split to audit incoming software requests before procurement signs multi-year seats:
 
@@ -89,7 +90,7 @@ Conversely, trying to home-roll corporate card issuing, multi-state payroll comp
 
 Even when buying a clear category leader in Lane 1, insist on clean webhook exports and API read access to your own records. Your structured customer history, call transcripts, and approval decisions should flow back into your central warehouse rather than staying trapped behind a vendor login.
 
-## 4. Copy-paste Build-vs-Buy Scoring Card for procurement
+## Steal this starter spec: Build-vs-Buy Scoring Card for procurement
 
 Score any pitched AI tool from `0` to `2` on each row before approving a pilot:
 
@@ -114,8 +115,7 @@ Verdict:
 
 Whenever a vendor lands in the middle band between four and six points, resist signing an annual contract on demo slides alone. Run twenty-five real historical documents from last quarter through the vendor trial side by side against a shared Markdown folder so actual error rates decide.
 
-## Common questions
-
+## Questions teams ask first
 **When is buying a vertical AI SaaS platform strictly better than building?**
 Buy when the vendor supplies proprietary external datasets, regulated clearing rails, or statutory liability transfer aligned with the [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework). Audit contract retention clauses first using [AI Vendor Data Liability and Seat Compression](/blog/ai-vendor-data-liability-and-seat-compression).
 

@@ -6,6 +6,7 @@ export interface PostFrontmatter {
   title: string
   slug: string
   publishedDate: string
+  subtitle?: string
   description: string
   briefing: string[]
   tags: string[]

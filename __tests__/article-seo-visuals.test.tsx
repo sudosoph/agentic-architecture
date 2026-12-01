@@ -119,4 +119,34 @@ describe('Article 1:1 Unique Studio Plates, Diagram PNGs, Internal Link Graph & 
     render(<ArticleShareBar slug="which-ai-to-use-right-now" title="Which AI Model and Workspace Setup to Use for Every Job" />)
     expect(screen.getAllByRole('button', { name: /Cite diagram/i }).length).toBeGreaterThan(0)
   })
+
+  it('ships punchy <=92-char magazine subtitles, unnumbered magazine H2 headers, collapsible 30s summary, and zero robotic bridge lines across all 38 essays', async () => {
+    const posts = getAllPosts()
+    expect(posts.length).toBe(38)
+
+    const blogDir = path.join(process.cwd(), 'content', 'blog')
+    for (const post of posts) {
+      expect(post.subtitle, `missing subtitle on ${post.slug}`).toBeDefined()
+      expect(post.subtitle!.length, `subtitle too short on ${post.slug}`).toBeGreaterThanOrEqual(35)
+      expect(post.subtitle!.length, `subtitle too long (>92 chars) on ${post.slug}: ${post.subtitle}`).toBeLessThanOrEqual(92)
+      expect(post.subtitle).not.toBe(post.description)
+
+      const raw = fs.readFileSync(path.join(blogDir, `${post.slug}.mdx`), 'utf8')
+      const body = raw.replace(/^---[\s\S]*?---\n/, '').replace(/```[\s\S]*?```/g, '')
+      expect(body, `numbered textbook H2 in ${post.slug}`).not.toMatch(/^##\s+\d+\.\s+/m)
+      expect(body, `generic Next steps H2 in ${post.slug}`).not.toMatch(/^##\s+Next steps\s*$/im)
+      expect(body, `robotic bridge line in ${post.slug}`).not.toMatch(
+        /^(?:Outbound GTM bridge|Further reading|Networking reference|Related engineering playbooks|Upstream signal feed|Standards reference|Companion governance audit|Instrumentation references|Routing references|Architectural references|Primary tooling reference|Identity references|Companion inbox & security guides|Implementation references):/im,
+      )
+    }
+
+    const ui = await BlogPostPage({ params: Promise.resolve({ slug: 'which-ai-to-use-right-now' }) })
+    const { container } = render(ui)
+    // Briefing is rendered as a compact collapsible <details> without duplicate Covers: line
+    const summaryDetails = container.querySelector('details.briefing-box')
+    expect(summaryDetails).not.toBeNull()
+    expect(summaryDetails!.hasAttribute('open')).toBe(false)
+    expect(container.textContent).not.toContain('Covers:')
+    expect(container.textContent).not.toContain('About the 3 surfaces')
+  })
 })

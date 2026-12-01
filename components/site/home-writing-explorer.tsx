@@ -166,7 +166,7 @@ export function HomeWritingExplorer({ posts }: { posts: PostMeta[] }) {
                 </Link>
 
                 <p className="text-sm text-muted leading-relaxed line-clamp-2">
-                  {post.description}
+                  {post.subtitle ?? post.description}
                 </p>
               </div>
 

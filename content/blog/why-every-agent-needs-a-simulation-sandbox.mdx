@@ -2,6 +2,7 @@
 title: "Why Every AI Agent Needs a Sandbox Before Touching Production"
 slug: why-every-agent-needs-a-simulation-sandbox
 publishedDate: "2026-06-12"
+subtitle: "Catch multi-turn tool failures against synthetic fixtures before customers do."
 description: "Static golden datasets miss interactive agent bugs. Here is how to build a stateful simulation sandbox before exposing real customers."
 briefing:
   - "Static input-output golden datasets over-predict quality for tool-calling agents whose third action depends on mutated world state."
@@ -14,7 +15,7 @@ draft: false
 
 Agents that move money, edit CRM records, or email customers cannot be validated with static prompt spreadsheets alone. Cursor's support bot inventing a fake login policy, McDonald's 240-nugget drive-thru mishap, and NYC's small-business chatbot advising illegal practices all cleared internal checks before breaking in public. Before I let any action-taking agent touch production credentials, I force it through a stateful simulation sandbox.
 
-## 1. Why static golden datasets miss multi-turn agent failures
+## Why static golden datasets miss multi-turn agent failures
 
 ### Three public incidents static prompt tests missed
 
@@ -32,7 +33,7 @@ Real customers argue, change requirements mid-thread, and paste adversarial prom
 | **Historical Shadow Replay** | Read-only live traffic mirror | Real single-step production inputs | Latency spikes, distribution drift | Pre-cutover model swaps |
 | **Stateful Simulation Sandbox** | Mutable mock DBs + API faults | Multi-turn adversarial personas | Policy invention, unsafe write ordering | Pre-release and tool changes |
 
-## 2. Inside a five-part fault-injection simulation sandbox
+## Inside a five-part fault-injection simulation sandbox
 
 <figure class="editorial-figure">
 <svg viewBox="0 0 720 200" role="img" aria-label="Stateful simulation sandbox loop connecting adversarial synthetic users, agent under test, fault-injected mock APIs, and state graders">
@@ -77,7 +78,7 @@ Never score a sandbox run solely on whether the final reply sounded polite. Asse
 
 Separating state assertions from tone rubrics also speeds up root-cause debugging when a release candidate regresses. When a simulated customer tries to talk your billing bot into waiving a contract fee, an SQL assertion catches an unauthorized ledger adjustment in two milliseconds with zero ambiguity.
 
-## 3. Building a minimum viable sandbox with open-source tools
+## Building a minimum viable sandbox with open-source tools
 
 ### Three components you can wire up in a week
 
@@ -91,7 +92,7 @@ Open-source runners make this practical without locking your team into a proprie
 
 Treat simulation as the first rung of a disciplined deployment ladder. Once an agent clears a thousand sandbox scenarios, promote it into blind shadow replay on live traffic, then enable write permissions gradually behind [human-in-the-loop approval gates](/blog/the-hitl-standard) and [circuit-breaker loops](/blog/loop-engineering). Pairs naturally with [four-actor OAuth delegation](/blog/the-4-legged-identity) once live credentials attach.
 
-## 4. Copy-paste pre-deploy simulation sandbox checklist
+## Steal this starter spec: Pre-deploy simulation sandbox checklist
 
 Drop this pre-flight gate into your release runbook before connecting any tool-calling agent to live customer systems:
 

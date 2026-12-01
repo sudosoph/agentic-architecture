@@ -2,6 +2,7 @@
 title: "Why AI Bills Spike Overnight (And 6 Controls Every Team Needs)"
 slug: token-budgeting-for-startups
 publishedDate: "2026-08-21"
+subtitle: "How midnight retry storms burn API budgets, and six guardrails that stop them."
 description: "Prevent runaway retry loops and bloated tool contexts from burning your monthly API budget with six practical routing, caching, and cap controls."
 briefing:
   - "Unbounded retry loops, bloated MCP tool catalogs, and unrouted frontier calls quietly turn overnight agent runs into surprise invoices."
@@ -86,7 +87,7 @@ As I detail in [Local vs. Cloud Inference](/blog/local-vs-cloud-inference), nine
 
 On a 96GB workstation drawing 65 watts, four hours of heavy local fan-out costs roughly three cents of electricity. That hybrid split reserves paid frontier APIs strictly for the hardest five percent of reasoning turns while letting local workers run in parallel without cloud rate-limit throttling.
 
-## Copy-paste 6-control token budget checklist
+## Steal this starter spec: 6-control token budget checklist
 
 Add this `token-guardrails.yaml` policy to your orchestration wrapper before leaving any agent running unattended:
 
@@ -109,6 +110,6 @@ context_and_routing_hygiene:
 
 ### Measuring cost per verified outcome
 
-Implementation references: combine [Anthropic prompt caching](https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching) and [OpenTelemetry GenAI token telemetry](https://opentelemetry.io/docs/specs/semconv/gen-ai/) with the tiered cascade in [How to Cut AI Agent Costs by 70% Without Losing Accuracy](/blog/cost-quality-pareto-coding-agents).
+In practice, pairing [Anthropic prompt caching](https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching) and [OpenTelemetry GenAI token telemetry](https://opentelemetry.io/docs/specs/semconv/gen-ai/) with the three-tier model cascade in [How to Cut AI Agent Costs by 70% Without Losing Accuracy](/blog/cost-quality-pareto-coding-agents) catches silent spend leaks on day one.
 
 Never optimize for raw token price in isolation; measure **dollars per verified completed outcome**. A cheap unguarded loop that spirals eight times costs far more in engineering cleanup than a cached hybrid loop that passes verification on turn two. Operators cutting redundant SaaS seats and runaway API bills can follow the complete implementation inside Track 02 of [The Agentic Architect Lab](/courses).

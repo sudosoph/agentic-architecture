@@ -2,6 +2,7 @@
 title: "Stop Summarizing Your Inbox: The 4-Bucket Draft-First System"
 slug: the-zero-inbox-agent
 publishedDate: "2026-08-26"
+subtitle: "Stop reading AI summaries of emails you still have to answer yourself."
 description: "Why inbox summarizers waste time, and how a four-bucket triage workflow fetches context and stages replies in drafts for 10-second human review."
 briefing:
   - "Inbox summarizers waste operator attention because reading the email was never the bottleneck; gathering context and writing the reply is."
@@ -85,7 +86,7 @@ Across eighty daily emails on my own inbox, this setup auto-actions twelve routi
 
 Just as important, my [Level 2 human gate](/blog/the-hitl-standard) caught all four subtle tone errors before anything left my outbox. Running the models locally also guarantees confidential client negotiations and internal personnel threads never enter a third-party vendor's training pipeline.
 
-## Copy-paste inbox-rules.md configuration and failure checks
+## Steal this starter spec: Inbox-rules.md configuration and failure checks
 
 Plain-text voice and routing rules matter far more than model parameter count. Drop this `inbox-rules.md` template into your workspace alongside the files in my [Starter Kit](/starter-kit):
 
@@ -110,8 +111,6 @@ Plain-text voice and routing rules matter far more than model parameter count. D
 
 ### Three edge cases to lock down on day one
 
-Keep net-new calendar invites strictly out of `Bucket 1`, because double-booking a client deadline hurts far more than spending five seconds approving staged time slots. Second, display a persistent daily badge for `Bucket 4` escalations so high-stakes emails without pre-written drafts never sit ignored until 5 p.m.
+Keep net-new calendar invites strictly out of `Bucket 1`, because double-booking a client deadline hurts far more than spending five seconds approving staged time slots. Second, display a persistent daily badge for `Bucket 4` escalations so high-stakes emails without pre-written drafts never sit ignored until 5 p.m. Finally, append a new bullet to `inbox-rules.md` every time you rewrite a draft twice for the same tone habit. Within two weeks, eighty percent of staged replies will sound indistinguishable from your own keyboard.
 
-Companion inbox & security guides: compare Draft-First Gmail scopes ([OWASP LLM08 Excessive Agency](https://owasp.org/www-project-top-10-for-large-language-model-applications/)) against consumer inbox bots in [Are Texting and Browser AI Agents Safe for Your Inbox?](/blog/instinct-ai-vs-tab-review) and outbound research pipelines in [How to Automate Sales Research Without Robotic Emails](/blog/cold-email-agent).
-
-Finally, append a new bullet to `inbox-rules.md` every time you rewrite a draft twice for the same tone habit. Within two weeks, eighty percent of staged replies will sound indistinguishable from your own keyboard.
+To see why narrow Draft-First Gmail scopes ([OWASP LLM08 Excessive Agency](https://owasp.org/www-project-top-10-for-large-language-model-applications/)) beat broad consumer bots, read [Are Texting and Browser AI Agents Safe for Your Inbox?](/blog/instinct-ai-vs-tab-review), or pair inbound triage with research-backed outreach in [How to Automate Sales Research Without Robotic Emails](/blog/cold-email-agent).

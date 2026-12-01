@@ -2,6 +2,7 @@
 title: "How to Cut AI Agent Costs by 70% Without Losing Accuracy"
 slug: cost-quality-pareto-coding-agents
 publishedDate: "2026-09-20"
+subtitle: "Sticker token prices lie. Measure verified passing tasks across three model tiers."
 description: "Stop judging coding and operations agents by per-million-token sticker prices. Route across three cost-accuracy tiers to cut spend by 70%."
 briefing:
   - "Evaluating coding and operations agents by per-million-token sticker price hides the cost of multi-turn retries and developer wait time."
@@ -17,7 +18,7 @@ Comparing coding and operational agents by per-million-token sticker price misle
 
 When you measure total cost per verified passing task instead, a much cleaner picture emerges. Splitting agent work across three specialized tiers cuts AI spend by seventy percent without sacrificing single-pass accuracy.
 
-## 1. Why cost per verified task beats per-token sticker math
+## Why cost per verified task beats per-token sticker math
 
 In real repository telemetry, a bounded multi-step issue reads roughly 80,000 cached and uncached input tokens and writes 12,000 output tokens across tool calls. Plotting verified test-suite pass rates against all-in dollar cost per resolved issue exposes an unmistakable three-tier curve and an expensive dead zone of mid-priced wrappers:
 
@@ -54,7 +55,7 @@ Anything charging flagship API markups while delivering mid-pack single-pass pas
 | **Tier 2 · Daily Orchestrator** | `Claude Sonnet`, `Gemini 4 Neon` (cached) | `$0.95 to $2.40` | No | Multi-file plan creation, interactive pair sessions, final diff review |
 | **Tier 3 · Deep Escalation** | `Claude Opus`, `Gemini 4 Carbon` | `$5.00 to $8.50` | No | Subtle race conditions, cross-service architecture, security audits |
 
-## 2. Two benchmark traps that distort model selection
+## Two benchmark traps that distort model selection
 
 Before swapping model IDs based on a launch-week leaderboard graphic, watch out for two measurement traps that routinely burn engineering teams.
 
@@ -70,7 +71,7 @@ Running a thirty-step agent loop locally at eighteen tokens per second saves nin
 
 Keep local compute focused on instant single-turn edits, confidential files, and unattended overnight queues. Use high-throughput hosted endpoints (`100+ tok/s`) whenever an engineer is collaborating interactively ([full payback math in Local LLMs vs. Cloud APIs](/blog/local-vs-cloud-inference)).
 
-## 3. How the orchestrator-worker cascade keeps accuracy high
+## How the orchestrator-worker cascade keeps accuracy high
 
 Cutting seventy percent of token spend only counts as an upgrade when shipped code quality stays flat or climbs. Two operating habits enforce that bar automatically.
 
@@ -86,7 +87,7 @@ Heavy individual contributors often beat metered token billing by using flat-rat
 
 For sensitive client repositories that cannot hit public endpoints, point Tier 0 and Tier 1 directly at a desk node over [zero-port Tailscale](/blog/autonomous-ai-rig-tailscale-guide). You preserve instant local privacy on routine edits while escalating only redacted architectural questions when deterministic tests fail twice.
 
-## 4. Copy-paste 3-tier model routing config
+## Steal this starter spec: 3-tier model routing config
 
 Drop this routing policy into your agent runner or gateway config to enforce worker delegation, prompt caching, and test-gated escalation:
 

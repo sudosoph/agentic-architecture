@@ -2,6 +2,7 @@
 title: "Local LLMs vs. Cloud APIs: Where the Real Cost Break-Even Sits"
 slug: local-vs-cloud-inference
 publishedDate: "2026-07-12"
+subtitle: "Real 36-month hardware math and the $200/month crossover rule for local models."
 description: "Real token prices, 36-month hardware amortization, and the $200/month crossover rule that decides what runs locally versus on cloud APIs."
 briefing:
   - "Treating local LLMs versus cloud APIs as an ideological choice ignores workload spikiness, memory bandwidth, and compliance boundaries."
@@ -16,7 +17,7 @@ Debating local models versus cloud APIs like a sports rivalry misses the actual 
 
 Once your steady API bill crosses roughly $200 per month, owning unified-memory hardware pays back inside a year while removing the hidden quality tax of metered retries.
 
-## 1. Real unit economics: per-token APIs vs. owned silicon
+## Real unit economics: per-token APIs vs. owned silicon
 
 Two shifts cut the local break-even threshold in half over the past twelve months. Open-weight 27B to 31B dense checkpoints (`Qwen 3.6/3.8`, `Gemma 4`) closed within single-digit points of flagship coding benchmarks, while 96GB to 128GB unified-memory machines dropped into the $2,000 to $3,200 range.
 
@@ -60,7 +61,7 @@ Here is how payback looks across four common operator profiles using a $2,400 12
 | **Two-person AI-native team** | `$550/mo` | `4.4 months` | Run 85% local over Tailscale, keep 15% cloud frontier |
 | **Small team or regulated firm** | `$2,000/mo` | `1.2 months` | Dedicated local node from day one; zero third-party egress |
 
-## 2. Which workloads belong locally and which stay in the cloud
+## Which workloads belong locally and which stay in the cloud
 
 Routing per task rather than making one blanket company mandate is where unit economics compound.
 
@@ -84,7 +85,7 @@ Match your hardware spend to your actual shipping cadence rather than buying ahe
 3. **Three-to-ten person engineering team:** Put a shared 128GB unified-memory node in the office closet for 85% of dev and triage turns, keeping metered frontier keys strictly for planning and double-failure escalations.
 4. **Regulated legal, healthcare, or finance practice:** Run 100% local on owned silicon from day one so customer records never cross third-party retention boundaries.
 
-## 3. Why zero marginal retry cost changes how you build
+## Why zero marginal retry cost changes how you build
 
 Cost spreadsheets miss the biggest behavioral dividend of owning silicon. When every retry ticks a metered API meter, engineers quietly ration verification turns, trim critic loops early, and accept fragile first-pass outputs.
 
@@ -94,7 +95,7 @@ When trying three extra verification passes costs a penny of electricity, you st
 
 That is why almost every mature engineering team I advise converges on an **85/15 hybrid stack**. Local open weights absorb routine classification, extraction, drafting, and sensitive files, while frontier cloud APIs handle novel planning and double-failure escalations.
 
-## 4. Copy-paste workload routing and payback worksheet
+## Steal this starter spec: Workload routing and payback worksheet
 
 Score each workflow in ten minutes before ordering hardware or signing an annual cloud commit:
 
@@ -113,8 +114,7 @@ workflow_routing_rules:
   - if_novel_architecture_or_2x_verifier_fail: "CLOUD_FRONTIER_ESCALATION"
 ```
 
-## Common questions
-
+## Questions teams ask first
 **When should a startup move off serverless APIs onto dedicated or local compute?**
 Stay on Zero-Data-Retention serverless APIs ([prompt caching benchmarks](https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching)) while validating product fit, then evaluate the three hosting tiers in [Three Ways to Host Open-Weight AI Models](/blog/three-ways-to-run-open-weight-models) and Pareto routing in [How to Cut AI Agent Costs by 70%](/blog/cost-quality-pareto-coding-agents) once daily volume stabilizes.
 

@@ -18,10 +18,11 @@ describe('MDX-to-Substack converter, Downloadable Products, and Interactive Lead
     vi.restoreAllMocks()
   })
 
-  it('converts MDX blog posts into valid Substack ProseMirror JSON with cover plate, 30-Second Briefing, diagram callout, and 4-door footer', () => {
+  it('converts MDX blog posts into Substack-native ProseMirror JSON with punchy <=92-char subtitle, story-first opener, mobile-readable table lists, diagram PNG, and concise human sign-off', () => {
     const payload = convertMdxToSubstackPayload('ai-back-office')
     expect(payload.draft_title.length).toBeGreaterThan(15)
-    expect(payload.draft_subtitle.length).toBeGreaterThan(20)
+    expect(payload.draft_subtitle.length).toBeGreaterThanOrEqual(35)
+    expect(payload.draft_subtitle.length).toBeLessThanOrEqual(92)
     expect(payload.cover_image).toBe('https://agenticarchitect.ai/images/workflow-flatlay.jpg')
     expect(payload.draft_body).not.toContain('\u2014')
     expect(payload.draft_body.toLowerCase()).not.toContain('voice.md')
@@ -29,6 +30,8 @@ describe('MDX-to-Substack converter, Downloadable Products, and Interactive Lead
     expect(payload.draft_body.toLowerCase()).not.toContain('personal capacity')
     expect(payload.draft_body.toLowerCase()).not.toContain('<svg')
     expect(payload.draft_body).not.toContain('8-Week Accelerator')
+    expect(payload.draft_body).not.toContain('30-Second Briefing')
+    expect(payload.draft_body).not.toContain('Go Deeper Across the Ecosystem')
 
     const doc = JSON.parse(payload.draft_body)
     expect(doc.type).toBe('doc')
@@ -37,16 +40,21 @@ describe('MDX-to-Substack converter, Downloadable Products, and Interactive Lead
     expect(doc.content[0].content[0].attrs.src).toBe(
       'https://agenticarchitect.ai/images/workflow-flatlay.jpg',
     )
-    expect(payload.draft_body).toContain('30-Second Briefing')
+    // Story paragraph immediately follows cover image (no H3 briefing wall)
+    expect(doc.content[1].type).toBe('paragraph')
     expect(payload.draft_body).toContain('Architectural Diagram:')
-    expect(payload.draft_body).toContain('https://agenticarchitect.ai/blog/which-ai-to-use-right-now')
     expect(payload.draft_body).toContain('https://agenticarchitect.ai/starter-kit')
-    expect(payload.draft_body).toContain('https://agenticarchitect.ai/teaching')
+    expect(payload.draft_body).toContain('https://agenticarchitect.ai/courses')
+    expect(payload.draft_body).toContain('https://agenticarchitect.ai/work-with-me')
+
+    const substackLogoPath = path.join(process.cwd(), 'public/images/substack-logo-swiss.png')
+    expect(fs.existsSync(substackLogoPath)).toBe(true)
+    expect(fs.statSync(substackLogoPath).size).toBeGreaterThan(2000)
 
     const cornerstone = convertCustomMarkdownToSubstackPayload({
       slug: 'what-is-an-agentic-architect',
       title: 'What Is an Agentic Architect? The Role, 4-Layer Stack, and Practical Playbook',
-      subtitle: 'How the role bridges raw models and dependable daily operations across four simple layers your team owns.',
+      subtitle: 'Why glue-code bots break, and the four-layer stack that holds up.',
       briefing: [
         'Point one',
         'Point two',
@@ -57,7 +65,7 @@ describe('MDX-to-Substack converter, Downloadable Products, and Interactive Lead
       plateKey: 'blueprint',
     })
     expect(cornerstone.cover_image).toBe('https://agenticarchitect.ai/images/blueprint-state-grid.jpg')
-    expect(cornerstone.draft_body).toContain('30-Second Briefing')
+    expect(cornerstone.draft_body).not.toContain('30-Second Briefing')
     expect(cornerstone.draft_body).toContain('https://agenticarchitect.ai/what-is-an-agentic-architect')
   })
 

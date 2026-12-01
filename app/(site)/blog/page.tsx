@@ -272,7 +272,7 @@ export default async function BlogPage({
                       <img
                         src={plate.src}
                         alt={plate.alt}
-                        loading="lazy"
+                        loading="eager"
                         decoding="async"
                         className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
                       />
@@ -298,10 +298,10 @@ export default async function BlogPage({
       )}
 
       <div className="bg-bg px-6 sm:px-8 py-5 space-y-3.5">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-1.5">
             {[
-              { key: 'all', label: `All Writing (${allPosts.length})`, href: '/blog' },
+              { key: 'all', label: `All (${allPosts.length})`, href: '/blog' },
               {
                 key: 'small-business',
                 label: `Strategy & Operations (${ownerCount})`,
@@ -324,7 +324,7 @@ export default async function BlogPage({
                   key={tab.key}
                   href={tab.href}
                   rel={tab.key === 'all' ? undefined : 'nofollow'}
-                  className={`press-scale rounded px-3.5 py-1.5 text-xs font-medium border tabular-nums ${
+                  className={`press-scale rounded px-2.5 py-1.5 text-xs font-medium border tabular-nums ${
                     active
                       ? 'bg-fg text-bg border-fg'
                       : 'bg-surface text-muted border-border hover:border-fg/40 hover:text-fg'
@@ -345,8 +345,8 @@ export default async function BlogPage({
               name="q"
               defaultValue={rawQuery}
               aria-label="Search essays"
-              placeholder={`Search ${allPosts.length} essays (workflows, MCP, Tailscale, SaaS...)`}
-              className="w-full md:w-64 rounded border border-border bg-surface px-3 py-1.5 text-xs text-fg placeholder:text-muted focus:border-fg"
+              placeholder={`Search ${allPosts.length} essays...`}
+              className="w-full lg:w-48 rounded border border-border bg-surface px-3 py-1.5 text-xs text-fg placeholder:text-muted focus:border-fg"
             />
             <button
               type="submit"
@@ -480,7 +480,7 @@ export default async function BlogPage({
                     </h2>
                   </Link>
                   <p className="text-sm text-muted leading-relaxed max-w-2xl">
-                    {post.description}
+                    {post.subtitle ?? post.description}
                   </p>
                   {post.tags.length > 0 && (
                     <div className="flex flex-wrap gap-1.5 pt-1">

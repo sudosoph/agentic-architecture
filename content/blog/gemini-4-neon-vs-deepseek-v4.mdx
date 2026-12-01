@@ -2,6 +2,7 @@
 title: "Gemini 4 Neon vs. DeepSeek V4.1: How I Rerouted My 3-Tier Stack"
 slug: gemini-4-neon-vs-deepseek-v4
 publishedDate: "2026-10-25"
+subtitle: "Live benchmarks across six frontier and open models, plus my new 80/15/5 split."
 description: "What happened when I benchmarked Gemini 4 Neon, Carbon, and Hydrogen against DeepSeek V4.1, Kimi K3.1 Pro, and Qwen 3.8 across my live stack."
 briefing:
   - "Benchmarking Gemini 4 Neon, Carbon, and Hydrogen against DeepSeek V4.1, Kimi K3.1, and Qwen 3.8 proves no single model should own 100% of traffic."
@@ -17,7 +18,7 @@ Every time frontier labs and open-weight teams drop major checkpoints in the sam
 
 The surprise was not which checkpoint topped the leaderboard overall. It was how decisively a freshly tuned 80/15/5 three-tier routing split beat every single-provider stack on both wall-clock speed and monthly margin.
 
-## 1. What surprised me in live workflow benchmarks
+## What surprised me in live workflow benchmarks
 
 Public launch charts rarely show how a model behaves inside a twenty-step repository loop or a messy hundred-page deal room. Running my private evaluation harness surfaced two immediate operational surprises.
 
@@ -33,7 +34,7 @@ The real margin surprise showed up in Tier 0 execution. Across bounded SQL migra
 
 Meanwhile, `Qwen 3.8-27B` (`Apache 2.0`, `17 GB` at 4-bit) handled private chart vision and local repo diffs with zero external data egress. For twenty-turn research and coding trajectories, `Kimi K3.1 Pro` (`2.8T` total / `104B` active) held context remarkably well once paired with strict `max_tokens` caps inside [verified agent loops](/blog/loop-engineering).
 
-## 2. How I rerouted my daily 80/15/5 stack
+## How I rerouted my daily 80/15/5 stack
 
 Instead of crowning one universal winner, I rewired my gateway so eighty percent of routine turns run near-free, fifteen percent hit cached multimodal orchestrators, and five percent escalate to deep planners:
 
@@ -63,7 +64,7 @@ Here is the exact workload-to-tier mapping running in my stack today:
 | **Regulated legal, clinical & board files** | Local `Qwen 3.8-27B` on [owned unified memory](/blog/mac-studio-512gb-vs-dgx-spark) | Local `MiniMax M3.1` sparse MoE | Publish internally only via [zero-port Tailscale](/blog/autonomous-ai-rig-tailscale-guide) |
 | **Scheduled market & competitor sweeps** | Tier 1 planner + Tier 0 parallel extractors | Halt queue on budget threshold | Enforce per-run dollar caps ([startup token controls](/blog/token-budgeting-for-startups)) |
 
-## 3. How to make this routing pattern work for your team
+## How to make this routing pattern work for your team
 
 Model rankings will reshuffle again next quarter, which means the real competitive advantage is keeping your switching cost under five minutes rather than betting your roadmap on one provider.
 
@@ -79,7 +80,7 @@ One subtle billing trap surfaced during my `Neon` and `Kimi K3.1` runs: leaving 
 
 Combine that cap with prefix context caching on long system prompts or 100-page reference packets. Caching cuts repeated input reads by roughly ninety percent, turning expensive multimodal synthesis into a predictable daily operating line item.
 
-## 4. Copy-paste 80/15/5 routing rulebook
+## Steal this starter spec: 80/15/5 routing rulebook
 
 Drop this configuration directly into your gateway or service config to mirror my current three-tier setup:
 
@@ -98,6 +99,6 @@ controls:
   escalate_on_verifier_exit_code_nonzero: 2
 ```
 
-Routing references: enforce automatic provider fallbacks and zero-retention filters via [OpenRouter provider routing controls](https://openrouter.ai/docs/features/provider-routing), benchmark coding loops with [How to Cut AI Agent Costs by 70%](/blog/cost-quality-pareto-coding-agents), and compare self-hosted economics in [Three Ways to Host Open-Weight AI Models](/blog/three-ways-to-run-open-weight-models).
+If you route across multiple providers, lock in zero-retention endpoints and automatic fallbacks with [OpenRouter provider routing controls](https://openrouter.ai/docs/features/provider-routing), then compare your task pass rates against [How to Cut AI Agent Costs by 70%](/blog/cost-quality-pareto-coding-agents) and [Three Ways to Host Open-Weight AI Models](/blog/three-ways-to-run-open-weight-models).
 
 Model your own monthly token volume inside [The Sovereign Stack](/sovereign-stack), practice building portable multi-model harnesses in [Courses](/courses), or reach out on [Work With Me](/work-with-me) for a hands-on architecture diagnostic.

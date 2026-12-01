@@ -2,6 +2,7 @@
 title: "Three Ways to Host Open-Weight AI Models (With Real Monthly Costs)"
 slug: three-ways-to-run-open-weight-models
 publishedDate: "2026-07-17"
+subtitle: "Serverless APIs, rented GPUs, and desk hardware compared on real monthly bills."
 description: "Serverless open-weight APIs vs. rented cloud GPUs vs. owned unified-memory hardware: real 2026 monthly bills and how to pick the right host."
 briefing:
   - "Open-weight models (`Qwen 3.8`, `Gemma 4`, `DeepSeek V4.1`, `Kimi`) deploy three ways: serverless APIs, rented hourly GPUs, or owned unified memory."
@@ -16,7 +17,7 @@ Open-weight checkpoints (`Qwen 3.6/3.8-27B`, `Gemma 4-31B`, `Kimi K2.6/K3.1`, `D
 
 Instead, they ask *where* to host them without burning engineering weeks or overpaying on cloud margin. Every deployment comes down to three hosting paths: serverless per-token APIs, rented hourly GPUs, or owned unified-memory hardware.
 
-## 1. One comparison matrix across all three hosting paths
+## One comparison matrix across all three hosting paths
 
 Picking the wrong infrastructure mode on day one is the most common mistake I audit. Here is how all three paths compare across real 2026 unit costs, setup effort, and data custody:
 
@@ -51,7 +52,7 @@ Picking the wrong infrastructure mode on day one is the most common mistake I au
 
 Notice also that no single open checkpoint wins every task: `Qwen 3.6/3.8-27B` leads local coding and vision parsing, `Gemma 4-31B` punches high on quantitative math, and `DeepSeek V4.1` dominates long-context batch cost. Keeping your host portable lets you pick per job.
 
-## 2. Where each hosting path wins and breaks in practice
+## Where each hosting path wins and breaks in practice
 
 Each hosting mode eliminates one operational headache while introducing a predictable ceiling as usage grows.
 
@@ -67,7 +68,7 @@ Renting a single `80GB H100` on Modal or RunPod fits `Qwen 27B` in FP16 or `Deep
 
 Watch the calendar math closely, though. Leaving a single on-demand cloud GPU running 24/7 burns more than $2,100 per month, meaning twelve months of continuous rental costs far more than owning a silent 128GB desk box served privately over [zero-port Tailscale](/blog/autonomous-ai-rig-tailscale-guide).
 
-## 3. A real $670/month hybrid bill for an AI-native startup
+## A real $670/month hybrid bill for an AI-native startup
 
 Production teams rarely choose one path exclusively; they combine all three around workload shape. Consider a two-engineer AI-native startup running 10M monthly dev tokens per builder, two million short customer-facing API calls daily, and continuous internal ticket triage:
 
@@ -77,7 +78,7 @@ Production teams rarely choose one path exclusively; they combine all three arou
 
 The dollar savings look great on a P&L, yet the compounding effect on engineering velocity matters even more. Once inner-loop iterations run on electricity and batch spikes sit on cheap spot instances, builders run wider evaluations and ship sturdier features without waiting on procurement sign-off.
 
-## 4. Copy-paste open-weight hosting checklist
+## Steal this starter spec: Open-weight hosting checklist
 
 Run through this five-step sequence whenever you stand up a new open-weight workflow:
 

@@ -3,7 +3,6 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { getAllPosts, getPost, type BlogTrack } from '@/lib/mdx'
 import { Card } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
 import { EditorialPlate, getPlateForPost } from '@/components/ui/editorial-plate'
 import { NewsletterSignup } from '@/components/site/newsletter-signup'
 import { ArticleShareBar } from '@/components/site/article-share-bar'
@@ -162,6 +161,7 @@ export default async function BlogPostPage({ params }: Props) {
     Array.isArray(post.frontmatter.briefing) && post.frontmatter.briefing.length > 0
       ? post.frontmatter.briefing
       : [post.frontmatter.description]
+  const displaySubtitle = post.frontmatter.subtitle ?? post.frontmatter.description
 
   return (
     <>
@@ -178,8 +178,8 @@ export default async function BlogPostPage({ params }: Props) {
         className="lg:grid lg:grid-cols-[minmax(0,680px)_220px] lg:justify-between lg:gap-12"
       >
         <div className="min-w-0">
-          {/* Swiss Studio Article Header */}
-          <header className="border-b border-border pb-8 space-y-4">
+          {/* Compact Editorial Header: Story Starts Above the Fold */}
+          <header className="pb-4 space-y-2.5">
             <div className="flex flex-wrap items-center gap-2 text-xs text-muted tabular-nums">
               <Link
                 href={`/blog?track=${trackKey}`}
@@ -194,66 +194,54 @@ export default async function BlogPostPage({ params }: Props) {
               </time>
               <span>·</span>
               <span className="font-mono">{readingMinutes} min read</span>
+              <span>·</span>
+              <span>By {SITE_CONFIG.authorName}</span>
             </div>
 
-            <h1 className="font-display text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-fg leading-[1.08]">
+            <h1 className="font-display text-3xl sm:text-[40px] font-semibold tracking-[-0.03em] text-fg leading-[1.1]">
               {post.frontmatter.title}
             </h1>
 
-            <p className="text-base sm:text-lg text-muted leading-relaxed">
-              {post.frontmatter.description}
+            <p className="text-base sm:text-[18px] text-muted leading-snug">
+              {displaySubtitle}
             </p>
-
-            {post.frontmatter.tags.length > 0 && (
-              <div className="flex flex-wrap gap-1.5 pt-1">
-                {post.frontmatter.tags.map(t => (
-                  <Link
-                    key={t}
-                    href={`/blog?tag=${encodeURIComponent(t)}`}
-                    rel="nofollow"
-                    className="rounded border border-border bg-bg px-2 py-0.5 font-mono text-[11px] text-muted hover:text-fg hover:border-fg/40 transition-colors"
-                  >
-                    #{t}
-                  </Link>
-                ))}
-              </div>
-            )}
           </header>
 
-          {/* 30-Second Executive Briefing Box */}
-          <div className="briefing-box mt-8 space-y-2.5">
-            <p className="text-xs font-semibold text-fg">30-Second Briefing</p>
-            <ul className="space-y-1.5 text-sm text-fg/90 leading-relaxed">
+          {/* Compact Collapsible 30-Second Summary (Zero Duplicate TOC Clutter) */}
+          <details className="briefing-box group mt-2">
+            <summary className="flex items-center justify-between gap-2 text-xs font-semibold text-fg cursor-pointer list-none select-none">
+              <span>30-second summary · {briefingBullets.length} key takeaways</span>
+              <span className="font-mono text-[11px] text-muted group-open:rotate-180 transition-transform">
+                ▾
+              </span>
+            </summary>
+            <ul className="mt-3 pt-2.5 border-t border-border space-y-1.5 text-sm text-fg/90 leading-relaxed">
               {briefingBullets.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-2.5">
-                  <span className="text-muted select-none">·</span>
+                  <span className="text-accent font-semibold select-none">·</span>
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
-            {post.toc.length >= 2 && (
-              <p className="text-xs text-muted pt-2 border-t border-border">
-                Covers: {post.toc.slice(0, 4).map(t => t.text).join(' · ')}
-              </p>
-            )}
-          </div>
+          </details>
 
-          {/* Editorial Photography Plate Breaking Up Briefing & Prose */}
-          <div className="mt-7">
+          {/* Sleek Studio Banner Keeping First Paragraph Above the Fold */}
+          <div className="mt-4 mb-6">
             <EditorialPlate
-              {...getPlateForPost(slug, trackKey)}
-              aspectClass="aspect-[16/10]"
+              src={plate.src}
+              alt={plate.alt}
+              aspectClass="aspect-[2.6/1] max-h-[200px]"
               priority
             />
           </div>
 
           {/* Mobile TOC */}
           {showToc && (
-            <details className="lg:hidden mt-6 rounded-md border border-border bg-surface p-4">
+            <details className="lg:hidden mb-6 rounded-md border border-border bg-surface px-4 py-3">
               <summary className="text-xs font-semibold text-fg cursor-pointer">
-                In this essay ({post.toc.length})
+                Jump to section ({post.toc.length})
               </summary>
-              <ul className="mt-3 space-y-1.5">
+              <ul className="mt-2.5 space-y-1.5">
                 {post.toc.map(item => (
                   <li key={item.id}>
                     <a
@@ -268,103 +256,69 @@ export default async function BlogPostPage({ params }: Props) {
             </details>
           )}
 
-          {/* Calm 65ch Prose Body With Interactive Matrix & Template Toolbars */}
+          {/* Calm 65ch Prose Body With Interactive Table & Template Toolbars */}
           <ArticleProseEnhancer slug={slug} title={post.frontmatter.title} html={post.html} />
 
-          {/* Contextual Interactive Explanatory Workbench */}
+          {/* 1. Contextual Interactive Explanatory Workbench */}
           <ArticleExplanatoryTool slug={slug} track={trackKey} />
 
-          {/* Share & Cross-Surface Reference Strip */}
-          <div className="mt-10">
+          {/* Quiet Tags & Share Utility Row */}
+          <div className="mt-8 space-y-3">
+            {post.frontmatter.tags.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="font-mono text-[11px] text-muted mr-1">Filed under:</span>
+                {post.frontmatter.tags.map(t => (
+                  <Link
+                    key={t}
+                    href={`/blog?tag=${encodeURIComponent(t)}`}
+                    rel="nofollow"
+                    className="rounded border border-border bg-bg px-2 py-0.5 font-mono text-[11px] text-muted hover:text-fg hover:border-fg/40 transition-colors"
+                  >
+                    #{t}
+                  </Link>
+                ))}
+              </div>
+            )}
             <ArticleShareBar slug={slug} title={post.frontmatter.title} />
           </div>
 
-          {/* 3-Surface Author & Substack Coherence Card */}
-          <div className="mt-6 rounded-md border border-border bg-bg p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="space-y-1 max-w-xl">
-              <p className="font-display text-sm font-semibold text-fg">
-                Written by {SITE_CONFIG.authorName} · {SITE_CONFIG.location}
-              </p>
-              <p className="text-xs text-muted leading-relaxed">
-                AI architect specializing in workflow automation and AI engineering: CS at Columbia
-                for systems architecture, McKinsey for enterprise software strategy, dozens of
-                internal AI workshops led at Google (6+ teams trained), and Women Who Code speaker
-                (selected 1 of 80 from 3,000+ submissions on local, offline AI). Read weekly notes
-                on{' '}
-                <a
-                  href={SITE_CONFIG.substackUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-fg font-medium underline underline-offset-3 decoration-border hover:decoration-fg"
-                >
-                  Substack
-                </a>{' '}
-                or explore hands-on courses inside{' '}
-                <Link
-                  href="/courses"
-                  className="text-fg font-medium underline underline-offset-3 decoration-border hover:decoration-fg"
-                >
-                  The Agentic Architect Lab
-                </Link>
-                .
-              </p>
-            </div>
-            <Link
-              href="/about"
-              className="text-xs font-semibold text-fg hover:text-accent shrink-0"
-            >
-              About the 3 surfaces →
-            </Link>
+          {/* 2. Single Unified Subscribe & Next-Step Card (Replaces 3 Separate Funnel Boxes) */}
+          <div className="mt-8 pt-8 border-t border-border space-y-4">
+            <NewsletterSignup source={`post:${slug}`} />
+            <p className="text-xs text-muted leading-relaxed px-1">
+              Written by{' '}
+              <Link href="/about" className="font-medium text-fg hover:text-accent underline underline-offset-3 decoration-border">
+                {SITE_CONFIG.authorName}
+              </Link>{' '}
+              in {SITE_CONFIG.location}. Want live build practice or hands-on help for your team? Explore the{' '}
+              <Link href="/courses" className="font-medium text-fg hover:text-accent underline underline-offset-3 decoration-border">
+                4-Week Live Cohort &amp; Living Lab
+              </Link>
+              , grab the{' '}
+              <Link href="/starter-kit" className="font-medium text-fg hover:text-accent underline underline-offset-3 decoration-border">
+                free 20/80 Starter Kit
+              </Link>
+              , or{' '}
+              <Link href="/work-with-me" className="font-medium text-fg hover:text-accent underline underline-offset-3 decoration-border">
+                book a scoping call
+              </Link>
+              .
+            </p>
           </div>
 
-          {/* Quiet Track-Aware Practice Bridge */}
-          <Card className="mt-14 p-6 md:p-8 space-y-4">
-            <div className="space-y-1.5">
-              <p className="text-xs font-medium text-muted">
-                {trackKey === 'small-business'
-                  ? 'Courses & Implementation'
-                  : 'Architecture & Advisory'}
-              </p>
-              <h2 className="font-display text-2xl font-semibold tracking-[-0.024em] text-fg">
-                {trackKey === 'small-business'
-                  ? 'Put these workflow patterns into daily operation'
-                  : 'Evaluate your stack or explore fractional technical leadership'}
-              </h2>
-              <p className="text-sm text-muted leading-relaxed">
-                {trackKey === 'small-business'
-                  ? 'Explore hands-on tracks inside the Agentic Architect Lab, score your recurring chores with the free 20/80 Kit, or book a 20-minute scoping call for custom builds and workshops.'
-                  : 'Run the unified-memory sizer in The Sovereign Stack, browse my technical notes, or explore Fractional CAIO and AI CTO partnerships.'}
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <Button
-                variant="primary"
-                size="md"
-                href={trackKey === 'small-business' ? '/courses' : '/sovereign-stack'}
-              >
-                {trackKey === 'small-business'
-                  ? 'Explore the Lab & Courses'
-                  : 'Open Sovereign Stack'}
-              </Button>
-              <Button variant="outline" size="md" href="/work-with-me">
-                Work With Me
-              </Button>
-            </div>
-          </Card>
-
-          {/* Related Cluster Essays */}
+          {/* 3. Related Cluster Essays */}
           {relatedPosts.length > 0 && (
             <section className="mt-12 space-y-4">
               <div className="flex items-baseline justify-between">
-                <h2 className="font-display text-2xl font-semibold tracking-[-0.024em] text-fg">
-                  Continue in {TRACK_LABELS[trackKey]}
+                <h2 className="font-display text-xl font-semibold tracking-[-0.024em] text-fg">
+                  Read next in {TRACK_LABELS[trackKey]}
                 </h2>
                 <Link
                   href={`/blog?track=${trackKey}`}
                   rel="nofollow"
                   className="text-xs font-medium text-muted hover:text-fg"
                 >
-                  View track
+                  View track →
                 </Link>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -403,14 +357,9 @@ export default async function BlogPostPage({ params }: Props) {
             </section>
           )}
 
-          {/* Single Clean Newsletter Signup */}
-          <div className="mt-12 pt-8 border-t border-border">
-            <NewsletterSignup source={`post:${slug}`} />
-          </div>
-
           <div className="mt-8 flex items-center justify-between text-xs text-muted">
             <Link href="/blog" className="hover:text-fg">
-              All writing
+              ← All writing
             </Link>
             <Link href="/rss.xml" className="hover:text-fg">
               RSS Feed

@@ -2,6 +2,7 @@
 title: "How Non-Technical Founders Build Prototypes Safely With AI"
 slug: vibe-coding-for-founders
 publishedDate: "2026-07-27"
+subtitle: "Where weekend prompt prototypes break, and the constraint file that saves them."
 description: "Where disposable prompt-built prototypes stop and production software begins, plus the constraint files that keep AI-generated code maintainable."
 briefing:
   - "Prompt-built weekend prototypes validate customer demand fast, yet collapse into security and data-loss incidents when treated as production apps."
@@ -84,7 +85,7 @@ Combining version-pinned reality with an explicit deprecation list ("use TanStac
 
 Markdown files guide generation, while Git hooks enforce reality. Add a pre-commit script running `tsc --noEmit`, unit tests, secret scanning, and a diff check that rejects any commit modifying test files unless explicitly approved. Keep task branches small so context stays well below forty thousand tokens, where model attention stays sharpest.
 
-## Copy-paste CONSTRAINTS.md template for founder repositories
+## Steal this starter spec: CONSTRAINTS.md template for founder repositories
 
 Commit this `CONSTRAINTS.md` file at the root of your repository (and reference it inside `AGENTS.md` and `CLAUDE.md`) before moving any validated prototype toward production:
 

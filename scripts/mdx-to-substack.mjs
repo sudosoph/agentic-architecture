@@ -206,6 +206,11 @@ const EDITORIAL_PLATES = {
     alt: 'Clear acrylic museum cube protecting a minimalist white-oak, brass, and forest-emerald geometric structure on travertine',
     caption: 'Pre-Production Simulation Sandboxes · Stress-testing tool calls against synthetic fixtures before live rollout.',
   },
+  stressTestBench: {
+    src: '/images/workflow-stress-test-bench.jpg',
+    alt: 'Overhead sunlit travertine workbench with four architectural workflow index cards, mechanical stopwatch, emerald fountain pen, and brushed-aluminum compute module',
+    caption: 'Seven-Workflow Stress Test · Measuring failure modes, circuit breakers, and verified pass rates across real desk artifacts.',
+  },
 }
 
 const POST_PLATE_MAP = {
@@ -247,6 +252,7 @@ const POST_PLATE_MAP = {
   'token-budgeting-for-startups': 'tokenBudgetDial',
   'vibe-coding-for-founders': 'founderScaleModel',
   'why-every-agent-needs-a-simulation-sandbox': 'sandboxCube',
+  'seven-workflow-model-stress-test': 'stressTestBench',
 }
 
 function getEditorialPlate(slug, track, plateKeyOverride) {
@@ -517,25 +523,8 @@ function blockMdastToProseMirror(
       blocks.push({ type: 'horizontal_rule' })
     } else if (node.type === 'table') {
       ctx.tableCounter.count += 1
-      const idx = ctx.tableCounter.count
-      const tablePngRel = ctx.slug ? `/images/tables/${ctx.slug}-table-${idx}.png` : null
-      const hasTablePng =
-        tablePngRel && fs.existsSync(path.join(ROOT, 'public', tablePngRel))
-      if (hasTablePng) {
-        const headers = ((node.children?.[0]?.children) || [])
-          .map(c => plainTextFromMdast(c).trim())
-          .filter(Boolean)
-        const tableCap = `Comparison Matrix (${headers.join(' · ')}) · Interactive filter, CSV export, and calculator at ${ctx.canonicalUrl.replace(/^https?:\/\//, '')}`
-        const tableImg = imageNodeToProseMirror(
-          { url: `${SITE_URL}${tablePngRel}`, alt: tableCap, title: tableCap },
-          ctx.canonicalUrl,
-          tableCap,
-        )
-        if (tableImg) blocks.push(tableImg)
-      } else {
-        const converted = tableToBulletList(node)
-        if (converted) blocks.push(converted)
-      }
+      const converted = tableToBulletList(node)
+      if (converted) blocks.push(converted)
     }
   }
   return blocks
@@ -605,164 +594,71 @@ function buildBriefingBlocks(briefing = []) {
   ]
 }
 
-function buildFunnelFooterBlocks(canonicalUrl) {
+function buildDispatchSignoffBlocks(canonicalUrl) {
   return [
     { type: 'horizontal_rule' },
     {
-      type: 'heading',
-      attrs: { level: 3 },
-      content: [{ type: 'text', text: 'Go Deeper Across the Ecosystem' }],
-    },
-    {
-      type: 'bullet_list',
-      content: [
-        {
-          type: 'list_item',
-          content: [
-            {
-              type: 'paragraph',
-              content: [
-                {
-                  type: 'text',
-                  text: 'Quarterly Living Model & Tool Routing Guide: ',
-                  marks: [{ type: 'strong' }],
-                },
-                {
-                  type: 'text',
-                  text: 'Which AI Model and Workspace Setup to Use for Every Job Right Now',
-                  marks: [
-                    {
-                      type: 'link',
-                      attrs: {
-                        href: `${SITE_URL}/blog/which-ai-to-use-right-now`,
-                        target: '_blank',
-                        rel: 'noopener noreferrer nofollow',
-                        class: null,
-                      },
-                    },
-                  ],
-                },
-              ],
-            },
-          ],
-        },
-        {
-          type: 'list_item',
-          content: [
-            {
-              type: 'paragraph',
-              content: [
-                {
-                  type: 'text',
-                  text: 'Free 20/80 Task Readiness Kit: ',
-                  marks: [{ type: 'strong' }],
-                },
-                {
-                  type: 'text',
-                  text: 'Score your highest-leverage recurring workflow in ten minutes',
-                  marks: [
-                    {
-                      type: 'link',
-                      attrs: {
-                        href: `${SITE_URL}/starter-kit`,
-                        target: '_blank',
-                        rel: 'noopener noreferrer nofollow',
-                        class: null,
-                      },
-                    },
-                  ],
-                },
-              ],
-            },
-          ],
-        },
-        {
-          type: 'list_item',
-          content: [
-            {
-              type: 'paragraph',
-              content: [
-                {
-                  type: 'text',
-                  text: 'The Agentic Architect Lab (Hands-On Courses & Unlocked Lessons): ',
-                  marks: [{ type: 'strong' }],
-                },
-                {
-                  type: 'text',
-                  text: 'Explore Claude Superuser OS, Kill the $200/mo AI Stack, and Become an AI Architect',
-                  marks: [
-                    {
-                      type: 'link',
-                      attrs: {
-                        href: `${SITE_URL}/courses`,
-                        target: '_blank',
-                        rel: 'noopener noreferrer nofollow',
-                        class: null,
-                      },
-                    },
-                  ],
-                },
-              ],
-            },
-          ],
-        },
-        {
-          type: 'list_item',
-          content: [
-            {
-              type: 'paragraph',
-              content: [
-                {
-                  type: 'text',
-                  text: 'Advisory, Team Workshops, Academic & Keynotes: ',
-                  marks: [{ type: 'strong' }],
-                },
-                {
-                  type: 'text',
-                  text: 'Inquire about 2-week stack diagnostics & builds',
-                  marks: [
-                    {
-                      type: 'link',
-                      attrs: {
-                        href: `${SITE_URL}/work-with-me`,
-                        target: '_blank',
-                        rel: 'noopener noreferrer nofollow',
-                        class: null,
-                      },
-                    },
-                  ],
-                },
-                { type: 'text', text: ' or ' },
-                {
-                  type: 'text',
-                  text: 'live corporate workshops, syllabi & speaking',
-                  marks: [
-                    {
-                      type: 'link',
-                      attrs: {
-                        href: `${SITE_URL}/teaching`,
-                        target: '_blank',
-                        rel: 'noopener noreferrer nofollow',
-                        class: null,
-                      },
-                    },
-                  ],
-                },
-              ],
-            },
-          ],
-        },
-      ],
-    },
-    {
       type: 'paragraph',
       content: [
-        { type: 'text', text: 'Canonical reference edition at ', marks: [{ type: 'em' }] },
         {
           type: 'text',
-          text: canonicalUrl,
+          text: 'Thanks for reading. If you want hands-on templates or live build practice with me, grab the ',
+        },
+        {
+          type: 'text',
+          text: 'free 20/80 Starter Kit',
           marks: [
-            { type: 'em' },
+            {
+              type: 'link',
+              attrs: {
+                href: `${SITE_URL}/starter-kit`,
+                target: '_blank',
+                rel: 'noopener noreferrer nofollow',
+                class: null,
+              },
+            },
+          ],
+        },
+        { type: 'text', text: ', explore the ' },
+        {
+          type: 'text',
+          text: '4-Week Live Cohort & Living Lab',
+          marks: [
+            {
+              type: 'link',
+              attrs: {
+                href: `${SITE_URL}/courses`,
+                target: '_blank',
+                rel: 'noopener noreferrer nofollow',
+                class: null,
+              },
+            },
+          ],
+        },
+        { type: 'text', text: ', or ' },
+        {
+          type: 'text',
+          text: 'book a team scoping call',
+          marks: [
+            {
+              type: 'link',
+              attrs: {
+                href: `${SITE_URL}/work-with-me`,
+                target: '_blank',
+                rel: 'noopener noreferrer nofollow',
+                class: null,
+              },
+            },
+          ],
+        },
+        {
+          type: 'text',
+          text: '. Interactive calculators and filterable tables for this piece live in the ',
+        },
+        {
+          type: 'text',
+          text: 'web edition on agenticarchitect.ai',
+          marks: [
             {
               type: 'link',
               attrs: {
@@ -774,11 +670,7 @@ function buildFunnelFooterBlocks(canonicalUrl) {
             },
           ],
         },
-        {
-          type: 'text',
-          text: '.',
-          marks: [{ type: 'em' }],
-        },
+        { type: 'text', text: '.' },
       ],
     },
   ]
@@ -811,7 +703,7 @@ export function convertCustomMarkdownToSubstackPayload({
   slug,
   title,
   subtitle,
-  briefing = [],
+  briefing: _briefing = [],
   markdown,
   canonicalUrl = `${SITE_URL}/blog/${slug}`,
   plateKey = null,
@@ -821,11 +713,10 @@ export function convertCustomMarkdownToSubstackPayload({
   const plate = getEditorialPlate(slug, track, plateKey)
   const coverImageUrl = absolutizeHref(plate.src)
   const coverBlock = imageNodeToProseMirror(
-    { url: coverImageUrl, alt: plate.alt, title: plate.caption },
+    { url: coverImageUrl, alt: plate.alt, title: '' },
     canonicalUrl,
-    plate.caption,
+    '',
   )
-  const briefingBlocks = buildBriefingBlocks(briefing)
   const bodyBlocks = convertMarkdownBodyToProseMirror(markdown, canonicalUrl, slug)
 
   const fullDoc = {
@@ -833,9 +724,8 @@ export function convertCustomMarkdownToSubstackPayload({
     attrs: { schemaVersion: 'v1' },
     content: [
       ...(coverBlock ? [coverBlock] : []),
-      ...briefingBlocks,
       ...bodyBlocks,
-      ...buildFunnelFooterBlocks(canonicalUrl),
+      ...buildDispatchSignoffBlocks(canonicalUrl),
     ],
   }
 
@@ -866,7 +756,7 @@ export function convertMdxToSubstackPayload(slug) {
   return convertCustomMarkdownToSubstackPayload({
     slug,
     title: frontmatter.title,
-    subtitle: frontmatter.description,
+    subtitle: frontmatter.subtitle || frontmatter.description,
     briefing: Array.isArray(frontmatter.briefing) ? frontmatter.briefing : [],
     markdown: content,
     canonicalUrl,
