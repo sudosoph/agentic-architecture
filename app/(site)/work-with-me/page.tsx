@@ -47,7 +47,7 @@ const ENGAGEMENT_PATHS = [
     href: SITE_CONFIG.cal.scoping,
     cta: 'Scope a Sprint',
     secondaryHref: '/fractional-ai-cto',
-    secondaryCta: 'Fractional CAIO / CTO →',
+    secondaryCta: 'Fractional CTO →',
     download: false,
   },
 ]

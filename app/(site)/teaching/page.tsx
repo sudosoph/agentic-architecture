@@ -54,15 +54,15 @@ const SELECTED_TALKS = [
     linkLabel: 'Inspect open-weight benchmarks →',
   },
   {
-    venue: 'Boulder Startup Week · Open-Source 50-Slide Deck & Lab',
+    venue: 'Boulder Startup Week · Live Lab',
     title: 'Architecting Agentic Workflows for the Lean Startup',
     summary:
-      'Live hands-on builder lab (part of 3 live public workshops totaling 300+ participants) walking founders and operators through a 17-step discovery and triage workflow with human approval gates.',
+      'Live hands-on builder lab walking founders and operators through a 17-step customer discovery and inbox triage workflow with human approval gates.',
     href: '/bsw',
     linkLabel: 'Open slides, tutorial & handouts →',
   },
   {
-    venue: 'Conferences, Offsites & Executive Briefings',
+    venue: 'Keynotes & Executive Briefings',
     title: 'Beyond Chat Tabs & Fragile Connectors: Systems Teams Actually Own',
     summary:
       'Keynote and live briefing bridging macro capability shifts with concrete stack decisions across Marketing, Finance, Legal, Operations, and Engineering.',
