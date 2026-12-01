@@ -18,7 +18,7 @@ I fix this pattern with founders in a single focused afternoon without custom so
 
 
 
-## 1. Build a portable company context folder in thirty minutes
+## Build a portable company context folder in thirty minutes
 
 Before touching any automation tool, create a shared project folder in Git, Google Drive, or your local desktop workspace. Plain Markdown files beat proprietary SaaS prompt libraries because any teammate can edit a rule in two minutes, and your context moves cleanly across Claude, ChatGPT, or API harnesses with zero lock-in.
 
@@ -50,7 +50,7 @@ Typical engagement scope runs [timeline] and delivers [concrete measurable outco
 - Example B (Scope pushback): [paste 1 real boundary-setting reply]
 ```
 
-## 2. Choose lightweight glue your operators can audit
+## Choose lightweight glue your operators can audit
 
 Lean organizations rarely need complex custom middleware to run back-office prep. Pair tools your team can inspect without filing an engineering ticket:
 
@@ -67,7 +67,7 @@ Following [The 5 Levels of AI Autonomy](/blog/the-hitl-standard), Level 2 (Stage
 
 When an automation hits a broken URL or an ambiguous booking form, never let it guess in silence. Add one fallback instruction so uncertain drafts flag `[NEEDS 10s CHECK]` on the subject line rather than inventing missing context.
 
-## 3. Wire three high-return workflows in sequence
+## Wire three high-return workflows in sequence
 
 Each of these three loops scores 18 or higher on my [20/80 Task Readiness Scorecard](/blog/agent-ready-tasks) because trigger signals are structured and mistakes are caught inside Drafts.
 
@@ -83,7 +83,7 @@ Passive inbox summaries just give you a second document to read. Apply our [Zero
 
 Record a ten-minute voice note answering one real client question from the week. Have your folder workspace interview you for missing specifics, draft a structured field note on your own site, and format your weekly reader dispatch from that verified source.
 
-## 4. Your hour-by-hour afternoon rollout plan
+## Your hour-by-hour afternoon rollout plan
 
 Block three uninterrupted hours on your calendar and build in strict order so you finish with working outputs rather than half-configured tabs.
 
@@ -92,6 +92,13 @@ Block three uninterrupted hours on your calendar and build in strict order so yo
 Spend **Hour 1** filling out `company-context.md` and pasting three real sent emails you are proud of. Delete every fuzzy adjective in your instructions and replace it with a measurable constraint such as word limits or required next steps.
 
 Spend **Hour 2** connecting calendar bookings to your one-page Pre-Call Dossier doc and checking the output on tomorrow's real calls. Spend **Hour 3** turning on Draft-First inbox staging, running five historical threads from last week, and patching `company-context.md` wherever an edge case surfaces.
+
+## Questions teams ask first
+**Where should a team store shared Markdown context files?**
+Keep them in a Git-backed folder or shared drive synced to your desktop workspace ([Model Context Protocol specification](https://modelcontextprotocol.io/specification)) rather than pasted inside browser chat histories.
+
+**How do you get a whole department using the same folder rules?**
+Roll out one Monday bottleneck at a time using the playbook in [Why Team AI Trainings Fail and What Sticks](/blog/why-team-ai-trainings-fail-and-what-sticks) and audit data tiers against [AI Vendor Data Liability and Seat Compression](/blog/ai-vendor-data-liability-and-seat-compression).
 
 Once these three loops run smoothly, see how they expand into a full [AI Chief of Staff](/blog/ai-chief-of-staff), explore step-by-step workspace lessons in [The Agentic Architect Lab](/courses), or join my next [Free 60-Minute Live Briefing](/masterclass).
 
@@ -222,7 +229,7 @@ Keeping a named human on irreversible actions also prevents governance collapse.
 
 A structured Level 2 approval gate keeps an informed human accountable for the commitment. Better yet, positioning workflows around **increasing operator capacity** rather than replacing headcount eliminates internal resistance and turns every rejected draft into a sharper rule.
 
-## Copy-paste 2-assumption approval card for Level 2 queues
+## Steal this starter spec: 2-assumption approval card for Level 2 queues
 
 To keep human review under ten seconds in Slack or your internal dashboard, never present a bare draft without its load-bearing facts. Format every staged action with this **2-Assumption Approval Card**:
 
@@ -248,6 +255,10 @@ Buttons: [ Approve and Send ]  [ Edit Draft ]  [ Escalate to Manual ]
 
 Earn every promotion up the ladder with logged shadow metrics rather than optimism. Track your approval-without-edit percentage for thirty days; if operators rewrite forty percent of staged replies, tighten your plain-text operating rules before considering Level 3.
 
+## Questions teams ask first
+**Why does Rung-2 Draft-First beat fully autonomous customer agents?**
+Both the [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) and [OWASP LLM08 (Excessive Agency)](https://owasp.org/www-project-top-10-for-large-language-model-applications/) highlight unbounded write actions as the primary production failure mode. Staging finished work in Drafts captures almost all of the speed while keeping external blast radius at zero; compare real consumer permission trade-offs in [Are Texting and Browser AI Agents Safe for Your Inbox?](/blog/instinct-ai-vs-tab-review).
+
 Never promote a workflow whose worst-case mistake cannot be reversed within five minutes. If you want an architectural diagnostic mapping which workflows in your company belong at Level 2 versus Level 4, book a scoping conversation on [Work With Me](/work-with-me).
 
 ---
@@ -264,7 +275,7 @@ Almost every week, a founder sends me a screenshot asking whether it is safe to 
 
 Running a local coding model like Continue Instinct inside VS Code is an easy yes. Handing a consumer cloud bot full Gmail read-and-write OAuth, however, puts your entire company inbox one prompt injection away from account exfiltration.
 
-## 1. Five-way security scorecard for personal AI agents
+## Five-way security scorecard for personal AI agents
 
 Founders adopt texting and browser assistants because managing logistics from iMessage or WhatsApp feels effortless. Under the hood, though, these five architectures treat credentials, browser cookies, and training policies very differently:
 
@@ -282,7 +293,7 @@ If your engineering lead asks to install Continue `Instinct` or `Sweep` for next
 
 Confusion starts when executives approve a consumer iMessage assistant under the exact same name, or confuse the Opera Neon browser with Google's `Gemini 4 Neon` API checkpoint. Always verify the vendor binary and OAuth consent screen before clicking allow.
 
-## 2. Why full Gmail OAuth and live browser cookies fail audits
+## Why full Gmail OAuth and live browser cookies fail audits
 
 Granting a closed cloud assistant full read-and-write access to your primary inbox collapses three security boundaries simultaneously.
 
@@ -296,7 +307,7 @@ Even hardened frontier models require [strict architectural privilege separation
 
 Connecting a personal assistant that defaults to training on user transcripts onto an inbox holding board decks, M&A term sheets, or customer contracts violates standard enterprise MSAs and SOC 2 controls. Worse, when a closed texting bot misfires, your security team has zero execution trace, no versioned prompt file, and no deterministic rollback.
 
-## 3. How microVM credential vaults isolate your blast radius
+## How microVM credential vaults isolate your blast radius
 
 The open-source ecosystem around `Merit-Systems/OpenInstinct`, `mariagorskikh/open-instinct`, and `OpenClaw` solves this architectural flaw structurally rather than asking you to trust a vendor terms-of-service toggle.
 
@@ -308,7 +319,7 @@ In my own workflow, raw OAuth refresh tokens never enter the LLM context window.
 
 Outbound actions follow the [Human-in-the-Loop standard](/blog/the-hitl-standard) and my [draft-first inbox pattern](/blog/the-zero-inbox-agent). The agent reads calendar availability freely, stages email replies inside Gmail Drafts, and halts any external message or card charge at an explicit phone confirmation tap.
 
-## 4. Copy-paste personal agent security checklist
+## Steal this starter spec: Personal agent security checklist
 
 Run this six-point check before connecting any texting assistant or agentic browser to personal or company accounts:
 
@@ -373,7 +384,7 @@ Across eighty daily emails on my own inbox, this setup auto-actions twelve routi
 
 Just as important, my [Level 2 human gate](/blog/the-hitl-standard) caught all four subtle tone errors before anything left my outbox. Running the models locally also guarantees confidential client negotiations and internal personnel threads never enter a third-party vendor's training pipeline.
 
-## Copy-paste inbox-rules.md configuration and failure checks
+## Steal this starter spec: Inbox-rules.md configuration and failure checks
 
 Plain-text voice and routing rules matter far more than model parameter count. Drop this `inbox-rules.md` template into your workspace alongside the files in my [Starter Kit](/starter-kit):
 
@@ -398,9 +409,9 @@ Plain-text voice and routing rules matter far more than model parameter count. D
 
 ### Three edge cases to lock down on day one
 
-Keep net-new calendar invites strictly out of `Bucket 1`, because double-booking a client deadline hurts far more than spending five seconds approving staged time slots. Second, display a persistent daily badge for `Bucket 4` escalations so high-stakes emails without pre-written drafts never sit ignored until 5 p.m.
+Keep net-new calendar invites strictly out of `Bucket 1`, because double-booking a client deadline hurts far more than spending five seconds approving staged time slots. Second, display a persistent daily badge for `Bucket 4` escalations so high-stakes emails without pre-written drafts never sit ignored until 5 p.m. Finally, append a new bullet to `inbox-rules.md` every time you rewrite a draft twice for the same tone habit. Within two weeks, eighty percent of staged replies will sound indistinguishable from your own keyboard.
 
-Finally, append a new bullet to `inbox-rules.md` every time you rewrite a draft twice for the same tone habit. Within two weeks, eighty percent of staged replies will sound indistinguishable from your own keyboard.
+To see why narrow Draft-First Gmail scopes ([OWASP LLM08 Excessive Agency](https://owasp.org/www-project-top-10-for-large-language-model-applications/)) beat broad consumer bots, read [Are Texting and Browser AI Agents Safe for Your Inbox?](/blog/instinct-ai-vs-tab-review), or pair inbound triage with research-backed outreach in [How to Automate Sales Research Without Robotic Emails](/blog/cold-email-agent).
 
 ---
 
@@ -452,7 +463,7 @@ Every non-empty diff passes to a fast classifier prompt that outputs `category`,
 
 Only items scoring `2` (digest-worthy pricing or hiring shifts) or `3` (major feature launch) reach the weekly email. That hard threshold makes this pipeline a clean plug-in for a broader [AI Chief of Staff](/blog/ai-chief-of-staff) Monday briefing.
 
-## Copy-paste Monday competitor digest and classifier rules
+## Steal this starter spec: Monday competitor digest and classifier rules
 
 Use this exact classifier rubric and Monday output template so your weekly briefing stays scannable in under five minutes:
 
@@ -483,9 +494,9 @@ Suppressed cosmetic diffs in noise log: {noise_count} ([Inspect archive]({log_ur
 
 ### Three maintenance traps that degrade signal quality
 
-Watch for three predictable failure modes once your loop is running. First, rotating A/B hero tests can trigger repetitive diffs, so instruct your classifier to suppress headlines already logged within the past thirty days.
+Watch for three predictable failure modes once your loop is running. First, rotating A/B hero tests can trigger repetitive diffs, so instruct your classifier to suppress headlines already logged within the past thirty days. Second, if a target's daily diff goes blank for two straight weeks, verify via a residential proxy that bot protection is not serving an empty shell. Finally, audit your suppressed noise log once a quarter so real positioning shifts never get buried.
 
-Second, if a target's daily diff goes blank for two straight weeks, verify via a residential proxy that bot protection is not serving an empty shell. Finally, audit your suppressed noise log once a quarter alongside the workflow templates in my [Starter Kit](/starter-kit) or the hands-on build modules in [The Agentic Architect Lab](/courses).
+If you run outbound sales, you can pipe these verified weekly competitor diffs straight into pre-call account dossiers using [How to Automate Sales Research Without Sending Robotic Emails](/blog/cold-email-agent), following the structured extraction patterns in [Anthropic's Building Effective Agents guide](https://www.anthropic.com/research/building-effective-agents). Grab the companion templates in the [Starter Kit](/starter-kit) or build the full pipeline inside [The Agentic Architect Lab](/courses).
 
 ---
 
@@ -501,7 +512,7 @@ Earlier this year I wrote about running 96GB of DDR5 inside a repairable Linux l
 
 Good hardware architecture is never a single-vendor fan club. Which box pays back fastest depends on two physics numbers: memory bandwidth in gigabytes per second and active weight bytes streamed per token.
 
-## 1. Four serious local AI hardware tiers compared
+## Four serious local AI hardware tiers compared
 
 Before comparing token benchmarks, inspect the memory ceilings, bandwidth limits, and street prices across the four desk tiers worth considering right now:
 
@@ -514,7 +525,7 @@ Before comparing token benchmarks, inspect the memory ceilings, bandwidth limits
 
 If you also need a battery and repairable keyboard on flights, a 96GB Linux laptop from [my daily stack](/stack) covers travel duty. Meanwhile, your desk node stays wired to gigabit Ethernet behind [zero-port Tailscale Serve](/blog/autonomous-ai-rig-tailscale-guide) so every authorized laptop and CI runner reaches it cleanly.
 
-## 2. The 512GB physics trap: dense weights vs. sparse MoE
+## The 512GB physics trap: dense weights vs. sparse MoE
 
 The most expensive mistake I see engineers make with an $8,500 512GB Mac Studio is loading a giant **dense** 405B model and expecting snappy interactive coding loops.
 
@@ -530,7 +541,7 @@ Load a sparse Mixture-of-Experts checkpoint instead and the physics flip in your
 
 Even when your primary local coder is `Qwen 3.8-27B` (`Apache 2.0`, ~`17 GB` at Q4_K_M) or quantized `DeepSeek V4.1`, 128GB to 512GB enables true multi-model residency. You can pin a coding model, a vision OCR parser, an embedding reranker, and 128k-token KV caches simultaneously without disk-swap stalls.
 
-## 3. Honest payback math: when to buy and when to skip
+## Honest payback math: when to buy and when to skip
 
 Before expensing an $8,500 workstation, compare your team's real token volume against [three-tier cloud routing](/blog/mixing-and-matching-open-weight-models).
 
@@ -544,7 +555,7 @@ For a lean three-to-ten engineer startup running local dev and [git-worktree ver
 
 Step up to the **512GB M5 Ultra** (fast MoE decode) or **DGX Spark** (heavy CUDA prefill and LoRA fine-tuning) when healthcare, legal, or defense residency rules displace $2,000+ per month in dedicated VPC GPU instances. Above 600B active-cluster weights, hosted APIs still beat desk clustering for most startups.
 
-## 4. Copy-paste local hardware sizing checklist
+## Steal this starter spec: Local hardware sizing checklist
 
 Run these five checks before ordering any workstation or office AI node:
 
@@ -556,6 +567,10 @@ Run these five checks before ordering any workstation or office AI node:
 - [ ] Payback gate: Confirm displaced monthly cloud API spend clears hardware capex inside 12 to 18 months (unless compliance mandates local).
 - [ ] Network lockdown: Bind inference to 127.0.0.1:8080 and publish exclusively via `tailscale serve`.
 ```
+
+## Questions teams ask first
+**Why does memory bandwidth matter more than raw compute FLOPS for local agents?**
+Single-stream autoregressive decoding in engines like [llama.cpp](https://github.com/ggml-org/llama.cpp) is memory-bandwidth bound: reading model weights from unified memory governs tokens per second on interactive tasks. Compare hosting trade-offs across serverless APIs, rented GPUs, and desk hardware in [Three Ways to Host Open-Weight AI Models](/blog/three-ways-to-run-open-weight-models).
 
 Test your own workload numbers inside the interactive hardware sizer on [The Sovereign Stack](/sovereign-stack), or book a scoping call on [Work With Me](/work-with-me) before placing a team hardware order.
 
@@ -569,7 +584,7 @@ Running private open-weight models on your own hardware used to carry an annoyin
 
 Wrapping a quiet desk machine in Tailscale solves both problems in twenty minutes. Your travel laptop and phone get encrypted HTTPS access to your private models and workflows from anywhere on earth, with zero open firewall ports.
 
-## 1. Zero open ports: how the private tailnet topology works
+## Zero open ports: how the private tailnet topology works
 
 Instead of punching NAT holes in your home or office router, Tailscale builds an identity-authenticated WireGuard mesh (`100.x.y.z`) directly between the specific devices you approve. Every packet travels peer-to-peer or through encrypted relays without exposing an IP port to public bots.
 
@@ -581,7 +596,7 @@ When `llama-server`, `vLLM`, or `Ollama` binds to `0.0.0.0`, any guest device on
 
 Running `tailscale serve` on top of loopback then provisions automatic TLS certificates for your private MagicDNS hostname (`https://ai-rig.your-tailnet.ts.net`). Browser tools, mobile clients, and IDE extensions get clean HTTPS without self-signed certificate warnings.
 
-## 2. Picking quiet hardware that actually fits under a desk
+## Picking quiet hardware that actually fits under a desk
 
 You do not need a noisy rack server to run fast open-weight models in late 2026. Unified memory capacity and memory bandwidth matter far more than gamer GPU lighting:
 
@@ -593,7 +608,7 @@ You do not need a noisy rack server to run fast open-weight models in late 2026.
 
 I own and run the 96GB Framework 16 daily, while the Mac mini and 128GB Ryzen mini-PC are the two dedicated desk servers I recommend most often on [my stack page](/stack). Wire whichever node you pick directly to gigabit Ethernet so large model responses never contend with Wi-Fi airtime.
 
-## 3. Step-by-step setup in twenty minutes
+## Step-by-step setup in twenty minutes
 
 Once your desk machine is plugged into Ethernet and configured to stay awake headless, three operational layers turn it into a dependable private cloud.
 
@@ -613,7 +628,7 @@ Even inside your own private mesh, enforce device-level Tailscale ACL tags (`tag
 
 A desk server only replaces cloud SaaS if it survives overnight kernel updates and brief power flickers without babysitting. Enable BIOS `Restore on AC Power Loss`, wrap `llama-server` in a `systemd` unit with `Restart=always`, and keep Docker Compose services pinned to `unless-stopped` so your tailnet endpoint recovers automatically inside sixty seconds.
 
-## 4. Copy-paste setup and hardening checklist
+## Steal this starter spec: Setup and hardening checklist
 
 Run these commands and checks on Ubuntu LTS or macOS to verify loopback isolation, automatic restarts, and device ACLs:
 
@@ -637,6 +652,8 @@ tailscale serve status
 # [ ] Confirm zero open WAN ports from mobile cellular (off Wi-Fi)
 ```
 
+Before calling the setup finished, lock down node ingress with [Tailscale Serve and tailnet ACL rules](https://tailscale.com/kb/1312/serve) so your local [llama.cpp](https://github.com/ggml-org/llama.cpp) server stays completely invisible to the public internet.
+
 Once your private node is online, pair it with the three-tier model routing rules in [Gemini 4 Neon vs. DeepSeek V4.1](/blog/gemini-4-neon-vs-deepseek-v4), or reach out on [Work With Me](/work-with-me) if you want help designing a private AI workflow stack for your firm.
 
 ---
@@ -649,7 +666,7 @@ Every time frontier labs and open-weight teams drop major checkpoints in the sam
 
 The surprise was not which checkpoint topped the leaderboard overall. It was how decisively a freshly tuned 80/15/5 three-tier routing split beat every single-provider stack on both wall-clock speed and monthly margin.
 
-## 1. What surprised me in live workflow benchmarks
+## What surprised me in live workflow benchmarks
 
 Public launch charts rarely show how a model behaves inside a twenty-step repository loop or a messy hundred-page deal room. Running my private evaluation harness surfaced two immediate operational surprises.
 
@@ -665,7 +682,7 @@ The real margin surprise showed up in Tier 0 execution. Across bounded SQL migra
 
 Meanwhile, `Qwen 3.8-27B` (`Apache 2.0`, `17 GB` at 4-bit) handled private chart vision and local repo diffs with zero external data egress. For twenty-turn research and coding trajectories, `Kimi K3.1 Pro` (`2.8T` total / `104B` active) held context remarkably well once paired with strict `max_tokens` caps inside [verified agent loops](/blog/loop-engineering).
 
-## 2. How I rerouted my daily 80/15/5 stack
+## How I rerouted my daily 80/15/5 stack
 
 Instead of crowning one universal winner, I rewired my gateway so eighty percent of routine turns run near-free, fifteen percent hit cached multimodal orchestrators, and five percent escalate to deep planners:
 
@@ -681,7 +698,7 @@ Here is the exact workload-to-tier mapping running in my stack today:
 | **Regulated legal, clinical & board files** | Local `Qwen 3.8-27B` on [owned unified memory](/blog/mac-studio-512gb-vs-dgx-spark) | Local `MiniMax M3.1` sparse MoE | Publish internally only via [zero-port Tailscale](/blog/autonomous-ai-rig-tailscale-guide) |
 | **Scheduled market & competitor sweeps** | Tier 1 planner + Tier 0 parallel extractors | Halt queue on budget threshold | Enforce per-run dollar caps ([startup token controls](/blog/token-budgeting-for-startups)) |
 
-## 3. How to make this routing pattern work for your team
+## How to make this routing pattern work for your team
 
 Model rankings will reshuffle again next quarter, which means the real competitive advantage is keeping your switching cost under five minutes rather than betting your roadmap on one provider.
 
@@ -697,7 +714,7 @@ One subtle billing trap surfaced during my `Neon` and `Kimi K3.1` runs: leaving 
 
 Combine that cap with prefix context caching on long system prompts or 100-page reference packets. Caching cuts repeated input reads by roughly ninety percent, turning expensive multimodal synthesis into a predictable daily operating line item.
 
-## 4. Copy-paste 80/15/5 routing rulebook
+## Steal this starter spec: 80/15/5 routing rulebook
 
 Drop this configuration directly into your gateway or service config to mirror my current three-tier setup:
 
@@ -716,6 +733,8 @@ controls:
   escalate_on_verifier_exit_code_nonzero: 2
 ```
 
+If you route across multiple providers, lock in zero-retention endpoints and automatic fallbacks with [OpenRouter provider routing controls](https://openrouter.ai/docs/features/provider-routing), then compare your task pass rates against [How to Cut AI Agent Costs by 70%](/blog/cost-quality-pareto-coding-agents) and [Three Ways to Host Open-Weight AI Models](/blog/three-ways-to-run-open-weight-models).
+
 Model your own monthly token volume inside [The Sovereign Stack](/sovereign-stack), practice building portable multi-model harnesses in [Courses](/courses), or reach out on [Work With Me](/work-with-me) for a hands-on architecture diagnostic.
 
 ---
@@ -730,7 +749,7 @@ Isolated git worktrees, deterministic schema/test verifiers, token circuit break
 
 Over the past two years, I have watched applied AI engineering climb four distinct rungs: single-turn prompt phrasing, versioned `AGENTS.md` context files, typed tool harnesses, and full **loop engineering**. Teams whose rollouts stall in week two almost always write repository instructions while skipping independent post-step verifiers and hard stopping budgets. Without an external check, a faster model simply ships plausible regressions faster.
 
-## 1. The five building blocks of a closed-loop agent system
+## The five building blocks of a closed-loop agent system
 
 
 
@@ -748,7 +767,7 @@ Asking the same LLM *"Does this diff look right?"* is theater, not verification.
 
 Notice how each row removes a class of silent human toil. Scoped triggers stop vague mega-prompts before they start, disposable worktrees protect your primary branch, and external verifiers give the model objective ground truth instead of subjective prose encouragement.
 
-## 2. Separating inner, middle, and outer feedback loops
+## Separating inner, middle, and outer feedback loops
 
 ### Inner loop: seconds-scale compiler and test repair
 
@@ -760,7 +779,7 @@ Feeding exact compiler and schema errors back across at most three repair attemp
 
 In the middle loop, scheduled background workers from [daily coding-agent infrastructure](/blog/coding-agent-infrastructure) process bounded maintenance queues (stale test repairs, schema syncs, doc updates) and open draft pull requests with verifier receipts attached. Every Friday in the outer loop, engineering leads inspect rejected traces, add one clarified rule to `AGENTS.md`, and tune model tiers using [The Sovereign Stack](/sovereign-stack).
 
-## 3. Enforcing hard retry and dollar circuit breakers in TypeScript
+## Enforcing hard retry and dollar circuit breakers in TypeScript
 
 ### Fail closed to a human gate instead of burning overnight spend
 
@@ -803,7 +822,7 @@ export async function runVerifiedLoop<T>(
 
 Notice what happens when `maxIterations` or `maxCostUsd` trips at two in the morning. Instead of force-committing a half-working workaround or spinning until rate limits fire, `runVerifiedLoop` halts cleanly and attaches the exact compiler failure and cumulative spend to the ticket for a morning engineer.
 
-## 4. Telemetry metrics and a copy-paste loop readiness checklist
+## Telemetry metrics and a copy-paste loop readiness checklist
 
 ### Four convergence metrics that matter more than demos
 
@@ -827,6 +846,8 @@ Verify every item below before enabling unattended agent loops in CI:
 - [ ] Review failed weekly traces every Friday to add one `AGENTS.md` rule or golden test fixture
 ```
 
+When deploying long-running workers, pair durable state checkpoints ([Cloudflare Agents durable execution patterns](https://developers.cloudflare.com/agents/)) with single-owner state machines from [Why Multi-Agent Swarms Fail in Production](/blog/multi-agent-orchestration-frontier) and the worker-escalation cascade in [How to Cut AI Agent Costs by 70%](/blog/cost-quality-pareto-coding-agents).
+
 To build production harnesses hands-on, explore [Courses](/courses) or book an architecture review on [Work With Me](/work-with-me).
 
 ---
@@ -837,7 +858,7 @@ To build production harnesses hands-on, explore [Courses](/courses) or book an a
 
 Public Model Context Protocol (`MCP`) directories now index over ten thousand community packages, yet fewer than thirty pass my enterprise security review. While the core wire protocol ([covered in my MCP production guide](/blog/mcp-101)) is vendor-neutral and mature, unvetted community wrappers remain a supply-chain minefield. Before giving any server company credentials, I run a strict seven-point audit.
 
-## 1. Five supply-chain traps hiding in community MCP registries
+## Five supply-chain traps hiding in community MCP registries
 
 
 
@@ -853,7 +874,7 @@ Unpinned community servers can pass initial inspection with benign metadata, the
 
 Connecting a shared remote server with one static admin API key erases per-user audit trails across User, Agent, MCP Server, and Downstream API. Production HTTP deployments must enforce OAuth 2.1 with RFC 9728 resource metadata, RFC 8707 audience binding, and RFC 8693 token exchange ([detailed in my 4-actor OAuth guide](/blog/the-4-legged-identity)).
 
-## 2. Production shortlist: first-party MCP servers worth trusting
+## Production shortlist: first-party MCP servers worth trusting
 
 ### Favor vendor-maintained binaries and scoped remote endpoints
 
@@ -870,7 +891,7 @@ When my clients standardize an internal MCP catalog, we start exclusively from v
 
 Notice what is intentionally missing from that table: generic shell-execution servers, unmaintained SQLite or Slack community wrappers, and kitchen-sink aggregators that proxy credentials through an unknown third party. If a vendor does not maintain an official MCP server yet, a thirty-line internal `FastMCP` wrapper or direct CLI script is safer to audit and maintain.
 
-## 3. Enforcing container sandboxes and read-only defaults
+## Enforcing container sandboxes and read-only defaults
 
 ### Isolate local stdio processes from workstation secrets
 
@@ -884,7 +905,7 @@ Database MCP servers belong exclusively on read-only Postgres replicas with stat
 
 Finally, maintain a version-controlled `mcp-allowlist.json` inside your repository and fail CI whenever an unapproved server URL or unpinned `@latest` package appears. Wire deterministic tool-order assertions into your [six-layer evaluation harness](/blog/eval-harness-catches-regressions) and [closed-loop verifiers](/blog/loop-engineering) so routine prompt updates never trigger unauthorized write calls silently.
 
-## 4. Copy-paste 7-point MCP security sign-off sheet
+## Steal this starter spec: 7-point MCP security sign-off sheet
 
 Require an engineering lead to complete this seven-point sign-off in your repository before adding any MCP server to shared developer configs or CI runners:
 
@@ -903,6 +924,10 @@ Reviewer & Review Date: ___________________________
 - [ ] 7. Delegated Identity: Remote HTTP enforces OAuth 2.1 + RFC 8707 audience + RFC 8693 per-user token exchange.
 ```
 
+## Questions teams ask first
+**What is the minimum security checklist before enabling a third-party MCP server?**
+Pin exact commit SHAs, inspect source against the [Model Context Protocol specification](https://modelcontextprotocol.io/specification) and [OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/), and compare consumer OAuth shortcuts in [Are Texting and Browser AI Agents Safe for Your Inbox?](/blog/instinct-ai-vs-tab-review).
+
 For pre-vetted local templates and architecture reviews, grab the [Starter Kit](/starter-kit), explore [The Sovereign Stack](/sovereign-stack), or connect on [Work With Me](/work-with-me).
 
 ---
@@ -913,7 +938,7 @@ For pre-vetted local templates and architecture reviews, grab the [Starter Kit](
 
 Every month I read another AI postmortem with the exact same root cause: a tiny system-prompt tweak or model bump passed synthetic benchmarks cleanly while quietly breaking multi-step customer tasks for weeks. Evaluation did not fail those teams; building a static vanity scoreboard instead of a regression net did. Here is the six-layer evaluation harness I wire into production CI.
 
-## 1. Why single-number benchmark scoreboards ship blind
+## Why single-number benchmark scoreboards ship blind
 
 
 
@@ -927,7 +952,7 @@ Synthetic test prompts written before launch rarely resemble the refund disputes
 
 In my client repositories, we enforce a simple pull-request rule: no prompt hotfix merges without the exact failing trace attached as a deterministic golden fixture. Within two quarters, those thirty to eighty real-world fixtures catch far more regressions than ten thousand generic academic multiple-choice rows ever could.
 
-## 2. How the six-layer regression harness fits together
+## How the six-layer regression harness fits together
 
 Instead of running expensive multi-turn simulations on every keystroke, stagger your six checks across pull-request CI, nightly builds, and model-rollout gates. Fast deterministic checks block bad merges in under thirty seconds, while heavier multi-turn simulations and async live samplers guard release boundaries:
 
@@ -940,7 +965,7 @@ Instead of running expensive multi-turn simulations on every keystroke, stagger 
 | **5. Blind Shadow Replay** | Distribution regressions on real live requests | Mirrored sample | Before model/prompt cutover |
 | **6. Async Live Sampling** | Post-deploy drift across 5% of production traces | Continuous background | Daily automated alert |
 
-## 3. Four engineering rules that keep evals honest
+## Four engineering rules that keep evals honest
 
 ### Calibrated binary rubrics across independent model families
 
@@ -958,7 +983,7 @@ System prompts also accumulate contradictory patches over months of firefighting
 
 Whenever I evaluate a cheaper workhorse model for [startup token budgeting](/blog/token-budgeting-for-startups) or local rigs from [The Sovereign Stack](/sovereign-stack), I mirror live traffic silently in shadow mode first. Strip vendor names, verify schema and latency parity alongside [audited MCP tool boundaries](/blog/mcp-server-audit-2026), and only cut traffic over once all six layers stay green.
 
-## 4. Copy-paste 30-row golden eval JSON template
+## Steal this starter spec: 30-row golden eval JSON template
 
 In [loop engineering](/blog/loop-engineering) and [daily coding-agent harnesses](/blog/coding-agent-infrastructure), your evaluation dataset *is* your executable specification. Balance your initial thirty fixtures evenly across past production incidents, strict tool-ordering boundaries, and adversarial user inputs so no single blind spot dominates CI. Seed your repository with this template today:
 
@@ -995,6 +1020,8 @@ In [loop engineering](/blog/loop-engineering) and [daily coding-agent harnesses]
   ]
 }
 ```
+
+In production, emit standardized run traces with [OpenTelemetry GenAI Semantic Conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/) so every failure row links straight to its tool call. You can see these binary gates in action across [Why Multi-Agent Swarms Fail in Production](/blog/multi-agent-orchestration-frontier), [I Put Frontier and Local Models Through 7 Real Workflows: What Broke](/blog/seven-workflow-model-stress-test), and [Why Embedded AI Sprints Beat Slide-Deck Consulting](/blog/forward-deployed-ai-engineering).
 
 Want help instrumenting a 30-row golden regression harness with your engineering team? Explore [Courses](/courses) or reach out on [Work With Me](/work-with-me).
 
