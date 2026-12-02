@@ -12,7 +12,7 @@ const WRITING_LINKS = [
 
 const PRACTICE_LINKS = [
   { href: '/about', label: 'About Sophia' },
-  { href: '/courses', label: 'Courses & The Lab' },
+  { href: '/courses', label: 'Courses' },
   { href: '/work-with-me', label: 'Work With Me' },
   { href: '/fractional-ai-cto', label: 'Fractional CAIO / AI CTO' },
   { href: '/teaching', label: 'Speaking & Teaching' },

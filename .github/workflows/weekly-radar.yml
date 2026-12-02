@@ -1,9 +1,7 @@
 name: Weekly Cloud Trend Radar & Book Sync
 
 on:
-  schedule:
-    # Runs every Monday at 14:00 UTC (7:00 AM Mountain Time)
-    - cron: '0 14 * * 1'
+  # Auto-schedule paused until editorial quality control is complete; manual trigger only.
   workflow_dispatch:
     inputs:
       topic_title:
