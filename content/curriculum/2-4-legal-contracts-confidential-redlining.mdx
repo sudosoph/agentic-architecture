@@ -23,4 +23,4 @@ General counsel and commercial legal teams get burned when staff ask a generic c
 
 1. **Privilege & Zero-Retention Boundary First:** Route strictly over a Zero-Data-Retention (`ZDR`) enterprise endpoint, 3P VPC gateway, or private open-weight node (`Mistral Large 4` / `Qwen 3.8` on private compute).
 2. **Verbatim Span Citation Requirement:** Every flagged risk must return `{ clause_type, verbatim_quote, section_number, playbook_standard, severity, proposed_redline }`. A deterministic post-check verifies `verbatim_quote` exists character-for-character inside the source document; if not, the check fails loudly instead of passing a hallucinated quote to counsel.
-3. **Structured Deal Context Check:** Before generating redlines, the harness prompts the deal owner for three facts: *Counterparty role (vendor vs. customer), annual contract value, and whether Red-tier PII/PHI is touched.*
+3. **Structured Deal Context Check:** Before generating redlines, the harness prompts the deal owner for three facts: *Counterparty role (vendor vs. customer), annual contract value, and whether Confidential PII/PHI is touched.*

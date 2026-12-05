@@ -1,12 +1,12 @@
 ---
-title: "Gemini 4 Neon vs. DeepSeek V4.1: How I Rerouted My 3-Tier Stack"
+title: "Gemini 4 Neon vs. DeepSeek V4.1: How I Route Frontier and Open-Weight Models"
 slug: gemini-4-neon-vs-deepseek-v4
 publishedDate: "2026-10-25"
-subtitle: "Live benchmarks across six frontier and open models, plus my new routing split."
+subtitle: "Live benchmarks across frontier and open-weight models, plus how I match each workload."
 description: "What happened when I benchmarked Gemini 4 Neon, Carbon, and Hydrogen against DeepSeek V4.1, Kimi K3.1 Pro, and Qwen 3.8 across my live stack."
 briefing:
-  - "Benchmarking Gemini 4 Neon, Carbon, and Hydrogen against DeepSeek V4.1, Kimi K3.1, and Qwen 3.8 proves no single model should own 100% of traffic."
-  - "Routing 80% of structured execution to MIT/Apache open weights, 15% to fast multimodal orchestrators, and 5% to deep planners cuts spend 75%."
+  - "Benchmarking Gemini 4 Neon, Carbon, and Hydrogen against DeepSeek V4.1, Kimi K3.1, and Qwen 3.8 proves no single model should own every workflow."
+  - "Routing routine structured extraction to MIT/Apache open weights while saving frontier multimodal and reasoning models for complex ambiguity cuts inference cost sharply."
   - "Externalizing model IDs behind one OpenAI-compatible router lets your team adopt stronger checkpoints in under five minutes."
 track: "models-rigs"
 tags: ["economics", "local-models", "open-weights", "deepseek", "cost-benefit"]
@@ -16,7 +16,7 @@ draft: false
 
 Every time frontier labs and open-weight teams drop major checkpoints in the same month, CTOs message me asking which single model ID should win their production config. Last month I ran Google's `Gemini 4` lineup (`Neon`, `Carbon`, and `Hydrogen`) alongside `Claude` head-to-head against `DeepSeek V4.1 Flash`, `Kimi K3.1 Pro`, and local `Qwen 3.8-27B` across my own live workflows.
 
-The surprise was not which checkpoint topped the leaderboard overall. It was how decisively a freshly tuned three-tier routing split beat every single-provider stack on both wall-clock speed and monthly margin.
+The surprise was not which checkpoint topped the leaderboard overall. It was how decisively matching models to workload complexity beat every single-provider stack on both wall-clock speed and monthly margin.
 
 ## What surprised me in live workflow benchmarks
 
@@ -26,43 +26,43 @@ Public launch charts rarely show how a model behaves inside a twenty-step reposi
 
 On dense multimodal inputs (long call recordings, slide decks, and multi-file repo plans), `Gemini 4 Neon` (`$3/$15` per 1M tokens, `$0.15` cached reads, ~100 tok/s) earned its spot quickly. Tunable thinking budgets (`low` through `xhigh`) let me pay for deep deliberation only when ambiguity spikes, while delegating parallel file scans cleanly to `Hydrogen` (`$1.50/$7.50`).
 
-Heavyweight escalation tiers (`Carbon` and `Claude Opus`) still lead on subtle cross-service deadlocks and architectural trade-offs. Invoking them on routine cron webhooks, however, burns budget with zero measurable accuracy gain.
+Heavyweight reasoning models (`Carbon` and `Claude Opus`) still lead on subtle cross-service deadlocks and architectural trade-offs. Invoking them on routine cron webhooks, however, burns budget with zero measurable accuracy gain.
 
 ### Open-weight parity on bounded execution
 
-The real margin surprise showed up in Tier 0 execution. Across bounded SQL migrations, CSV triage, and strict JSON schema extraction, MIT-licensed `DeepSeek V4.1 Flash` (`1M` context) matched frontier single-pass accuracy at roughly one-tenth the uncached API cost.
+The real margin surprise showed up in high-volume structured execution. Across bounded SQL migrations, CSV triage, and strict JSON schema extraction, MIT-licensed `DeepSeek V4.1 Flash` (`1M` context) matched frontier single-pass accuracy at roughly one-tenth the uncached API cost.
 
 Meanwhile, `Qwen 3.8-27B` (`Apache 2.0`, `17 GB` at 4-bit) handled private chart vision and local repo diffs with zero external data egress. For twenty-turn research and coding trajectories, `Kimi K3.1 Pro` (`2.8T` total / `104B` active) held context remarkably well once paired with strict `max_tokens` caps inside [verified agent loops](/blog/loop-engineering).
 
 ## How I rerouted my daily routing stack
 
-Instead of crowning one universal winner, I rewired my gateway so eighty percent of routine turns run near-free, fifteen percent hit cached multimodal orchestrators, and five percent escalate to deep planners:
+Instead of crowning one universal winner, I wired my gateway by task complexity and data sensitivity: routine extraction runs on permissive open weights, multimodal orchestration hits cached fast frontier endpoints, and deep planners only trigger on hard ambiguity or verifier failures:
 
 <figure class="editorial-figure">
-  <svg viewBox="0 0 720 200" role="img" aria-label="80-15-5 three-tier model routing cascade">
+  <svg viewBox="0 0 720 200" role="img" aria-label="Workload-based model routing cascade across open-weight, multimodal, and deep reasoning models">
     <rect x="8" y="8" width="704" height="184" rx="8" fill="#F7F8FA" stroke="#DCE0E6" />
     <rect x="28" y="24" width="664" height="46" rx="6" fill="#FFFFFF" stroke="#1E6B52" stroke-width="1.5" />
-    <text x="46" y="44" fill="#1E6B52" font-size="12" font-weight="600">Tier 0 · Fast Subagent and Structured Extraction (~80% of all turns)</text>
+    <text x="46" y="44" fill="#1E6B52" font-size="12" font-weight="600">Routine Execution &amp; Structured Extraction (Fast Open Weights)</text>
     <text x="46" y="60" fill="#15181E" font-size="10">DeepSeek V4.1 Flash (MIT) · Local Qwen 3.8-27B (Apache 2.0) · Hydrogen / Haiku</text>
     <rect x="84" y="78" width="552" height="46" rx="6" fill="#FFFFFF" stroke="#DCE0E6" />
-    <text x="102" y="98" fill="#15181E" font-size="12" font-weight="600">Tier 1 · Multimodal Orchestrator and Daily Planner (~15% of turns)</text>
-    <text x="102" y="114" fill="#5D6472" font-size="10">Gemini 4 Neon · Claude Sonnet · Kimi K3.1 Pro (90% prefix cache + thinking caps)</text>
+    <text x="102" y="98" fill="#15181E" font-size="12" font-weight="600">Multimodal Orchestration &amp; Daily Planning (Cached Frontier)</text>
+    <text x="102" y="114" fill="#5D6472" font-size="10">Gemini 4 Neon · Claude Sonnet · Kimi K3.1 Pro (prefix cache + thinking caps)</text>
     <rect x="156" y="132" width="408" height="46" rx="6" fill="#FFFFFF" stroke="#15181E" />
-    <text x="174" y="152" fill="#15181E" font-size="12" font-weight="600">Tier 2 · Deep Architectural Escalation (~5% of turns)</text>
+    <text x="174" y="152" fill="#15181E" font-size="12" font-weight="600">Deep Architectural Escalation (Reasoning Models)</text>
     <text x="174" y="168" fill="#5D6472" font-size="10">Gemini 4 Carbon · Claude Opus (invoked after 2x verifier failure)</text>
   </svg>
-  <figcaption>Figure 1: My routing cascade routes routine extraction to permissive open weights while saving frontier multimodal and reasoning tiers for hard ambiguity.</figcaption>
+  <figcaption>Figure 1: Workload-based routing sends routine extraction to permissive open weights while saving frontier multimodal and reasoning models for hard ambiguity.</figcaption>
 </figure>
 
-Here is the exact workload-to-tier mapping running in my stack today:
+Here is the exact workload-to-model mapping running in my stack today:
 
 | Production Workload | My Primary Route | Fallback or Escalation | Cost and Governance Guardrail |
 |---|---|---|---|
-| **Multi-file coding & tool loops** | `Neon` or `Sonnet` orchestrating Tier 0 workers | `Carbon` or `Opus` after 2 test failures | Gate every patch behind `tsc` and `vitest` worktrees |
-| **Call recordings, decks & 100-page PDFs** | `Gemini 4 Neon` (`1M` context, `medium` thinking) | `Carbon` on dense cross-doc contradictions | Pin repeated corpus prefixes for ~90% cache discount |
+| **Multi-file coding & tool loops** | `Neon` or `Sonnet` orchestrating fast worker calls | `Carbon` or `Opus` after 2 test failures | Gate every patch behind `tsc` and `vitest` worktrees |
+| **Call recordings, decks & 100-page PDFs** | `Gemini 4 Neon` (`1M` context, `medium` thinking) | `Carbon` on dense cross-doc contradictions | Pin repeated corpus prefixes for cache discount |
 | **High-volume CSV triage & JSON schemas** | `DeepSeek V4.1 Flash` or hosted `Qwen 3.8` | `Hydrogen` on malformed upstream HTML | Enforce strict JSON Schema validation before DB writes |
 | **Regulated legal, clinical & board files** | Local `Qwen 3.8-27B` on [owned unified memory](/blog/mac-studio-512gb-vs-dgx-spark) | Local `MiniMax M3.1` sparse MoE | Publish internally only via [zero-port Tailscale](/blog/autonomous-ai-rig-tailscale-guide) |
-| **Scheduled market & competitor sweeps** | Tier 1 planner + Tier 0 parallel extractors | Halt queue on budget threshold | Enforce per-run dollar caps ([startup token controls](/blog/token-budgeting-for-startups)) |
+| **Scheduled market & competitor sweeps** | Orchestrator planner + parallel open-weight extractors | Halt queue on budget threshold | Enforce per-run dollar caps ([startup token controls](/blog/token-budgeting-for-startups)) |
 
 ## How to make this routing pattern work for your team
 
@@ -76,21 +76,21 @@ Third, maintain a twenty-five-case [private regression harness](/blog/eval-harne
 
 ### Guarding against silent thinking-token bloat
 
-One subtle billing trap surfaced during my `Neon` and `Kimi K3.1` runs: leaving reasoning effort on `high` for routine JSON classification quietly triples output tokens without raising accuracy. Pin thinking budgets to `low` or `none` on structured Tier 0 and Tier 1 extraction calls, and enable deep deliberation strictly on planning or escalation turns.
+One subtle billing trap surfaced during my `Neon` and `Kimi K3.1` runs: leaving reasoning effort on `high` for routine JSON classification quietly triples output tokens without raising accuracy. Pin thinking budgets to `low` or `none` on structured extraction calls, and enable deep deliberation strictly on planning or escalation turns.
 
-Combine that cap with prefix context caching on long system prompts or 100-page reference packets. Caching cuts repeated input reads by roughly ninety percent, turning expensive multimodal synthesis into a predictable daily operating line item.
+Combine that cap with prefix context caching on long system prompts or 100-page reference packets. Caching cuts repeated input reads sharply, turning multimodal synthesis into a predictable daily operating line item.
 
 ## Steal this starter spec: model routing rulebook
 
-Drop this configuration directly into your gateway or service config to mirror my current three-tier setup:
+Drop this configuration directly into your gateway or service config to mirror my current routing setup:
 
 ```yaml
-# model-routing-rulebook.yaml (80 / 15 / 5 Stack)
+# model-routing-rulebook.yaml
 models:
-  tier_0_workhorse: "deepseek-v4.1-flash"      # 80%: JSON, SQL, triage, subagent grep
-  tier_0_private_local: "qwen-3.8-27b-q4"      # 100% of regulated PII / board docs
-  tier_1_orchestrator: "gemini-4-neon"         # 15%: Multimodal synthesis & loop plans
-  tier_2_escalation: "claude-opus"             # 5%: Cross-repo deadlocks & 2x retries
+  worker_fast: "deepseek-v4.1-flash"           # JSON, SQL, triage, subagent grep
+  private_local: "qwen-3.8-27b-q4"             # Regulated PII, contracts, board docs
+  orchestrator: "gemini-4-neon"                # Multimodal synthesis & loop plans
+  escalation: "claude-opus"                    # Cross-repo deadlocks & 2x retries
 
 controls:
   neon_default_thinking_budget: "low"          # Bump to "high" only on planning turns
@@ -99,6 +99,6 @@ controls:
   escalate_on_verifier_exit_code_nonzero: 2
 ```
 
-If you route across multiple providers, lock in zero-retention endpoints and automatic fallbacks with [OpenRouter provider routing controls](https://openrouter.ai/docs/features/provider-routing), then compare your task pass rates against [How to Cut AI Agent Costs by 70%](/blog/cost-quality-pareto-coding-agents) and [Three Ways to Host Open-Weight AI Models](/blog/three-ways-to-run-open-weight-models).
+If you route across multiple providers, lock in zero-retention endpoints and automatic fallbacks with [OpenRouter provider routing controls](https://openrouter.ai/docs/features/provider-routing), then compare your task pass rates against [How to Cut AI Agent Costs Without Losing Accuracy](/blog/cost-quality-pareto-coding-agents) and [Three Ways to Host Open-Weight AI Models](/blog/three-ways-to-run-open-weight-models).
 
-Model your own monthly token volume inside [The Sovereign Stack](/sovereign-stack), practice building portable multi-model harnesses in [Courses](/courses), or reach out on [Work With Me](/work-with-me) for a hands-on architecture diagnostic.
+Model your own monthly token volume inside [The Sovereign Stack](/sovereign-stack), read the plain-English guides on [Courses](/courses), or reach out on [Work With Me](/work-with-me) for a hands-on architecture diagnostic.

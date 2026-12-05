@@ -84,7 +84,7 @@ export default function PillarOpenGraphImage() {
                 lineHeight: 1.4,
               }}
             >
-              The vendor-neutral 4-layer stack: portable context, scoped tool permissions,
+              The vendor-neutral structured stack: portable context, scoped tool permissions,
               evaluation loops, and human-in-the-loop governance.
             </div>
           </div>

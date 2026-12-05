@@ -60,7 +60,7 @@ const FOUR_LAYERS = [
     linkHref: '/starter-kit',
     linkLabel: 'Open the Workflow Starter Kit',
     secondaryHref: '/blog/ai-back-office',
-    secondaryLabel: 'Read the 6-Workflow Back-Office Guide',
+    secondaryLabel: 'Read the Back-Office Workflows Guide',
   },
   {
     layer: 'Layer 02 · Scoped Tooling & Capability Boundaries',
@@ -88,7 +88,7 @@ const FOUR_LAYERS = [
     summary:
       'Production agentic architecture defines explicit autonomy tiers (L1 Assist through L5 Scoped Autonomous), blast-radius caps, audit trails, and private compute paths when sensitive data cannot leave your perimeter.',
     linkHref: '/blog/the-hitl-standard',
-    linkLabel: 'Read the 5-Level HITL Standard',
+    linkLabel: 'Read the Human Approval Gates Guide',
     secondaryHref: '/stack',
     secondaryLabel: 'Inspect Reference & Private AI Stacks',
   },

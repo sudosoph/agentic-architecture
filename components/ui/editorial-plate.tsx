@@ -157,7 +157,7 @@ export const EDITORIAL_PLATES: Record<PlateKey, EditorialPlateSpec> = {
   routingDial: {
     src: '/images/model-routing-switch.jpg',
     alt: 'Macro photograph of a machined brushed-aluminum rotary selector dial on matte dark slate with emerald indicator dots',
-    caption: 'Three-Tier Model Routing · Dynamically matching latency, reasoning depth, and cost per task.',
+    caption: 'Workload-Based Model Routing · Dynamically matching latency, reasoning depth, and cost per task.',
   },
   agencyCompare: {
     src: '/images/agency-vs-inhouse.jpg',
@@ -227,7 +227,7 @@ export const EDITORIAL_PLATES: Record<PlateKey, EditorialPlateSpec> = {
   zeroInboxTrays: {
     src: '/images/zero-inbox-buckets.jpg',
     alt: 'Four walnut and matte-aluminum desk sorting trays aligned on sunlit white oak, three clear and one holding two cream cards',
-    caption: 'Four-Bucket Draft-First Triage · Turning inbox overload into a ten-minute morning approval queue.',
+    caption: 'Draft-First Inbox Triage · Turning inbox overload into a ten-minute morning approval queue.',
   },
   openWeightTiers: {
     src: '/images/open-weight-hosting.jpg',

@@ -64,7 +64,7 @@ const DEPTS: Record<DeptKey, DeptSpec> = {
     buyVertical:
       'Managed cloud VPC inference gateways (Bedrock / Vertex / Foundry) and CI observability plumbing.',
     buildInHouse:
-      'Build In-House: Domain state-machine harnesses, 25-case binary Golden Eval suites, 4-legged OAuth scopes, and 3-tier model routers.',
+      'Build In-House: Domain state-machine harnesses, 25-case binary Golden Eval suites, scoped OAuth boundaries, and workload-based model routers.',
     moduleHref: '/courses/3-1-production-harnesses-multi-model-routing',
     moduleLabel: 'Syllabus 03: Harnesses & Golden Evals',
   },
@@ -75,12 +75,12 @@ const PRIVACY_TIERS: Record<
   { label: string; modelStrategy: string; securityNote: string; curriculumNote: string }
 > = {
   standard: {
-    label: 'Amber: Enterprise Cloud',
+    label: 'Internal Enterprise Cloud',
     modelStrategy:
-      '80% Fast Subagent Tier + 15% Enterprise Workhorse + 5% Frontier Deep Reasoning on hard escalations.',
+      'Fast models for routine extraction and synthesis, paired with frontier reasoning models on complex architecture or judgment calls.',
     securityNote:
       'Use contractual no-training Enterprise plans (such as unified desktop Cowork + governed MCP extensions) with SSO and scoped folder mounts.',
-    curriculumNote: 'Covered in Syllabus 01 (Model Matrix & Workspace Governance).',
+    curriculumNote: 'Covered in Lesson 1.1 (Picking the Right AI Model).',
   },
   zdr: {
     label: 'Regulated: Zero-Retention / 3P VPC',
@@ -88,15 +88,15 @@ const PRIVACY_TIERS: Record<
       'Direct Zero-Data-Retention (ZDR) APIs or 3P Cloud VPC Gateways with cross-family verification checks.',
     securityNote:
       'Zero vendor abuse-log retention; conversation history and audit hashes stay inside your own VPC and covered BAA/DPA.',
-    curriculumNote: 'Covered in Syllabus 02 & 03 (Regulated Harnesses & 4-Legged OAuth).',
+    curriculumNote: 'Covered in Lesson 2.1 & 3.1 (Build vs. Buy & Production Harnesses).',
   },
   sovereign: {
-    label: 'Red: Private Open-Weight Rig',
+    label: 'Confidential: Private Open-Weight Node',
     modelStrategy:
-      'Permissive Open-Weight MoE & Dense Models (Apache 2.0 / MIT tiers) served via vLLM or llama.cpp on private unified-memory nodes.',
+      'Permissive Open-Weight MoE & Dense Models (Apache 2.0 / MIT) served via vLLM or llama.cpp on private unified-memory nodes.',
     securityNote:
       'Zero external packet egress over encrypted Tailscale Serve; scripts never silently fall back to public APIs.',
-    curriculumNote: 'Covered in Syllabus 04 (The Sovereign AI Stack & Rig Setup).',
+    curriculumNote: 'Covered in Lesson 4.1 (When Running Your Own Models Wins).',
   },
 }
 

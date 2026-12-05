@@ -50,6 +50,8 @@ Typical engagement scope runs [timeline] and delivers [concrete measurable outco
 - Example B (Scope pushback): [paste 1 real boundary-setting reply]
 ```
 
+![A few plain documents that describe how your company works, shared by every tool and teammate.](/images/inline-context-folder-shelf.jpg)
+
 ## Choose lightweight glue your operators can audit
 
 Lean organizations rarely need complex custom middleware to run back-office prep. Pair tools your team can inspect without filing an engineering ticket:
@@ -61,7 +63,7 @@ Lean organizations rarely need complex custom middleware to run back-office prep
 | **Workflow Orchestration** | n8n or lightweight webhooks | Connects calendar events, web enrichment, and transcripts |
 | **Human Sign-Off Gate** | Gmail Drafts + shared tracker | Holds every external reply until a human clicks Send |
 
-Following [The 5 Levels of AI Autonomy](/blog/the-hitl-standard), Level 2 (Stage in Drafts) builds trust fastest. Workflows perform ninety percent of the gathering and first-drafting, while a human verifies outbound facts in ten seconds.
+Following [Human Approval Gates for Production AI](/blog/the-hitl-standard), Level 2 (Stage in Drafts) builds trust fastest. Workflows perform ninety percent of the gathering and first-drafting, while a human verifies outbound facts in ten seconds.
 
 ### Keep error handling loud and simple
 
@@ -75,7 +77,7 @@ Each of these three loops scores 18 or higher on my [Workflow Readiness Scorecar
 
 When a prospect books time on your calendar, trigger a lookup on their company domain and intake answers. Summarize what their firm does, flag likely bottlenecks against `company-context.md`, drop a one-page brief into Docs thirty minutes before the call, and stage a three-bullet agenda confirmation.
 
-### Workflow 2: Four-bucket Draft-First inbox triage
+### Workflow 2: Draft-First inbox triage
 
 Passive inbox summaries just give you a second document to read. Apply our [Zero-Inbox Agent](/blog/the-zero-inbox-agent) buckets instead: archive automated noise, stage routine scheduling or FAQ replies in Gmail Drafts, attach account history to complex client threads, and queue a polite Day-5 check-in whenever a proposal goes quiet.
 
@@ -120,6 +122,8 @@ Fixing task selection requires neither a new SaaS subscription nor an executive 
 
 
 
+![Score tasks before you automate them; most of the value sits in a handful of recurring chores.](/images/inline-readiness-scorecard.jpg)
+
 ## How the 25-point task readiness scorecard works
 
 Every recurring operational task sits on four measurable scales from 1 to 5. Because weekly frequency dominates financial payback, volume counts double in the formula `agent_readiness = (volume x 2) + variability + consequence + structured_signal`, yielding a score from 5 to 25.
@@ -131,7 +135,7 @@ Every recurring operational task sits on four measurable scales from 1 to 5. Bec
 | **3. Error Safety** | `1x` | Catastrophic legal or cash risk | Visible but recoverable | Internal draft only |
 | **4. Structured Signal** | `1x` | Scattered messy free text | Semi-structured emails | Clean API or form row |
 
-Consequence is scored positively for safety: `1` means catastrophic exposure, while `5` means an error stays internal until reviewed. Each scored task maps directly to one of four action buckets aligned with my [5 Levels of AI Autonomy](/blog/the-hitl-standard):
+Consequence is scored positively for safety: `1` means catastrophic exposure, while `5` means an error stays internal until reviewed. Each scored task maps directly to one of four action buckets aligned with my [Human Approval Gates for Production AI](/blog/the-hitl-standard):
 
 | Score Range | Bucket | Operating Rule | Typical Example |
 |---|---|---|---|
@@ -179,7 +183,7 @@ Formula: Score = (Volume * 2) + Variability + Safety + Signal (Max 25)
 
 Capture concrete actions ("reconcile Stripe payouts against QuickBooks") rather than vague departments ("finance"), and cap scoring at two minutes per row. Remember that readiness scores rank business return rather than integration effort, so verify API access before committing a sprint.
 
-Once your top three tasks emerge, wire them using the patterns in [The 6-Workflow AI Back Office](/blog/ai-back-office) or build them step by step inside [The Agentic Architect Lab](/courses).
+Once your top three tasks emerge, wire them using the patterns in [Back-Office Workflows to Automate Before Your Next Hire](/blog/ai-back-office) or build them step by step inside [The Agentic Architect Lab](/courses).
 
 ---
 
@@ -198,6 +202,8 @@ That tension resolves immediately once you separate **internal preparation** fro
 A reliable architecture never asks whether a model *can* call an external tool. Instead, it asks what happens to your cash, compliance posture, or client relationships on the two percent of runs where the model guesses wrong.
 
 
+
+![Anything that leaves the building waits for a person to approve it.](/images/inline-human-approval-stamp.jpg)
 
 ## How the five-rung autonomy ladder maps to error consequence
 
@@ -341,7 +347,7 @@ To set up portable local operating rules without handing away inbox keys, grab t
 
 *Canonical web edition: https://agenticarchitect.ai/blog/the-zero-inbox-agent*
 
-Inbox summarizers solve the wrong half of email overload. Reading a three-sentence bullet summary saves zero minutes when you still have to open four tabs, look up the sender's last invoice or support ticket, and write a reply from scratch. A real zero-inbox workflow classifies inbound mail into four buckets, pulls supporting records in parallel, and stages finished drafts for a ten-second human check.
+Inbox summarizers solve the wrong half of email overload. Reading a three-sentence bullet summary saves zero minutes when you still have to open four tabs, look up the sender's last invoice or support ticket, and write a reply from scratch. A real inbox triage workflow classifies incoming mail by action, pulls supporting records in parallel, and stages finished drafts for a quick human check.
 
 ## Why inbox summarizers leave the hardest work untouched
 
@@ -351,56 +357,54 @@ Second, the real cognitive load sits in **deciding and drafting**: matching poli
 
 Third, serious replies depend on records living outside your mail client. Answering a customer renewal question requires checking current plan tier, recent ticket history, and open calendar windows. Combining **triage, context retrieval, and draft staging** prepares the entire response before you touch the keyboard.
 
-## How the four-bucket triage router splits daily mail
+## Sort incoming mail by action, not by topic
 
-Instead of treating every message identically, a fast classifier routes each inbound email into one of four action buckets, matching the Draft-First discipline in [The 6-Workflow AI Back Office](/blog/ai-back-office):
+Instead of treating every message identically, a fast classifier routes each inbound email into one of four straightforward paths, matching the Draft-First discipline in [Back-Office Workflows to Automate Before Your Next Hire](/blog/ai-back-office):
 
-| Triage Bucket | Typical Share | Automated Workflow Action | Human Action | Example Inbound Threads |
-|---|---|---|---|---|
-| **1. Auto-Action** | `~15%` | Archives noise or logs known recurring receipts | None (logged for weekly audit) | Out-of-office bounces, shipping notices, recurring internal RSVPs |
-| **2. Draft-for-Approval** | `~50%` | Fetches account context and stages full reply in Drafts | 10-second review, edit, or one-tap send | Pricing FAQs, scheduling requests, standard client status checks |
-| **3. Surface-With-Context** | `~25%` | Skips drafting; attaches account history and open docs | Writes custom reply using pre-pulled dossier | Scope change requests, churn risk signals, ambiguous partner pitches |
-| **4. Immediate Escalate** | `~10%` | Flags thread at top of queue without touching reply | Handles directly from scratch | Legal notices, contract redlines, investor updates, VIP contacts |
+| Action Path | Automated Workflow Action | Human Action | Example Inbound Threads |
+|---|---|---|---|
+| **Handle Automatically** | Archives noise or logs known recurring receipts | None (logged for weekly audit) | Out-of-office bounces, shipping notices, recurring internal RSVPs |
+| **Draft for Quick Review** | Fetches account context and stages full reply in Drafts | Quick review, edit, or one-tap send | Pricing FAQs, scheduling requests, standard client status checks |
+| **Pull Context Only** | Skips drafting; attaches account history and open docs | Writes custom reply using pre-pulled dossier | Scope change requests, churn risk signals, ambiguous partner pitches |
+| **Escalate Untouched** | Flags thread at top of queue without touching reply | Handles directly from scratch | Legal notices, contract redlines, investor updates, VIP contacts |
 
-This `15 / 50 / 25 / 10` distribution stays remarkably consistent across founders and operations leads. Half of daily volume lands in `Bucket 2`, where reviewing a complete draft takes ten seconds instead of ten minutes.
+Most predictable daily volume lands in **Draft for Quick Review**, where checking a complete, context-grounded reply takes seconds instead of ten minutes of tab switching.
 
-One confidence guardrail keeps routing safe: whenever classifier confidence falls under `0.70`, the thread promotes one bucket higher (`Bucket 2` moves to `Bucket 3`, and `Bucket 3` moves to `Bucket 4`). Over-escalating costs thirty seconds of typing, whereas auto-acting on an ambiguous message risks an embarrassing misfire.
+One confidence guardrail keeps routing safe: whenever classifier confidence falls under `0.70`, the thread promotes automatically to a more conservative path (from staged draft to context-only, or from context-only to direct escalation). Over-escalating costs thirty seconds of typing, whereas auto-acting on an ambiguous message risks an embarrassing misfire.
 
 ## Inside the local-first retrieval and drafting pipeline
 
-Because an executive inbox holds client contracts, pricing discussions, and personnel notes, I run this five-stage pipeline locally on my workstation using open-weight models from [The Sovereign Stack](/sovereign-stack) orchestrated by n8n:
+Because an executive inbox holds client contracts, pricing discussions, and personnel notes, I run this pipeline locally on my workstation using open-weight models from [The Sovereign Stack](/sovereign-stack) orchestrated by n8n:
 
 
 
 ### Parallel context fetching
 
-On `Bucket 2` and `Bucket 3` threads, perceived latency comes from database lookups rather than token generation. Querying Postgres customer records, support tickets, CalDAV availability, and scoped contract folders sequentially adds sluggish multi-second pauses.
+On drafted and context-only threads, perceived latency comes from database lookups rather than token generation. Querying Postgres customer records, support tickets, CalDAV availability, and scoped contract folders sequentially adds sluggish multi-second pauses.
 
-Executing those read-only MCP calls in parallel branches inside n8n hands your local 27B drafting model a structured packet in under 500 milliseconds.
+Executing those read-only MCP calls in parallel branches inside n8n hands your local drafting model a structured packet in under 500 milliseconds.
 
 ### Why local inference protects sensitive threads
 
-Across eighty daily emails on my own inbox, this setup auto-actions twelve routine notices, stages thirty-eight replies, attaches context to twenty-two complex asks, and escalates eight high-stakes threads. Over three measured weeks, that cut inbox work by 95 minutes a day.
-
-Just as important, my [Level 2 human gate](/blog/the-hitl-standard) caught all four subtle tone errors before anything left my outbox. Running the models locally also guarantees confidential client negotiations and internal personnel threads never enter a third-party vendor's training pipeline.
+Keeping your [Draft-First human gate](/blog/the-hitl-standard) in place catches subtle tone and policy errors before anything leaves your outbox. Running the models locally or inside your own VPC also guarantees confidential client negotiations and internal personnel threads never enter a third-party vendor's training or logging pipeline.
 
 ## Steal this starter spec: Inbox-rules.md configuration and failure checks
 
-Plain-text voice and routing rules matter far more than model parameter count. Drop this `inbox-rules.md` template into your workspace alongside the files in my [Starter Kit](/starter-kit):
+Plain-text escalation and reply rules matter far more than model parameter count. Drop this `inbox-rules.md` policy into your workspace alongside the templates in my [Starter Kit](/starter-kit):
 
 ```markdown
 # inbox-rules.md - Triage & Drafting Policy
 
-### Hard Escalation Rules (Force Bucket 4)
+### Hard Escalation Rules (Never Draft Automatically)
 - Any thread mentioning contract redlines, legal terms, invoices over $5,000, or security issues.
 - Any sender listed in `vip-contacts.md` (investors, key clients, legal counsel).
-- Any classifier score with confidence under 0.70 promotes +1 bucket automatically.
+- Any classifier score with confidence under 0.70 promotes to a safer path automatically.
 
-### Calendar & Auto-Action Rules (Bucket 1)
+### Calendar & Auto-Action Rules
 - Auto-accept calendar updates ONLY for existing recurring internal or client series.
-- Never auto-accept net-new external meeting invites; stage 3 open slots in Bucket 2.
+- Never auto-accept net-new external meeting invites; stage 3 open slots in Drafts instead.
 
-### Reply Tone & Formatting Rules (Bucket 2)
+### Reply Tone & Formatting Rules
 - Never open with "I hope this finds you well" or "Thanks for reaching out."
 - Use the sender's first name once in the greeting; cap paragraph one at 2 sentences.
 - When declining a request, state the polite "no" in sentence one before giving context.
@@ -409,7 +413,7 @@ Plain-text voice and routing rules matter far more than model parameter count. D
 
 ### Three edge cases to lock down on day one
 
-Keep net-new calendar invites strictly out of `Bucket 1`, because double-booking a client deadline hurts far more than spending five seconds approving staged time slots. Second, display a persistent daily badge for `Bucket 4` escalations so high-stakes emails without pre-written drafts never sit ignored until 5 p.m. Finally, append a new bullet to `inbox-rules.md` every time you rewrite a draft twice for the same tone habit. Within two weeks, eighty percent of staged replies will sound indistinguishable from your own keyboard.
+Keep net-new calendar invites strictly out of auto-action, because double-booking a client deadline hurts far more than spending five seconds approving staged time slots. Second, display a persistent daily badge for untouched escalations so high-stakes emails without pre-written drafts never sit ignored until 5 p.m. Finally, append a new bullet to `inbox-rules.md` every time you rewrite a draft twice for the same habit. Within two weeks, staged replies reflect your actual judgment instead of generic templates.
 
 To see why narrow Draft-First Gmail scopes ([OWASP LLM08 Excessive Agency](https://owasp.org/www-project-top-10-for-large-language-model-applications/)) beat broad consumer bots, read [Are Texting and Browser AI Agents Safe for Your Inbox?](/blog/instinct-ai-vs-tab-review), or pair inbound triage with research-backed outreach in [How to Automate Sales Research Without Robotic Emails](/blog/cold-email-agent).
 
@@ -543,7 +547,7 @@ Even when your primary local coder is `Qwen 3.8-27B` (`Apache 2.0`, ~`17 GB` at 
 
 ## Honest payback math: when to buy and when to skip
 
-Before expensing an $8,500 workstation, compare your team's real token volume against [three-tier cloud routing](/blog/mixing-and-matching-open-weight-models).
+Before expensing an $8,500 workstation, compare your team's real token volume against [hybrid cloud routing](/blog/mixing-and-matching-open-weight-models).
 
 ### Solo founders and sub-15M monthly token teams
 
@@ -654,7 +658,7 @@ tailscale serve status
 
 Before calling the setup finished, lock down node ingress with [Tailscale Serve and tailnet ACL rules](https://tailscale.com/kb/1312/serve) so your local [llama.cpp](https://github.com/ggml-org/llama.cpp) server stays completely invisible to the public internet.
 
-Once your private node is online, pair it with the three-tier model routing rules in [Gemini 4 Neon vs. DeepSeek V4.1](/blog/gemini-4-neon-vs-deepseek-v4), or reach out on [Work With Me](/work-with-me) if you want help designing a private AI workflow stack for your firm.
+Once your private node is online, pair it with the workload-based model routing rules in [Gemini 4 Neon vs. DeepSeek V4.1](/blog/gemini-4-neon-vs-deepseek-v4), or reach out on [Work With Me](/work-with-me) if you want help designing a private AI workflow stack for your firm.
 
 ---
 
@@ -664,7 +668,7 @@ Once your private node is online, pair it with the three-tier model routing rule
 
 Every time frontier labs and open-weight teams drop major checkpoints in the same month, CTOs message me asking which single model ID should win their production config. Last month I ran Google's `Gemini 4` lineup (`Neon`, `Carbon`, and `Hydrogen`) alongside `Claude` head-to-head against `DeepSeek V4.1 Flash`, `Kimi K3.1 Pro`, and local `Qwen 3.8-27B` across my own live workflows.
 
-The surprise was not which checkpoint topped the leaderboard overall. It was how decisively a freshly tuned three-tier routing split beat every single-provider stack on both wall-clock speed and monthly margin.
+The surprise was not which checkpoint topped the leaderboard overall. It was how decisively matching models to workload complexity beat every single-provider stack on both wall-clock speed and monthly margin.
 
 ## What surprised me in live workflow benchmarks
 
@@ -674,29 +678,29 @@ Public launch charts rarely show how a model behaves inside a twenty-step reposi
 
 On dense multimodal inputs (long call recordings, slide decks, and multi-file repo plans), `Gemini 4 Neon` (`$3/$15` per 1M tokens, `$0.15` cached reads, ~100 tok/s) earned its spot quickly. Tunable thinking budgets (`low` through `xhigh`) let me pay for deep deliberation only when ambiguity spikes, while delegating parallel file scans cleanly to `Hydrogen` (`$1.50/$7.50`).
 
-Heavyweight escalation tiers (`Carbon` and `Claude Opus`) still lead on subtle cross-service deadlocks and architectural trade-offs. Invoking them on routine cron webhooks, however, burns budget with zero measurable accuracy gain.
+Heavyweight reasoning models (`Carbon` and `Claude Opus`) still lead on subtle cross-service deadlocks and architectural trade-offs. Invoking them on routine cron webhooks, however, burns budget with zero measurable accuracy gain.
 
 ### Open-weight parity on bounded execution
 
-The real margin surprise showed up in Tier 0 execution. Across bounded SQL migrations, CSV triage, and strict JSON schema extraction, MIT-licensed `DeepSeek V4.1 Flash` (`1M` context) matched frontier single-pass accuracy at roughly one-tenth the uncached API cost.
+The real margin surprise showed up in high-volume structured execution. Across bounded SQL migrations, CSV triage, and strict JSON schema extraction, MIT-licensed `DeepSeek V4.1 Flash` (`1M` context) matched frontier single-pass accuracy at roughly one-tenth the uncached API cost.
 
 Meanwhile, `Qwen 3.8-27B` (`Apache 2.0`, `17 GB` at 4-bit) handled private chart vision and local repo diffs with zero external data egress. For twenty-turn research and coding trajectories, `Kimi K3.1 Pro` (`2.8T` total / `104B` active) held context remarkably well once paired with strict `max_tokens` caps inside [verified agent loops](/blog/loop-engineering).
 
 ## How I rerouted my daily routing stack
 
-Instead of crowning one universal winner, I rewired my gateway so eighty percent of routine turns run near-free, fifteen percent hit cached multimodal orchestrators, and five percent escalate to deep planners:
+Instead of crowning one universal winner, I wired my gateway by task complexity and data sensitivity: routine extraction runs on permissive open weights, multimodal orchestration hits cached fast frontier endpoints, and deep planners only trigger on hard ambiguity or verifier failures:
 
 
 
-Here is the exact workload-to-tier mapping running in my stack today:
+Here is the exact workload-to-model mapping running in my stack today:
 
 | Production Workload | My Primary Route | Fallback or Escalation | Cost and Governance Guardrail |
 |---|---|---|---|
-| **Multi-file coding & tool loops** | `Neon` or `Sonnet` orchestrating Tier 0 workers | `Carbon` or `Opus` after 2 test failures | Gate every patch behind `tsc` and `vitest` worktrees |
-| **Call recordings, decks & 100-page PDFs** | `Gemini 4 Neon` (`1M` context, `medium` thinking) | `Carbon` on dense cross-doc contradictions | Pin repeated corpus prefixes for ~90% cache discount |
+| **Multi-file coding & tool loops** | `Neon` or `Sonnet` orchestrating fast worker calls | `Carbon` or `Opus` after 2 test failures | Gate every patch behind `tsc` and `vitest` worktrees |
+| **Call recordings, decks & 100-page PDFs** | `Gemini 4 Neon` (`1M` context, `medium` thinking) | `Carbon` on dense cross-doc contradictions | Pin repeated corpus prefixes for cache discount |
 | **High-volume CSV triage & JSON schemas** | `DeepSeek V4.1 Flash` or hosted `Qwen 3.8` | `Hydrogen` on malformed upstream HTML | Enforce strict JSON Schema validation before DB writes |
 | **Regulated legal, clinical & board files** | Local `Qwen 3.8-27B` on [owned unified memory](/blog/mac-studio-512gb-vs-dgx-spark) | Local `MiniMax M3.1` sparse MoE | Publish internally only via [zero-port Tailscale](/blog/autonomous-ai-rig-tailscale-guide) |
-| **Scheduled market & competitor sweeps** | Tier 1 planner + Tier 0 parallel extractors | Halt queue on budget threshold | Enforce per-run dollar caps ([startup token controls](/blog/token-budgeting-for-startups)) |
+| **Scheduled market & competitor sweeps** | Orchestrator planner + parallel open-weight extractors | Halt queue on budget threshold | Enforce per-run dollar caps ([startup token controls](/blog/token-budgeting-for-startups)) |
 
 ## How to make this routing pattern work for your team
 
@@ -710,21 +714,21 @@ Third, maintain a twenty-five-case [private regression harness](/blog/eval-harne
 
 ### Guarding against silent thinking-token bloat
 
-One subtle billing trap surfaced during my `Neon` and `Kimi K3.1` runs: leaving reasoning effort on `high` for routine JSON classification quietly triples output tokens without raising accuracy. Pin thinking budgets to `low` or `none` on structured Tier 0 and Tier 1 extraction calls, and enable deep deliberation strictly on planning or escalation turns.
+One subtle billing trap surfaced during my `Neon` and `Kimi K3.1` runs: leaving reasoning effort on `high` for routine JSON classification quietly triples output tokens without raising accuracy. Pin thinking budgets to `low` or `none` on structured extraction calls, and enable deep deliberation strictly on planning or escalation turns.
 
-Combine that cap with prefix context caching on long system prompts or 100-page reference packets. Caching cuts repeated input reads by roughly ninety percent, turning expensive multimodal synthesis into a predictable daily operating line item.
+Combine that cap with prefix context caching on long system prompts or 100-page reference packets. Caching cuts repeated input reads sharply, turning multimodal synthesis into a predictable daily operating line item.
 
 ## Steal this starter spec: model routing rulebook
 
-Drop this configuration directly into your gateway or service config to mirror my current three-tier setup:
+Drop this configuration directly into your gateway or service config to mirror my current routing setup:
 
 ```yaml
-# model-routing-rulebook.yaml (80 / 15 / 5 Stack)
+# model-routing-rulebook.yaml
 models:
-  tier_0_workhorse: "deepseek-v4.1-flash"      # 80%: JSON, SQL, triage, subagent grep
-  tier_0_private_local: "qwen-3.8-27b-q4"      # 100% of regulated PII / board docs
-  tier_1_orchestrator: "gemini-4-neon"         # 15%: Multimodal synthesis & loop plans
-  tier_2_escalation: "claude-opus"             # 5%: Cross-repo deadlocks & 2x retries
+  worker_fast: "deepseek-v4.1-flash"           # JSON, SQL, triage, subagent grep
+  private_local: "qwen-3.8-27b-q4"             # Regulated PII, contracts, board docs
+  orchestrator: "gemini-4-neon"                # Multimodal synthesis & loop plans
+  escalation: "claude-opus"                    # Cross-repo deadlocks & 2x retries
 
 controls:
   neon_default_thinking_budget: "low"          # Bump to "high" only on planning turns
@@ -733,9 +737,9 @@ controls:
   escalate_on_verifier_exit_code_nonzero: 2
 ```
 
-If you route across multiple providers, lock in zero-retention endpoints and automatic fallbacks with [OpenRouter provider routing controls](https://openrouter.ai/docs/features/provider-routing), then compare your task pass rates against [How to Cut AI Agent Costs by 70%](/blog/cost-quality-pareto-coding-agents) and [Three Ways to Host Open-Weight AI Models](/blog/three-ways-to-run-open-weight-models).
+If you route across multiple providers, lock in zero-retention endpoints and automatic fallbacks with [OpenRouter provider routing controls](https://openrouter.ai/docs/features/provider-routing), then compare your task pass rates against [How to Cut AI Agent Costs Without Losing Accuracy](/blog/cost-quality-pareto-coding-agents) and [Three Ways to Host Open-Weight AI Models](/blog/three-ways-to-run-open-weight-models).
 
-Model your own monthly token volume inside [The Sovereign Stack](/sovereign-stack), practice building portable multi-model harnesses in [Courses](/courses), or reach out on [Work With Me](/work-with-me) for a hands-on architecture diagnostic.
+Model your own monthly token volume inside [The Sovereign Stack](/sovereign-stack), read the plain-English guides on [Courses](/courses), or reach out on [Work With Me](/work-with-me) for a hands-on architecture diagnostic.
 
 ---
 

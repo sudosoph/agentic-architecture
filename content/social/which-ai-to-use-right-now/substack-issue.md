@@ -21,7 +21,7 @@ When you paste a twelve-word prompt into a blank chat thread, two expensive mist
 1. You pay frontier token or max-seat prices on routine triage and formatting that a fast workhorse model handles in two seconds.
 2. Worse, because browser threads evaporate between tasks, the model has to *guess* 85% of your company's unwritten operating standards, qualification boundaries, and tone every single morning.
 
-### The 4-Lane Routing Map (Copy This Setup)
+### The Workload-Based Routing Map (Copy This Setup)
 
 Instead of stacking more SaaS wrappers, split your week's work across four clean lanes:
 

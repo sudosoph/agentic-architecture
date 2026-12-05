@@ -42,7 +42,7 @@ Before signing six disconnected tools that cannot share company context, run a t
 Full department-by-department guide:
 https://agenticarchitect.ai/blog/vertical-ai-vs-bespoke-api-harnesses?utm_source=linkedin&utm_medium=organic&utm_campaign=launch-kit&utm_content=post-2
 
-### Post 3 · Three-Tier Model Routing & Subscription Math
+### Post 3 · Workload-Based Model Routing & Subscription Math
 You do not need to route 100% of company traffic to your priciest flagship endpoint, and you do not need $200/month of overlapping AI wrappers.
 
 Routing 80% of routine triage and JSON extraction to fast workhorse or permissive open-weight models while reserving deep reasoning for the hardest 5% cuts inference spend by 70% to 84% without hurting quality.

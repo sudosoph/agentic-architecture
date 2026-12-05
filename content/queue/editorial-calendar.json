@@ -12,7 +12,7 @@
     "id": "cal-2026-11-30-substack-flagship-routing",
     "date": "2026-11-30",
     "channel": "Substack Flagship Issue + LinkedIn",
-    "title": "I Audited Five $200/Month AI Stacks Last Month. Here Is the $32 4-Lane Setup That Beat All of Them.",
+    "title": "I Audited Five $200/Month AI Stacks Last Month. Here Is the $32 Workload-Based Setup That Beat All of Them.",
     "targetUrl": "https://agenticarchitect.ai/blog/which-ai-to-use-right-now",
     "status": "Drafted & Ready",
     "draftText": "Most teams do not have an AI intelligence problem right now. They have five overlapping $20 to $200 monthly subscriptions and zero shared context.\n\nWhen I map a team's actual Monday workload, six recurring jobs fit cleanly into four lanes:\n- 1 everyday folder workspace (Claude Projects / Cowork)\n- Metered fast workhorse models for 80% of sorting and prep\n- Deep reasoning reserved strictly for the 20% of messy judgment calls\n- Optional private open-weights when client data cannot leave your perimeter\n\nPlain-English model routing guide in the first comment."

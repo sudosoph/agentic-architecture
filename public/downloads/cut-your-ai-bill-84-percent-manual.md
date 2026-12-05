@@ -15,7 +15,7 @@ Instead of paying recurring per-seat markups across disconnected scheduling, wor
 | Uptime & Alerts | Uptime Kuma | ~80 MB | Health checks & alerts |
 | Shared Database & Backups | Postgres 16 + daily Restic | ~400 MB | Encrypted state & off-site backups |
 
-## 2. Three-Tier Model Routing Cascade (70% to 84% API Savings)
+## 2. Workload-Based Model Routing Cascade (70% to 84% API Savings)
 
 Never route 100% of background classification, schema extraction, or test scaffolding turns to your priciest reasoning model:
 

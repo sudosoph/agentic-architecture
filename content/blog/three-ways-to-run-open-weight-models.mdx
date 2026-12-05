@@ -74,7 +74,7 @@ Production teams rarely choose one path exclusively; they combine all three arou
 
 1. **Owned local laptops for inner-loop coding:** Two 96GB Framework 16 workstations (~$110/month amortized over five years) replace $800+ per month in metered dev tokens and eliminate retry rationing.
 2. **Serverless OSS API for spiky customer traffic:** Hosted `8B` to `27B` endpoints absorb unpredictable daytime product spikes for roughly $200/month with zero autoscaling pager duty.
-3. **Spot GPU container for batch pipelines:** Scheduled triage and OCR workers run on RunPod or Modal spot GPUs for ~$360/month, bringing the **entire company AI stack to ~$670/month** versus $1,600+ on unrouted proprietary SaaS ([pair with my 3-tier routing guide](/blog/mixing-and-matching-open-weight-models)).
+3. **Spot GPU container for batch pipelines:** Scheduled triage and OCR workers run on RunPod or Modal spot GPUs for ~$360/month, bringing the **entire company AI stack to ~$670/month** versus $1,600+ on unrouted proprietary SaaS ([pair with my workload-based routing guide](/blog/mixing-and-matching-open-weight-models)).
 
 The dollar savings look great on a P&L, yet the compounding effect on engineering velocity matters even more. Once inner-loop iterations run on electricity and batch spikes sit on cheap spot instances, builders run wider evaluations and ship sturdier features without waiting on procurement sign-off.
 

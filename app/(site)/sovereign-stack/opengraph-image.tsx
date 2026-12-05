@@ -84,7 +84,7 @@ export default function SovereignStackOgImage() {
                 lineHeight: 1.4,
               }}
             >
-              Vendor-neutral unified-memory benchmarks, three-tier open-weight routing, encrypted
+              Vendor-neutral unified-memory benchmarks, hybrid open-weight routing, encrypted
               Tailscale meshes, and deterministic loop verifiers.
             </div>
           </div>

@@ -17,14 +17,14 @@
     "day": 3,
     "subject": "Protect sensitive data and review before anything is sent",
     "goal": "Separate owned folder memory from stateless Zero-Data-Retention APIs and hold external actions behind draft-first review.",
-    "body": "Unchecking model training in a SaaS wrapper does not wipe retained server logs. Enforce Green/Amber/Red data boundaries and stage drafts for a 10-second human review.",
+    "body": "Unchecking model training in a SaaS wrapper does not wipe retained server logs. Enforce clear data sensitivity boundaries and stage drafts for a 10-second human review.",
     "ctaUrl": "https://agenticarchitect.ai/courses/3-1-production-harnesses-multi-model-routing"
   },
   {
     "day": 4,
     "subject": "Pick your first workflow and decide what comes next",
     "goal": "Run a 5-point binary pass/fail check on memory portability, tool scopes, 15 real test cases, data tiers, and human sign-off.",
-    "body": "Verify portable Markdown memory, least-privilege connectors, 15 messy real-world test cases, Green/Amber/Red compliance, and human review gates before scaling any workflow to a team.",
+    "body": "Verify portable Markdown memory, least-privilege connectors, 15 messy real-world test cases, data privacy compliance, and human review gates before scaling any workflow to a team.",
     "ctaUrl": "https://agenticarchitect.ai/courses"
   }
 ]

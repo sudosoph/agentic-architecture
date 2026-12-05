@@ -36,7 +36,7 @@ const PROFILES: Record<
     freebieLabel: 'Download 84% Cost-Cut Manual',
   },
   'local-workhorse': {
-    label: '2. 128GB Team Node + 3-Tier Loop Routing',
+    label: '2. 128GB Team Node + Hybrid Loop Routing',
     subtitle: 'Worktree CI loops, Qwen 3.8-27B / DeepSeek V4.1 routing, ~150M tokens/mo',
     ossStack: 'llama.cpp (HIP/CUDA/MLX) + Qwen 3.8-27B + Frontier Escalation + Tailscale Serve',
     hardwareSpec:

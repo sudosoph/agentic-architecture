@@ -4,7 +4,7 @@ Aligned across the **3-Surface Ecosystem** (`agenticarchitect.ai` Swiss Studio M
 
 | Date | Day | Surface & Format | Title / Hook | Funnel & Surface Destination | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **2026-11-26** | **Thu** | **Canonical Blog Essay #35** (`agenticarchitect.ai/blog`) | *Which AI and Workspace Setup to Use Right Now: The 45-Minute Routing Guide* (6-job matrix + 4-lane Swiss SVG schematic) | Unlocked Module 1.1 (`/courses/1-1-2026-ai-landscape-model-matrix`) + `/starter-kit` | **Published Live** |
+| **2026-11-26** | **Thu** | **Canonical Blog Essay #35** (`agenticarchitect.ai/blog`) | *Which AI and Workspace Setup to Use Right Now: The 45-Minute Routing Guide* (6-job matrix + workload-based Swiss SVG schematic) | Unlocked Module 1.1 (`/courses/1-1-2026-ai-landscape-model-matrix`) + `/starter-kit` | **Published Live** |
 | **2026-11-27** | **Fri** | **Substack Note #1 + LinkedIn Carousel** | *Blank-tab amnesia vs. the 4-file folder workspace* + 6-Slide Saveable Routing Cheat Sheet | `/blog/which-ai-to-use-right-now?utm_source=linkedin&utm_medium=carousel` | **Drafted & Ready** |
 | **2026-11-28** | **Sat** | **15-Min Buyer Substack Replies** (Zero-Bot Human Touch) | Practitioner insights in *Ask a Chief of Staff* (Clara Ma) + *Refactoring* (Luca Rossi: durable execution + OAuth scopes) | Organic profile hover -> `agenticarchitectai.substack.com` | **Queued in Radar** |
 | **2026-11-29** | **Sun** | **Substack Note #2 + PostHog Weekly Check** | *Why most $200/mo AI stacks lose to one $20 folder workspace + $12 metered APIs* | Substack free subscribe -> 5-Day Primer | **Drafted & Ready** |

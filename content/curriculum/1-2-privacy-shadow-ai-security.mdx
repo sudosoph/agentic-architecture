@@ -5,7 +5,7 @@ title: "Privacy, Shadow AI & Infrastructure Security Tradeoffs"
 summary: "Understand exactly what happens to company data across consumer chat, Claude Enterprise / 3P cloud gateways, zero-data-retention APIs, and private open-weight nodes."
 durationMinutes: 40
 unlocked: false
-artifact: "Green / Amber / Red Data-Tiering Matrix & Enterprise AI Boundary Checklist"
+artifact: "Data Classification & Boundary Matrix & Enterprise AI Boundary Checklist"
 learningOutcomes: ["Distinguish consumer opt-out toggles, Enterprise SaaS plans, 3P cloud inference (Bedrock/Vertex/Foundry), Zero-Data-Retention (ZDR) APIs, and local open-weight compute", "Eliminate Shadow AI leaks without blocking staff productivity", "Audit local MCP extensions (.mcpb) and cloud-synced folder access on employee machines"]
 upsellBridge: "Need a formal HIPAA, SOC2, or board-level AI boundary audit? Scope a 2-Week Architecture Diagnostic on /fractional-ai-cto."
 ---
@@ -30,6 +30,6 @@ Giving desktop AI apps direct access to local folders unlocked massive productiv
 2. **Unhydrated cloud-sync hangs & accidental syncs:** Mounting OneDrive or Google Drive virtual directories can either stall local `stdio` MCP servers during bulk reads or sync unreviewed AI scratch files straight into shared client folders.
 3. **Ungoverned MCP servers:** Require vetted `.mcpb` packages or explicit admin allowlists rather than copy-pasting random community `npx` commands that inherit developer environment variables.
 
-## Replacing 20-Page Legal PDFs With a 1-Page Green / Amber / Red Rule
+## Replacing 20-Page Legal PDFs With a 1-Page Data Classification Policy
 
 Employees use "Shadow AI" (personal accounts on phones or personal tabs) when IT blocks everything without providing an approved path. Publish a single-page traffic-light table naming the exact approved tool for Green, Amber, and Red data so staff move fast inside safe walls.

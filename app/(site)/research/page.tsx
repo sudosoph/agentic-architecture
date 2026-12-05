@@ -17,7 +17,7 @@ const PILLARS = [
   {
     badge: '12 Chapters + Hardware Sizer',
     title: 'The Sovereign Stack (Monograph & Manuals)',
-    body: 'Vendor-neutral engineering benchmarks across 512GB unified-memory nodes, three-tier open-weight routing, MCP security audits, and deterministic loop verifiers.',
+    body: 'Vendor-neutral engineering benchmarks across 512GB unified-memory nodes, hybrid open-weight routing, MCP security audits, and deterministic loop verifiers.',
     href: '/sovereign-stack',
     cta: 'Open Monograph & Sizer',
   },

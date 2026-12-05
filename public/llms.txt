@@ -17,7 +17,7 @@ Sophia Stein is an AI architect specializing in workflow automation and AI engin
 - /about : Sophia Stein biography, background (Columbia CS, McKinsey, Google internal AI trainings), and operating principles
 - /blog : 37 essays across Strategy & Operations, Models & Infrastructure, and Systems Architecture
 - /blog/why-team-ai-trainings-fail-and-what-sticks : Flagship corporate AI workshop guide drawing on dozens of internal AI workshops at Google, 6+ teams trained, and 3 live public labs totaling 300+ participants
-- /blog/ai-vendor-data-liability-and-seat-compression : Executive guide to vendor chat-history liability, SaaS seat compression, and Green/Amber/Red data tiers
+- /blog/ai-vendor-data-liability-and-seat-compression : Executive guide to vendor chat-history liability, SaaS seat compression, and data-sensitivity data tiers
 - /blog/which-ai-to-use-right-now : Plain-English model routing guide mapping six core business jobs across four model lanes
 - /courses : The Agentic Architect Lab (3 tracks + 20-module syllabus + Founding Waitlist)
 - /courses/1-1-2026-ai-landscape-model-matrix : Unlocked Lesson 1.1 on frontier vs. open-weight model routing and Cowork workspaces

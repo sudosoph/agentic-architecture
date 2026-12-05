@@ -94,7 +94,7 @@
     },
     "reroute": {
       "before": "Sensitive PDFs waited for manual redaction before hitting cloud endpoints.",
-      "after": "Red-tier client documents route over Tailscale Serve to local Qwen 3.8-27B; public web research stays on fast cloud APIs.",
+      "after": "confidential client documents route over Tailscale Serve to local Qwen 3.8-27B; public web research stays on fast cloud APIs.",
       "impact": "Zero sensitive document egress with sub-4-second structured extraction per page.",
       "howItWorksForYou": [
         "Tag workflows Green (public), Amber (zero-retention API), or Red (private weights).",
@@ -370,10 +370,10 @@
     },
     "reroute": {
       "before": "90-minute slide presentations covering 15 disconnected AI tricks.",
-      "after": "Pre-workshop bottleneck intake -> Green/Amber/Red data boundary sheet -> wiring 2 real team workflows live in the room.",
+      "after": "Pre-workshop bottleneck intake -> data-sensitivity data boundary sheet -> wiring 2 real team workflows live in the room.",
       "impact": "Attendees leave with a tested workflow running in their own workspace on Monday.",
       "howItWorksForYou": [
-        "Publish a 1-page Green/Amber/Red data boundary sheet before training anyone.",
+        "Publish a 1-page data-sensitivity data boundary sheet before training anyone.",
         "Have each department bring 3 real recurring bottlenecks instead of hypothetical prompts.",
         "Measure success by active workflows at Day 30, not post-session survey smiles."
       ]
@@ -397,7 +397,7 @@
     "benchmark": {
       "metric": "Scoped OAuth & Data-Retention Visibility (%)",
       "contenders": [
-        { "name": "3-Tier Sanctioned Sandbox", "score": 94, "maxScore": 100, "costNote": "Fast 48h sign-off", "highlight": true },
+        { "name": "Workload-Based Sanctioned Sandbox", "score": 94, "maxScore": 100, "costNote": "Fast 48h sign-off", "highlight": true },
         { "name": "Blanket IT Blocklist", "score": 31, "maxScore": 100, "costNote": "Drives personal logins" }
       ],
       "surpriseNote": "Blanket bans pushed operators onto personal accounts, whereas a 48-hour greenlight rubric brought shadow workflows into versioned company accounts."

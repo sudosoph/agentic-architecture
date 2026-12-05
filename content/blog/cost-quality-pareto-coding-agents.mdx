@@ -20,10 +20,10 @@ When you measure total cost per verified passing task instead, a much cleaner pi
 
 ## Why cost per verified task beats per-token sticker math
 
-In real repository telemetry, a bounded multi-step issue reads roughly 80,000 cached and uncached input tokens and writes 12,000 output tokens across tool calls. Plotting verified test-suite pass rates against all-in dollar cost per resolved issue exposes an unmistakable three-tier curve and an expensive dead zone of mid-priced wrappers:
+In real repository telemetry, a bounded multi-step issue reads roughly 80,000 cached and uncached input tokens and writes 12,000 output tokens across tool calls. Plotting verified test-suite pass rates against all-in dollar cost per resolved issue exposes an unmistakable workload-based curve and an expensive dead zone of mid-priced wrappers:
 
 <figure class="editorial-figure">
-  <svg viewBox="0 0 720 200" role="img" aria-label="Three-tier cost versus verified accuracy routing chart">
+  <svg viewBox="0 0 720 200" role="img" aria-label="Workload-based cost versus verified accuracy routing chart">
     <rect x="8" y="8" width="704" height="184" rx="8" fill="#F7F8FA" stroke="#DCE0E6" />
     <line x1="64" y1="162" x2="684" y2="162" stroke="#DCE0E6" stroke-width="1.5" />
     <line x1="64" y1="28" x2="64" y2="162" stroke="#DCE0E6" stroke-width="1.5" />
@@ -87,12 +87,12 @@ Heavy individual contributors often beat metered token billing by using flat-rat
 
 For sensitive client repositories that cannot hit public endpoints, point Tier 0 and Tier 1 directly at a desk node over [zero-port Tailscale](/blog/autonomous-ai-rig-tailscale-guide). You preserve instant local privacy on routine edits while escalating only redacted architectural questions when deterministic tests fail twice.
 
-## Steal this starter spec: 3-tier model routing config
+## Steal this starter spec: workload-based model routing config
 
 Drop this routing policy into your agent runner or gateway config to enforce worker delegation, prompt caching, and test-gated escalation:
 
 ```yaml
-# agent-routing.yaml: 3-Tier Cost & Accuracy Policy
+# agent-routing.yaml: Workload-Based Cost & Accuracy Policy
 budget_guardrails:
   max_usd_per_issue: 3.50
   enable_prompt_caching: true

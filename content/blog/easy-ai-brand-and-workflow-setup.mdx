@@ -32,7 +32,7 @@ I fix this pattern with founders in a single focused afternoon without custom so
     <text x="278" y="38" fill="#15181E" font-size="11.5" font-weight="600">Workflow 01 · Calendar Booking to Pre-Call Brief</text>
     <text x="278" y="54" fill="#5D6472" font-size="10.5">Enriches domain and stages 1-page dossier 30m prior</text>
     <rect x="262" y="72" width="318" height="46" rx="6" fill="#F7F8FA" stroke="#DCE0E6" />
-    <text x="278" y="92" fill="#15181E" font-size="11.5" font-weight="600">Workflow 02 · Four-Bucket Draft-First Inbox</text>
+    <text x="278" y="92" fill="#15181E" font-size="11.5" font-weight="600">Workflow 02 · Draft-First Inbox Triage</text>
     <text x="278" y="108" fill="#5D6472" font-size="10.5">Stages replies in Gmail Drafts; queues Day-5 nudges</text>
     <rect x="262" y="126" width="318" height="46" rx="6" fill="#F7F8FA" stroke="#DCE0E6" />
     <text x="278" y="146" fill="#15181E" font-size="11.5" font-weight="600">Workflow 03 · Voice Memo to Canonical Essay Pack</text>
@@ -86,7 +86,7 @@ Lean organizations rarely need complex custom middleware to run back-office prep
 | **Workflow Orchestration** | n8n or lightweight webhooks | Connects calendar events, web enrichment, and transcripts |
 | **Human Sign-Off Gate** | Gmail Drafts + shared tracker | Holds every external reply until a human clicks Send |
 
-Following [The 5 Levels of AI Autonomy](/blog/the-hitl-standard), Level 2 (Stage in Drafts) builds trust fastest. Workflows perform ninety percent of the gathering and first-drafting, while a human verifies outbound facts in ten seconds.
+Following [Human Approval Gates for Production AI](/blog/the-hitl-standard), Level 2 (Stage in Drafts) builds trust fastest. Workflows perform ninety percent of the gathering and first-drafting, while a human verifies outbound facts in ten seconds.
 
 ### Keep error handling loud and simple
 
@@ -100,7 +100,7 @@ Each of these three loops scores 18 or higher on my [Workflow Readiness Scorecar
 
 When a prospect books time on your calendar, trigger a lookup on their company domain and intake answers. Summarize what their firm does, flag likely bottlenecks against `company-context.md`, drop a one-page brief into Docs thirty minutes before the call, and stage a three-bullet agenda confirmation.
 
-### Workflow 2: Four-bucket Draft-First inbox triage
+### Workflow 2: Draft-First inbox triage
 
 Passive inbox summaries just give you a second document to read. Apply our [Zero-Inbox Agent](/blog/the-zero-inbox-agent) buckets instead: archive automated noise, stage routine scheduling or FAQ replies in Gmail Drafts, attach account history to complex client threads, and queue a polite Day-5 check-in whenever a proposal goes quiet.
 

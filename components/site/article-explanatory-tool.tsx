@@ -126,7 +126,7 @@ export function ArticleExplanatoryTool({
     const annualSaved = Math.max(0, (currentMonthly - routedMonthly) * 12)
     const pctSaved =
       currentMonthly > 0 ? Math.max(0, Math.round(((currentMonthly - routedMonthly) / currentMonthly) * 100)) : 0
-    const memo = `4-Lane Routing Estimate (${teamSeats} seats, ${dailyRuns} runs/day): Replace $${currentMonthly.toLocaleString('en-US')}/mo in overlapping wrappers with $${routedMonthly.toLocaleString('en-US')}/mo (1 core folder seat + metered routing), reclaiming $${annualSaved.toLocaleString('en-US')}/yr (${pctSaved}% reduction).`
+    const memo = `Model Routing Estimate (${teamSeats} seats, ${dailyRuns} runs/day): Replace $${currentMonthly.toLocaleString('en-US')}/mo in overlapping wrappers with $${routedMonthly.toLocaleString('en-US')}/mo (1 core folder seat + metered routing), reclaiming $${annualSaved.toLocaleString('en-US')}/yr (${pctSaved}% reduction).`
 
     return (
       <Card data-testid="article-explanatory-workbench" className="mt-10 p-6 space-y-5 bg-bg">
@@ -136,7 +136,7 @@ export function ArticleExplanatoryTool({
               INTERACTIVE EXPLANATORY WORKBENCH
             </p>
             <h3 className="font-display text-xl font-semibold text-fg mt-0.5">
-              4-Lane Model Routing &amp; Wrapper Consolidation Sizer
+              Model Routing &amp; Wrapper Consolidation Sizer
             </h3>
           </div>
           <button
@@ -588,7 +588,7 @@ export function ArticleExplanatoryTool({
         </label>
 
         <div className="flex items-center justify-between rounded border border-border bg-surface px-3.5 py-2.5">
-          <span className="font-medium text-fg">Strict Red-Tier Zero Packet Egress</span>
+          <span className="font-medium text-fg">Strict Confidential Zero Packet Egress</span>
           <button
             type="button"
             onClick={() => setStrictZeroEgress(v => !v)}

@@ -259,8 +259,8 @@ function buildCarousels() {
       lead: 'Every team was overpaying for overlapping SaaS wrappers while forcing one blank browser tab to guess 85% of their business context.',
       bullets: [
         '<strong>The symptom:</strong> 5+ disconnected AI subscriptions that cannot share company memory.',
-        '<strong>The fix:</strong> One $32/mo 4-Lane Routing &amp; Folder Architecture.',
-        '<strong>Swipe through:</strong> Exact 4-lane routing map you can wire on Monday morning.',
+        '<strong>The fix:</strong> One $32/mo Workload-Based Routing &amp; Folder Architecture.',
+        '<strong>Swipe through:</strong> Exact workload-based routing map you can wire on Monday morning.',
       ],
     },
     {
@@ -279,7 +279,7 @@ function buildCarousels() {
       lead: 'Before picking models, move institutional rules into one shared Markdown folder:',
       bullets: [
         '<strong>1. operating-rules.md:</strong> Scope boundaries, turnaround SLAs, and phrases never to send.',
-        '<strong>2. qualification-rubric.md:</strong> Green / Amber / Red fit criteria.',
+        '<strong>2. qualification-rubric.md:</strong> data-sensitivity fit criteria.',
         '<strong>3. examples/:</strong> Five real gold-standard memos or client replies.',
         '<strong>4. SKILL.md:</strong> Forces the model to ask 3 clarifying questions before drafting.',
       ],
@@ -440,8 +440,8 @@ function buildCarousels() {
   ]
 
   renderHtmlToPdf(
-    buildCarouselHtml('4-Lane AI Routing Matrix', carousel1),
-    path.join(LINKEDIN_DIR, 'carousel-01-4-lane-ai-routing-matrix.pdf'),
+    buildCarouselHtml('Workload-Based AI Routing Matrix', carousel1),
+    path.join(LINKEDIN_DIR, 'carousel-01-workload-based-ai-routing-matrix.pdf'),
   )
   renderHtmlToPdf(
     buildCarouselHtml('Q1 SaaS Renewal & Data Liability Check', carousel2),
@@ -525,7 +525,7 @@ function buildSpeakerOneSheetPdf() {
     <div class="grid-2">
       <div class="card">
         <div class="card-tag">01 · Leadership, COOs &amp; Non-Technical Teams</div>
-        <h3>Navigating the Model Landscape &amp; 4-Lane Routing</h3>
+        <h3>Navigating the Model Landscape &amp; Workload-Based Routing</h3>
         <p>Plain-English executive lab translating fast-moving model shifts into clear job-to-model routing rules while retiring redundant SaaS wrapper seats.</p>
         <div class="outcome">Deliverable: Shared team model-routing rubric &amp; 90-day rollout charter.</div>
       </div>
@@ -544,7 +544,7 @@ function buildSpeakerOneSheetPdf() {
       <div class="card">
         <div class="card-tag">04 · Regulated Industries &amp; Privacy-First Firms</div>
         <h3>Zero-Retention APIs, Private Open Weights &amp; Governance</h3>
-        <p>Green/Amber/Red data classification, contractual Zero-Data-Retention controls, and cloud-vs-local unified-memory TCO sizing.</p>
+        <p>data-sensitivity data classification, contractual Zero-Data-Retention controls, and cloud-vs-local unified-memory TCO sizing.</p>
         <div class="outcome">Deliverable: Data-boundary policy matrix &amp; 36-month TCO model.</div>
       </div>
     </div>
@@ -599,7 +599,7 @@ function buildSpeakerOneSheetPdf() {
     <h2>Advisory &amp; Embedded Implementation Formats</h2>
     <div class="card" style="margin-top:6px;">
       <ul>
-        <li><strong>2-Week Stack &amp; Workflow Diagnostic:</strong> Rapid audit of current AI subscriptions, Green/Amber/Red data liability, 1 working reference workflow, and a 90-day roadmap (creditable toward follow-on sprints or workshops).</li>
+        <li><strong>2-Week Stack &amp; Workflow Diagnostic:</strong> Rapid audit of current AI subscriptions, data-sensitivity data liability, 1 working reference workflow, and a 90-day roadmap (creditable toward follow-on sprints or workshops).</li>
         <li><strong>Forward Deployed AI Sprints &amp; PE Portfolio Programs:</strong> Embedded 2-to-4 week build shadowing live operators and handing over full code, Markdown folders, and binary eval suites with zero vendor lock-in.</li>
         <li><strong>Fractional CAIO / AI CTO Retainers:</strong> Ongoing executive technical governance, hiring calibration, vendor negotiation, and architecture review (agenticarchitect.ai/fractional-ai-cto).</li>
       </ul>
@@ -644,7 +644,7 @@ Everything below is formatted for direct paste into **https://maven.com** (\`$0/
 ---
 
 ## 2. Free 35-Min Lightning Lesson #1 (Target: Thu Dec 10, 2026)
-- **Title:** \`Stop Paying $200/Mo for AI Wrappers: Build a 4-Lane Folder & Routing System\`
+- **Title:** \`Stop Paying $200/Mo for AI Wrappers: Build a Workload-Based Folder & Routing System\`
 - **Subtitle:** \`How operators and leaders replace 5 disconnected chat subscriptions with 4 plain Markdown files, right-sized routing, and 10-second Draft gates.\`
 - **What Students Will Learn (3 Bullets for Maven Landing Page):**
   1. **The 4-File Shared Context Folder:** How to structure \`operating-rules.md\`, qualification rubrics, gold examples, and an interview-first \`SKILL.md\` so you never re-explain your business in a blank chat tab.
@@ -659,7 +659,7 @@ Everything below is formatted for direct paste into **https://maven.com** (\`$0/
 - **What Students Will Learn:**
   1. Why generic "prompt engineering" slide decks evaporate within 48 hours and cause quiet productivity hoarding.
   2. Live screen-share build: converting one messy department workflow into a shared team context folder in 18 minutes.
-  3. Governance before Q1 renewals: enforcing Green / Amber / Red data tiers so staff stop pasting confidential files into unvetted browser wrappers.
+  3. Governance before Q1 renewals: enforcing data-sensitivity data tiers so staff stop pasting confidential files into unvetted browser wrappers.
 
 ---
 
@@ -669,8 +669,8 @@ Everything below is formatted for direct paste into **https://maven.com** (\`$0/
 - **Who It Is For:** Operations leaders, Chiefs of Staff, Product Managers, Founders, VPs, and technical leads who want working, governed AI workflows rather than toy chat prompts.
 - **4-Week Live Curriculum:**
   - **Week 1:** Architecture of the 4-File Shared Context Folder & Interview-First Intake Skills
-  - **Week 2:** 4-Lane Model Routing, Green/Amber/Red Data Governance & Safe Desktop Connectors (MCP)
-  - **Week 3:** Shipping Your Back-Office Loops (Pre-Call Dossiers, 4-Bucket Draft-First Inbox & Scope Extraction)
+  - **Week 2:** Workload-Based Model Routing, data-sensitivity Data Governance & Safe Desktop Connectors (MCP)
+  - **Week 3:** Shipping Your Back-Office Loops (Pre-Call Dossiers, Draft-First Draft-First Inbox & Scope Extraction)
   - **Week 4:** Team Rollout, 25-Case Pass/Fail Regression Checks & Retiring Redundant Wrapper Spend
 - **Employer Stipend Handling:** Enable Maven's built-in *Expense through your employer* receipt flow directly inside Cohort Checkout Settings once enrollment dates open.
 `

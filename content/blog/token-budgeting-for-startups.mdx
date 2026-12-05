@@ -110,6 +110,6 @@ context_and_routing_hygiene:
 
 ### Measuring cost per verified outcome
 
-In practice, pairing [Anthropic prompt caching](https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching) and [OpenTelemetry GenAI token telemetry](https://opentelemetry.io/docs/specs/semconv/gen-ai/) with the three-tier model cascade in [How to Cut AI Agent Costs by 70% Without Losing Accuracy](/blog/cost-quality-pareto-coding-agents) catches silent spend leaks on day one.
+In practice, pairing [Anthropic prompt caching](https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching) and [OpenTelemetry GenAI token telemetry](https://opentelemetry.io/docs/specs/semconv/gen-ai/) with the workload-based model routing in [How to Cut AI Agent Costs by 70% Without Losing Accuracy](/blog/cost-quality-pareto-coding-agents) catches silent spend leaks on day one.
 
 Never optimize for raw token price in isolation; measure **dollars per verified completed outcome**. A cheap unguarded loop that spirals eight times costs far more in engineering cleanup than a cached hybrid loop that passes verification on turn two. Operators cutting redundant SaaS seats and runaway API bills can follow the complete implementation inside Track 02 of [The Agentic Architect Lab](/courses).

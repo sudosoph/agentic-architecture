@@ -32,7 +32,7 @@ const AGENDA = [
     window: 'Minutes 40 to 60',
     title: 'Department Build-vs-Buy, Privacy Tiers & Next Steps',
     detail:
-      'Evaluating vertical AI platforms versus lightweight in-house workflows across Marketing, Finance, Legal, and Ops, setting Green/Amber/Red data boundaries, and open Q&A.',
+      'Evaluating vertical AI platforms versus lightweight in-house workflows across Marketing, Finance, Legal, and Ops, setting clear data sensitivity boundaries, and open Q&A.',
     outcome: '5-Day Applied AI Architecture Primer + Live Q&A',
   },
 ]
