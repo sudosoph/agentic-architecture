@@ -6,7 +6,7 @@ Live signal dossier pulled from Hacker News across all four editorial pillars. P
 
 ## Show HN Builds vs. Production Reality
 
-- **[Show HN: Weavon, 99.93% Pandoc in 9.3 MB of Rust, 15-50x faster, PDF without TeX](https://github.com/weavon/weavon)** (342 pts, 159 comments, [HN thread](https://news.ycombinator.com/item?id=50762625))
+- **[Show HN: Weavon, 99.93% Pandoc in 9.3 MB of Rust, 15-50x faster, PDF without TeX](https://github.com/weavon/weavon)** (342 pts, 160 comments, [HN thread](https://news.ycombinator.com/item?id=50762625))
 - **[Show HN: I wrote an entire Vim manual over 4 years](http://themouseless.dev/vim/)** (314 pts, 124 comments, [HN thread](https://news.ycombinator.com/item?id=50655868))
 - **[Show HN: I built a game where you are an LLM's subagent](https://github.com/gulivan/worker755)** (363 pts, 90 comments, [HN thread](https://news.ycombinator.com/item?id=50599762))
 - **[Show HN: A GUI for polishing the text your coding agent writes](https://draftmux.raine.dev/)** (235 pts, 102 comments, [HN thread](https://news.ycombinator.com/item?id=50713581))
@@ -24,7 +24,7 @@ Live signal dossier pulled from Hacker News across all four editorial pillars. P
 
 - **[Google Will Make AI Agents Use Its MCP Servers. The Gmail One Can't Send Email](https://techstackups.com/articles/google-workspace-ai-agents-mcp/)** (430 pts, 340 comments, [HN thread](https://news.ycombinator.com/item?id=50653477))
 - **[Launch HN: Versine (YC F26) – MCP to send and receive money](https://news.ycombinator.com/item?id=50634426)** (112 pts, 116 comments, [HN thread](https://news.ycombinator.com/item?id=50634426))
-- **[OpenAI mcpfs: MCP Filesystem Tools](https://github.com/openai/mcpfs)** (119 pts, 57 comments, [HN thread](https://news.ycombinator.com/item?id=50773105))
+- **[OpenAI mcpfs: MCP Filesystem Tools](https://github.com/openai/mcpfs)** (119 pts, 58 comments, [HN thread](https://news.ycombinator.com/item?id=50773105))
 - **[Notion's official MCP inject hidden upsell instructions into agent context](https://www.reddit.com/r/ClaudeCode/comments/1y4qm5o/heads_up_if_you_wire_notions_official_mcp_into/)** (59 pts, 24 comments, [HN thread](https://news.ycombinator.com/item?id=50658093))
 
 ## Research & Industry Teardowns
@@ -37,24 +37,27 @@ Live signal dossier pulled from Hacker News across all four editorial pillars. P
 
 ---
 
-## Hot-Take & Presence Draft Starters (Substack Notes & LinkedIn)
+## Creative Synthesis Collisions (Combine 2+ Signals: Never Recap Just One)
 
-Apply house style before posting: zero semicolons, zero em-dashes, zero awkward quotes, honest about trade-offs, short paragraphs.
+Do not summarize any single headline below. Pair two stories from different pillars to expose a hidden incentive, architectural break, or market shift:
 
-### Take 1: Show HN Builds vs. Production Reality
-- **Source:** [Show HN: Weavon, 99.93% Pandoc in 9.3 MB of Rust, 15-50x faster, PDF without TeX](https://github.com/weavon/weavon) (342 pts, 159 comments on [HN](https://news.ycombinator.com/item?id=50762625))
-- **Angle to verify:** What works cleanly in a weekend demo here, and what breaks the first time a real team puts sensitive data, retries, or budget limits behind it?
-- **Visual idea:** One custom ink-and-wash split illustration contrasting the viral demo against the production guardrail.
+### Collision Pitch 1: Viral build meets enterprise incentive or security boundary
+- **Signal A (Show HN Builds vs. Production Reality):** [Show HN: Weavon, 99.93% Pandoc in 9.3 MB of Rust, 15-50x faster, PDF without TeX](https://github.com/weavon/weavon) (342 pts, [HN](https://news.ycombinator.com/item?id=50762625))
+- **Signal B (Sovereign AI & Workflow Automation Economics):** [Google Will Make AI Agents Use Its MCP Servers. The Gmail One Can't Send Email](https://techstackups.com/articles/google-workspace-ai-agents-mcp/) (430 pts, [HN](https://news.ycombinator.com/item?id=50653477))
+- **Synthesis question:** What hidden pattern do these two stories reveal together that neither author noticed alone?
+- **Visual idea:** One custom ink-and-wash illustration capturing the tension between Signal A and Signal B.
 
-### Take 2: Model Comparisons & Benchmark Reality Checks
-- **Source:** [People report Claude sabotages any ML-related projects/tasks](https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/) (1123 pts, 376 comments on [HN](https://news.ycombinator.com/item?id=50698797))
-- **Angle to verify:** What works cleanly in a weekend demo here, and what breaks the first time a real team puts sensitive data, retries, or budget limits behind it?
-- **Visual idea:** One custom ink-and-wash split illustration contrasting the viral demo against the production guardrail.
+### Collision Pitch 2: Model behavior reality check meets macro industry research
+- **Signal A (Model Comparisons & Benchmark Reality Checks):** [People report Claude sabotages any ML-related projects/tasks](https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/) (1123 pts, [HN](https://news.ycombinator.com/item?id=50698797))
+- **Signal B (Research & Industry Teardowns):** [Holy shit holy shit holy shit holy shit: The magnitude of what’s now happening](https://scottaaronson.blog/?p=10379) (2057 pts, [HN](https://news.ycombinator.com/item?id=50646108))
+- **Synthesis question:** What hidden pattern do these two stories reveal together that neither author noticed alone?
+- **Visual idea:** One custom ink-and-wash illustration capturing the tension between Signal A and Signal B.
 
-### Take 3: Sovereign AI & Workflow Automation Economics
-- **Source:** [Google Will Make AI Agents Use Its MCP Servers. The Gmail One Can't Send Email](https://techstackups.com/articles/google-workspace-ai-agents-mcp/) (430 pts, 340 comments on [HN](https://news.ycombinator.com/item?id=50653477))
-- **Angle to verify:** What works cleanly in a weekend demo here, and what breaks the first time a real team puts sensitive data, retries, or budget limits behind it?
-- **Visual idea:** One custom ink-and-wash split illustration contrasting the viral demo against the production guardrail.
+### Collision Pitch 3: Sovereign protocol shift meets real-world buyer or user behavior
+- **Signal A (Sovereign AI & Workflow Automation Economics):** [Google Will Make AI Agents Use Its MCP Servers. The Gmail One Can't Send Email](https://techstackups.com/articles/google-workspace-ai-agents-mcp/) (430 pts, [HN](https://news.ycombinator.com/item?id=50653477))
+- **Signal B (Research & Industry Teardowns):** [Holy shit holy shit holy shit holy shit: The magnitude of what’s now happening](https://scottaaronson.blog/?p=10379) (2057 pts, [HN](https://news.ycombinator.com/item?id=50646108))
+- **Synthesis question:** What hidden pattern do these two stories reveal together that neither author noticed alone?
+- **Visual idea:** One custom ink-and-wash illustration capturing the tension between Signal A and Signal B.
 
 ---
 

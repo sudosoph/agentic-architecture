@@ -31,6 +31,7 @@ Never pre-schedule more than **2 weeks ahead** so breaking AI news is never bloc
 
 ## 2. Non-Negotiable Writing Rules
 
+0. **The Collision Rule (Never Just Recap One News Item):** Never write a plain summary of one HN thread, one benchmark, or one funding round. Always **collide 2 to 3 distinct signals** (for example, a viral Show HN build + a vendor MCP quirk + a VC research study or enterprise pricing shift) to uncover a fresh, non-obvious pattern nobody else connected yet. A reader who already skimmed HN yesterday must still finish your piece thinking, *"Wait, I never connected those two dots."*
 1. **Zero em-dashes and zero semicolons in prose:** Never use Unicode em-dashes (`\u2014`), spaced double-hyphens (` -- `), or semicolons (`;`) in prose. Use clean periods, commas, colons, or parentheses.
 2. **Zero awkward scare quotes:** Never wrap everyday metaphors or paraphrased phrases in quotation marks. Reserve quotation marks strictly for direct quotes from a named source or exact code/UI strings.
 3. **Short, clean titles and headings:** Keep H1 titles (`<= 68 chars`) and H2 headings (`<= 62 chars`) crisp and breathable. No dense parenthetical stacks (`Concept A (And Concept B That Does C)`).
@@ -45,8 +46,8 @@ Never pre-schedule more than **2 weeks ahead** so breaking AI news is never bloc
 ### Pre-Send Gate (Objective + Adversarial)
 1. Run `node scripts/editorial-scorecard.mjs <file>` (must pass 10/10 objective checks).
 2. Run a blind adversarial critique grading 1 to 5 on five criteria (**must score >= 21/25**, else rewrite automatically before showing Sophia):
+   - **Original Collision:** Does it creatively combine 2+ distinct signals into a fresh thesis nobody else wrote, rather than recapping one HN headline?
    - **So What?:** Does paragraph 1 hook a busy PM or CTO in 10 seconds?
-   - **Non-Obviousness:** Does it reveal a real number, bug, or trade-off beyond skimming HN titles?
    - **Fairness:** Does it acknowledge where simpler/competing options still win?
    - **Forwardability:** Can a reader paste one visual or 2-sentence takeaway into Slack and look sharp?
    - **Fun & Human:** Does it feel genuinely enjoyable to read?

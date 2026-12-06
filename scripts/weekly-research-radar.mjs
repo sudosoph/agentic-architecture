@@ -138,18 +138,26 @@ async function main() {
 
   lines.push('---')
   lines.push('')
-  lines.push('## Hot-Take & Presence Draft Starters (Substack Notes & LinkedIn)')
+  lines.push('## Creative Synthesis Collisions (Combine 2+ Signals: Never Recap Just One)')
   lines.push('')
-  lines.push('Apply house style before posting: zero semicolons, zero em-dashes, zero awkward quotes, honest about trade-offs, short paragraphs.')
+  lines.push('Do not summarize any single headline below. Pair two stories from different pillars to expose a hidden incentive, architectural break, or market shift:')
   lines.push('')
 
-  topPicks.slice(0, 3).forEach((it, idx) => {
-    lines.push(`### Take ${idx + 1}: ${it.pillar}`)
-    lines.push(`- **Source:** [${it.title}](${it.url}) (${it.points} pts, ${it.comments} comments on [HN](${it.hnUrl}))`)
-    lines.push('- **Angle to verify:** What works cleanly in a weekend demo here, and what breaks the first time a real team puts sensitive data, retries, or budget limits behind it?')
-    lines.push('- **Visual idea:** One custom ink-and-wash split illustration contrasting the viral demo against the production guardrail.')
-    lines.push('')
-  })
+  if (topPicks.length >= 2) {
+    const pairs = [
+      [topPicks[0], topPicks[2] || topPicks[1], 'Viral build meets enterprise incentive or security boundary'],
+      [topPicks[1], topPicks[3] || topPicks[0], 'Model behavior reality check meets macro industry research'],
+      [topPicks[2] || topPicks[0], topPicks[3] || topPicks[1], 'Sovereign protocol shift meets real-world buyer or user behavior'],
+    ]
+    pairs.forEach(([a, b, lens], idx) => {
+      lines.push(`### Collision Pitch ${idx + 1}: ${lens}`)
+      lines.push(`- **Signal A (${a.pillar}):** [${a.title}](${a.url}) (${a.points} pts, [HN](${a.hnUrl}))`)
+      lines.push(`- **Signal B (${b.pillar}):** [${b.title}](${b.url}) (${b.points} pts, [HN](${b.hnUrl}))`)
+      lines.push('- **Synthesis question:** What hidden pattern do these two stories reveal together that neither author noticed alone?')
+      lines.push('- **Visual idea:** One custom ink-and-wash illustration capturing the tension between Signal A and Signal B.')
+      lines.push('')
+    })
+  }
 
   lines.push('---')
   lines.push('')

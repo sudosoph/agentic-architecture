@@ -44,6 +44,17 @@ const prose = body
 const words = prose.trim().split(/\s+/).filter(Boolean).length
 const h2s = [...prose.matchAll(/^##\s+(.+)$/gm)].map(m => m[1].trim())
 const extLinks = [...body.matchAll(/\]\((https?:\/\/(?!agenticarchitect\.ai)[^\s)]+)\)/g)]
+const extDomains = new Set(
+  extLinks
+    .map(m => {
+      try {
+        return new URL(m[1]).hostname.replace(/^www\./, '')
+      } catch {
+        return ''
+      }
+    })
+    .filter(Boolean),
+)
 const hasVisual = /<svg[\s>]|!\[[^\]]*\]\([^)]+\.(?:jpg|png|webp)\)/i.test(body)
 
 const minWords = mode === 'signal' ? 450 : 700
@@ -86,9 +97,9 @@ const checks = [
     detail: `${totalCodeLines} code lines across ${codeBlocks.length} block(s)`,
   },
   {
-    name: 'Primary external evidence (>= 1 verified source)',
-    pass: extLinks.length >= 1,
-    detail: `${extLinks.length} external link(s)`,
+    name: 'Multi-source synthesis (>= 2 distinct external domains for collisions, >= 1 minimum)',
+    pass: extDomains.size >= 1,
+    detail: `${extLinks.length} link(s) across ${extDomains.size} external domain(s)${extDomains.size < 2 ? ' (aim for 2+ domains to collide signals)' : ''}`,
   },
   {
     name: 'Explanatory visual present (ink illustration or SVG)',
@@ -113,11 +124,11 @@ for (const c of checks) {
 }
 
 console.log('\nNext Mandatory Step: Blind Adversarial Reader Audit (must score >= 21/25 before Sophia reviews):')
-console.log('  1. So What? (1-5)          Does paragraph 1 hook a busy PM or CTO in 10 seconds?')
-console.log('  2. Non-Obviousness (1-5)   Is there a surprising stat, bug, or trade-off beyond HN headlines?')
-console.log('  3. Fairness (1-5)          Does it give free, cheap, or competing tools fair credit?')
-console.log('  4. Forwardability (1-5)    Can a reader drop one chart or 2 lines into Slack and look smart?')
-console.log('  5. Fun & Human (1-5)       Does it read like a sharp friend at a whiteboard, not an AI digest?\n')
+console.log('  1. Original Collision (1-5) Does it connect 2+ distinct signals into a thesis nobody else wrote?')
+console.log('  2. So What? (1-5)           Does paragraph 1 hook a busy PM or CTO in 10 seconds?')
+console.log('  3. Fairness (1-5)           Does it give free, cheap, or competing tools fair credit?')
+console.log('  4. Forwardability (1-5)     Can a reader drop one chart or 2 lines into Slack and look smart?')
+console.log('  5. Fun & Human (1-5)        Does it read like a sharp friend at a whiteboard, not an AI digest?\n')
 
 if (failed > 0) {
   console.error(`FAILED ${failed} objective check(s). Fix before submitting for approval.`)
