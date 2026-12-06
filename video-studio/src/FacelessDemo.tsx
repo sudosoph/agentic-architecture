@@ -270,11 +270,13 @@ function SceneStage({
   })
 
   const activeZoom = Math.max(0, zoomInSpring - zoomOutSpring)
-  const scale = interpolate(activeZoom, [0, 1], [1, scene.zoom.scale])
+  const targetScale = isSquare ? Math.min(scene.zoom.scale, 1.22) : scene.zoom.scale
+  const scale = interpolate(activeZoom, [0, 1], [1, targetScale])
 
-  // Pan viewport toward focus point smoothly as we zoom in
-  const offsetX = (0.5 - scene.zoom.xNorm) * 100 * (scale - 1) * 0.72
-  const offsetY = (0.5 - scene.zoom.yNorm) * 100 * (scale - 1) * 0.72
+  // Pan viewport toward focus point smoothly as we zoom in (stronger pan on square to avoid edge crop)
+  const panFactor = isSquare ? 0.96 : 0.72
+  const offsetX = (0.5 - scene.zoom.xNorm) * 100 * (scale - 1) * panFactor
+  const offsetY = (0.5 - scene.zoom.yNorm) * 100 * (scale - 1) * panFactor
 
   const captionOpacity = interpolate(frame, [0, 10, durationInFrames - 10, durationInFrames], [0, 1, 1, 0], {
     extrapolateLeft: 'clamp',
