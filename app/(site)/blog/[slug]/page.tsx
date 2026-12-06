@@ -3,7 +3,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { getAllPosts, getPost, type BlogTrack } from '@/lib/mdx'
 import { Card } from '@/components/ui/card'
-import { EditorialPlate, getPlateForPost } from '@/components/ui/editorial-plate'
+import { EditorialPlate, getExhibitForPost } from '@/components/ui/editorial-plate'
 import { NewsletterSignup } from '@/components/site/newsletter-signup'
 import { ArticleShareBar } from '@/components/site/article-share-bar'
 import { ArticleProseEnhancer } from '@/components/site/article-prose-enhancer'
@@ -90,9 +90,10 @@ export default async function BlogPostPage({ params }: Props) {
     .slice(0, 3)
     .map(entry => entry.candidate)
 
-  const plate = getPlateForPost(slug, trackKey)
+  const exhibit = getExhibitForPost(slug)
   const canonicalUrl = `${SITE_CONFIG.siteUrl}/blog/${slug}`
-  const heroImageUrl = `${SITE_CONFIG.siteUrl}${plate.src}`
+  const ogImageUrl = `${SITE_CONFIG.siteUrl}/blog/${slug}/opengraph-image`
+  const heroImageUrl = exhibit ? `${SITE_CONFIG.siteUrl}${exhibit.src}` : ogImageUrl
   const diagramImageUrl = `${SITE_CONFIG.siteUrl}/images/diagrams/${slug}.png`
   const modifiedDate =
     post.frontmatter.publishedDate > '2026-11-30'
@@ -225,15 +226,17 @@ export default async function BlogPostPage({ params }: Props) {
             </ul>
           </details>
 
-          {/* Sleek Studio Banner Keeping First Paragraph Above the Fold */}
-          <div className="mt-4 mb-6">
-            <EditorialPlate
-              src={plate.src}
-              alt={plate.alt}
-              aspectClass="aspect-[21/9]"
-              priority
-            />
-          </div>
+          {/* Branded Swiss Exhibit Header (Only When an Exhibit Exists, Zero AI Stock Photos) */}
+          {exhibit && (
+            <div className="mt-4 mb-6">
+              <EditorialPlate
+                src={exhibit.src}
+                alt={exhibit.alt}
+                aspectClass="aspect-[16/9]"
+                priority
+              />
+            </div>
+          )}
 
           {/* Mobile TOC */}
           {showToc && (
@@ -287,15 +290,11 @@ export default async function BlogPostPage({ params }: Props) {
               <Link href="/about" className="font-medium text-fg hover:text-accent underline underline-offset-3 decoration-border">
                 {SITE_CONFIG.siteName}
               </Link>
-              . Want plain-English guides or hands-on help for your team? Start the{' '}
+              . Want plain-English guides or hands-on help for your team? Explore the{' '}
               <Link href="/courses" className="font-medium text-fg hover:text-accent underline underline-offset-3 decoration-border">
-                free no-code lessons &amp; email course
+                free no-code courses &amp; upcoming tracks
               </Link>
-              , grab the{' '}
-              <Link href="/starter-kit" className="font-medium text-fg hover:text-accent underline underline-offset-3 decoration-border">
-                Workflow Starter Kit
-              </Link>
-              , or explore{' '}
+              {' '}or{' '}
               <Link href="/work-with-me" className="font-medium text-fg hover:text-accent underline underline-offset-3 decoration-border">
                 team advisory &amp; builds
               </Link>
@@ -322,7 +321,7 @@ export default async function BlogPostPage({ params }: Props) {
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {relatedPosts.map(rel => {
-                  const relPlate = getPlateForPost(rel.slug, rel.track ?? trackKey)
+                  const relExhibit = getExhibitForPost(rel.slug)
                   return (
                     <Link key={rel.slug} href={`/blog/${rel.slug}`} className="block group">
                       <Card
@@ -330,16 +329,18 @@ export default async function BlogPostPage({ params }: Props) {
                         className="overflow-hidden h-full flex flex-col justify-between"
                       >
                         <div className="space-y-3">
-                          <div className="aspect-[16/9] w-full overflow-hidden border-b border-border bg-bg">
-                            <img
-                              src={relPlate.src}
-                              alt={relPlate.alt}
-                              loading="lazy"
-                              decoding="async"
-                              className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
-                            />
-                          </div>
-                          <div className="px-4 space-y-1.5">
+                          {relExhibit && (
+                            <div className="aspect-[16/9] w-full overflow-hidden border-b border-border bg-bg">
+                              <img
+                                src={relExhibit.src}
+                                alt={relExhibit.alt}
+                                loading="lazy"
+                                decoding="async"
+                                className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
+                              />
+                            </div>
+                          )}
+                          <div className={`px-4 space-y-1.5 ${relExhibit ? '' : 'pt-4'}`}>
                             <h3 className="text-sm font-semibold text-fg group-hover:text-accent transition-colors leading-snug">
                               {rel.title}
                             </h3>

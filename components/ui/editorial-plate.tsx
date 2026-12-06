@@ -323,6 +323,17 @@ const POST_PLATE_MAP: Record<string, PlateKey> = {
   'what-happens-when-your-agent-has-a-credit-card': 'agentCard',
 }
 
+export function isSwissExhibit(plate: EditorialPlateSpec | null | undefined): boolean {
+  return Boolean(plate?.src?.startsWith('/images/charts/'))
+}
+
+export function getExhibitForPost(slug: string): EditorialPlateSpec | null {
+  const mappedKey = POST_PLATE_MAP[slug]
+  if (!mappedKey) return null
+  const plate = EDITORIAL_PLATES[mappedKey]
+  return isSwissExhibit(plate) ? plate : null
+}
+
 export function getPlateForPost(slug: string, track?: BlogTrack): EditorialPlateSpec {
   const mappedKey = POST_PLATE_MAP[slug]
   if (mappedKey) return EDITORIAL_PLATES[mappedKey]

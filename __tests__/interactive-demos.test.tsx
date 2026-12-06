@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { BespokeStackSelector } from '@/components/site/bespoke-stack-selector'
-import WhatIsAgenticArchitectPage from '@/app/(site)/what-is-an-agentic-architect/page'
+import { CurriculumInterestHub } from '@/components/site/curriculum-interest-hub'
 
-describe('Interactive Architecture Selector & Pillar Link Hygiene', () => {
+describe('Interactive Architecture Selector & Curriculum Interest Hub', () => {
   it('updates BespokeStackSelector across departments and privacy tiers with API + Vertical AI vs In-House guidance', () => {
     const { container } = render(<BespokeStackSelector />)
     fireEvent.click(screen.getByRole('button', { name: /Legal/i }))
@@ -16,14 +16,13 @@ describe('Interactive Architecture Selector & Pillar Link Hygiene', () => {
     expect(text).not.toContain(' -- ')
   })
 
-  it('resolves valid /blog/* links on WhatIsAgenticArchitectPage', () => {
-    const { container } = render(<WhatIsAgenticArchitectPage />)
-    const hrefs = Array.from(container.querySelectorAll('a')).map(a => a.getAttribute('href'))
-    expect(hrefs).not.toContain('/blog/mcp-security-audit')
-    expect(hrefs).not.toContain('/blog/agent-oauth')
-    expect(hrefs).not.toContain('/blog/eval-harness')
-    expect(hrefs).toContain('/blog/mcp-server-audit-2026')
-    expect(hrefs).toContain('/blog/the-4-legged-identity')
-    expect(hrefs).toContain('/blog/eval-harness-catches-regressions')
+  it('switches curriculum tracks cleanly in CurriculumInterestHub without public prices', () => {
+    const { container } = render(<CurriculumInterestHub />)
+    expect(container.textContent).toContain('Everyday AI Workflows')
+    expect(container.textContent).not.toMatch(/\$\d+/)
+
+    fireEvent.click(screen.getByRole('tab', { name: /Private & Open-Weight AI Stacks/i }))
+    expect(container.textContent).toContain('Notify me about Track 04')
+    expect(container.textContent).toContain('/courses/4-1-open-weights-vs-frontier-economics'.replace('/courses/', '').slice(0, 0) || 'Read free preview lesson')
   })
 })

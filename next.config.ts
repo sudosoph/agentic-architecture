@@ -129,7 +129,67 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/agentic-architect',
-        destination: '/what-is-an-agentic-architect',
+        destination: '/about',
+        permanent: true,
+      },
+      {
+        source: '/what-is-an-agentic-architect',
+        destination: '/about',
+        permanent: true,
+      },
+      {
+        source: '/now',
+        destination: '/about',
+        permanent: true,
+      },
+      {
+        source: '/boulder',
+        destination: '/teaching',
+        permanent: true,
+      },
+      {
+        source: '/bsw',
+        destination: '/courses',
+        permanent: true,
+      },
+      {
+        source: '/bsw/:path*',
+        destination: '/courses',
+        permanent: true,
+      },
+      {
+        source: '/guides',
+        destination: '/courses',
+        permanent: true,
+      },
+      {
+        source: '/guides/:path*',
+        destination: '/courses',
+        permanent: true,
+      },
+      {
+        source: '/starter-kit',
+        destination: '/courses',
+        permanent: true,
+      },
+      {
+        source: '/stack',
+        destination: '/blog/which-ai-to-use-right-now',
+        permanent: true,
+      },
+      {
+        source: '/research',
+        destination: '/blog',
+        permanent: true,
+      },
+      {
+        source: '/sponsor',
+        destination: '/work-with-me',
+        permanent: true,
+      },
+      {
+        source: '/fractional-ai-cto',
+        destination: '/work-with-me',
         permanent: true,
       },
       {
@@ -154,42 +214,17 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/home/me/agent-workspace',
-        destination: '/starter-kit',
-        permanent: true,
-      },
-      {
-        source: '/bsw/n8n/bsw-growth-agent.json',
-        destination: '/bsw/templates/bsw-growth-agent.json',
-        permanent: true,
-      },
-      {
-        source: '/bsw/n8n/README.md',
-        destination: '/bsw/setup',
-        permanent: true,
-      },
-      {
-        source: '/bsw/n8n/:file*',
-        destination: '/bsw/templates',
-        permanent: true,
-      },
-      {
-        source: '/bsw/slides/index.html',
-        destination: '/bsw',
-        permanent: true,
-      },
-      {
-        source: '/bsw/TUTORIAL.md',
-        destination: '/bsw/tutorial',
+        destination: '/courses',
         permanent: true,
       },
       {
         source: '/downloads/icp-and-offer-positioning.md',
-        destination: '/starter-kit',
+        destination: '/courses',
         permanent: true,
       },
       {
         source: '/downloads/voice-md-brand-brain-template.md',
-        destination: '/starter-kit',
+        destination: '/courses',
         permanent: true,
       },
       {

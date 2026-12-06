@@ -115,7 +115,7 @@ describe('44-Essay Flagship Archive & SEO / GEO Assets', () => {
     expect(llms).not.toMatch(/Listmonk/i)
   })
 
-  it('generates sitemap with all active routes, unlocked Lab modules, and 34 blog post URLs', () => {
+  it('generates pruned sitemap with core routes, 4 unlocked lessons, and 44 blog post URLs (zero legacy bloat)', () => {
     const entries = sitemap()
     const urls = new Set(entries.map(e => e.url))
 
@@ -125,24 +125,33 @@ describe('44-Essay Flagship Archive & SEO / GEO Assets', () => {
       'https://agenticarchitect.ai/blog',
       'https://agenticarchitect.ai/courses',
       'https://agenticarchitect.ai/sovereign-stack',
-      'https://agenticarchitect.ai/starter-kit',
       'https://agenticarchitect.ai/teaching',
-      'https://agenticarchitect.ai/fractional-ai-cto',
       'https://agenticarchitect.ai/work-with-me',
     ]) {
       expect(urls.has(route), `sitemap missing ${route}`).toBe(true)
     }
 
-    expect(urls.has('https://agenticarchitect.ai/library')).toBe(false)
-    expect(urls.has('https://agenticarchitect.ai/accelerator')).toBe(false)
-    expect(urls.has('https://agenticarchitect.ai/academy')).toBe(false)
-    expect(urls.has('https://agenticarchitect.ai/masterclass')).toBe(false)
-    expect(urls.has('https://agenticarchitect.ai/bsw')).toBe(false)
+    for (const pruned of [
+      'https://agenticarchitect.ai/library',
+      'https://agenticarchitect.ai/accelerator',
+      'https://agenticarchitect.ai/academy',
+      'https://agenticarchitect.ai/masterclass',
+      'https://agenticarchitect.ai/bsw',
+      'https://agenticarchitect.ai/boulder',
+      'https://agenticarchitect.ai/starter-kit',
+      'https://agenticarchitect.ai/fractional-ai-cto',
+      'https://agenticarchitect.ai/what-is-an-agentic-architect',
+      'https://agenticarchitect.ai/now',
+      'https://agenticarchitect.ai/sponsor',
+      'https://agenticarchitect.ai/courses/1-2-privacy-shadow-ai-security',
+    ]) {
+      expect(urls.has(pruned), `sitemap should exclude pruned ${pruned}`).toBe(false)
+    }
+
     expect(urls.has('https://agenticarchitect.ai/courses/1-1-2026-ai-landscape-model-matrix')).toBe(true)
     expect(urls.has('https://agenticarchitect.ai/courses/2-1-vertical-ai-build-vs-buy-framework')).toBe(true)
     expect(urls.has('https://agenticarchitect.ai/courses/3-1-production-harnesses-multi-model-routing')).toBe(true)
     expect(urls.has('https://agenticarchitect.ai/courses/4-1-open-weights-vs-frontier-economics')).toBe(true)
-    expect(urls.has('https://agenticarchitect.ai/courses/1-2-privacy-shadow-ai-security')).toBe(true)
     expect([...urls].some(u => u.includes('/vault/'))).toBe(false)
 
     for (const p of getAllPosts()) {
@@ -151,8 +160,9 @@ describe('44-Essay Flagship Archive & SEO / GEO Assets', () => {
 
     const indexNowUrls = new Set(collectCanonicalUrls())
     expect(indexNowUrls.has('https://agenticarchitect.ai/courses')).toBe(true)
-    expect(indexNowUrls.has('https://agenticarchitect.ai/fractional-ai-cto')).toBe(true)
-    expect(indexNowUrls.has('https://agenticarchitect.ai/research')).toBe(true)
+    expect(indexNowUrls.has('https://agenticarchitect.ai/work-with-me')).toBe(true)
+    expect(indexNowUrls.has('https://agenticarchitect.ai/bsw')).toBe(false)
+    expect(indexNowUrls.has('https://agenticarchitect.ai/boulder')).toBe(false)
   })
 
   it('serves updated Atom feed at /rss.xml with Agentic Architect branding and 44 entries', async () => {

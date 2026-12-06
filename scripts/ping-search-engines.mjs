@@ -10,33 +10,12 @@ const KEY_LOCATION = `${BASE_URL}/${INDEXNOW_KEY}.txt`
 export function collectCanonicalUrls(rootDir = process.cwd()) {
   const staticPaths = [
     '/',
-    '/what-is-an-agentic-architect',
-    '/sovereign-stack',
-    '/masterclass',
-    '/starter-kit',
     '/courses',
-    '/academy',
-    '/work-with-me',
-    '/fractional-ai-cto',
-    '/teaching',
-    '/research',
-    '/boulder',
     '/blog',
-    '/stack',
-    '/guides',
-    '/bsw',
-    '/bsw/tutorial',
-    '/bsw/setup',
-    '/bsw/templates',
-    '/bsw/handouts',
-    '/bsw/handouts/20-80-worksheet',
-    '/bsw/handouts/icp',
-    '/bsw/handouts/voice',
-    '/bsw/handouts/schemas',
-    '/bsw/handouts/oss-growth-playbook',
+    '/work-with-me',
+    '/teaching',
+    '/sovereign-stack',
     '/about',
-    '/now',
-    '/sponsor',
     '/contact',
   ]
 
@@ -48,23 +27,16 @@ export function collectCanonicalUrls(rootDir = process.cwd()) {
         .map(f => `/blog/${f.replace(/\.mdx$/, '')}`)
     : []
 
-  const guidesDir = path.join(rootDir, 'content/guides')
-  const guideSlugs = fs.existsSync(guidesDir)
-    ? fs
-        .readdirSync(guidesDir)
-        .filter(f => f.endsWith('.mdx'))
-        .map(f => `/guides/${f.replace(/\.mdx$/, '')}`)
-    : []
-
   const curriculumDir = path.join(rootDir, 'content/curriculum')
   const curriculumSlugs = fs.existsSync(curriculumDir)
     ? fs
         .readdirSync(curriculumDir)
         .filter(f => f.endsWith('.mdx'))
+        .filter(f => /^unlocked:\s*true\b/m.test(fs.readFileSync(path.join(curriculumDir, f), 'utf8')))
         .map(f => `/courses/${f.replace(/\.mdx$/, '')}`)
     : []
 
-  return [...staticPaths, ...curriculumSlugs, ...blogSlugs, ...guideSlugs].map(p =>
+  return [...staticPaths, ...curriculumSlugs, ...blogSlugs].map(p =>
     p === '/' ? BASE_URL : `${BASE_URL}${p}`,
   )
 }

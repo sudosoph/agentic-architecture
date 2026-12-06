@@ -2,7 +2,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { getAllPosts, type BlogTrack } from '@/lib/mdx'
 import { Card } from '@/components/ui/card'
-import { getPlateForPost } from '@/components/ui/editorial-plate'
+import { getExhibitForPost } from '@/components/ui/editorial-plate'
 import { NewsletterSignup } from '@/components/site/newsletter-signup'
 
 export const metadata: Metadata = {
@@ -201,10 +201,10 @@ export default async function BlogPage({
         </div>
 
         <Link
-          href="/sovereign-stack"
+          href="/courses"
           className="text-xs font-semibold text-fg hover:text-accent underline underline-offset-3 decoration-border shrink-0"
         >
-          Read The Sovereign Stack (12-Chapter Book) →
+          Explore free courses &amp; tracks →
         </Link>
       </div>
 
@@ -314,7 +314,7 @@ export default async function BlogPage({
           </Card>
         </div>
       ) : (
-        <div className="bg-surface px-6 sm:px-8 py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
+        <div className="bg-surface px-6 sm:px-8 py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-8">
           {posts.map(post => {
             const date = new Date(post.publishedDate).toLocaleDateString('en-US', {
               year: 'numeric',
@@ -323,44 +323,57 @@ export default async function BlogPage({
               timeZone: 'UTC',
             })
             const trackKey: BlogTrack = post.track ?? 'engineering'
-            const cardPlate = getPlateForPost(post.slug, trackKey)
+            const cardExhibit = getExhibitForPost(post.slug)
             return (
-              <article key={post.slug} className="group flex flex-col gap-3">
+              <article
+                key={post.slug}
+                className="group flex flex-col justify-between gap-3 border-t border-border pt-5"
+              >
+                <div className="space-y-2.5">
+                  {cardExhibit && (
+                    <Link
+                      href={`/blog/${post.slug}`}
+                      aria-hidden="true"
+                      tabIndex={-1}
+                      className="block aspect-[16/10] w-full overflow-hidden border border-border bg-bg mb-3"
+                    >
+                      <img
+                        src={cardExhibit.src}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
+                      />
+                    </Link>
+                  )}
+                  <div className="flex items-center gap-2 text-xs text-muted tabular-nums">
+                    <Link
+                      href={`/blog?track=${trackKey}`}
+                      rel="nofollow"
+                      className="font-medium text-accent hover:underline"
+                    >
+                      {TRACK_LABELS[trackKey]}
+                    </Link>
+                    <span>·</span>
+                    <time dateTime={post.publishedDate}>{date}</time>
+                    <span>·</span>
+                    <span>{post.readingMinutes ?? 5} min</span>
+                  </div>
+                  <Link href={`/blog/${post.slug}`} className="block">
+                    <h2 className="font-display text-lg font-semibold tracking-[-0.02em] text-fg group-hover:text-accent transition-colors leading-snug text-balance">
+                      {post.title}
+                    </h2>
+                  </Link>
+                  <p className="text-sm text-muted leading-relaxed text-pretty">
+                    {post.subtitle ?? post.description}
+                  </p>
+                </div>
                 <Link
                   href={`/blog/${post.slug}`}
-                  aria-hidden="true"
-                  tabIndex={-1}
-                  className="block aspect-[16/10] w-full overflow-hidden rounded-md border border-border bg-bg"
+                  className="text-xs font-medium text-fg group-hover:text-accent transition-colors pt-1"
                 >
-                  <img
-                    src={cardPlate.src}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
-                  />
+                  Read essay →
                 </Link>
-                <div className="flex items-center gap-2 text-xs text-muted tabular-nums">
-                  <Link
-                    href={`/blog?track=${trackKey}`}
-                    rel="nofollow"
-                    className="font-medium text-accent hover:underline"
-                  >
-                    {TRACK_LABELS[trackKey]}
-                  </Link>
-                  <span>·</span>
-                  <time dateTime={post.publishedDate}>{date}</time>
-                  <span>·</span>
-                  <span>{post.readingMinutes ?? 5} min</span>
-                </div>
-                <Link href={`/blog/${post.slug}`} className="block">
-                  <h2 className="font-display text-lg font-semibold tracking-[-0.02em] text-fg group-hover:text-accent transition-colors leading-snug text-balance">
-                    {post.title}
-                  </h2>
-                </Link>
-                <p className="text-sm text-muted leading-relaxed text-pretty">
-                  {post.subtitle ?? post.description}
-                </p>
               </article>
             )
           })}

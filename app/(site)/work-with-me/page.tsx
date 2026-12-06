@@ -21,7 +21,7 @@ const OFFERS = [
       'A part-time AI lead for your leadership team. We decide where AI should change the business, which tools to keep or cut, and how to roll changes out safely. Available as Fractional Chief AI Officer or Fractional AI CTO.',
     href: SITE_CONFIG.cal.scoping,
     cta: 'Discuss fractional fit',
-    secondaryHref: '/fractional-ai-cto',
+    secondaryHref: '#how-it-works',
     secondaryCta: 'How it works',
     download: false,
   },
@@ -40,7 +40,7 @@ const OFFERS = [
     tag: 'Hands-on · 2 to 4 weeks',
     title: 'Build Sprint',
     detail:
-      'I work inside your team to ship one production workflow with tests, documentation, and a clean handoff, so your people can run and change it.',
+      'We work inside your team to ship one production workflow with tests, documentation, and a clean handoff, so your people can run and change it.',
     href: SITE_CONFIG.cal.scoping,
     cta: 'Scope a sprint',
     secondaryHref: '/blog/forward-deployed-ai-engineering',
@@ -73,7 +73,7 @@ const OUTCOMES = [
 const STEPS = [
   {
     title: 'A 20-minute call',
-    body: 'You describe the goal and constraints. We decide together whether I am the right fit.',
+    body: 'You describe the goal and constraints. We decide together whether this is the right fit.',
   },
   {
     title: 'A clear starting scope',
@@ -92,11 +92,11 @@ const WORK_FAQS = [
   },
   {
     q: 'Do we need AI engineers on staff to maintain what gets built?',
-    a: 'No. Everything ships with plain-language documentation and simple tests, and I train the people who will own it.',
+    a: 'No. Everything ships with plain-language documentation and simple tests, and we train the people who will own it.',
   },
   {
-    q: 'Can we try your approach before talking?',
-    a: 'Yes. The free Workflow Starter Kit and the essays on this site use the same methods I use with clients.',
+    q: 'Can we try the approach before talking?',
+    a: 'Yes. The free courses and guides on this site use the exact same methods used with advisory teams.',
   },
 ]
 
@@ -213,7 +213,7 @@ export default function WorkWithMePage() {
           </div>
         </section>
 
-        <section className="space-y-5">
+        <section id="how-it-works" className="space-y-5 scroll-mt-20">
           <h2 className="font-display text-2xl font-semibold tracking-[-0.025em] text-fg">
             How it works
           </h2>
@@ -249,10 +249,10 @@ export default function WorkWithMePage() {
               Download the 1-page AI Workflow Audit Checklist →
             </a>
             <Link
-              href="/starter-kit"
+              href="/courses"
               className="inline-block text-sm font-medium text-muted hover:text-fg underline underline-offset-3"
             >
-              Get the free Workflow Starter Kit
+              Explore free courses &amp; upcoming tracks
             </Link>
           </div>
         </section>

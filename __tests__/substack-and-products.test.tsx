@@ -9,7 +9,7 @@ import {
 import { buildOutreachCampaignPack } from '../scripts/outreach-engine.mjs'
 import { StarterKitBuilder } from '@/components/site/starter-kit-builder'
 import { NewsletterSignup } from '@/components/site/newsletter-signup'
-import BoulderPage from '@/app/(site)/boulder/page'
+import { CurriculumInterestHub } from '@/components/site/curriculum-interest-hub'
 import OpenGraphImage from '@/app/opengraph-image'
 import BlogPostOpenGraphImage from '@/app/(site)/blog/[slug]/opengraph-image'
 
@@ -144,17 +144,39 @@ describe('MDX-to-Substack converter, Downloadable Products, and Interactive Lead
     )
   })
 
-  it('renders BoulderPage regional corporate training hub free of rate cards and em-dashes', () => {
-    const { container: bContainer } = render(<BoulderPage />)
-    expect(bContainer.textContent).toContain('Boulder & Denver Corporate AI Training')
-    expect(bContainer.textContent).toContain('300+ Participants')
-    expect(bContainer.textContent).toContain('Boulder Startup Week')
-    expect(bContainer.textContent).not.toContain('(systems')
-    expect(bContainer.innerHTML).not.toContain('font-serif')
-    expect(bContainer.textContent).not.toContain('$7,500')
-    expect(bContainer.textContent).not.toContain('$15,000')
-    expect(bContainer.textContent).not.toContain('$750')
-    expect(bContainer.textContent).not.toContain('\u2014')
+  it('submits track-tagged demand interest from CurriculumInterestHub without public prices', async () => {
+    const fetchSpy = vi.spyOn(global, 'fetch').mockResolvedValueOnce(
+      new Response(JSON.stringify({ ok: true, segment: 'courses' }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      }),
+    )
+
+    const { container } = render(<CurriculumInterestHub />)
+    expect(container.textContent).not.toMatch(/\$\d+/)
+    expect(container.textContent).not.toContain('\u2014')
+
+    fireEvent.click(screen.getByRole('tab', { name: /AI Strategy & Safe Rollout/i }))
+    fireEvent.change(screen.getByLabelText(/Email address/i), {
+      target: { value: 'lead@company.com' },
+    })
+    fireEvent.change(screen.getByLabelText(/what workflow or topic/i), {
+      target: { value: 'Team safety rules and tool consolidation' },
+    })
+    fireEvent.submit(screen.getByRole('button', { name: /Notify me about Track 03/i }).closest('form')!)
+
+    await vi.waitFor(() => {
+      expect(container.textContent).toContain('You are on the interest list')
+    })
+
+    expect(fetchSpy).toHaveBeenCalledWith(
+      '/api/subscribe',
+      expect.objectContaining({
+        method: 'POST',
+        body: expect.stringContaining('"source":"track:team-ai-strategy"'),
+      }),
+    )
+    fetchSpy.mockRestore()
   })
 
   it('generates personalized zero-em-dash outreach sequences across all 5 segments free of CV leaks and builds Logo 1 OG ImageResponses', async () => {

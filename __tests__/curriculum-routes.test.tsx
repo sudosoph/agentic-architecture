@@ -14,11 +14,12 @@ vi.mock('next/navigation', () => ({
 
 import CourseModulePage, {
   generateMetadata as genModuleMeta,
+  generateStaticParams,
 } from '@/app/(site)/courses/[slug]/page'
 import StudentVaultRedirectPage from '@/app/(site)/vault/[token]/page'
 
-describe('Public /courses/[slug] Reader & /vault/[token] Redirect', () => {
-  it('renders full lesson HTML on unlocked x.1 modules and renders written architecture briefs + waitlist on x.2..x.5 modules', async () => {
+describe('Public /courses/[slug] Reader & Pruned Stub Redirects', () => {
+  it('renders full lesson HTML on unlocked x.1 modules and redirects unfinished x.2..x.5 stubs to /courses#tracks', async () => {
     const openJsx = await CourseModulePage({
       params: Promise.resolve({ slug: '1-1-2026-ai-landscape-model-matrix' }),
     })
@@ -30,21 +31,26 @@ describe('Public /courses/[slug] Reader & /vault/[token] Redirect', () => {
     )
     expect(slideAnchor?.getAttribute('target')).toBe('_blank')
 
-    const lockedJsx = await CourseModulePage({
-      params: Promise.resolve({ slug: '1-2-privacy-shadow-ai-security' }),
-    })
-    const { container: lockedDom } = render(lockedJsx)
-    expect(lockedDom.querySelector('.prose')).not.toBeNull()
-    expect(lockedDom.textContent).toMatch(/Waitlist|Lab|Syllabus/i)
+    redirectMock.mockClear()
+    await expect(
+      CourseModulePage({
+        params: Promise.resolve({ slug: '1-2-privacy-shadow-ai-security' }),
+      }),
+    ).rejects.toThrow('NEXT_REDIRECT:/courses#tracks')
+    expect(redirectMock).toHaveBeenCalledWith('/courses#tracks')
   })
 
-  it('allows indexing with self-referencing canonicals on all 20 module pages and redirects legacy /vault/[token] to /courses', async () => {
-    const lockedMeta = await genModuleMeta({
-      params: Promise.resolve({ slug: '2-3-finance-fpa-deterministic-harnesses' }),
-    })
-    expect(lockedMeta.robots).toEqual({ index: true, follow: true })
-    expect(lockedMeta.alternates?.canonical).toBe('/courses/2-3-finance-fpa-deterministic-harnesses')
+  it('only pre-renders the 4 unlocked free lessons and redirects legacy /vault/[token] to /courses', async () => {
+    const params = generateStaticParams()
+    expect(params).toHaveLength(4)
 
+    const openMeta = await genModuleMeta({
+      params: Promise.resolve({ slug: '1-1-2026-ai-landscape-model-matrix' }),
+    })
+    expect(openMeta.robots).toEqual({ index: true, follow: true })
+    expect(openMeta.alternates?.canonical).toBe('/courses/1-1-2026-ai-landscape-model-matrix')
+
+    redirectMock.mockClear()
     expect(() => StudentVaultRedirectPage()).toThrow('NEXT_REDIRECT:/courses')
     expect(redirectMock).toHaveBeenCalledWith('/courses')
   })

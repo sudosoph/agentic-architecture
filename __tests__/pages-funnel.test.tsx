@@ -28,25 +28,17 @@ import NowPage from '@/app/(site)/now/page'
 import SponsorPage from '@/app/(site)/sponsor/page'
 import ResearchPage from '@/app/(site)/research/page'
 import WhatIsAgenticArchitectPage from '@/app/(site)/what-is-an-agentic-architect/page'
+import BoulderPage from '@/app/(site)/boulder/page'
 import { SITE_CONFIG } from '@/lib/site-config'
+import { COHORT_TRACKS } from '@/lib/cohort-tracks'
 import { sanitizeBswMarkdown } from '../scripts/sync-bsw.mjs'
 
-describe('Option A Funnel, Skool Lab, Teaching, Stack, and Redirect Pages', () => {
-  it('renders all active site pages free of stale placeholders, CV leaks, rate cards, and em-dashes', () => {
+describe('Debloated Core Pages, Multi-Track Courses Hub, and Pruned Legacy Redirects', () => {
+  it('renders all active core pages free of stale placeholders, CV leaks, rate cards, and em-dashes', () => {
     const pages = [
       { name: 'CoursesPage', Comp: CoursesPage },
-      { name: 'StarterKitPage', Comp: StarterKitPage },
       { name: 'WorkWithMePage', Comp: WorkWithMePage },
       { name: 'TeachingPage', Comp: TeachingPage },
-      { name: 'FractionalAiCtoPage', Comp: FractionalAiCtoPage },
-      { name: 'StackPage', Comp: StackPage },
-      { name: 'BswPage', Comp: BswPage },
-      { name: 'BswHandoutsPage', Comp: BswHandoutsPage },
-      { name: 'GuidesPage', Comp: GuidesPage },
-      { name: 'NowPage', Comp: NowPage },
-      { name: 'SponsorPage', Comp: SponsorPage },
-      { name: 'ResearchPage', Comp: ResearchPage },
-      { name: 'WhatIsAgenticArchitectPage', Comp: WhatIsAgenticArchitectPage },
     ]
 
     for (const { name, Comp } of pages) {
@@ -73,41 +65,68 @@ describe('Option A Funnel, Skool Lab, Teaching, Stack, and Redirect Pages', () =
     }
   })
 
-  it('redirects retired /masterclass and /academy routes cleanly to /courses', () => {
-    expect(() => MasterclassPage()).toThrow('NEXT_REDIRECT:/courses')
-    expect(redirectMock).toHaveBeenCalledWith('/courses')
-    redirectMock.mockClear()
-    expect(() => AcademyPage()).toThrow('NEXT_REDIRECT:/courses')
-    expect(redirectMock).toHaveBeenCalledWith('/courses')
+  it('redirects all pruned legacy pages cleanly to core destinations', () => {
+    const legacyRedirects: Array<[string, () => unknown, string]> = [
+      ['/masterclass', MasterclassPage, '/courses'],
+      ['/academy', AcademyPage, '/courses'],
+      ['/accelerator', AcceleratorPage, '/courses'],
+      ['/library', LibraryPage, '/courses'],
+      ['/starter-kit', StarterKitPage, '/courses'],
+      ['/bsw', BswPage, '/courses'],
+      ['/bsw/handouts', BswHandoutsPage, '/courses'],
+      ['/guides', GuidesPage, '/courses'],
+      ['/boulder', BoulderPage, '/teaching'],
+      ['/now', NowPage, '/about'],
+      ['/what-is-an-agentic-architect', WhatIsAgenticArchitectPage, '/about'],
+      ['/sponsor', SponsorPage, '/work-with-me'],
+      ['/fractional-ai-cto', FractionalAiCtoPage, '/work-with-me'],
+      ['/research', ResearchPage, '/blog'],
+      ['/stack', StackPage, '/blog/which-ai-to-use-right-now'],
+    ]
+
+    for (const [route, Comp, dest] of legacyRedirects) {
+      redirectMock.mockClear()
+      expect(() => Comp(), `${route} -> ${dest}`).toThrow(`NEXT_REDIRECT:${dest}`)
+      expect(redirectMock).toHaveBeenCalledWith(dest)
+    }
   })
 
-  it('renders honest free lessons and 4-part email course on CoursesPage without Skool or waitlist bloat', () => {
-
+  it('renders multi-track demand-testing CoursesPage with zero public prices, 4 free lessons, and plain-English email course', () => {
     const rawLessons = fs.readFileSync(
       path.join(process.cwd(), 'content/courses/five-day-prompt-to-system.json'),
       'utf8',
     )
     expect(rawLessons).not.toContain('\u2014')
     expect(rawLessons.toLowerCase()).not.toContain('voice.md')
+    expect(rawLessons.toLowerCase()).not.toContain('skill.md')
     expect(rawLessons).not.toContain('corporate-ld-reimbursement')
     const lessons = JSON.parse(rawLessons)
     expect(lessons).toHaveLength(4)
 
     const { container: coursesContainer } = render(<CoursesPage />)
-    const coursesWords = (coursesContainer.textContent ?? '').trim().split(/\s+/).length
-    expect(coursesWords).toBeLessThanOrEqual(360)
+    const text = coursesContainer.textContent ?? ''
     expect(coursesContainer.querySelector('figure')).toBeNull()
-    expect(coursesContainer.textContent).not.toMatch(/waitlist|Skool|Full syllabus/i)
-    expect(coursesContainer.textContent).not.toContain('Lesson x.1')
-    expect(coursesContainer.textContent).toContain('Free lessons')
-    expect(coursesContainer.textContent).toContain('Free email course')
-    expect(coursesContainer.textContent).toContain('Coming next: a live cohort')
-    expect(coursesContainer.textContent).toContain('Private course for your team')
-    expect(coursesContainer.textContent).not.toMatch(/20\/80|80\/15\/5|Rung-2/)
-    expect(coursesContainer.textContent).not.toContain('Manager L&D Approval')
-    for (const lesson of lessons) {
-      expect(coursesContainer.textContent).toContain(lesson.subject)
+    expect(text).not.toMatch(/waitlist|Skool|\$\d+/i)
+    expect(text).not.toContain('Manager L&D Approval')
+    expect(text).toContain('Free lessons')
+    expect(text).toContain('Free email course')
+    expect(text).toContain('Private course for your team')
+    expect(text).toContain('Vendor-neutral')
+
+    // All 4 editable curriculum tracks are selectable without public pricing
+    expect(COHORT_TRACKS).toHaveLength(4)
+    for (const track of COHORT_TRACKS) {
+      expect(text).toContain(track.title)
     }
+
+    // Switching tabs shows the selected track's syllabus outline
+    fireEvent.click(screen.getByRole('tab', { name: /No-Code Workflow Automation/i }))
+    expect(coursesContainer.textContent).toContain('Notify me about Track 02')
+
+    for (const lesson of lessons) {
+      expect(text).toContain(lesson.subject)
+    }
+
     const courseLinks = Array.from(coursesContainer.querySelectorAll('a')).map(a =>
       a.getAttribute('href'),
     )
@@ -117,20 +136,12 @@ describe('Option A Funnel, Skool Lab, Teaching, Stack, and Redirect Pages', () =
     expect(courseLinks).toContain('/courses/4-1-open-weights-vs-frontier-economics')
   })
 
-  it('redirects legacy /accelerator and /library routes cleanly to /courses', () => {
-    expect(() => AcceleratorPage()).toThrow('NEXT_REDIRECT:/courses')
-    expect(redirectMock).toHaveBeenCalledWith('/courses')
-    redirectMock.mockClear()
-    expect(() => LibraryPage()).toThrow('NEXT_REDIRECT:/courses')
-    expect(redirectMock).toHaveBeenCalledWith('/courses')
-  })
-
   it('renders WorkWithMePage with 20-min scoping flow, verified Cal.com slugs, and zero public price menus', () => {
     const { container } = render(<WorkWithMePage />)
     const links = Array.from(container.querySelectorAll('a')).map(a => a.getAttribute('href'))
     expect(links).toContain('/courses')
     expect(links).toContain('/teaching')
-    expect(links).toContain('/fractional-ai-cto')
+    expect(links).toContain('#how-it-works')
     expect(links).toContain('https://cal.com/sophia-stein/scoping')
     expect(links).not.toContain('https://cal.com/sophia-stein/audit')
     expect(links).not.toContain('https://cal.com/sophia-stein/office-hours')
@@ -159,13 +170,11 @@ describe('Option A Funnel, Skool Lab, Teaching, Stack, and Redirect Pages', () =
       'Build Sprint',
     ])
     expect(offersSection!.textContent).not.toContain('Free Starter Kit')
-    expect(links).toContain('/starter-kit')
 
     const fullText = container.textContent ?? ''
     expect('accelerator' in SITE_CONFIG.cal).toBe(false)
     expect(fullText.toLowerCase()).not.toContain('operators trained')
     expect(fullText.toLowerCase()).toContain('fractional')
-
     expect(container.querySelector('table')).toBeNull()
 
     const workLdScript = container.querySelector('script[type="application/ld+json"]')
@@ -191,66 +200,9 @@ describe('Option A Funnel, Skool Lab, Teaching, Stack, and Redirect Pages', () =
     expect(text).not.toContain('300+ Trained Live')
     expect(text).toMatch(/Adjunct Faculty|Adjunct Professor|Visiting Lecturer/i)
     expect(text).not.toMatch(/CU Boulder|University of Colorado|Leeds School|ATLAS Institute/i)
-
-    const { container: nowContainer } = render(<NowPage />)
-    expect(nowContainer.textContent).toMatch(/Adjunct|Visiting/i)
   })
 
-  it('renders FractionalAiCtoPage with Fractional CAIO + Fractional AI CTO mandates, qualitative trade-off table, Service + FAQPage JSON-LD, and zero parenthetical resume formulas', () => {
-    const { container } = render(<FractionalAiCtoPage />)
-    const text = container.textContent ?? ''
-    expect(text).toMatch(/Fractional Chief AI Officer/i)
-    expect(text).toMatch(/Fractional AI CTO/i)
-    expect(text).not.toContain('(systems')
-    expect(text.toLowerCase()).not.toContain('personal capacity')
-    expect(text).not.toContain('$250,000')
-    expect(text).not.toContain('$450,000')
-    expect(text).toContain('Scope Fractional CAIO Fit')
-    expect(text).toContain('Scope Fractional AI CTO Fit')
-    expect(text).toContain('Book 2-Week Diagnostic Call')
-    const ld = container.querySelector('script[type="application/ld+json"]')
-    expect(ld).not.toBeNull()
-    const types = JSON.parse(ld!.innerHTML)['@graph'].map((n: { '@type': string }) => n['@type'])
-    expect(types).toContain('Service')
-    expect(types).toContain('FAQPage')
-  })
-
-  it('switches StackPage between 15-Minute Team & Loop Stack and Private & Sovereign AI Rig', () => {
-    render(<StackPage />)
-    expect(screen.getAllByText(/Cal\.com/i).length).toBeGreaterThan(0)
-    expect(screen.queryByText(/DeepSeek 4\.1/i)).toBeNull()
-    const rigTab = screen.getByRole('tab', { name: /Private & Sovereign/i })
-    fireEvent.click(rigTab)
-    expect(screen.getAllByText(/Tailscale/i).length).toBeGreaterThan(0)
-    expect(screen.getByText(/DeepSeek 4\.1/i)).toBeTruthy()
-    expect(screen.getByText(/Framework 16/i)).toBeTruthy()
-  })
-
-  it('cleans content/bsw/tutorial.md and sanitizes BSW markdown on sync', () => {
-    const tutorialMd = fs.readFileSync(
-      path.join(process.cwd(), 'content/bsw/tutorial.md'),
-      'utf8',
-    )
-    expect(tutorialMd).not.toContain('architect-audit-bsw')
-    expect(tutorialMd).not.toContain('Sophia Stein/bsw26-agentic-workflows')
-    expect(tutorialMd).not.toContain('\u2014')
-
-    const bswSlides = fs.readFileSync(path.join(process.cwd(), 'public/slides/bsw26.html'), 'utf8')
-    expect(bswSlides).not.toContain('github.com/Sophia Stein')
-    expect(bswSlides).not.toContain('reveal.js@5.1.0/plugin/highlight/github.css')
-
-    const masterclassSlides = fs.readFileSync(
-      path.join(process.cwd(), 'public/slides/masterclass-2026.html'),
-      'utf8',
-    )
-    expect(masterclassSlides).not.toContain('Georgia, serif')
-
-    const { container: handoutsContainer } = render(<BswHandoutsPage />)
-    const handoutsText = handoutsContainer.textContent ?? ''
-    expect(handoutsText).not.toContain('**Workshop:**')
-    expect(handoutsText).not.toContain("Sophia's voice")
-    expect(handoutsText).not.toContain(' : ')
-
+  it('keeps BSW markdown sanitization clean', () => {
     const sample =
       '**Office Hours · 5 free 30-min audits for BSW attendees:** [cal.com/sophia-stein/architect-audit-bsw](https://cal.com/sophia-stein/architect-audit-bsw) (capped at 5 bookings)\n**Newsletter:** [agenticarchitect.ai/blog](https://agenticarchitect.ai/blog) — weekly deep-dives'
     const cleaned = sanitizeBswMarkdown(sample)

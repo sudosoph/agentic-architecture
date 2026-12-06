@@ -18,6 +18,8 @@ export async function POST(request: Request) {
   let body: {
     email?: string
     source?: string
+    trackTitle?: string
+    note?: string
     attribution?: {
       firstTouch?: { source?: string; medium?: string; campaign?: string; entryPath?: string } | null
       lastTouch?: { source?: string; medium?: string; campaign?: string; entryPath?: string } | null
@@ -31,6 +33,8 @@ export async function POST(request: Request) {
 
   const email = (body.email ?? '').trim().toLowerCase()
   const source = (body.source ?? 'site').trim().slice(0, 60)
+  const trackTitle = cleanAttrField(body.trackTitle, '')
+  const note = cleanAttrField(body.note, '')
 
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return Response.json({ error: 'Valid email required' }, { status: 400 })
@@ -92,6 +96,8 @@ export async function POST(request: Request) {
         `Email: ${email}`,
         `Offer Segment: ${SEGMENT_LABELS[segment]}`,
         `Source: ${source}`,
+        ...(trackTitle ? [`Curriculum Track: ${trackTitle}`] : []),
+        ...(note ? [`Requested Topic / Note: ${note}`] : []),
         `Referer: ${referer}`,
         ...(body.attribution?.firstTouch && typeof body.attribution.firstTouch === 'object'
           ? [
@@ -121,6 +127,7 @@ export async function POST(request: Request) {
               offer_segment: segment,
               entry_source: source,
               builder_drip_started: segment === 'courses' ? 'true' : 'false',
+              ...(trackTitle ? { interested_track: trackTitle } : {}),
             },
           }),
         }),

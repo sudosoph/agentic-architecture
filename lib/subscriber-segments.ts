@@ -37,6 +37,8 @@ export function inferSegmentFromSource(source: string, refererOrPath = ''): Offe
 
   if (
     haystack.includes('skool-waitlist') ||
+    haystack.includes('track:') ||
+    haystack.includes('cohort') ||
     haystack.includes('course') ||
     haystack.includes('academy') ||
     haystack.includes('starter-kit') ||

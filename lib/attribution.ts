@@ -5,6 +5,8 @@ export type FunnelEventName =
   | 'cal_booking_clicked'
   | 'substack_outbound_clicked'
   | 'curriculum_preview_opened'
+  | 'curriculum_track_viewed'
+  | 'curriculum_interest_submitted'
   | 'ld_letter_downloaded'
   | 'kit_downloaded'
   | 'demo_interacted'

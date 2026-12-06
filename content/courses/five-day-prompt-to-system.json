@@ -1,30 +1,30 @@
 [
   {
     "day": 1,
-    "subject": "Set up a shared context folder for your team",
-    "goal": "Replace 12-word blank chat prompts with operating-rules.md, qualification-rubric.md, real examples, and an interview-first SKILL.md.",
-    "body": "A blank browser tab forces models to invent 85% of your tone, scope rules, and operational exceptions. Store operating-rules.md, qualification-rubric.md, three real finished examples, and a 4-line intake SKILL.md inside one portable folder you own.",
-    "ctaUrl": "https://agenticarchitect.ai/starter-kit"
+    "subject": "Stop re-explaining yourself: build a reusable work folder",
+    "goal": "Set up a simple project folder with your role rules, three real finished examples, and a short checklist inside ChatGPT, Claude, or Gemini.",
+    "body": "A blank chat window forces AI to guess your tone, priorities, and edge cases. Put a one-page overview of your work, three real examples you already like, and clear boundaries into one reusable folder so every draft starts close to finished.",
+    "ctaUrl": "https://agenticarchitect.ai/courses"
   },
   {
     "day": 2,
-    "subject": "Send each task to the right kind of model",
-    "goal": "Retire overlapping $200/month wrapper seats by routing tasks across Folder Workhorses, Extended Reasoning, Citation Search, and Private Open Weights.",
-    "body": "Map recurring work across four lanes: 80% Daily Folder Workhorse, 10% Extended Frontier Reasoning, 5% Citation-Locked Search, and 5% Zero-Data-Retention or Local Open Weights.",
+    "subject": "Pick the right AI tool for each everyday job",
+    "goal": "Match everyday writing, research, meeting prep, and sensitive files to the right kind of model without paying for overlapping subscriptions.",
+    "body": "Most teams overpay by using one flagship model for everything or buying five overlapping tools. Match fast everyday work, deep planning, web research, and private files to the right tool for the job.",
     "ctaUrl": "https://agenticarchitect.ai/courses/1-1-2026-ai-landscape-model-matrix"
   },
   {
     "day": 3,
-    "subject": "Protect sensitive data and review before anything is sent",
-    "goal": "Separate owned folder memory from stateless Zero-Data-Retention APIs and hold external actions behind draft-first review.",
-    "body": "Unchecking model training in a SaaS wrapper does not wipe retained server logs. Enforce clear data sensitivity boundaries and stage drafts for a 10-second human review.",
+    "subject": "Keep sensitive data safe and review before anything leaves",
+    "goal": "Separate public, internal, and confidential files clearly and hold every external message behind a 10-second human draft check.",
+    "body": "Reliable workflows let AI handle reading, research, and staging drafts, while keeping external sends, record edits, and client commitments behind a quick human review.",
     "ctaUrl": "https://agenticarchitect.ai/courses/3-1-production-harnesses-multi-model-routing"
   },
   {
     "day": 4,
-    "subject": "Pick your first workflow and decide what comes next",
-    "goal": "Run a 5-point binary pass/fail check on memory portability, tool scopes, 15 real test cases, data tiers, and human sign-off.",
-    "body": "Verify portable Markdown memory, least-privilege connectors, 15 messy real-world test cases, data privacy compliance, and human review gates before scaling any workflow to a team.",
-    "ctaUrl": "https://agenticarchitect.ai/courses"
+    "subject": "Pick your first weekly workflow and test it in 15 minutes",
+    "goal": "Choose one repeatable chore on your calendar, test it on five real examples, and decide whether to run it weekly or hand it to your team.",
+    "body": "Start with one real weekly task such as meeting prep, status summaries, or research briefs. Test it on five messy real examples from last month before rolling it out more broadly.",
+    "ctaUrl": "https://agenticarchitect.ai/courses#tracks"
   }
 ]

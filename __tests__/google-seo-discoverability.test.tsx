@@ -19,9 +19,7 @@ import { metadata as rootMetadata } from '@/app/layout'
 import HomePage, { metadata as homeMetadata } from '@/app/(site)/page'
 import { metadata as blogMetadata } from '@/app/(site)/blog/page'
 import { generateMetadata as generateBlogPostMetadata } from '@/app/(site)/blog/[slug]/page'
-import WhatIsAgenticArchitectPage, {
-  metadata as pillarMetadata,
-} from '@/app/(site)/what-is-an-agentic-architect/page'
+import { metadata as coursesMetadata } from '@/app/(site)/courses/page'
 import { buildSeoGeoOpportunity } from '../scripts/brand-radar.mjs'
 import { draftHumanReply } from '../scripts/comment-copilot.mjs'
 import SovereignStackPage from '@/app/(site)/sovereign-stack/page'
@@ -98,13 +96,18 @@ describe('Google Discoverability, Technical SEO & Exact-Match Brand Authority', 
     for (const [oldAsset, dest] of [
       ['/book', '/work-with-me'],
       ['/library', '/courses'],
-      ['/home/me/agent-workspace', '/starter-kit'],
-      ['/bsw/n8n/bsw-growth-agent.json', '/bsw/templates/bsw-growth-agent.json'],
-      ['/bsw/n8n/README.md', '/bsw/setup'],
-      ['/bsw/slides/index.html', '/bsw'],
-      ['/bsw/TUTORIAL.md', '/bsw/tutorial'],
-      ['/downloads/icp-and-offer-positioning.md', '/starter-kit'],
-      ['/downloads/voice-md-brand-brain-template.md', '/starter-kit'],
+      ['/boulder', '/teaching'],
+      ['/bsw', '/courses'],
+      ['/starter-kit', '/courses'],
+      ['/what-is-an-agentic-architect', '/about'],
+      ['/fractional-ai-cto', '/work-with-me'],
+      ['/now', '/about'],
+      ['/sponsor', '/work-with-me'],
+      ['/stack', '/blog/which-ai-to-use-right-now'],
+      ['/research', '/blog'],
+      ['/home/me/agent-workspace', '/courses'],
+      ['/downloads/icp-and-offer-positioning.md', '/courses'],
+      ['/downloads/voice-md-brand-brain-template.md', '/courses'],
     ]) {
       const rule = redirects.find(r => r.source === oldAsset)
       expect(rule?.permanent, `${oldAsset} 308 redirect`).toBe(true)
@@ -145,13 +148,11 @@ describe('Google Discoverability, Technical SEO & Exact-Match Brand Authority', 
     expect(wranglerRaw).toContain('"binding": "ASSETS"')
   })
 
-  it('declares canonical URLs across homepage, blog hub, blog posts, and pillar page without root canonical override', async () => {
+  it('declares canonical URLs across homepage, blog hub, courses hub, and blog posts without root canonical override', async () => {
     expect(rootMetadata.alternates?.canonical).toBeUndefined()
     expect(homeMetadata.alternates?.canonical).toBe('https://agenticarchitect.ai')
     expect(blogMetadata.alternates?.canonical).toBe('/blog')
-    expect(pillarMetadata.alternates?.canonical).toBe(
-      'https://agenticarchitect.ai/what-is-an-agentic-architect',
-    )
+    expect(coursesMetadata.alternates?.canonical).toBe('/courses')
 
     const postMeta = await generateBlogPostMetadata({
       params: Promise.resolve({ slug: 'easy-ai-brand-and-workflow-setup' }),
@@ -181,25 +182,10 @@ describe('Google Discoverability, Technical SEO & Exact-Match Brand Authority', 
     expect(JSON.stringify(parsed)).not.toContain('Sophia Stein')
   })
 
-  it('renders /what-is-an-agentic-architect pillar page with 4-layer stack, comparison table, schema, and sitemap entry', () => {
-    const { container } = render(<WhatIsAgenticArchitectPage />)
-    expect(
-      screen.getByRole('heading', {
-        level: 1,
-        name: /What Is an Agentic Architect/i,
-      }),
-    ).toBeTruthy()
-    expect(container.textContent).toContain('Workflow Stack')
-    expect(container.textContent?.toLowerCase()).not.toContain('voice.md')
-    expect(container.textContent).not.toContain('\u2014')
-
-    const ldScript = container.querySelector('script[type="application/ld+json"]')
-    expect(ldScript).not.toBeNull()
-    const parsed = JSON.parse(ldScript!.innerHTML)
-    expect(Array.isArray(parsed['@graph'])).toBe(true)
-
+  it('keeps pruned legacy pillar route out of sitemap', () => {
     const urls = new Set(sitemap().map(e => e.url))
-    expect(urls.has('https://agenticarchitect.ai/what-is-an-agentic-architect')).toBe(true)
+    expect(urls.has('https://agenticarchitect.ai/what-is-an-agentic-architect')).toBe(false)
+    expect(urls.has('https://agenticarchitect.ai/courses')).toBe(true)
   })
 
   it('builds anti-cannibalization SEO/GEO briefs and human-in-the-loop comment replies free of em-dashes', () => {
@@ -287,11 +273,12 @@ describe('Google Discoverability, Technical SEO & Exact-Match Brand Authority', 
     expect(ksHtml).toContain('KEYSTATIC_GITHUB_CLIENT_ID')
   })
 
-  it('includes all 20 curriculum modules and fresh lastModified dates in sitemap, sets X-Robots-Tag noindex on raw downloads/feeds/OG routes, and links all static pages internally', async () => {
+  it('includes only unlocked curriculum lessons and fresh lastModified dates in sitemap, sets X-Robots-Tag noindex on raw downloads/feeds/OG routes, and links core pages internally', async () => {
     const entries = sitemap()
     const urlMap = new Map(entries.map(e => [e.url, e]))
-    expect(urlMap.has('https://agenticarchitect.ai/courses/2-3-finance-fpa-deterministic-harnesses')).toBe(true)
-    expect(urlMap.has('https://agenticarchitect.ai/courses/4-4-zero-port-tailscale-mesh-networking')).toBe(true)
+    expect(urlMap.has('https://agenticarchitect.ai/courses/1-1-2026-ai-landscape-model-matrix')).toBe(true)
+    expect(urlMap.has('https://agenticarchitect.ai/courses/2-3-finance-fpa-deterministic-harnesses')).toBe(false)
+    expect(urlMap.has('https://agenticarchitect.ai/courses/4-4-zero-port-tailscale-mesh-networking')).toBe(false)
 
     const augPost = urlMap.get('https://agenticarchitect.ai/blog/cold-email-agent')
     expect(augPost).toBeDefined()

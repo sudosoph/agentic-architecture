@@ -1,4 +1,4 @@
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import {
@@ -28,13 +28,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export function generateStaticParams() {
-  return getAllCurriculumModules().map(m => ({ slug: m.slug }))
+  return getAllCurriculumModules()
+    .filter(m => m.frontmatter.unlocked)
+    .map(m => ({ slug: m.slug }))
 }
 
 export default async function CourseModulePage({ params }: Props) {
   const { slug } = await params
   const view = getPublicModuleView(slug)
   if (!view) notFound()
+  if (!view.frontmatter.unlocked) {
+    redirect('/courses#tracks')
+  }
 
   const { frontmatter, curriculum, html, toc } = view
   const freeLessons = getAllCurriculumModules().filter(m => m.frontmatter.unlocked)
