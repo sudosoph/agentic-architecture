@@ -25,9 +25,12 @@ Never pre-schedule more than **2 weeks ahead** so breaking AI news is never bloc
 | **Presence Drops** | Mon / Wed / Sat | Substack Notes + LinkedIn *(zero emails)* | 4 to 6 lines + 1 ink visual or live stat | Real-time voice on breaking HN and AI news with zero inbox fatigue. |
 | **Reserve Bench** | Unscheduled Drafts | Substack Drafts | Ready evergreen gems | Used only during travel or holiday weeks. Never blocks timely news. |
 
-### Standing Draft-Only Automation Checkpoints
-- **Thursday 9:00 AM MT:** Runs `node scripts/weekly-research-radar.mjs` + 72-hour web search, drafts Friday's *The Signal*, runs `editorial-scorecard.mjs` + blind critic pass, and holds for approval.
-- **Sunday 5:00 PM MT:** Pulls full weekly radar + lab/VC reports, pitches next Tuesday's *Deep Dive* (scored against the >= 18/25 Substack Gate) + 3 Mon/Wed/Sat Notes/LinkedIn takes, and holds for approval.
+### Standing Draft-Only Automation Checkpoints (Mandatory Gmail Alert Before Anything Drops)
+Every automated job below MUST write its draft/scorecard into Notion Hub (`4243ce0092f28126affef0289784d0f8`) AND send an email notification via Resend (`send-email`) to `sophiasteinco@gmail.com` with the direct Notion URL before anything is ever published or scheduled:
+- **Weekdays 8:30 AM MT:** Daily Socials & Peer Reply Queue -> Notion + Gmail alert.
+- **Mondays 9:00 AM MT:** Gmail Substack Stats + PostHog Scorecard -> Notion + Gmail alert.
+- **Thursday 9:00 AM MT:** Runs `node scripts/weekly-research-radar.mjs` + 72-hour web search, drafts Friday's *The Signal*, runs `editorial-scorecard.mjs` + blind critic pass, drops into Notion + sends Gmail alert for approval.
+- **Sunday 5:00 PM MT:** Pulls full weekly radar + lab/VC reports, drafts next Tuesday's *Deep Dive*, runs `editorial-scorecard.mjs` + blind critic pass, drops into Notion + sends Gmail alert for approval.
 
 ## 2. Non-Negotiable Writing Rules
 
