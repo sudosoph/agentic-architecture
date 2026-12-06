@@ -260,7 +260,6 @@ describe('Google Discoverability, Technical SEO & Exact-Match Brand Authority', 
     expect(aboutContainer.textContent).not.toContain('\u2014')
 
     for (const [label, Comp, expectedType] of [
-      ['MasterclassPage', MasterclassPage, 'Course'],
       ['WorkWithMePage', WorkWithMePage, 'Service'],
     ] as const) {
       const { container: fContainer, unmount } = render(<Comp />)
@@ -312,7 +311,7 @@ describe('Google Discoverability, Technical SEO & Exact-Match Brand Authority', 
     expect(hasOgNoindex).toBe(true)
 
     const footerRaw = fs.readFileSync(path.join(process.cwd(), 'components/footer.tsx'), 'utf8')
-    for (const r of ['/sponsor', '/research', '/guides', '/boulder', '/now', '/fractional-ai-cto']) {
+    for (const r of ['/blog', '/sovereign-stack', '/courses', '/about', '/work-with-me', '/teaching', '/rss.xml']) {
       expect(footerRaw).toContain(`'${r}'`)
     }
   })

@@ -49,6 +49,7 @@ export type PlateKey =
   | 'confNyc'
   | 'mcpPlugs'
   | 'bouncerRedirect'
+  | 'b2aShopping'
 
 export const EDITORIAL_PLATES: Record<PlateKey, EditorialPlateSpec> = {
   desk: {
@@ -261,6 +262,11 @@ export const EDITORIAL_PLATES: Record<PlateKey, EditorialPlateSpec> = {
     alt: 'Illustration showing a security gate blocking a hidden PDF detour toward cloud keys',
     caption: 'How blocking HTTP redirects stops a sneaky PDF from detouring past your security check to your cloud keys.',
   },
+  b2aShopping: {
+    src: '/images/editorial-b2a-shopping.jpg',
+    alt: 'Illustration of a shopping robot walking past a glowing billboard to inspect 3 simple product cards',
+    caption: 'In a16z tests, personal shopping agents ignored brand billboards and compared an average of 3 pages.',
+  },
 }
 
 // 100% 1:1 unique mapping across all 37 active blog essays (zero shared hero images)
@@ -307,6 +313,7 @@ const POST_PLATE_MAP: Record<string, PlateKey> = {
   'ai-agent-conf-nyc-takeaways': 'confNyc',
   'why-sap-backed-n8n-and-when-zapier-wins': 'mcpPlugs',
   'two-bugs-that-break-private-ai-workflows': 'bouncerRedirect',
+  'how-ai-agents-actually-shop': 'b2aShopping',
 }
 
 export function getPlateForPost(slug: string, track?: BlogTrack): EditorialPlateSpec {

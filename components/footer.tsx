@@ -3,28 +3,19 @@ import { SITE_CONFIG } from '@/lib/site-config'
 
 const WRITING_LINKS = [
   { href: '/blog', label: 'Essays & Playbooks' },
-  { href: '/what-is-an-agentic-architect', label: 'What Is an Agentic Architect?' },
   { href: '/sovereign-stack', label: 'The Sovereign Stack' },
-  { href: '/starter-kit', label: 'Workflow Starter Kit' },
-  { href: '/research', label: 'Research & Benchmarks' },
-  { href: '/guides', label: 'Implementation Guides' },
+  { href: '/courses', label: 'Free Courses' },
 ]
 
 const PRACTICE_LINKS = [
   { href: '/about', label: 'About Sophia' },
-  { href: '/courses', label: 'Courses' },
   { href: '/work-with-me', label: 'Work With Me' },
-  { href: '/fractional-ai-cto', label: 'Fractional CAIO / AI CTO' },
   { href: '/teaching', label: 'Speaking & Teaching' },
-  { href: '/boulder', label: 'Boulder & Colorado' },
 ]
 
 const CONNECT_LINKS = [
-  { href: SITE_CONFIG.substackUrl, label: 'Substack Dispatch', external: true },
+  { href: SITE_CONFIG.substackUrl, label: 'Substack', external: true },
   { href: SITE_CONFIG.linkedinUrl, label: 'LinkedIn', external: true },
-  { href: '/sponsor', label: 'Sponsor', external: false },
-  { href: '/now', label: 'Now', external: false },
-  { href: '/contact', label: 'Contact', external: false },
   { href: '/rss.xml', label: 'RSS Feed', external: false },
 ]
 
@@ -73,15 +64,15 @@ export function Footer() {
   return (
     <footer className="bg-bg border-t border-border">
       <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border">
-        <FooterCol heading="Writing & Frameworks" links={WRITING_LINKS} />
-        <FooterCol heading="Courses & Practice" links={PRACTICE_LINKS} />
-        <FooterCol heading="Connect" links={CONNECT_LINKS} />
+        <FooterCol heading="Writing" links={WRITING_LINKS} />
+        <FooterCol heading="Practice" links={PRACTICE_LINKS} />
+        <FooterCol heading="Follow" links={CONNECT_LINKS} />
       </div>
       <div className="border-t border-border px-6 sm:px-8 py-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-xs text-muted tabular-nums">
         <span>
           © 2026 {SITE_CONFIG.legalName} · {SITE_CONFIG.location}
         </span>
-        <span>Essays, courses, and systems architecture by {SITE_CONFIG.authorName}.</span>
+        <span>Independent essays and systems architecture by {SITE_CONFIG.authorName}.</span>
       </div>
     </footer>
   )

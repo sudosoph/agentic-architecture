@@ -40,12 +40,13 @@ const KNOWN_STATIC_PATHS = new Set([
   '/rss.xml',
 ])
 
-describe('42-Essay Flagship Archive & SEO / GEO Assets', () => {
-  it('places flagship sovereign workflow, governance, stress-test, training, routing guide, Bespoke API, FDE, and Chief of Staff essays at the top of the 42-post archive', () => {
+describe('43-Essay Flagship Archive & SEO / GEO Assets', () => {
+  it('places flagship sovereign workflow, B2A research, governance, stress-test, training, routing guide, Bespoke API, FDE, and Chief of Staff essays at the top of the 43-post archive', () => {
     const posts = getAllPosts()
-    expect(posts).toHaveLength(42)
-    const topSlugs = new Set(posts.slice(0, 12).map(p => p.slug))
+    expect(posts).toHaveLength(43)
+    const topSlugs = new Set(posts.slice(0, 13).map(p => p.slug))
     for (const slug of [
+      'how-ai-agents-actually-shop',
       'two-bugs-that-break-private-ai-workflows',
       'why-sap-backed-n8n-and-when-zapier-wins',
       'ai-vendor-data-liability-and-seat-compression',
@@ -57,7 +58,7 @@ describe('42-Essay Flagship Archive & SEO / GEO Assets', () => {
       'ai-back-office',
       'ai-chief-of-staff',
     ]) {
-      expect(topSlugs.has(slug), `missing ${slug} in top 12`).toBe(true)
+      expect(topSlugs.has(slug), `missing ${slug} in top 13`).toBe(true)
     }
   })
 
@@ -122,21 +123,20 @@ describe('42-Essay Flagship Archive & SEO / GEO Assets', () => {
       'https://agenticarchitect.ai/about',
       'https://agenticarchitect.ai/blog',
       'https://agenticarchitect.ai/courses',
-      'https://agenticarchitect.ai/academy',
-      'https://agenticarchitect.ai/masterclass',
+      'https://agenticarchitect.ai/sovereign-stack',
       'https://agenticarchitect.ai/starter-kit',
       'https://agenticarchitect.ai/teaching',
       'https://agenticarchitect.ai/fractional-ai-cto',
       'https://agenticarchitect.ai/work-with-me',
-      'https://agenticarchitect.ai/stack',
-      'https://agenticarchitect.ai/bsw',
-      'https://agenticarchitect.ai/sponsor',
     ]) {
       expect(urls.has(route), `sitemap missing ${route}`).toBe(true)
     }
 
     expect(urls.has('https://agenticarchitect.ai/library')).toBe(false)
     expect(urls.has('https://agenticarchitect.ai/accelerator')).toBe(false)
+    expect(urls.has('https://agenticarchitect.ai/academy')).toBe(false)
+    expect(urls.has('https://agenticarchitect.ai/masterclass')).toBe(false)
+    expect(urls.has('https://agenticarchitect.ai/bsw')).toBe(false)
     expect(urls.has('https://agenticarchitect.ai/courses/1-1-2026-ai-landscape-model-matrix')).toBe(true)
     expect(urls.has('https://agenticarchitect.ai/courses/2-1-vertical-ai-build-vs-buy-framework')).toBe(true)
     expect(urls.has('https://agenticarchitect.ai/courses/3-1-production-harnesses-multi-model-routing')).toBe(true)
@@ -154,13 +154,13 @@ describe('42-Essay Flagship Archive & SEO / GEO Assets', () => {
     expect(indexNowUrls.has('https://agenticarchitect.ai/research')).toBe(true)
   })
 
-  it('serves updated Atom feed at /rss.xml with Agentic Architect branding and 42 entries', async () => {
+  it('serves updated Atom feed at /rss.xml with Agentic Architect branding and 43 entries', async () => {
     const res = await getRss()
     const xml = await res.text()
     expect(xml).toContain('<title>Agentic Architect</title>')
     expect(xml).not.toContain('Local-First AI')
     expect(xml).not.toContain('\u2014')
-    expect((xml.match(/<entry>/g) ?? []).length).toBe(42)
+    expect((xml.match(/<entry>/g) ?? []).length).toBe(43)
   })
 
   it('keeps all guides free of retired localfirstai Substack branding', () => {

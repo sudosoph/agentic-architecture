@@ -2,12 +2,12 @@ import { render, screen } from '@testing-library/react'
 import { describe, it, expect } from 'vitest'
 import { Footer } from '@/components/footer'
 
-describe('Footer (Option A Monograph)', () => {
-  it('renders three organized footer columns', () => {
+describe('Footer (Minimal Peer Layout)', () => {
+  it('renders three lean footer columns', () => {
     render(<Footer />)
-    expect(screen.getByText('Writing & Frameworks')).toBeTruthy()
-    expect(screen.getByText('Courses & Practice')).toBeTruthy()
-    expect(screen.getByText('Connect')).toBeTruthy()
+    expect(screen.getByText('Writing')).toBeTruthy()
+    expect(screen.getByText('Practice')).toBeTruthy()
+    expect(screen.getByText('Follow')).toBeTruthy()
   })
 
   it('excludes retired sudosoph and X links cleanly', () => {
@@ -17,14 +17,14 @@ describe('Footer (Option A Monograph)', () => {
     expect(container.innerHTML).not.toContain('twitter.com')
   })
 
-  it('renders Substack, LinkedIn, Contact, and RSS links', () => {
+  it('renders Substack, LinkedIn, and RSS links without bloat', () => {
     render(<Footer />)
-    expect(screen.getByRole('link', { name: /Substack Dispatch/i }).getAttribute('href')).toBe(
+    expect(screen.getByRole('link', { name: /^Substack$/i }).getAttribute('href')).toBe(
       'https://agenticarchitectai.substack.com',
     )
     expect(screen.getByRole('link', { name: /LinkedIn/i })).toBeTruthy()
-    expect(screen.getByRole('link', { name: /Contact/i }).getAttribute('href')).toBe('/contact')
     expect(screen.getByRole('link', { name: /RSS Feed/i }).getAttribute('href')).toBe('/rss.xml')
+    expect(screen.getAllByRole('link').length).toBeLessThanOrEqual(10)
   })
 
   it('renders clean legal line with zero personal-capacity disclaimers or em-dashes', () => {

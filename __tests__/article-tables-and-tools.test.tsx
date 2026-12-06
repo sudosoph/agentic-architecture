@@ -11,7 +11,7 @@ import BlogPostPage from '@/app/(site)/blog/[slug]/page'
 describe('Article 2x Table Cards, Interactive Table/Code Toolbar & Contextual Explanatory Tools', () => {
   it('renders crisp 2x PNG comparison table cards on disk for web download while formatting Substack tables as mobile-readable bullet lists', () => {
     const posts = getAllPosts()
-    expect(posts.length).toBe(42)
+    expect(posts.length).toBe(43)
 
     for (const post of posts) {
       const tablePng = path.join(process.cwd(), 'public', 'images', 'tables', `${post.slug}-table-1.png`)
@@ -67,42 +67,32 @@ describe('Article 2x Table Cards, Interactive Table/Code Toolbar & Contextual Ex
     u3()
   })
 
-  it('enhances article HTML tables with Copy Markdown, Export CSV, quick filter, and Table PNG links plus pre code Copy template controls', () => {
+  it('keeps article HTML tables calm without dashboard chrome while adding a quiet Copy button to code blocks', () => {
     const sampleHtml = `
-      <h2>1. Routing matrix</h2>
+      <h2>Routing matrix</h2>
       <div class="table-scroll">
         <table>
           <thead><tr><th>Lane</th><th>Use Case</th><th>Cost</th></tr></thead>
           <tbody>
             <tr><td>Folder Workhorse</td><td>Inbox triage</td><td>$20/mo</td></tr>
-            <tr><td>Deep Reasoning</td><td>Pricing strategy</td><td>$8/mo</td></tr>
-            <tr><td>Citation Search</td><td>Market diligence</td><td>$5/mo</td></tr>
             <tr><td>Private Node</td><td>Board financials</td><td>$0 marginal</td></tr>
           </tbody>
         </table>
       </div>
-      <pre><code># Sample SKILL.md\nAlways stage in Drafts.</code></pre>
+      <pre><code># Sample config\nAlways stage in Drafts.</code></pre>
     `
-    const { container } = render(
+    render(
       <ArticleProseEnhancer slug="which-ai-to-use-right-now" title="Which AI Model to Use" html={sampleHtml} />,
     )
 
-    expect(screen.getByRole('button', { name: /Copy Markdown/i })).toBeDefined()
-    expect(screen.getByRole('button', { name: /Export CSV/i })).toBeDefined()
-    expect(screen.getByRole('button', { name: /Copy template/i })).toBeDefined()
-
-    const filterInput = screen.getByPlaceholderText(/Filter rows/i)
-    fireEvent.change(filterInput, { target: { value: 'Board financials' } })
-    const visibleRows = Array.from(container.querySelectorAll('tbody tr')).filter(
-      tr => !(tr as HTMLElement).hidden,
-    )
-    expect(visibleRows.length).toBe(1)
+    expect(screen.queryByRole('button', { name: /Copy Markdown/i })).toBeNull()
+    expect(screen.getByRole('button', { name: /^Copy$/i })).toBeDefined()
   })
 
-  it('renders both enhanced prose tables and the contextual explanatory workbench inside BlogPostPage', async () => {
+  it('keeps BlogPostPage focused on pure reading without injecting interactive calculator widgets', async () => {
     const ui = await BlogPostPage({ params: Promise.resolve({ slug: 'which-ai-to-use-right-now' }) })
     render(ui)
-    expect(screen.getByTestId('article-explanatory-workbench')).toBeDefined()
-    expect(screen.getAllByRole('button', { name: /Copy Markdown/i }).length).toBeGreaterThan(0)
+    expect(screen.queryByTestId('article-explanatory-workbench')).toBeNull()
+    expect(screen.queryByRole('button', { name: /Copy Markdown/i })).toBeNull()
   })
 })

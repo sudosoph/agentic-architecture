@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { getAllPosts } from '@/lib/mdx'
-import { Button } from '@/components/ui/button'
 import { NewsletterSignup } from '@/components/site/newsletter-signup'
 import { HomeWritingExplorer } from '@/components/site/home-writing-explorer'
 import { SITE_CONFIG } from '@/lib/site-config'
@@ -67,60 +66,33 @@ const HOME_ENTITY_GRAPH_LD = {
   ],
 }
 
-const HERO_SURFACES = [
+const START_HERE_ESSAYS = [
   {
-    index: 'Writing',
-    meta: 'Free',
-    title: 'Practical Guides & Benchmarks',
-    body: 'Field notes on model selection, build-vs-buy trade-offs, and private open-weight setups.',
-    cta: 'Browse all essays →',
-    href: '/blog',
+    code: 'Workflows',
+    question: 'Why SAP just backed n8n at $5.2B',
+    detail:
+      'What Zapier and Make still nail for $0 to $20, and where per-step AI billing breaks.',
+    href: '/blog/why-sap-backed-n8n-and-when-zapier-wins',
   },
   {
-    index: 'Advisory',
-    meta: 'Companies',
-    title: 'Work With Me',
-    body: 'Fractional AI leadership, 2-week stack diagnostics, and hands-on build sprints inside your accounts.',
-    cta: 'View consulting & sprints →',
-    href: '/work-with-me',
+    code: 'Security',
+    question: 'Two bugs that break private AI workflows',
+    detail:
+      'How a single PDF hijacks naive MCP fetch tools, and the simple guardrails that stop it.',
+    href: '/blog/two-bugs-that-break-private-ai-workflows',
   },
-  {
-    index: 'Courses',
-    meta: 'Free Lessons & Drip',
-    title: 'Free Lessons & Email Course',
-    body: 'Four plain-English lessons and a short email course on designing AI workflows your team can run.',
-    cta: 'Explore courses →',
-    href: '/courses',
-  },
-]
-
-const START_HERE_QUESTIONS = [
   {
     code: 'Model Guide',
-    question: 'Which model fits which job right now?',
+    question: 'Which AI model fits which job right now',
     detail:
-      'Separate models, chat apps, and workspace harnesses across fast workhorses, deep planners, and private compute.',
+      'Honest breakdowns across fast everyday models, deep planners, and private open weights.',
     href: '/blog/which-ai-to-use-right-now',
   },
   {
-    code: 'Architecture',
-    question: 'How do real stacks work past fragile integrations?',
+    code: 'Free Book',
+    question: 'The Sovereign Stack (12 chapters)',
     detail:
-      'Why wiring one model straight to raw SaaS connectors breaks, and how the workflow stack holds up.',
-    href: '/what-is-an-agentic-architect',
-  },
-  {
-    code: 'Team Rollout',
-    question: 'How do we bring AI to non-technical & technical teams?',
-    detail:
-      'Why slide-heavy prompt seminars fade by Friday, and how shared folders and domain checks make adoption stick.',
-    href: '/blog/why-team-ai-trainings-fail-and-what-sticks',
-  },
-  {
-    code: 'Private AI',
-    question: 'When does private local or offline AI make sense?',
-    detail:
-      'Unit economics, data boundaries, and hardware sizing across zero-retention cloud APIs and local open weights.',
+      'Private compute economics, data boundaries, and local hardware vs. cloud break-even math.',
     href: '/sovereign-stack',
   },
 ]
@@ -137,93 +109,60 @@ export default function HomePage() {
         }}
       />
 
-      {/* Edge-to-edge Swiss Studio Structural Grid inside the framed sheet */}
       <div className="-mx-6 sm:-mx-8 -mt-9 sm:-mt-11 -mb-14 sm:-mb-16 divide-y divide-border">
-        {/* 01. Asymmetric 12-Column Swiss Studio Blueprint Hero */}
+        {/* 01. Clean Single-Focus Publication Hero */}
         <section
           data-testid="hero-section"
-          className="grid grid-cols-1 lg:grid-cols-12 bg-surface"
+          className="p-6 sm:p-10 lg:p-12 bg-surface space-y-6 reveal-up"
         >
-          <div className="lg:col-span-8 p-6 sm:p-10 lg:p-12 lg:border-r border-border flex flex-col justify-between gap-6 reveal-up">
-            <div className="space-y-5">
-              <p className="font-mono text-xs text-muted">
-                {SITE_CONFIG.authorName} · {SITE_CONFIG.location}
-              </p>
+          <div className="space-y-4 max-w-3xl">
+            <p className="font-mono text-xs text-muted">
+              {SITE_CONFIG.authorName} · {SITE_CONFIG.location}
+            </p>
 
-              <h1 className="font-display text-3xl sm:text-5xl font-semibold tracking-[-0.032em] text-fg leading-[1.06]">
-                Practical AI workflows and systems your team can actually run.
-              </h1>
+            <h1 className="font-display text-3xl sm:text-5xl font-semibold tracking-[-0.032em] text-fg leading-[1.06]">
+              Sovereign AI, workflow automation, and systems your team can actually run.
+            </h1>
 
-              <p className="text-base sm:text-[17px] text-muted leading-relaxed max-w-xl">
-                I&apos;m Sophia Stein. I help companies decide where AI should change their work,
-                then build systems their own teams can run. I currently lead AI workshops at Google;
-                earlier at McKinsey; CS at Columbia.
-              </p>
-            </div>
-
-            <div className="space-y-2.5 pt-1">
-              <NewsletterSignup
-                source="homepage-hero"
-                variant="inline"
-                buttonVariant="accent"
-                placeholder="Enter your email for weekly field notes..."
-                buttonLabel="Subscribe"
-              />
-              <p className="text-xs text-muted">
-                One practical dispatch a week on Substack, plus the Start-Here Field Guide right away.{' '}
-                <Link
-                  href="/what-is-an-agentic-architect"
-                  className="text-fg font-medium underline underline-offset-3 decoration-border hover:decoration-fg"
-                >
-                  New here? Read the Workflow Stack guide
-                </Link>
-              </p>
-            </div>
+            <p className="text-base sm:text-[17px] text-muted leading-relaxed max-w-2xl">
+              I&apos;m Sophia Stein. Every week I unpack how AI news, benchmarks, and research
+              reshape real workflows and private stacks. I currently lead AI workshops at Google,
+              worked earlier at McKinsey, and studied CS at Columbia.
+            </p>
           </div>
 
-          {/* Right-hand "Pick Where to Start" 3-Path Stack */}
-          <div className="lg:col-span-4 divide-y divide-border border-t lg:border-t-0 border-border flex flex-col justify-between bg-surface reveal-up reveal-delay-1">
-            <div className="px-6 sm:px-7 py-2.5 bg-bg font-mono text-[11px] font-medium text-muted">
-              Pick where to start
-            </div>
-            {HERO_SURFACES.map(surface => (
+          <div className="space-y-2.5 max-w-xl">
+            <NewsletterSignup
+              source="homepage-hero"
+              variant="inline"
+              buttonVariant="accent"
+              placeholder="Enter your email for weekly essays..."
+              buttonLabel="Subscribe"
+            />
+            <p className="text-xs text-muted">
+              One independent essay every Tuesday on Substack. Vendor-neutral, zero hype.{' '}
               <Link
-                key={surface.index}
-                href={surface.href}
-                className="swiss-cell p-6 sm:px-7 sm:py-5 flex-1 flex flex-col justify-between gap-2 group"
+                href="/about"
+                className="text-fg font-medium underline underline-offset-3 decoration-border hover:decoration-fg"
               >
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between font-mono text-[11px] text-muted tabular-nums">
-                    <span className="text-accent font-medium">{surface.index}</span>
-                    <span>{surface.meta}</span>
-                  </div>
-                  <h2 className="font-display text-base sm:text-[17px] font-semibold tracking-[-0.02em] text-fg group-hover:text-accent transition-colors leading-snug">
-                    {surface.title}
-                  </h2>
-                  <p className="text-xs sm:text-[13px] text-muted leading-relaxed">
-                    {surface.body}
-                  </p>
-                </div>
-                <span className="text-xs font-medium text-fg group-hover:text-accent transition-colors pt-1">
-                  {surface.cta}
-                </span>
+                About Sophia
               </Link>
-            ))}
+            </p>
           </div>
         </section>
 
-        {/* 01b. Curated "Start Here by Question" Canonical Strip */}
+        {/* 02. Compact Essential Essays Strip */}
         <section data-testid="start-here-strip" className="bg-surface">
           <div className="px-6 sm:px-8 py-2.5 bg-bg border-b border-border flex items-center justify-between text-xs">
             <span className="font-mono text-[11px] font-medium text-accent">
-              Start Here · Four Core Decisions
+              Start Here · Essential Reading
             </span>
-            <span className="text-muted hidden sm:inline">
-              Written in plain English for business leaders, operators, and engineering leads
-            </span>
+            <Link href="/blog" className="text-muted hover:text-fg">
+              All {allPosts.length} essays →
+            </Link>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-            {START_HERE_QUESTIONS.map((item, idx) => {
+            {START_HERE_ESSAYS.map((item, idx) => {
               const cellBorders =
                 idx === 0
                   ? 'border-b sm:border-r lg:border-b-0 border-border'
@@ -248,7 +187,7 @@ export default function HomePage() {
                     <p className="text-xs text-muted leading-relaxed">{item.detail}</p>
                   </div>
                   <span className="text-xs font-medium text-fg group-hover:text-accent transition-colors">
-                    Read guide →
+                    Read essay →
                   </span>
                 </Link>
               )
@@ -256,95 +195,10 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 02. Interactive Blog Categories, Topic Clusters, Featured Grid & Tabular Index */}
+        {/* 03. Latest Writing & Archive Explorer */}
         <HomeWritingExplorer posts={allPosts} />
 
-        {/* 03. Cornerstone Workflow Stack Split Grid */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 bg-surface">
-          <div className="lg:col-span-6 p-6 sm:p-10 lg:border-r border-border flex flex-col justify-center space-y-4">
-            <p className="font-mono text-xs font-medium text-accent">How I Build</p>
-            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.028em] text-fg leading-[1.14]">
-              Why shared folders and a quick human check beat browser chat tabs.
-            </h2>
-            <p className="text-sm sm:text-base text-muted leading-relaxed">
-              Teams rarely get stuck because the model isn&apos;t smart enough. They get stuck
-              because everyone re-types context in isolated chat windows, or an outside agency hands
-              over a black box nobody in-house can fix. Every workflow I teach and build separates
-              context, tools, checks, and human sign-off so your team owns it end to end.
-            </p>
-            <div className="flex flex-wrap gap-3 pt-1">
-              <Button variant="primary" size="md" href="/what-is-an-agentic-architect">
-                Read the Workflow Stack Guide
-              </Button>
-              <Button variant="outline" size="md" href="/starter-kit">
-                Score One Workflow Free
-              </Button>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6 p-6 sm:p-10 bg-bg/65 border-t lg:border-t-0 border-border flex flex-col justify-center">
-            <figure className="m-0 bg-surface border border-border rounded-md p-4 sm:p-5">
-              <svg
-                viewBox="0 0 520 264"
-                role="img"
-                aria-label="Workflow architecture from shared context folders to human sign-off"
-              >
-                <rect x="16" y="14" width="488" height="46" rx="5" fill="#F7F8FA" stroke="#DCE0E6" />
-                <text x="32" y="34" fill="#15181E" fontSize="12" fontWeight="600">
-                  Shared Context Folders
-                </text>
-                <text x="32" y="50" fill="#5D6472" fontSize="11">
-                  Plain-text rules, good examples, and checklists your team can edit
-                </text>
-
-                <line x1="260" y1="60" x2="260" y2="76" stroke="#15181E" strokeWidth="1.4" />
-
-                <rect
-                  x="16"
-                  y="76"
-                  width="488"
-                  height="46"
-                  rx="5"
-                  fill="#FFFFFF"
-                  stroke="#106952"
-                  strokeWidth="1.5"
-                />
-                <text x="32" y="96" fill="#106952" fontSize="12" fontWeight="600">
-                  Right-Sized Tools &amp; Models
-                </text>
-                <text x="32" y="112" fill="#5D6472" fontSize="11">
-                  Fast everyday models for routine tasks, deeper reasoning when it counts
-                </text>
-
-                <line x1="260" y1="122" x2="260" y2="138" stroke="#15181E" strokeWidth="1.4" />
-
-                <rect x="16" y="138" width="488" height="46" rx="5" fill="#F7F8FA" stroke="#DCE0E6" />
-                <text x="32" y="158" fill="#15181E" fontSize="12" fontWeight="600">
-                  Simple Checks &amp; Spend Caps
-                </text>
-                <text x="32" y="174" fill="#5D6472" fontSize="11">
-                  Real test cases, format checks, and clear budget limits per run
-                </text>
-
-                <line x1="260" y1="184" x2="260" y2="200" stroke="#15181E" strokeWidth="1.4" />
-
-                <rect x="16" y="200" width="488" height="46" rx="5" fill="#F7F8FA" stroke="#DCE0E6" />
-                <text x="32" y="220" fill="#15181E" fontSize="12" fontWeight="600">
-                  Draft First, Human Approves
-                </text>
-                <text x="32" y="236" fill="#5D6472" fontSize="11">
-                  Staged drafts before client actions, with a clean history of every decision
-                </text>
-              </svg>
-              <figcaption className="mt-3 pt-2.5 border-t border-border text-xs text-muted leading-relaxed">
-                The Workflow Stack: separating context, models, checks, and human review keeps AI
-                systems reliable, affordable, and owned by your team.
-              </figcaption>
-            </figure>
-          </div>
-        </section>
-
-        {/* 04. Swiss Studio Dispatch Footer Band */}
+        {/* 04. Bottom Subscribe Band */}
         <div className="p-6 sm:p-10 bg-surface">
           <NewsletterSignup source="homepage" buttonVariant="accent" />
         </div>

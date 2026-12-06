@@ -34,9 +34,7 @@ import { sanitizeBswMarkdown } from '../scripts/sync-bsw.mjs'
 describe('Option A Funnel, Skool Lab, Teaching, Stack, and Redirect Pages', () => {
   it('renders all active site pages free of stale placeholders, CV leaks, rate cards, and em-dashes', () => {
     const pages = [
-      { name: 'MasterclassPage', Comp: MasterclassPage },
       { name: 'CoursesPage', Comp: CoursesPage },
-      { name: 'AcademyPage', Comp: AcademyPage },
       { name: 'StarterKitPage', Comp: StarterKitPage },
       { name: 'WorkWithMePage', Comp: WorkWithMePage },
       { name: 'TeachingPage', Comp: TeachingPage },
@@ -75,19 +73,15 @@ describe('Option A Funnel, Skool Lab, Teaching, Stack, and Redirect Pages', () =
     }
   })
 
-  it('renders MasterclassPage with 60-minute live agenda and Skool Lab (/courses) bridge', () => {
-    const { container } = render(<MasterclassPage />)
-    expect(container.textContent).toMatch(/60-Min/i)
-    const links = Array.from(container.querySelectorAll('a')).map(a => a.getAttribute('href'))
-    expect(links).toContain('/courses')
+  it('redirects retired /masterclass and /academy routes cleanly to /courses', () => {
+    expect(() => MasterclassPage()).toThrow('NEXT_REDIRECT:/courses')
+    expect(redirectMock).toHaveBeenCalledWith('/courses')
+    redirectMock.mockClear()
+    expect(() => AcademyPage()).toThrow('NEXT_REDIRECT:/courses')
+    expect(redirectMock).toHaveBeenCalledWith('/courses')
   })
 
-  it('renders honest free lessons and 4-part email course on CoursesPage & AcademyPage without Skool or waitlist bloat', () => {
-    const { container: academyContainer } = render(<AcademyPage />)
-    expect(academyContainer.textContent).toContain('AI Workflow Foundations')
-    expect(academyContainer.textContent).toContain('Four free lessons')
-    expect(academyContainer.textContent).not.toContain('Skool')
-    expect(academyContainer.textContent).not.toContain('$297')
+  it('renders honest free lessons and 4-part email course on CoursesPage without Skool or waitlist bloat', () => {
 
     const rawLessons = fs.readFileSync(
       path.join(process.cwd(), 'content/courses/five-day-prompt-to-system.json'),

@@ -7,7 +7,6 @@ import { EditorialPlate, getPlateForPost } from '@/components/ui/editorial-plate
 import { NewsletterSignup } from '@/components/site/newsletter-signup'
 import { ArticleShareBar } from '@/components/site/article-share-bar'
 import { ArticleProseEnhancer } from '@/components/site/article-prose-enhancer'
-import { ArticleExplanatoryTool } from '@/components/site/article-explanatory-tool'
 import { ReadingProgress } from '@/components/site/reading-progress'
 import { BookChapterNav } from '@/components/site/book-chapter-nav'
 import { SITE_CONFIG } from '@/lib/site-config'
@@ -257,11 +256,8 @@ export default async function BlogPostPage({ params }: Props) {
             </details>
           )}
 
-          {/* Calm 65ch Prose Body With Interactive Table & Template Toolbars */}
+          {/* Calm 65ch Prose Body */}
           <ArticleProseEnhancer slug={slug} title={post.frontmatter.title} html={post.html} />
-
-          {/* 1. Contextual Interactive Explanatory Workbench */}
-          <ArticleExplanatoryTool slug={slug} track={trackKey} />
 
           {/* Quiet Tags & Share Utility Row */}
           <div className="mt-8 space-y-3">
@@ -387,27 +383,6 @@ export default async function BlogPostPage({ params }: Props) {
                       </a>
                     </li>
                   ))}
-                </ul>
-              </div>
-
-              <div className="pt-4 border-t border-border space-y-2 text-xs">
-                <p className="font-semibold text-fg">Reference Hubs</p>
-                <ul className="space-y-1.5 text-muted">
-                  <li>
-                    <Link href="/what-is-an-agentic-architect" className="hover:text-fg">
-                      Workflow Stack Guide
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/courses" className="hover:text-fg">
-                      Free Courses &amp; Drip
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/work-with-me" className="hover:text-fg">
-                      Fractional AI &amp; Advisory
-                    </Link>
-                  </li>
                 </ul>
               </div>
             </div>

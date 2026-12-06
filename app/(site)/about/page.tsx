@@ -101,6 +101,42 @@ export default function AboutPage() {
         </Card>
       </section>
 
+      <section className="space-y-3 pt-6 border-t border-border max-w-2xl">
+        <h2 className="font-display text-xl font-semibold tracking-[-0.024em] text-fg">
+          Editorial independence
+        </h2>
+        <p className="text-sm sm:text-base text-muted leading-relaxed">
+          Everything published on Agentic Architect is written independently. I do not take paid
+          placements, hidden affiliate links, or vendor sponsorships in essays. When a free or
+          low-cost tool like Zapier or Make is the smarter choice over self-hosting, I say so
+          plainly.
+        </p>
+        <div className="flex flex-wrap items-center gap-4 pt-1 text-xs font-medium">
+          <a
+            href="https://agenticarchitectai.substack.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-fg hover:text-accent underline underline-offset-3 decoration-border"
+          >
+            Substack →
+          </a>
+          <a
+            href="https://www.linkedin.com/in/sophia-stein"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-fg hover:text-accent underline underline-offset-3 decoration-border"
+          >
+            LinkedIn →
+          </a>
+          <Link
+            href="/rss.xml"
+            className="text-fg hover:text-accent underline underline-offset-3 decoration-border"
+          >
+            RSS Feed →
+          </Link>
+        </div>
+      </section>
+
       <section className="space-y-4 pt-6 border-t border-border">
         <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.024em] text-fg">
           Where to start

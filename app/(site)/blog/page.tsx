@@ -208,95 +208,6 @@ export default async function BlogPage({
         </Link>
       </div>
 
-      {/* Two-Tier Swiss Category & Topic Filter Matrix */}
-      {effectiveTrack === 'all' && !activeTheme && !tag && !rawQuery && (
-        <section aria-label="Start here essential guides" className="bg-surface">
-          <div className="px-6 sm:px-8 py-3 bg-bg border-b border-border flex items-center justify-between text-xs">
-            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-accent">
-              Start Here · Core Guides
-            </span>
-            <span className="text-muted hidden sm:inline">Updated as frontier capabilities shift</span>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              {
-                badge: 'Model Guide',
-                title: 'Which AI Model and Workspace Setup to Use for Every Job',
-                desc: 'Updated quarterly: separate models, chat apps, and harnesses across fast workhorses, deep planners, and private compute.',
-                href: '/blog/which-ai-to-use-right-now',
-                plateSlug: 'which-ai-to-use-right-now',
-                plateTrack: 'small-business' as BlogTrack,
-              },
-              {
-                badge: 'Architecture',
-                title: 'What Is an Agentic Architect? The Workflow Stack',
-                desc: 'Why single-model connector chains break, and how shared context folders, routing, checks, and human gates hold up.',
-                href: '/what-is-an-agentic-architect',
-                plateSlug: 'loop-engineering',
-                plateTrack: 'engineering' as BlogTrack,
-              },
-              {
-                badge: 'Team Rollout',
-                title: 'Why Most Team AI Trainings Fail by Friday (And What Sticks)',
-                desc: 'How to roll AI out across non-technical and technical teams using shared workspaces and real Monday bottlenecks.',
-                href: '/blog/why-team-ai-trainings-fail-and-what-sticks',
-                plateSlug: 'why-team-ai-trainings-fail-and-what-sticks',
-                plateTrack: 'small-business' as BlogTrack,
-              },
-              {
-                badge: 'Private AI',
-                title: 'The Sovereign Stack: Private & Open-Weight Economics',
-                desc: 'When zero-retention cloud APIs suffice, and when private local or offline models earn their keep.',
-                href: '/sovereign-stack',
-                plateSlug: 'local-vs-cloud-inference',
-                plateTrack: 'models-rigs' as BlogTrack,
-              },
-            ].map((guide, idx) => {
-              const plate = getPlateForPost(guide.plateSlug, guide.plateTrack)
-              const cellBorders =
-                idx === 0
-                  ? 'border-b sm:border-r lg:border-b-0 border-border'
-                  : idx === 1
-                    ? 'border-b lg:border-b-0 lg:border-r border-border'
-                    : idx === 2
-                      ? 'border-b sm:border-b-0 sm:border-r border-border'
-                      : ''
-              return (
-                <Link
-                  key={guide.href}
-                  href={guide.href}
-                  className={`swiss-cell p-5 sm:p-6 flex flex-col justify-between gap-3 group ${cellBorders}`}
-                >
-                  <div className="space-y-3">
-                    <div className="aspect-[16/9] w-full overflow-hidden rounded border border-border bg-bg">
-                      <img
-                        src={plate.src}
-                        alt={plate.alt}
-                        loading="eager"
-                        decoding="async"
-                        className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
-                      />
-                    </div>
-                    <div className="space-y-1.5">
-                      <span className="font-mono text-[11px] text-accent font-medium">
-                        {guide.badge}
-                      </span>
-                      <h2 className="font-display text-base font-semibold tracking-[-0.02em] text-fg group-hover:text-accent transition-colors leading-snug">
-                        {guide.title}
-                      </h2>
-                      <p className="text-xs text-muted leading-relaxed">{guide.desc}</p>
-                    </div>
-                  </div>
-                  <span className="text-xs font-medium text-fg group-hover:text-accent transition-colors">
-                    Read guide →
-                  </span>
-                </Link>
-              )
-            })}
-          </div>
-        </section>
-      )}
-
       <div className="bg-bg px-6 sm:px-8 py-5 space-y-3.5">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-1.5">
@@ -355,28 +266,6 @@ export default async function BlogPage({
               Find
             </button>
           </form>
-        </div>
-
-        {/* Topic Clusters Bar */}
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="font-mono text-[11px] text-muted mr-1">Topics:</span>
-          {LEGACY_THEMES.map(theme => {
-            const isThemeActive = activeTheme?.slug === theme.slug
-            return (
-              <Link
-                key={theme.slug}
-                href={isThemeActive ? '/blog' : `/blog?theme=${theme.slug}`}
-                rel={isThemeActive ? undefined : 'nofollow'}
-                className={`rounded border px-2.5 py-0.5 text-[11px] font-medium transition-colors ${
-                  isThemeActive
-                    ? 'bg-accent text-white border-accent'
-                    : 'bg-surface text-muted border-border hover:text-fg hover:border-fg/40'
-                }`}
-              >
-                {theme.label}
-              </Link>
-            )
-          })}
         </div>
 
         {(activeTheme || tag || effectiveTrack !== 'all' || rawQuery) && (

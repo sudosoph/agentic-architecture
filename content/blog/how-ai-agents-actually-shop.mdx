@@ -1,0 +1,101 @@
+---
+title: "How AI Agents Actually Shop"
+slug: how-ai-agents-actually-shop
+publishedDate: "2026-12-05"
+subtitle: "Inside a16z's 11,307-run study: agents check 3 pages, ignore brands, and fail on logins."
+description: "What a16z's 11,307-run shopping study reveals about how personal AI agents pick products, why brand storytelling scored under 1%, and what kills checkouts."
+briefing:
+  - "In a16z's 11,307-run B2A study, shopping agents inspected an average of only 3 product pages and picked the same item across competing agents 73% of the time."
+  - "Price (43%) and reviews (30%) drove agent decisions while brand storytelling accounted for under 1%, letting Shark beat Dyson 91% of the time on specs."
+  - "Guest checkouts converted smoothly while forced account creation caused a 100% agent failure rate, turning login walls into silent revenue leaks."
+track: "small-business"
+tags: ["agents", "research", "ecommerce", "workflows"]
+draft: false
+---
+
+For twenty years, selling online meant winning human attention. Brands spent fortunes on hero photography, lifestyle copy, loyalty emails, and clever Instagram hooks.
+
+That playbook assumes a human is holding the mouse.
+
+Andreessen Horowitz (a16z), working with The Prompting Company, just published one of the most revealing empirical studies on what happens when software does the shopping instead: [Welcome to the B2A Economy: How Agents Buy](https://a16z.com). Across **11,307 completed agent runs** and 1,270 shopping prompts, they watched personal shopping agents including Meta Muse, Grok Bot, Instinct, and Dots research products, compare merchants, and try to check out.
+
+The data is funny, blunt, and a real wake-up call for anyone building consumer products, e-commerce checkouts, or workflow integrations.
+
+## Agents only check three pages
+
+When humans shop for a hair styler or a running shoe, we wander. We open twelve tabs, watch two YouTube reviews, get distracted by an ad, and buy from whichever store felt familiar.
+
+Personal agents do the exact opposite.
+
+In a16z's tests, agents looked at an average of **only three product pages** during a browser search. They do not scroll through page four of Google or admire your brand story page. They grab a tiny shortlist, parse the specs, and decide fast.
+
+Even more striking: different agents kept arriving at the exact same answer. A product picked by one agent had a **73% chance of being picked by at least one competing agent**, and in nearly a quarter of runs all four agents chose the exact same winner.
+
+When a handful of personal agents start acting as default buyers, the messy middle of the catalog quietly disappears. You are either on that three-page shortlist or invisible.
+
+## Brand storytelling scored under 1%
+
+Here is the stat that makes marketing VPs sit up straight.
+
+Across thousands of purchasing justifications, agents explained their choices using **price (about 43%)** and **reviews (about 30%)**. Brand name and subjective marketing copy accounted for **less than 1%** of explicit agent decision logic.
+
+The Dyson test made that painfully concrete. When researchers asked agents to pick between a premium Dyson Airwrap and a lower-priced Shark FlexStyle without forcing a brand constraint, agents picked the cheaper **Shark 91% of the time**. The software read the specs, aggregated the reviews, compared the price tag, and moved on.
+
+<figure class="editorial-figure">
+  <svg viewBox="0 0 720 195" role="img" aria-label="Comparison of human browsing behavior versus personal AI agent purchasing logic">
+    <rect x="14" y="16" width="330" height="162" rx="6" fill="#F7F8FA" stroke="#DCE0E6" />
+    <text x="30" y="42" fill="#5D6472" font-size="11" font-weight="600">HUMAN BUYER (B2C)</text>
+    <text x="30" y="72" fill="#15181E" font-size="12" font-weight="600">1. Brand recall &amp; visual ads</text>
+    <text x="30" y="96" fill="#5D6472" font-size="11">Opens 10+ tabs, recognizes familiar logos</text>
+    <text x="30" y="124" fill="#15181E" font-size="12" font-weight="600">2. Habitual checkout</text>
+    <text x="30" y="148" fill="#5D6472" font-size="11">Tolerates popups and account creation</text>
+    <rect x="376" y="16" width="330" height="162" rx="6" fill="#F4FBF8" stroke="#1E6B52" />
+    <text x="392" y="42" fill="#1E6B52" font-size="11" font-weight="600">PERSONAL AGENT (B2A)</text>
+    <text x="392" y="72" fill="#15181E" font-size="12" font-weight="600">1. Narrow 3-page scan</text>
+    <text x="392" y="96" fill="#1E6B52" font-size="11">43% price + 30% reviews, under 1% brand</text>
+    <text x="392" y="124" fill="#15181E" font-size="12" font-weight="600">2. Zero patience for friction</text>
+    <text x="392" y="148" fill="#1E6B52" font-size="11">Guest checkout wins, login walls fail 100%</text>
+  </svg>
+  <figcaption>Figure 1: Personal agents compress product discovery into 3 pages of structured price, review, and return-policy math.</figcaption>
+</figure>
+
+Notice what else broke: accidental loyalty. Humans keep buying from the same merchant out of habit. Software has no habit. When prices matched, agents picked the merchant with the clearer, machine-readable return policy **86% of the time**.
+
+## The brick wall killing checkouts
+
+Even when a merchant won the comparison and made the three-page shortlist, one tiny UX decision wiped out the sale completely.
+
+Agents completed purchases smoothly through **guest checkouts** and agent-friendly payment rails. The moment a store threw up a forced account registration or login wall, agent completion dropped straight to a **100% failure rate**.
+
+![Comparing smooth guest checkout against forced login walls that cause 100% agent failure](/images/editorial-login-wall.jpg)
+
+Look at how stark the gap is side by side:
+
+| Storefront Factor | Human Shopper | Personal AI Agent (a16z Study) |
+|---|---|---|
+| **Pages compared** | 6 to 12+ tabs across brands | **~3 product pages** on average |
+| **Top decision drivers** | Brand trust, aesthetics, habit | **Price (43%) + Reviews (30%)**, brand under 1% |
+| **Tie-breaker at equal price** | Familiar storefront or loyalty points | **Clear return policy (86% of cases)** |
+| **Forced account login wall** | Annoying, some still sign up | **100% failure rate** (abandons cart) |
+
+Every e-commerce team added account walls to grow an email list. For automated buyers, that popup is a brick wall at the cash register.
+
+## Where human brands still win
+
+Before anyone declares brand marketing dead, let's be honest about where this data applies and where it does not.
+
+Agents dominate **spec-driven, repeatable, and comparison-heavy purchases**: appliances, electronics, pantry restocks, B2B office gear, cables, and travel logistics. Nobody wants to spend forty minutes comparing battery packs or return windows if a trusted assistant can do it in twelve seconds.
+
+Humans still own **taste, status, and emotional discovery**. If someone wants a specific designer jacket, a birthday gift with personal meaning, or a local coffee roaster they love supporting, they are not handing that decision to a price-sorting bot. Brand equity still creates the explicit prompt constraint (asking the agent specifically for a Dyson instead of a hair styler).
+
+The mistake is assuming your product sits in the emotional bucket when customers actually treat it like a spec sheet.
+
+## What to fix before agents become regular buyers
+
+This shift connects directly to the plumbing shift happening across enterprise software. Just as open protocols are replacing fragile middleware in [Why SAP Just Backed n8n at $5.2 Billion](/blog/why-sap-backed-n8n-and-when-zapier-wins) and creating new permission boundaries in [Two Bugs That Break Private AI Workflows](/blog/two-bugs-that-break-private-ai-workflows), agentic commerce rewards boring, clean machine-readable fundamentals:
+
+1. **Expose plain-text specs, pricing, and return policies cleanly:** If your pricing, shipping fees, and return terms are buried inside JS popups or vague marketing copy, an agent scanning three pages will skip you for a clearer competitor.
+2. **Never block checkout behind mandatory logins:** Keep guest checkout and standard accelerated wallets (like Stripe Link or Shop Pay) unblocked so automated buyers do not bounce at the final step.
+3. **Earn explicit user demand, not passive habit:** In categories where agents compare specs ruthlessly, either win on clean value and verified reviews, or build a brand strong enough that users name you directly in the prompt.
+
+Software buyers do not care about your hero banner. They care about structured facts, real reviews, fair return terms, and an open checkout door. For more on designing systems that stay reliable as agents take on real transactions, read [Human Approval Gates for Production AI Workflows](/blog/the-hitl-standard) or explore [The Sovereign Stack](/sovereign-stack).
