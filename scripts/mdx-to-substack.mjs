@@ -634,7 +634,7 @@ function buildDispatchSignoffBlocks(canonicalUrl) {
         { type: 'text', text: ', explore the ' },
         {
           type: 'text',
-          text: '4-Week Live Cohort & Living Lab',
+          text: 'free lessons and email course',
           marks: [
             {
               type: 'link',

@@ -2,7 +2,7 @@
 
 Source repository for **[Agentic Architect](https://agenticarchitect.ai)**, authored by **Sophia Stein** in Boulder, CO.
 
-Agentic Architect publishes vendor-neutral systems architecture essays, model and hardware benchmarks, university syllabi, and hands-on workflow courses inside **The Agentic Architect Lab**.
+Agentic Architect publishes vendor-neutral systems architecture essays, model and hardware benchmarks, university syllabi, and hands-on workflow courses inside **the free lessons and email course**.
 
 ## Live Surfaces
 
@@ -11,7 +11,7 @@ Agentic Architect publishes vendor-neutral systems architecture essays, model an
 - **Field Monograph (12 Chapters):** [The Sovereign Stack](https://agenticarchitect.ai/sovereign-stack)
 - **Essays & Architecture Notes:** [https://agenticarchitect.ai/blog](https://agenticarchitect.ai/blog)
 - **Courses & Skool Lab:** [https://agenticarchitect.ai/courses](https://agenticarchitect.ai/courses)
-- **Open 20/80 Task Readiness Kit:** [https://agenticarchitect.ai/starter-kit](https://agenticarchitect.ai/starter-kit)
+- **Open Workflow Readiness Task Readiness Kit:** [https://agenticarchitect.ai/starter-kit](https://agenticarchitect.ai/starter-kit)
 - **Substack Weekly Synthesis:** [https://agenticarchitectai.substack.com](https://agenticarchitectai.substack.com)
 
 ## Local Development & Verification

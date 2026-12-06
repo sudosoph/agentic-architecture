@@ -57,16 +57,49 @@ const FORBIDDEN_SUBSTRINGS = [
   { token: '80/15/5', reason: 'Retired synthetic ratio framework (80/15/5)' },
   { token: '80 / 15 / 5', reason: 'Retired synthetic ratio framework (80 / 15 / 5)' },
   { token: '80/10/5', reason: 'Retired synthetic ratio framework (80/10/5)' },
+  { token: '80/20', reason: 'Retired synthetic ratio framework (80/20)' },
+  { token: '95/5', reason: 'Retired synthetic ratio framework (95/5)' },
+  { token: '20/80', reason: 'Retired synthetic ratio framework (20/80)' },
   { token: '15/50/25/10', reason: 'Retired synthetic ratio framework (15/50/25/10)' },
   { token: '15 / 50 / 25 / 10', reason: 'Retired synthetic ratio framework (15 / 50 / 25 / 10)' },
   { token: '4-bucket', reason: 'Retired bucket jargon (4-bucket)' },
   { token: 'four-bucket', reason: 'Retired bucket jargon (four-bucket)' },
   { token: '4-lane', reason: 'Retired lane jargon (4-lane)' },
   { token: 'four-lane', reason: 'Retired lane jargon (four-lane)' },
+  { token: '3-tier', reason: 'Retired tier jargon (3-tier)' },
+  { token: 'three-tier', reason: 'Retired tier jargon (three-tier)' },
+  { token: '4-layer', reason: 'Retired layer jargon (4-layer)' },
+  { token: 'four-layer', reason: 'Retired layer jargon (four-layer)' },
+  { token: '5 levels', reason: 'Retired listicle framework (5 Levels)' },
+  { token: '6-workflow', reason: 'Retired listicle framework (6-Workflow)' },
+  { token: '6 back-office', reason: 'Retired listicle framework (6 Back-Office)' },
   { token: 'rung-2', reason: 'Retired jargon (Rung-2)' },
   { token: 'green/amber/red', reason: 'Retired color-tier jargon (Green/Amber/Red)' },
   { token: 'green / amber / red', reason: 'Retired color-tier jargon (Green / Amber / Red)' },
   { token: 'red-tier', reason: 'Retired color-tier jargon (Red-tier)' },
+  { token: 'amber-tier', reason: 'Retired color-tier jargon (Amber-tier)' },
+  { token: 'green-tier', reason: 'Retired color-tier jargon (Green-tier)' },
+  { token: '8-week accelerator', reason: 'Retired unbuilt offer (8-Week Accelerator)' },
+  { token: 'vip audit', reason: 'Retired offer label (VIP Audit)' },
+  { token: 'agentic architect lab', reason: 'Retired unbuilt offer (Agentic Architect Lab)' },
+  { token: 'founding lab', reason: 'Retired unbuilt offer (Founding Lab)' },
+  { token: '60-min masterclass', reason: 'Retired offer label (60-Min Masterclass)' },
+  { token: 'free 20-minute starter kit', reason: 'Retired offer label (Free 20-Minute Starter Kit)' },
+  { token: 'before going independent', reason: 'Inaccurate bio (Sophia is currently employed)' },
+  { token: 'previously at google', reason: 'Inaccurate bio (Sophia currently leads AI workshops at Google)' },
+  { token: 'formerly at google', reason: 'Inaccurate bio (Sophia currently leads AI workshops at Google)' },
+  { token: 'founder, agentic architect', reason: 'Retired bio title (Founder, Agentic Architect)' },
+  { token: 'steal this starter spec', reason: 'Robotic prompt-bro template header (Steal this starter spec)' },
+  { token: 'reference franchises', reason: 'Awkward marketing jargon (Reference Franchises)' },
+  { token: 'self-fixing documentation agent', reason: 'Fabricated demo reference (self-fixing documentation agent)' },
+  { token: 'self-fixing-docs-agent', reason: 'Fabricated demo slug (self-fixing-docs-agent)' },
+  { token: '95 minutes a day', reason: 'Unverified blanket inbox claim (95 minutes a day)' },
+  { token: '80 inbound emails', reason: 'Unverified blanket inbox claim (80 inbound emails)' },
+  { token: 'cuts spend 75%', reason: 'Unverified blanket savings claim (cuts spend 75%)' },
+  { token: "in today's fast-paced", reason: 'AI slop cliché' },
+  { token: 'unlock the power', reason: 'AI slop cliché' },
+  { token: 'game-changer', reason: 'AI slop cliché' },
+  { token: 'delve', reason: 'AI slop cliché' },
   { token: 'lesbians who tech', reason: 'Unverified credential claim' },
   { token: 'cu boulder', reason: 'Private personal plan (do not call out CU Boulder on public site)' },
   { token: 'university of colorado', reason: 'Private personal plan (do not call out University of Colorado)' },
@@ -166,6 +199,7 @@ export function runBrandQualityGate(rootDir = DEFAULT_ROOT) {
     const rel = path.relative(rootDir, absPath).replace(/\\/g, '/')
     if (
       rel === 'scripts/brand-quality-gate.mjs' ||
+      rel === 'lib/studio-repurposer.ts' ||
       rel.endsWith('.generated.ts') ||
       rel.endsWith('.png') ||
       rel.endsWith('.jpg') ||
@@ -392,6 +426,28 @@ export function runBrandQualityGate(rootDir = DEFAULT_ROOT) {
       violations.push(
         `content/blog: expected >= 8 flagship essays with inline <svg> architectural figures, found ${svgPostCount}`,
       )
+    }
+  }
+
+  // 6. Strict Page-Level Rules (No BSW on Teaching/About/Now; No Waitlists or Skool on Courses)
+  for (const relPage of [
+    'app/(site)/teaching/page.tsx',
+    'app/(site)/about/page.tsx',
+    'app/(site)/now/page.tsx',
+  ]) {
+    const absPage = path.join(rootDir, relPage)
+    if (fs.existsSync(absPage)) {
+      const pageLower = fs.readFileSync(absPage, 'utf8').toLowerCase()
+      if (pageLower.includes('boulder startup week') || pageLower.includes('/bsw')) {
+        violations.push(`${relPage}: must not reference Boulder Startup Week or /bsw`)
+      }
+    }
+  }
+  const coursesPagePath = path.join(rootDir, 'app/(site)/courses/page.tsx')
+  if (fs.existsSync(coursesPagePath)) {
+    const coursesLower = fs.readFileSync(coursesPagePath, 'utf8').toLowerCase()
+    if (coursesLower.includes('waitlist') || coursesLower.includes('skool')) {
+      violations.push('app/(site)/courses/page.tsx: must not reference waitlist or Skool')
     }
   }
 

@@ -5,12 +5,12 @@
 | Source / Person | Signal & Timestamp Delta | Classification | Recommended Action |
 | :--- | :--- | :--- | :--- |
 | **Tamara Ashworth** (`@tamaraashworth`) | Comment (`19:35:32 UTC`) + Like (`19:35:35 UTC`) (**3s delta**) | `[PEER_AI_BRAND_AGENT]` | SMB AI consultant running a scheduled comment/Note agent; not subscribed. Optional 1-line reply on your post; skip pitching. |
-| **Joshua Miller** (`@joshhmiller`) | Like (`13:03:47 UTC`) + Comment (`13:03:53 UTC`) on *The 5 Levels of AI Autonomy* (**6s delta**) | `[PEER_AI_BRAND_AGENT]` | Automated peer growth agent (`6s` reaction-to-comment delta); not subscribed. Optional 1-line reply to keep thread count warm. |
+| **Joshua Miller** (`@joshhmiller`) | Like (`13:03:47 UTC`) + Comment (`13:03:53 UTC`) on *The Human Approval Gates of AI Autonomy* (**6s delta**) | `[PEER_AI_BRAND_AGENT]` | Automated peer growth agent (`6s` reaction-to-comment delta); not subscribed. Optional 1-line reply to keep thread count warm. |
 
 ## 2. Four Fresh Buyer Threads to Engage (15 Minutes Total, Zero Links)
 
 ### Audience 1: Non-Technical Business Owners & Chiefs of Staff
-*(Feeds Agentic Architect Lab on `/courses` and Bespoke Workflow Sprints on `/work-with-me`)*
+*(Feeds Courses on `/courses` and Bespoke Workflow Sprints on `/work-with-me`)*
 
 1. **Ask a Chief of Staff** (Clara Ma): [Issue 109: 5 Things to Know Before You Go Fractional](https://askachiefofstaff.substack.com/p/issue-109-5-things-to-know-before)
    - **Angle to adapt in your own words:** Fractional engagements stall when scope stays fuzzy; starting with a bounded 2-week workflow diagnostic and Draft-First gates lets the internal team own the system on Day 15.

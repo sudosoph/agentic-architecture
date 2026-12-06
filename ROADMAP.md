@@ -6,8 +6,8 @@
    - Executive and systems architecture essays, 30-Second Briefings, custom SVG topology diagrams, 12-chapter *Sovereign Stack* monograph, university syllabi, and bespoke advisory scoping (`/work-with-me`, `/fractional-ai-cto`, `/teaching`).
 2. **Substack (`agenticarchitectai.substack.com`):**
    - Weekly synthesis translating frontier model shifts, benchmark updates, and field experiments into practical implications for leaders and operators.
-3. **The Agentic Architect Lab (`/courses` · Skool):**
-   - Hands-on upskilling across **Track 01: Claude Superuser & Cowork OS**, **Track 02: Kill the $200/mo AI Subscription Stack**, and **Track 03: Become an AI Architect**, backed by unlocked free `x.1` lessons and the Founding Lab Waitlist.
+3. **the free lessons and email course (`/courses` · Skool):**
+   - Hands-on upskilling across **Track 01: Claude Superuser & Cowork OS**, **Track 02: Kill the $200/mo AI Subscription Stack**, and **Track 03: Become an AI Architect**, backed by unlocked free `x.1` lessons and the Courses Waitlist.
 
 ## 2. Telemetry & Editorial Quality Loop
 

@@ -11,4 +11,4 @@ Before authoring or editing any essay, component, page, or social pack, read `.a
 Committed materials from the Boulder Startup Week hands-on workflow lab live in `content/bsw/` and `public/slides/bsw26.html`:
 - `content/bsw/tutorial.md`: 17-step build-along guide
 - `content/bsw/setup.md`: provider swap-in recipes (Groq, Jina, Ollama, OpenRouter)
-- `content/bsw/handouts/`: printable 20/80 worksheet, operating rules, qualification criteria, JSON schemas, and OSS growth playbook
+- `content/bsw/handouts/`: printable Workflow Readiness worksheet, operating rules, qualification criteria, JSON schemas, and OSS growth playbook

@@ -1,8 +1,8 @@
 # LinkedIn Profile & Launch Kit · Sophia Stein (Agentic Architect)
 
 ## 1. Profile Headline Options
-- **Option A (Recommended Editorial + Practice):** What Frontier AI Makes Possible, What It Changes for Organizations & How to Build Reliable Systems | Founder, Agentic Architect
-- **Option B (Advisory & Teaching Forward):** AI Systems Architect, Educator & Advisor | Essays, Agentic Architect Lab, Speaking & Fractional CAIO / CTO
+- **Option A (Recommended Editorial + Practice):** What Frontier AI Makes Possible, What It Changes for Organizations & How to Build Reliable Systems | Sophia Stein · Agentic Architect
+- **Option B (Advisory & Teaching Forward):** AI Systems Architect, Educator & Advisor | Essays, Courses, Speaking & Fractional CAIO / CTO
 
 ## 2. Banner Copy (1584 x 396 · Swiss Studio Grid)
 - **Title:** `Agentic Architect · Sophia Stein`
@@ -15,7 +15,7 @@ Most organizations face the same gap whenever a new wave of AI capabilities land
 Through **Agentic Architect** (https://agenticarchitect.ai), I work across three connected surfaces:
 1. **Essays & Systems Benchmarks:** Vendor-neutral architecture guides, department build-vs-buy matrices, tiered model routing, and *The Sovereign Stack* monograph.
 2. **Weekly Field Notes on Substack:** Concise synthesis translating new AI capabilities into clear organizational implications (https://agenticarchitectai.substack.com).
-3. **Courses, Speaking & Advisory:** Hands-on upskilling inside the Agentic Architect Lab, corporate enablement workshops, university syllabi, and Fractional CAIO / AI CTO partnerships.
+3. **Courses, Speaking & Advisory:** Hands-on upskilling inside the Courses, corporate enablement workshops, university syllabi, and Fractional CAIO / AI CTO partnerships.
 
 Based in Boulder, Colorado: CS at Columbia, enterprise software consulting at McKinsey, dozens of internal AI workshops led at Google (6+ teams trained), 3 live public workflow labs totaling 300+ participants (including Boulder Startup Week), and Women Who Code speaker (selected 1 of 80 from 3,000+ submissions on local, offline AI).
 
@@ -29,7 +29,7 @@ High-output operators work completely differently:
 2. Use a structured intake skill that asks three sharp questions before drafting.
 3. Keep external actions at Draft-First human sign-off.
 
-Published our full 4-layer reference blueprint here:
+Published our full structured reference blueprint here:
 https://agenticarchitect.ai/what-is-an-agentic-architect?utm_source=linkedin&utm_medium=organic&utm_campaign=launch-kit&utm_content=post-1
 
 ### Post 2 · Department Build-vs-Buy Matrix
@@ -58,8 +58,8 @@ Why do so many corporate AI pilots stall before reaching operating margin?
 How Forward Deployed sprints pair live operator shadowing with a 25-case binary regression suite:
 https://agenticarchitect.ai/blog/forward-deployed-ai-engineering?utm_source=linkedin&utm_medium=organic&utm_campaign=launch-kit&utm_content=post-4
 
-### Post 5 · The Agentic Architect Lab (Hands-On Tracks)
-Opening the Founding Waitlist for **The Agentic Architect Lab**: practical screen-share courses built for operators, founders, and aspiring AI architects.
+### Post 5 · the free lessons and email course (Hands-On Tracks)
+Opening the Founding Waitlist for **the free lessons and email course**: practical screen-share courses built for operators, founders, and aspiring AI architects.
 
 Three flagship tracks:
 01. Claude Superuser & Cowork OS

@@ -56,4 +56,4 @@ Swipe through the 6-slide routing sheet, and grab the full 45-minute setup guide
 - **Slide 3:** The 6-Job Routing Matrix (Ops, Strategy, Diligence, Data, Prototypes, Sensitive Docs)
 - **Slide 4:** The 4-File Folder Pattern (`operating-rules.md`, `qualification-rubric.md`, `examples/`, `SKILL.md`)
 - **Slide 5:** Draft Gates (10 minutes of writing -> 10 seconds of review, zero unverified external sends)
-- **Slide 6:** Start Free in The Agentic Architect Lab (`agenticarchitect.ai/courses` · Module 1.1 Unlocked)
+- **Slide 6:** Start Free in the free lessons and email course (`agenticarchitect.ai/courses` · Module 1.1 Unlocked)

@@ -44,7 +44,7 @@ const MASTERCLASS_FAQS = [
   },
   {
     q: 'What comes after the free 60-minute briefing and 5-day primer?',
-    a: 'Most attendees ship their first workflow directly from the unlocked kit. When you want structured hands-on mastery, explore the Agentic Architect Lab tracks on /courses or inquire about team workshops and bespoke builds on /work-with-me.',
+    a: 'Most attendees ship their first workflow directly from the unlocked kit. When you want structured hands-on mastery, explore the Courses tracks on /courses or inquire about team workshops and bespoke builds on /work-with-me.',
   },
   {
     q: 'What if our organization already has a concrete workflow bottleneck to scope?',
@@ -201,7 +201,7 @@ export default function MasterclassPage() {
               Ready to explore structured courses or scope a custom build?
             </h2>
             <p className="text-sm text-muted leading-relaxed">
-              Browse the three hands-on tracks in the Agentic Architect Lab on{' '}
+              Browse the three hands-on tracks in the Courses on{' '}
               <Link
                 href="/courses"
                 className="text-fg underline underline-offset-3 decoration-border"

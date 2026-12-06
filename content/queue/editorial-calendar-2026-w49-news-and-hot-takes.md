@@ -1,6 +1,6 @@
 # Live-News Editorial Calendar & Contrarian Hot Takes · Nov 28 to Dec 6, 2026
 
-Grounded in **5 verified late-November 2026 news hooks** and routed cleanly across your **3-Surface Ecosystem** (`agenticarchitect.ai` Monograph + `Substack` Happy-Medium Issues & Notes + `The Agentic Architect Lab` `/courses` & Advisory `/work-with-me`).
+Grounded in **5 verified late-November 2026 news hooks** and routed cleanly across your **3-Surface Ecosystem** (`agenticarchitect.ai` Monograph + `Substack` Happy-Medium Issues & Notes + `the free lessons and email course` `/courses` & Advisory `/work-with-me`).
 
 ---
 
@@ -83,7 +83,7 @@ Full Q1 governance & routing breakdown in the first comment.
   1. **Stateless inference vs. stateful memory:** Keep memory in folders your team owns; keep inference stateless (Zero-Data-Retention APIs or self-hosted managed harnesses / local open weights).
   2. **Kill the hybrid "AI credit" tax:** Why paying a SaaS vendor base seats *plus* metered credits for single-prompt tasks loses to a $20 folder workspace + $12 of direct metered APIs.
   3. **Scoped MCP permissions:** Never hand an agent broad write credentials when `create-draft` gives you 10-second human sign-off.
-- **Clean Ecosystem Footer:** Link to [Full Reference Guide](https://agenticarchitect.ai/blog/ai-vendor-data-liability-and-seat-compression?utm_source=substack&utm_medium=email&utm_campaign=w49-governance), [The Agentic Architect Lab](https://agenticarchitect.ai/courses?utm_source=substack&utm_medium=email&utm_campaign=w49-governance), and [Work With Me](https://agenticarchitect.ai/work-with-me?utm_source=substack&utm_medium=email&utm_campaign=w49-governance).
+- **Clean Ecosystem Footer:** Link to [Full Reference Guide](https://agenticarchitect.ai/blog/ai-vendor-data-liability-and-seat-compression?utm_source=substack&utm_medium=email&utm_campaign=w49-governance), [the free lessons and email course](https://agenticarchitect.ai/courses?utm_source=substack&utm_medium=email&utm_campaign=w49-governance), and [Work With Me](https://agenticarchitect.ai/work-with-me?utm_source=substack&utm_medium=email&utm_campaign=w49-governance).
 
 ---
 

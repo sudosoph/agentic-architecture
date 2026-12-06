@@ -46,7 +46,7 @@
     "discoverable": {
       "searchKeyword": "DeepSeek V4.1 vs Claude Sonnet coding benchmark",
       "attentionHook": "I ran 50 real pull requests through DeepSeek V4.1 and Claude Sonnet. The diff-bug catch rate surprised me enough to change my CI pipeline.",
-      "slackShareAngle": "80/20 PR review routing chart showing cost per 100 PRs vs. real regression catches."
+      "slackShareAngle": "targeted PR review routing chart showing cost per 100 PRs vs. real regression catches."
     },
     "benchmark": {
       "metric": "Real Regression Catch Rate Across 50 PRs (%)",
@@ -835,7 +835,7 @@
     "discoverable": {
       "searchKeyword": "what not to automate with AI leadership trust",
       "attentionHook": "Automating the 80% of prep, routing, and extraction only works if you are ruthless about keeping the 20% of human judgment and relationships 100% yours.",
-      "slackShareAngle": "The 80/20 Automation Boundary Map: Automate Prep & State vs. Own Judgment & Trust."
+      "slackShareAngle": "The targeted Automation Boundary Map: Automate Prep & State vs. Own Judgment & Trust."
     },
     "benchmark": {
       "metric": "Client & Reader Trust Retention Score (/100)",

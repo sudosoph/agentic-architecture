@@ -146,7 +146,7 @@ export default function BswPage() {
             Missed the live Boulder session or ready to go deeper?
           </h2>
           <p className="text-sm text-muted leading-relaxed">
-            Explore the Agentic Architect Lab tracks, bring this workshop privately to your
+            Explore the Courses tracks, bring this workshop privately to your
             organization, or inquire about bespoke advisory.
           </p>
         </div>

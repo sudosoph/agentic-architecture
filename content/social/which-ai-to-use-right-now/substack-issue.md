@@ -46,5 +46,5 @@ What is the single recurring task on your calendar right now where you still cat
 
 ### Go Deeper Across the Ecosystem
 - **Read the full visual reference guide & 6-job table:** [Which AI and Workspace Setup to Use Right Now](https://agenticarchitect.ai/blog/which-ai-to-use-right-now?utm_source=substack&utm_medium=email&utm_campaign=w48-routing-guide)
-- **Explore hands-on tracks & free unlocked lessons:** [The Agentic Architect Lab](https://agenticarchitect.ai/courses?utm_source=substack&utm_medium=email&utm_campaign=w48-routing-guide) (*Claude Superuser & Cowork OS*, *Kill the $200/mo AI Subscription Stack*, and *Become an AI Architect*)
+- **Explore hands-on tracks & free unlocked lessons:** [the free lessons and email course](https://agenticarchitect.ai/courses?utm_source=substack&utm_medium=email&utm_campaign=w48-routing-guide) (*Claude Superuser & Cowork OS*, *Kill the $200/mo AI Subscription Stack*, and *Become an AI Architect*)
 - **Bringing governed AI workflows to your team or organization?** [Work With Me](https://agenticarchitect.ai/work-with-me?utm_source=substack&utm_medium=email&utm_campaign=w48-routing-guide)

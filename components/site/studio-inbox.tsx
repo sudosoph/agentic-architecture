@@ -1832,7 +1832,7 @@ export function StudioInbox({
               >
                 <option value="/starter-kit">/starter-kit (Free 5-File Readiness Kit)</option>
                 <option value="/sovereign-stack">/sovereign-stack (Hardware Sizer &amp; Manuals)</option>
-                <option value="/courses">/courses (Agentic Architect Lab)</option>
+                <option value="/courses">/courses (Courses)</option>
                 <option value="/masterclass">/masterclass (Live 60-Min Briefing)</option>
                 <option value="/work-with-me">/work-with-me (20-Min Scoping Call)</option>
               </select>

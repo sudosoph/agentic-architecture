@@ -20,7 +20,7 @@
 
 ## Words I never use
 
-"synergy" · "unlock" (verb) · "revolutionary" · "game-changer" · "leverage AI" (overused) · "circle back" · "touch base" · "reach out" · "ecosystem" · "cutting-edge" · "in today's world" · "I hope this finds you well" · "thought leader" · "10x" as a noun · "AI-powered" · "next-generation"
+"synergy" · "unlock" (verb) · "revolutionary" · "silver bullet" · "leverage AI" (overused) · "circle back" · "touch base" · "reach out" · "ecosystem" · "cutting-edge" · "in today's world" · "I hope this finds you well" · "thought leader" · "10x" as a noun · "AI-powered" · "next-generation"
 
 ## Email structure for cold outreach (5 steps · 80–110 words total)
 
