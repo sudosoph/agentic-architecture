@@ -38,3 +38,9 @@ coverage/
 *.tsbuildinfo
 next-env.d.ts
 bsw-content
+
+# Faceless Video Studio (local captures, deps & rendered MP4s)
+video-studio/node_modules/
+video-studio/out/
+video-studio/public/captures/
+video-studio/public/audio/

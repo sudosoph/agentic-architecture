@@ -1,0 +1,37 @@
+{
+  "id": "site-diagnostic-tour",
+  "title": "Inside a Two-Week AI Workflow Diagnostic",
+  "subtitle": "How teams cut overlapping AI seats and ship one tested workflow they own",
+  "kicker": "AGENTIC ARCHITECT · WORK WITH SOPHIA",
+  "outroTitle": "Start with a 20-minute scoping call",
+  "outroSubtitle": "Grab the 1-page AI Workflow Audit Checklist at agenticarchitect.ai/work-with-me",
+  "outroUrl": "agenticarchitect.ai/work-with-me",
+  "voice": "en-US-JennyNeural",
+  "targetUrl": "https://agenticarchitect.ai/work-with-me",
+  "viewport": { "width": 1280, "height": 760 },
+  "scenes": [
+    {
+      "id": "offers-overview",
+      "stepLabel": "01 · Clear Starting Scope",
+      "caption": "Three ways to engage: Fractional AI Leadership, Two-Week Diagnostic, or Build Sprint.",
+      "narration": "Most companies do not need another eighty slide AI strategy deck. On Work With Me, teams usually start with a fixed scope two week diagnostic to map tool sprawl and ship one working workflow inside their own cloud.",
+      "zoom": { "selector": "#offers", "scale": 1.18, "delaySec": 0.9 },
+      "actions": [
+        { "type": "wait", "ms": 1200 },
+        { "type": "scroll", "y": 140 },
+        { "type": "wait", "ms": 1200 }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "stepLabel": "02 · Everything Stays Yours",
+      "caption": "Code, prompts, pass/fail tests, and plain-English runbooks live in your accounts.",
+      "narration": "Every engagement starts with a twenty minute call to check fit, moves into a clear written scope, and leaves every prompt, test suite, and runbook inside your own accounts from day one.",
+      "zoom": { "selector": "ol", "scale": 1.24, "delaySec": 0.8 },
+      "actions": [
+        { "type": "scroll", "y": 640 },
+        { "type": "wait", "ms": 1600 }
+      ]
+    }
+  ]
+}

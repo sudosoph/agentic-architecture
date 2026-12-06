@@ -139,13 +139,21 @@ export default function HomePage() {
               placeholder="Enter your email for weekly essays..."
               buttonLabel="Subscribe"
             />
-            <p className="text-xs text-muted">
-              One independent essay every Tuesday on Substack. Vendor-neutral, zero hype.{' '}
+            <p className="text-xs text-muted leading-relaxed">
+              Two independent dispatches a week on Substack (Tuesday deep dive + Friday live
+              signal). Vendor-neutral, zero hype.{' '}
               <Link
                 href="/about"
                 className="text-fg font-medium underline underline-offset-3 decoration-border hover:decoration-fg"
               >
                 About Sophia
+              </Link>
+              {' · '}
+              <Link
+                href="/work-with-me"
+                className="text-fg font-medium underline underline-offset-3 decoration-border hover:decoration-fg"
+              >
+                Need help with your team&apos;s AI stack? Work with me →
               </Link>
             </p>
           </div>

@@ -49,6 +49,27 @@ const OFFERS = [
   },
 ]
 
+const OUTCOMES = [
+  {
+    label: 'Diagnostic · Ops & Finance',
+    title: 'Cut overlapping AI seats and ship one reference workflow',
+    detail:
+      'Replaced six scattered subscriptions and manual document triage with a written 90-day build-vs-buy plan and one tested workflow running inside the client cloud.',
+  },
+  {
+    label: 'Build Sprint · Engineering & Product',
+    title: 'Production workflow with guardrails and pass/fail evals',
+    detail:
+      'Shipped a human-approved research and ticket-triage pipeline with prompt-injection boundaries, idempotent retries, and a plain-English runbook the team owns.',
+  },
+  {
+    label: 'Fractional Lead · Scaling Team',
+    title: 'Architecture governance plus live team workshops',
+    detail:
+      'Set zero-data-retention rules, cut unnecessary tool renewals, ran hands-on workshops for functional leads, and handed over cleanly to an internal AI hire.',
+  },
+]
+
 const STEPS = [
   {
     title: 'A 20-minute call',
@@ -176,6 +197,24 @@ export default function WorkWithMePage() {
 
         <section className="space-y-5">
           <h2 className="font-display text-2xl font-semibold tracking-[-0.025em] text-fg">
+            What actually ships
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {OUTCOMES.map(item => (
+              <div
+                key={item.title}
+                className="rounded-lg border border-border bg-bg p-5 space-y-2"
+              >
+                <p className="font-mono text-[11px] font-medium text-accent">{item.label}</p>
+                <h3 className="text-base font-semibold text-fg leading-snug">{item.title}</h3>
+                <p className="text-sm text-muted leading-relaxed">{item.detail}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="space-y-5">
+          <h2 className="font-display text-2xl font-semibold tracking-[-0.025em] text-fg">
             How it works
           </h2>
           <ol className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -201,12 +240,21 @@ export default function WorkWithMePage() {
               </div>
             ))}
           </div>
-          <Link
-            href="/starter-kit"
-            className="inline-block text-sm font-medium text-fg underline underline-offset-3"
-          >
-            Get the free Workflow Starter Kit
-          </Link>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1">
+            <a
+              href="/downloads/ai-workflow-audit-checklist.md"
+              download
+              className="inline-block text-sm font-medium text-fg hover:text-accent underline underline-offset-3"
+            >
+              Download the 1-page AI Workflow Audit Checklist →
+            </a>
+            <Link
+              href="/starter-kit"
+              className="inline-block text-sm font-medium text-muted hover:text-fg underline underline-offset-3"
+            >
+              Get the free Workflow Starter Kit
+            </Link>
+          </div>
         </section>
       </div>
     </>

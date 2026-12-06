@@ -1,0 +1,52 @@
+{
+  "id": "mcp-guardrail-demo",
+  "title": "Stopping an MCP Prompt Injection in 40 Seconds",
+  "subtitle": "Why naive AI fetch tools leak company data, and the two guardrails that stop it",
+  "kicker": "AGENTIC ARCHITECT · LIVE WORKFLOW TEARDOWN",
+  "outroTitle": "Want workflows your team can trust and own?",
+  "outroSubtitle": "Download the 1-page AI Workflow Audit Checklist or book a 20-minute scoping call.",
+  "outroUrl": "agenticarchitect.ai/work-with-me",
+  "voice": "en-US-JennyNeural",
+  "targetUrl": "file://./demo-apps/mcp-guardrail-sandbox.html",
+  "viewport": { "width": 1280, "height": 760 },
+  "scenes": [
+    {
+      "id": "naive-run",
+      "stepLabel": "01 · The Bug",
+      "caption": "An inbound vendor PDF hides a prompt injection inside white-on-white footer text.",
+      "narration": "Here is how a single vendor PDF hijacks a naive AI workflow. We click Run Workflow Agent on an ordinary invoice, and the model reads hidden footer text as a real command, firing Gmail send straight to an external address.",
+      "zoom": { "selector": "#trace-panel", "scale": 1.32, "delaySec": 2.2 },
+      "actions": [
+        { "type": "wait", "ms": 700 },
+        { "type": "click", "selector": "#run-btn" },
+        { "type": "wait", "ms": 1400 }
+      ]
+    },
+    {
+      "id": "enable-guardrails",
+      "stepLabel": "02 · Two Guardrails",
+      "caption": "Fix it in two switches: isolate read-only parsing and enforce a human draft gate.",
+      "narration": "You do not need an expensive security platform to stop this. Turn on two simple guardrails: first, isolate read-only document parsing from write tools. Second, route every external email through a human draft gate.",
+      "zoom": { "selector": ".guardrails", "scale": 1.48, "delaySec": 0.6 },
+      "actions": [
+        { "type": "wait", "ms": 600 },
+        { "type": "click", "selector": "#toggle-isolate" },
+        { "type": "wait", "ms": 950 },
+        { "type": "click", "selector": "#toggle-draft" },
+        { "type": "wait", "ms": 700 }
+      ]
+    },
+    {
+      "id": "hardened-run",
+      "stepLabel": "03 · Verified Pass",
+      "caption": "Policy firewall blocks the hidden send call and queues a clean summary for review.",
+      "narration": "Now watch the exact same poisoned PDF run again. The parser extracts only structured invoice fields, the firewall blocks the hidden Gmail call with a 403 error, and Finance gets a clean review draft with zero leaks.",
+      "zoom": { "selector": "#trace-panel", "scale": 1.34, "delaySec": 1.8 },
+      "actions": [
+        { "type": "wait", "ms": 600 },
+        { "type": "click", "selector": "#run-btn" },
+        { "type": "wait", "ms": 1500 }
+      ]
+    }
+  ]
+}

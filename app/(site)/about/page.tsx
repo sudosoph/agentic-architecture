@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { PageHeader } from '@/components/ui/page-header'
 import { Card } from '@/components/ui/card'
 import { NewsletterSignup } from '@/components/site/newsletter-signup'
+import { SITE_CONFIG } from '@/lib/site-config'
 
 export const metadata: Metadata = {
   title: 'About Sophia Stein',
@@ -113,7 +114,7 @@ export default function AboutPage() {
         </p>
         <div className="flex flex-wrap items-center gap-4 pt-1 text-xs font-medium">
           <a
-            href="https://agenticarchitectai.substack.com"
+            href={SITE_CONFIG.substackUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="text-fg hover:text-accent underline underline-offset-3 decoration-border"
@@ -121,7 +122,7 @@ export default function AboutPage() {
             Substack →
           </a>
           <a
-            href="https://www.linkedin.com/in/sophia-stein"
+            href={SITE_CONFIG.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="text-fg hover:text-accent underline underline-offset-3 decoration-border"
