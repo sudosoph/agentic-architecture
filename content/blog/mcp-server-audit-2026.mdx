@@ -64,10 +64,10 @@ When my clients standardize an internal MCP catalog, we start exclusively from v
 
 | Server and Maintainer | Auth and Isolation Posture | Mandatory Production Rule |
 |---|---|---|
-| **`github/github-mcp-server`** | OAuth or fine-grained PAT; Go binary | Pass `--toolsets` and default to `read-only` mode |
+| **`github/github-mcp-server`** | OAuth or fine-grained PAT, Go binary | Pass `--toolsets` and default to `read-only` mode |
 | **`microsoft/playwright-mcp`** | Accessibility-tree snapshots (low tokens) | Run inside rootless Docker with no host network |
-| **`cloudflare/mcp`** | OAuth 2.1; 2-tool Code Mode | Blueprint for wrapping large internal OpenAPI specs |
-| **Official SaaS Remotes** (`Linear`, `Notion`, `Sentry`, `Stripe`) | Vendor OAuth or restricted read keys | Prefer vendor endpoints; restrict Stripe to read-only |
+| **`cloudflare/mcp`** | OAuth 2.1, 2-tool Code Mode | Blueprint for wrapping large internal OpenAPI specs |
+| **Official SaaS Remotes** (`Linear`, `Notion`, `Sentry`, `Stripe`) | Vendor OAuth or restricted read keys | Prefer vendor endpoints, restrict Stripe to read-only |
 | **`exa-labs/exa-mcp-server` and `Brave`** | Scoped search API keys | Safe web grounding without custom scraper shells |
 | **`crystaldba/postgres-mcp`** | Database user credentials | Pin exact commit SHA and point strictly at a read replica |
 
@@ -110,4 +110,4 @@ Reviewer & Review Date: ___________________________
 **What is the minimum security checklist before enabling a third-party MCP server?**
 Pin exact commit SHAs, inspect source against the [Model Context Protocol specification](https://modelcontextprotocol.io/specification) and [OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/), and compare consumer OAuth shortcuts in [Are Texting and Browser AI Agents Safe for Your Inbox?](/blog/instinct-ai-vs-tab-review).
 
-For pre-vetted local templates and architecture reviews, grab the [Starter Kit](/starter-kit), explore [The Sovereign Stack](/sovereign-stack), or connect on [Work With Me](/work-with-me).
+For a concrete walkthrough of how redirect bypasses and duplicate webhooks break private VPC workflows (and when self-hosting makes sense over Zapier or Make), read [Why SAP Just Backed n8n at $5.2 Billion](/blog/why-sap-backed-n8n-and-when-zapier-wins) and [Two Bugs That Break Private AI Workflows](/blog/two-bugs-that-break-private-ai-workflows). For pre-vetted local templates and architecture reviews, grab the [Starter Kit](/starter-kit), explore [The Sovereign Stack](/sovereign-stack), or connect on [Work With Me](/work-with-me).

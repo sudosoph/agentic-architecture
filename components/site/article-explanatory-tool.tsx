@@ -32,6 +32,8 @@ const SLUG_TOOL_MAP: Record<string, ExplanatoryToolMode> = {
   'eu-ai-act-deadline': 'governance-autonomy-matrix',
   'mcp-server-audit-2026': 'governance-autonomy-matrix',
   'mcp-101': 'governance-autonomy-matrix',
+  'two-bugs-that-break-private-ai-workflows': 'governance-autonomy-matrix',
+  'why-sap-backed-n8n-and-when-zapier-wins': 'build-vs-buy-advisor',
   'the-4-legged-identity': 'governance-autonomy-matrix',
   'instinct-ai-vs-tab-review': 'governance-autonomy-matrix',
 

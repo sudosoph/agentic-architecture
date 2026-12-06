@@ -333,9 +333,9 @@ export function runBrandQualityGate(rootDir = DEFAULT_ROOT) {
     const mdxFiles = fs.readdirSync(blogDir).filter(f => f.endsWith('.mdx')).sort()
     const activeSlugs = new Set(mdxFiles.map(f => f.replace(/\.mdx$/, '')))
 
-    if (mdxFiles.length < 30 || mdxFiles.length > 40) {
+    if (mdxFiles.length < 30 || mdxFiles.length > 60) {
       violations.push(
-        `content/blog: expected 30..40 focused active essays, found ${mdxFiles.length}`,
+        `content/blog: expected 30..60 focused active essays, found ${mdxFiles.length}`,
       )
     }
 
@@ -361,6 +361,22 @@ export function runBrandQualityGate(rootDir = DEFAULT_ROOT) {
       if (!Array.isArray(data.briefing) || data.briefing.length < 3) {
         violations.push(
           `content/blog/${file}: requires briefing array with >= 3 scannable bullets (got ${JSON.stringify(data.briefing)})`,
+        )
+      }
+
+      const proseWithoutCodeOrSvg = raw
+        .replace(/```[\s\S]*?```/g, ' ')
+        .replace(/<figure[\s\S]*?<\/figure>/gi, ' ')
+        .replace(/`[^`]*`/g, ' ')
+        .replace(/&[a-zA-Z0-9#]+;/g, ' ')
+      if (proseWithoutCodeOrSvg.includes(';')) {
+        violations.push(
+          `content/blog/${file}: prose semicolon detected (use crisp periods, commas, or colons instead)`,
+        )
+      }
+      if (/^##\s+(?:What Changes Depending on Your Seat|What to Do Monday Morning)\b/im.test(body)) {
+        violations.push(
+          `content/blog/${file}: AI persona-rubric ending detected (write one unified conclusion for all readers)`,
         )
       }
 

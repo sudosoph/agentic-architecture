@@ -19,13 +19,13 @@ Most AI agents greet you every Monday morning as if they have never seen your co
 
 Every model API call starts stateless, knowing only the tokens loaded into the active turn. Appending full conversation history works for ten turns and breaks by fifty as older decisions get compressed into noise. At Unblocked, Brandon Waselnuk named the companion failure "satisfaction-of-search bias": the agent grabs one vaguely matching vector chunk and stops, missing newer rules that superseded it.
 
-Reading from memory is the easy half; deciding what to write, version, and evict is where production reliability is won. Cognitive science gives us four distinct memory shapes, and each one maps to a different storage engine and query pattern:
+Reading from memory is the easy half. Deciding what to write, version, and evict is where production reliability is won. Cognitive science gives us four distinct memory shapes, and each one maps to a different storage engine and query pattern:
 
 | Memory Layer | What It Stores | Primary Storage Engine | Retrieval Query | Write and Eviction Policy |
 |---|---|---|---|---|
 | **Procedural** | Repeatable workflows, scripts, coding rules | Git repository (`SKILL.md`, `AGENTS.md`) | Exact lookup by skill name | Human-curated, versioned in Git |
-| **Episodic** | Timestamped events, tool traces, past bugs | Append-only JSONL + vector index | Time range + semantic similarity | Log all runs; summarize nightly |
-| **Semantic** | Durable system facts and entity relations | Property graph (Neo4j) | Graph traversal + entity match | Extract with provenance; 5% 30-day decay |
+| **Episodic** | Timestamped events, tool traces, past bugs | Append-only JSONL + vector index | Time range + semantic similarity | Log all runs, summarize nightly |
+| **Semantic** | Durable system facts and entity relations | Property graph (Neo4j) | Graph traversal + entity match | Extract with provenance, 5% 30-day decay |
 | **Session** | Active prompt, scoped tools, current turns | In-context model window | Direct attention in active turn | Aggressive eviction past 15K-40K tokens |
 
 ## Separating the four memory layers by storage and lifecycle
@@ -87,7 +87,7 @@ Third, a semantic graph lookup retrieves linked architectural facts showing the 
 
 ### Three state-corruption traps to block on day one
 
-First, never dump raw chat turns directly into Neo4j; keep chatter in episodic logs and promote only deduplicated facts. Second, schedule weekly eviction jobs so low-confidence entries stop competing with current architecture rules. Third, treat semantic memory as a falsifiable belief linked back to its source episode, audited continuously by your [regression eval harness](/blog/eval-harness-catches-regressions).
+First, never dump raw chat turns directly into Neo4j. Keep chatter in episodic logs and promote only deduplicated facts. Second, schedule weekly eviction jobs so low-confidence entries stop competing with current architecture rules. Third, treat semantic memory as a falsifiable belief linked back to its source episode, audited continuously by your [regression eval harness](/blog/eval-harness-catches-regressions).
 
 ### Copy-paste semantic memory block JSON schema
 

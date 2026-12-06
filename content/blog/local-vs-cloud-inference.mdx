@@ -6,14 +6,14 @@ subtitle: "Real 36-month hardware math and the $200/month crossover rule for loc
 description: "Real token prices, 36-month hardware amortization, and the $200/month crossover rule that decides what runs locally versus on cloud APIs."
 briefing:
   - "Treating local LLMs versus cloud APIs as an ideological choice ignores workload spikiness, memory bandwidth, and compliance boundaries."
-  - "Below $200 per month in API spend, cloud wins easily; above $500 per month, unified-memory local hardware pays back in under six months."
+  - "Below $200 per month in API spend, cloud wins easily. Above $500 per month, unified-memory local hardware pays back in under six months."
   - "Running 85% of routine routing, triage, and fan-out turns locally while reserving cloud APIs for the hardest 15% maximizes both speed and margin."
 track: "models-rigs"
 tags: ["economics", "local-inference", "cloud", "cost-benefit"]
 draft: false
 ---
 
-Debating local models versus cloud APIs like a sports rivalry misses the actual engineering math. In my own production workflows, neither 100% cloud nor 100% local wins across a full week; workload shape, utilization hours, and data sensitivity decide every single route.
+Debating local models versus cloud APIs like a sports rivalry misses the actual engineering math. In my own production workflows, neither 100% cloud nor 100% local wins across a full week. Workload shape, utilization hours, and data sensitivity decide every single route.
 
 Once your steady API bill crosses roughly $200 per month, owning unified-memory hardware pays back inside a year while removing the hidden quality tax of metered retries.
 
@@ -59,7 +59,7 @@ Here is how payback looks across four common operator profiles using a $2,400 12
 | **Solo founder, light usage** | `$50/mo` | `56 months` | Stay 100% cloud (`Sonnet`, `Neon`, hosted `DeepSeek V4.1`) |
 | **Solo builder, daily loops** | `$220/mo` | `11 months` | Crossover: add a [96GB laptop or 128GB mini-PC](/blog/mac-studio-512gb-vs-dgx-spark) |
 | **Two-person AI-native team** | `$550/mo` | `4.4 months` | Run 85% local over Tailscale, keep 15% cloud frontier |
-| **Small team or regulated firm** | `$2,000/mo` | `1.2 months` | Dedicated local node from day one; zero third-party egress |
+| **Small team or regulated firm** | `$2,000/mo` | `1.2 months` | Dedicated local node from day one, zero third-party egress |
 
 ## Which workloads belong locally and which stay in the cloud
 
@@ -68,7 +68,7 @@ Routing per task rather than making one blanket company mandate is where unit ec
 ### Four jobs where local hardware wins decisively
 
 1. **High-volume classification and triage:** Classifying 5,000 inbound emails or support tickets daily burns hundreds per month on mid-tier APIs versus pennies of electricity locally ([see how my Zero-Inbox Agent routes](/blog/the-zero-inbox-agent)).
-2. **Unattended 24/7 background loops:** Scheduled monitors waking every fifteen minutes generate 2,880 sessions per month; keeping cron loops local protects your [startup token budget](/blog/token-budgeting-for-startups).
+2. **Unattended 24/7 background loops:** Scheduled monitors waking every fifteen minutes generate 2,880 sessions per month. Keeping cron loops local protects your [startup token budget](/blog/token-budgeting-for-startups).
 3. **Regulated and confidential documents:** Client contracts, clinical records, payroll exports, and M&A rooms simplify HIPAA, GDPR, and SOC 2 audits when raw text never leaves your network.
 4. **Parallel subagent fan-out:** Splitting one research question across eight specialist subagents ([swarm orchestration](/blog/multi-agent-orchestration-frontier)) stays bounded by hardware RAM instead of linear per-token fees.
 

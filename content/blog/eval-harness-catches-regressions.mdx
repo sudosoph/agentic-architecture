@@ -14,7 +14,7 @@ kind: deep-dive
 draft: false
 ---
 
-Every month I read another AI postmortem with the exact same root cause: a tiny system-prompt tweak or model bump passed synthetic benchmarks cleanly while quietly breaking multi-step customer tasks for weeks. Evaluation did not fail those teams; building a static vanity scoreboard instead of a regression net did. Here is the six-layer evaluation harness I wire into production CI.
+Every month I read another AI postmortem with the exact same root cause: a tiny system-prompt tweak or model bump passed synthetic benchmarks cleanly while quietly breaking multi-step customer tasks for weeks. Evaluation did not fail those teams. Building a static vanity scoreboard instead of a regression net did. Here is the six-layer evaluation harness I wire into production CI.
 
 ## Why single-number benchmark scoreboards ship blind
 
@@ -69,7 +69,7 @@ To calibrate a rubric judge in an afternoon, have two domain engineers score twe
 
 Reaching a polite apology after staging a refund before checking order eligibility is a severity-one defect. Assert required tool ordering deterministically in code (`lookup_order` before `check_refund_policy` before `stage_refund_draft`), and measure `pass^3` across three consecutive trials on stateful workflows so temperature variance cannot sneak flaky tool paths past review.
 
-System prompts also accumulate contradictory patches over months of firefighting. Run a monthly prompt-ablation job that removes one instruction bullet at a time against Layers 1 through 3; any instruction whose removal leaves pass rates flat or higher gets deleted immediately, saving tokens on every production turn.
+System prompts also accumulate contradictory patches over months of firefighting. Run a monthly prompt-ablation job that removes one instruction bullet at a time against Layers 1 through 3. Any instruction whose removal leaves pass rates flat or higher gets deleted immediately, saving tokens on every production turn.
 
 ### Blind shadow replay before switching model tiers
 

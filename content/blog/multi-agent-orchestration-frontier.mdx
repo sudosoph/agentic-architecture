@@ -85,7 +85,7 @@ Any workflow spanning twenty tool calls, external webhook waits, or human approv
 
 ### Blocking role drift, context pollution, and false consensus
 
-First, eliminate peer-to-peer prose debates; pass strict `Pydantic` or `Zod` payloads between one explicit orchestrator and narrow subagents. Second, never dump raw tool transcripts across handoffs, which wrecks [startup token budgets](/blog/token-budgeting-for-startups) and floods attention windows; return concise summaries plus source URIs instead.
+First, eliminate peer-to-peer prose debates. Pass strict `Pydantic` or `Zod` payloads between one explicit orchestrator and narrow subagents. Second, never dump raw tool transcripts across handoffs, which wrecks [startup token budgets](/blog/token-budgeting-for-startups) and floods attention windows. Return concise summaries plus source URIs instead.
 
 Third, never treat two LLMs agreeing with each other as verification. Terminate every fan-out pipeline at an independent compiler, SQL reconciliation check, or [six-layer eval harness](/blog/eval-harness-catches-regressions), paired with [Level-2 human approval](/blog/the-hitl-standard) before any external write fires.
 

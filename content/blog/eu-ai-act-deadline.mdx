@@ -32,7 +32,7 @@ Not every automation carries heavy regulatory ceremony. Sort every workflow in y
 | **Prohibited** | Subliminal manipulation, social scoring, biometric scraping | Banned outright in EU markets | Reject at architecture review |
 | **High-Risk** | Resume screening, employee scoring, credit/insurance, clinical triage | Technical system card, conformity audit, logging, human override | Mandatory [Level 2 HITL gate](/blog/the-hitl-standard) + immutable trace log |
 | **Limited / Transparency** | Customer support chat, AI-assisted outbound or synthetic media | Clear disclosure of AI interaction + sub-processor DPA | Explicit UI disclosure + zero-retention APIs |
-| **Minimal Risk** | Internal call briefs, code lint helpers, receipt categorization | Standard GDPR data hygiene; zero extra AI Act filings | Scoped read permissions + vendor retention check |
+| **Minimal Risk** | Internal call briefs, code lint helpers, receipt categorization | Standard GDPR data hygiene, zero extra AI Act filings | Scoped read permissions + vendor retention check |
 
 Architectural decomposition is your strongest compliance lever here. Splitting an automated recruiting pipeline so software merely schedules interviews (Minimal Risk) while trained humans evaluate candidates removes High-Risk conformity overhead overnight.
 
@@ -84,7 +84,7 @@ Second, **what can the credential mutate?** Eliminate shared god-mode API keys. 
 
 Third, **which external hosts can the runtime contact?** Simon Willison's [lethal trifecta](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) (private data, untrusted text, and open network egress) requires all three legs to leak secrets. Restricting container outbound traffic to an explicit domain allowlist cuts the exfiltration leg by default.
 
-Fourth, **which named human owns intervention and sign-off?** High-risk workflows under Article 14 cannot operate as unmonitored closed loops; they require an instant kill switch, structured intervention points, and immutable decision logs explaining what ran and who approved it.
+Fourth, **which named human owns intervention and sign-off?** High-risk workflows under Article 14 cannot operate as unmonitored closed loops. They require an instant kill switch, structured intervention points, and immutable decision logs explaining what ran and who approved it.
 
 ## Practical reference spec: 4-question system card for security and legal audits
 

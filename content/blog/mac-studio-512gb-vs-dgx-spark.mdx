@@ -24,10 +24,10 @@ Before comparing token benchmarks, inspect the memory ceilings, bandwidth limits
 
 | Hardware Node | Memory Ceiling | Memory Bandwidth | Typical Street Price | Where It Wins | Where It Loses |
 |---|---|---|---|---|---|
-| **Apple M5 Ultra Mac Studio** | Up to **512 GB** Unified | **~1.2 TB/s** (TB5 RDMA clusterable) | `$5,499` base to `$9,500` @ 512 GB | Fastest silent decode for huge **sparse MoE** models (`300GB+` total weights) | macOS Linux-container friction; steep Apple RAM upgrade tax |
+| **Apple M5 Ultra Mac Studio** | Up to **512 GB** Unified | **~1.2 TB/s** (TB5 RDMA clusterable) | `$5,499` base to `$9,500` @ 512 GB | Fastest silent decode for huge **sparse MoE** models (`300GB+` total weights) | macOS Linux-container friction, steep Apple RAM upgrade tax |
 | **Apple M5 Max Studio / M5 Pro mini** | `64 GB` to `128 GB` Unified | `307 GB/s` to `410+ GB/s` | `$1,599` to `$3,499` | Best watts-per-token office server for `27B` dense and `35B-120B` MoE | Capped at 128 GB on a single M5 Max |
 | **NVIDIA DGX Spark** | `128 GB` Unified (`64 GB` OEM) | **`273 GB/s`** | `$4,999` to `$6,950` | Native CUDA, `vLLM`, TensorRT, ~1,700 tok/s prefill, ConnectX dual-node link | `4.4x` lower bandwidth than M5 Ultra slows single-stream decode |
-| **AMD Ryzen AI Max+ / Halo Mini-PCs** *(HP Z2 Mini G1a, EVO-X2, Framework Desktop)* | `128 GB` LPDDR5X | **`~256 GB/s`** | `$1,899` to `$2,699` | Best RAM-per-dollar on native Ubuntu LTS with `llama.cpp` Vulkan/HIP | Slower long-prompt prefill than CUDA; 128 GB single-box ceiling |
+| **AMD Ryzen AI Max+ / Halo Mini-PCs** *(HP Z2 Mini G1a, EVO-X2, Framework Desktop)* | `128 GB` LPDDR5X | **`~256 GB/s`** | `$1,899` to `$2,699` | Best RAM-per-dollar on native Ubuntu LTS with `llama.cpp` Vulkan/HIP | Slower long-prompt prefill than CUDA, 128 GB single-box ceiling |
 
 If you also need a battery and repairable keyboard on flights, a 96GB Linux laptop from [my daily stack](/stack) covers travel duty. Meanwhile, your desk node stays wired to gigabit Ethernet behind [zero-port Tailscale Serve](/blog/autonomous-ai-rig-tailscale-guide) so every authorized laptop and CI runner reaches it cleanly.
 

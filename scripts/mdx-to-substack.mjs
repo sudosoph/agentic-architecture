@@ -221,6 +221,16 @@ const EDITORIAL_PLATES = {
     alt: 'Overhead sunlit travertine workbench with four architectural workflow index cards, mechanical stopwatch, emerald fountain pen, and brushed-aluminum compute module',
     caption: 'Seven-Workflow Stress Test · Measuring failure modes, circuit breakers, and verified pass rates across real desk artifacts.',
   },
+  mcpPlugs: {
+    src: '/images/editorial-mcp-plugs.jpg',
+    alt: 'Illustration comparing tangled legacy connectors against one clean universal MCP hub',
+    caption: 'How MCP turns messy custom integrations into one open plug standard.',
+  },
+  bouncerRedirect: {
+    src: '/images/editorial-bouncer-redirect.jpg',
+    alt: 'Illustration showing a security gate blocking a hidden PDF detour toward cloud keys',
+    caption: 'How blocking HTTP redirects stops a sneaky PDF from detouring past your security check to your cloud keys.',
+  },
 }
 
 const POST_PLATE_MAP = {
@@ -265,6 +275,8 @@ const POST_PLATE_MAP = {
   'seven-workflow-model-stress-test': 'stressTestBench',
   'ai-dev-sf-takeaways': 'confSf',
   'ai-agent-conf-nyc-takeaways': 'confNyc',
+  'why-sap-backed-n8n-and-when-zapier-wins': 'mcpPlugs',
+  'two-bugs-that-break-private-ai-workflows': 'bouncerRedirect',
 }
 
 function getEditorialPlate(slug, track, plateKeyOverride) {

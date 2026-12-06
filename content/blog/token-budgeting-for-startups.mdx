@@ -5,7 +5,7 @@ publishedDate: "2026-08-21"
 subtitle: "How retry storms, thinking tokens, and tool bloat inflate bills, and how to cap them."
 description: "Prevent runaway retry loops, hidden thinking-token bloat, and oversized tool schemas from blowing up your AI budget with practical FinOps controls and telemetry."
 briefing:
-  - "Production AI bills rarely explode from model sticker prices; they explode from repeating bloated tool schemas, hidden thinking tokens, and uncapped retry loops."
+  - "Production AI bills rarely explode from model sticker prices. They explode from repeating bloated tool schemas, hidden thinking tokens, and uncapped retry loops."
   - "Pinning byte-identical static prefixes for prompt caching, capping reasoning effort on routine steps, and trimming tool payloads cut runtime spend dramatically."
   - "Enforcing gateway circuit breakers and OpenTelemetry GenAI attribution lets engineering and finance measure cost per verified outcome instead of guessing."
 track: "small-business"
@@ -31,7 +31,7 @@ When I audit an AI stack for a company whose API spend just jumped 5x in a month
 | Spend Leak | How It Shows Up on the Invoice | Deterministic Engineering Fix |
 |---|---|---|
 | **Bloated MCP / tool catalogs** | High uncached input tokens per turn even on short prompts | Scope each worker to only the 4 to 6 tools required for its task |
-| **Unbounded reasoning effort** | Output tokens dwarf visible response length by 5x to 10x | Pin thinking budget to `none` or `low` on extraction; allow `high` only on planning |
+| **Unbounded reasoning effort** | Output tokens dwarf visible response length by 5x to 10x | Pin thinking budget to `none` or `low` on extraction, allow `high` only on planning |
 | **Uncached repeated prefixes** | Identical instructions and reference docs billed at full rate every turn | Order static instructions and schemas byte-identically at the top of requests |
 | **Runaway retry loops** | Single overnight job consumes a week's worth of team budget | Enforce max iterations, duplicate-call detection, and hard per-session dollar caps |
 | **Raw JSON tool blobs** | Context length grows quadratically across multi-turn workflows | Filter tool outputs in deterministic code and compact history past ~35K tokens |
@@ -76,7 +76,7 @@ Waiting for a monthly cloud billing alert is too slow when an agent loop can spe
 
 Both [Anthropic prompt caching](https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching) and [OpenAI prompt caching](https://platform.openai.com/docs/guides/prompt-caching) discount repeated static input prefixes by 50% to 90% and cut time-to-first-token latency substantially. The catch is that KV-cache reuse requires **byte-for-byte prefix stability**.
 
-Teams break their own cache hit rate every day by injecting a dynamic timestamp, user ID, or request UUID at line 2 of the system prompt. Keep all static system rules, tool schemas, and reference documents at the very top of every payload, and append dynamic per-request variables strictly at the end. Track your cache read ratio weekly; if it falls below 60% on repeatable workflows, something upstream is mutating your prefix.
+Teams break their own cache hit rate every day by injecting a dynamic timestamp, user ID, or request UUID at line 2 of the system prompt. Keep all static system rules, tool schemas, and reference documents at the very top of every payload, and append dynamic per-request variables strictly at the end. Track your cache read ratio weekly. If it falls below 60% on repeatable workflows, something upstream is mutating your prefix.
 
 ### Match model compute and batching to latency requirements
 
@@ -130,4 +130,4 @@ A cheaper model that fails schema validation four times and triggers human clean
 
 Start this week by putting three controls in place: split your API keys by workflow so you can see where spend actually goes, move dynamic timestamps to the end of your prompts so prefix caching starts working, and add a hard iteration and dollar ceiling on every unattended loop.
 
-For hardware vs. cloud break-even math, explore [The Sovereign Stack](/sovereign-stack). If you want help auditing your AI stack's unit economics and governance boundaries, see [Work With Me](/work-with-me).
+For how per-step SaaS workflow meters compound those exact same AI loop bills, read [Why SAP Just Backed n8n at $5.2 Billion](/blog/why-sap-backed-n8n-and-when-zapier-wins) and [Two Bugs That Break Private AI Workflows](/blog/two-bugs-that-break-private-ai-workflows). For hardware vs. cloud break-even math, explore [The Sovereign Stack](/sovereign-stack). If you want help auditing your AI stack's unit economics and governance boundaries, see [Work With Me](/work-with-me).

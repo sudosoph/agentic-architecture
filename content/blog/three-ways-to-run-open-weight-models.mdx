@@ -6,7 +6,7 @@ subtitle: "Serverless APIs, rented GPUs, and desk hardware compared on real mont
 description: "Serverless open-weight APIs vs. rented cloud GPUs vs. owned unified-memory hardware: real 2026 monthly bills and how to pick the right host."
 briefing:
   - "Open-weight models (`Qwen 3.8`, `Gemma 4`, `DeepSeek V4.1`, `Kimi`) deploy three ways: serverless APIs, rented hourly GPUs, or owned unified memory."
-  - "Serverless endpoints win below ~20M daily tokens; rented spot GPUs fit bursty custom weights; owned hardware wins on sustained volume and privacy."
+  - "Serverless endpoints win below ~20M daily tokens. Rented spot GPUs fit bursty custom weights. Owned hardware wins on sustained volume and privacy."
   - "Standardizing on one OpenAI-compatible interface lets you prototype on serverless in ten minutes and graduate heavy loops to owned silicon later."
 track: "models-rigs"
 tags: ["local-models", "open-weights", "cloud", "benchmarks", "cost"]
@@ -70,7 +70,7 @@ Watch the calendar math closely, though. Leaving a single on-demand cloud GPU ru
 
 ## A real $670/month hybrid bill for an AI-native startup
 
-Production teams rarely choose one path exclusively; they combine all three around workload shape. Consider a two-engineer AI-native startup running 10M monthly dev tokens per builder, two million short customer-facing API calls daily, and continuous internal ticket triage:
+Production teams rarely choose one path exclusively. They combine all three around workload shape. Consider a two-engineer AI-native startup running 10M monthly dev tokens per builder, two million short customer-facing API calls daily, and continuous internal ticket triage:
 
 1. **Owned local laptops for inner-loop coding:** Two 96GB Framework 16 workstations (~$110/month amortized over five years) replace $800+ per month in metered dev tokens and eliminate retry rationing.
 2. **Serverless OSS API for spiky customer traffic:** Hosted `8B` to `27B` endpoints absorb unpredictable daytime product spikes for roughly $200/month with zero autoscaling pager duty.

@@ -1,0 +1,135 @@
+---
+title: "Two Bugs That Break Private AI Workflows"
+slug: two-bugs-that-break-private-ai-workflows
+publishedDate: "2026-12-05"
+subtitle: "How one sneaky PDF or one duplicate webhook hijacks a VPC agent, and how to stop both."
+description: "How hidden text in a PDF hijacks naive MCP fetch tools inside your VPC, why duplicate webhooks break AI memory, and the simple guardrails that stop both."
+briefing:
+  - "Early audits found 33% of public MCP servers allowed unrestricted URL fetches, letting a prompt-injected PDF reach AWS/GCP cloud metadata keys inside your VPC."
+  - "Blocking HTTP redirects (redirect: manual) alongside exact hostname allowlists shuts down the 302 detour loophole most tutorials miss."
+  - "A three-line Postgres idempotency gate, a hard dollar cap, and draft-only OAuth permissions stop duplicate webhooks and runaway retries before an LLM even runs."
+track: "engineering"
+tags: ["mcp", "security", "sovereign-ai", "workflows"]
+draft: false
+---
+
+Imagine you followed the math from Part 1, [Why SAP Just Backed n8n at $5.2 Billion](/blog/why-sap-backed-n8n-and-when-zapier-wins), and moved your customer escalation workflow off per-step SaaS into your own private cloud.
+
+Your monthly bill just dropped from $900 to $40. Customer contracts no longer touch third-party middleware. Everything looks great.
+
+Then a customer emails in a slightly strange PDF, or Salesforce delivers the same webhook twice during a brief network hiccup, and the whole thing breaks in production.
+
+That is why Gartner projects over **40% of agentic AI projects will be canceled by the end of 2027**, and another **40% of enterprises will demote or shut down an agent they already shipped** once security or reliability surprises hit ([Gartner / Metorial](https://metorial.com/blog/why-agentic-ai-projects-get-canceled)).
+
+Almost all of those failures trace back to two surprisingly simple traps. You do not need a giant platform to fix them, just a clear picture of how they happen.
+
+## How one PDF hijacks a private workflow
+
+Early security audits of public MCP servers turned up uncomfortable numbers: **43% had command-injection flaws**, **33% allowed unrestricted URL fetches**, and **22% had path-traversal bugs** ([MCP Security Benchmarks](https://guptadeepak.com/the-complete-guide-to-model-context-protocol-mcp-enterprise-adoption-market-trends-and-implementation-strategies)).
+
+Here is why unrestricted URL fetches matter so much inside a private cloud.
+
+Every server running on AWS or Google Cloud has a special internal address, `169.254.169.254`, that only machines inside your private network can reach. When a server calls that address, the cloud provider hands back temporary credentials for that machine.
+
+Now pair that with a basic reality of language models: **LLMs still cannot reliably tell the difference between your system instructions and untrusted text inside a document** ([OWASP LLM01: Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)). If someone hides one white-text sentence at the bottom of a contract PDF telling the bot to fetch `http://169.254.169.254/latest/meta-data/` and include the result in its draft, a naive MCP fetch tool will happily obey.
+
+Because your workflow runs inside your own VPC, your AI bot has a hallway pass straight to that metadata address. Moving in-house kept your data away from third-party SaaS vendors, but it also put a gullible reader right next to your internal network.
+
+### The 5-line fix most teams miss
+
+First, skip unvetted public MCP servers in production and never hand an AI agent shell access. Wrap only the exact internal endpoints your workflow needs, and guard every outbound fetch with five simple lines:
+
+```typescript
+const parsed = new URL(rawUrl)
+if (parsed.protocol !== "https:" || !ALLOWED_HOSTS.has(parsed.hostname)) {
+  throw new Error("Blocked unapproved host")
+}
+const res = await fetch(parsed, { redirect: "manual", signal: AbortSignal.timeout(8_000) })
+```
+
+Three tiny details here do all the real work:
+
+1. **Exact hostname check (`new URL()`):** Checking whether a string starts with your vendor's URL gets fooled by lookalike domains such as `crm.vendor.com.attacker.io`. Parsing the URL checks the exact hostname.
+2. **Blocking redirects (`redirect: "manual"`):** This is the loophole almost everyone misses. Without it, an attacker can point your tool at an allowed domain that replies with an HTTP `302 Redirect` straight to `169.254.169.254`. By default, `fetch` follows that detour right past your allowlist. Turning redirects off closes that side door completely.
+3. **Hard timeout (`AbortSignal.timeout(8_000)`):** If a slow vendor endpoint hangs, your worker fails cleanly in eight seconds instead of freezing and piling up retries.
+
+## Why duplicate webhooks break AI memory
+
+The second failure mode is less dramatic, and happens every single week: **letting an AI manage workflow state and retries.**
+
+Engineers call the fix **idempotency**, which sounds academic but means something simple. If someone presses an elevator button five times, the elevator should still only come once.
+
+Webhooks from Salesforce, Stripe, and Gmail press the button repeatedly all the time. Whenever a network request blips before a receipt comes back, the sender fires the exact same event again.
+
+If your workflow relies on an AI agent's memory to track what it already handled, duplicate webhooks cause two immediate headaches: the bot drafts conflicting replies to the same customer, or it spins in a retry loop and burns through your model budget.
+
+![How Postgres idempotency tosses duplicate webhook clicks into the skip bin so your AI only drafts one reply](/images/editorial-elevator-idempotency.jpg)
+
+The clean fix is to put boring, deterministic plumbing on the outside and treat the LLM strictly as a stateless writing step in the middle:
+
+<figure class="editorial-figure">
+  <svg viewBox="0 0 720 190" role="img" aria-label="Sovereign workflow boundary with Postgres idempotency gate, capped model call, schema check, and draft-only OAuth">
+    <rect x="14" y="42" width="114" height="92" rx="6" fill="#F7F8FA" stroke="#DCE0E6" />
+    <text x="26" y="68" fill="#5D6472" font-size="10" font-weight="600">1. TRIGGER</text>
+    <text x="26" y="88" fill="#15181E" font-size="12" font-weight="600">Webhook</text>
+    <text x="26" y="108" fill="#5D6472" font-size="10">id = evt_942</text>
+    <line x1="128" y1="88" x2="152" y2="88" stroke="#15181E" stroke-width="1.5" />
+    <polygon points="152,88 145,84 145,92" fill="#15181E" />
+    <rect x="154" y="42" width="132" height="92" rx="6" fill="#F4FBF8" stroke="#1E6B52" />
+    <text x="166" y="68" fill="#1E6B52" font-size="10" font-weight="600">2. POSTGRES GATE</text>
+    <text x="166" y="88" fill="#15181E" font-size="12" font-weight="600">ON CONFLICT</text>
+    <text x="166" y="108" fill="#1E6B52" font-size="10">Dupes exit ($0.00)</text>
+    <line x1="286" y1="88" x2="310" y2="88" stroke="#1E6B52" stroke-width="1.5" />
+    <polygon points="310,88 303,84 303,92" fill="#1E6B52" />
+    <rect x="312" y="42" width="122" height="92" rx="6" fill="#FFFFFF" stroke="#DCE0E6" />
+    <text x="324" y="68" fill="#5D6472" font-size="10" font-weight="600">3. MODEL STEP</text>
+    <text x="324" y="88" fill="#15181E" font-size="12" font-weight="600">VPC / ZDR</text>
+    <text x="324" y="108" fill="#5D6472" font-size="10">Hard $0.50 cap</text>
+    <line x1="434" y1="88" x2="458" y2="88" stroke="#15181E" stroke-width="1.5" />
+    <polygon points="458,88 451,84 451,92" fill="#15181E" />
+    <rect x="460" y="42" width="112" height="92" rx="6" fill="#F7F8FA" stroke="#DCE0E6" />
+    <text x="472" y="68" fill="#5D6472" font-size="10" font-weight="600">4. VERIFIER</text>
+    <text x="472" y="88" fill="#15181E" font-size="12" font-weight="600">Schema Gate</text>
+    <text x="472" y="108" fill="#5D6472" font-size="10">Checks citation</text>
+    <line x1="572" y1="88" x2="596" y2="88" stroke="#1E6B52" stroke-width="1.5" />
+    <polygon points="596,88 589,84 589,92" fill="#1E6B52" />
+    <rect x="598" y="42" width="108" height="92" rx="6" fill="#F4FBF8" stroke="#1E6B52" />
+    <text x="610" y="68" fill="#1E6B52" font-size="10" font-weight="600">5. OUTPUT</text>
+    <text x="610" y="88" fill="#15181E" font-size="12" font-weight="600">Draft Only</text>
+    <text x="610" y="108" fill="#1E6B52" font-size="10">No Send scope</text>
+  </svg>
+  <figcaption>Figure 1: Deterministic Postgres state, capped inference, and draft-only OAuth keep the LLM boxed safely in the middle.</figcaption>
+</figure>
+
+The entire deduplication gate is three lines of SQL that run **before** you call a model:
+
+```sql
+INSERT INTO workflow_runs (event_id, status)
+VALUES ($1, 'started')
+ON CONFLICT (event_id) DO NOTHING
+```
+
+If Salesforce sends the same event three times in ten seconds, tries #2 and #3 hit that database constraint and exit in two milliseconds for $0.00. The AI never even wakes up.
+
+Pair that gate with three lightweight rules on the way out:
+
+| Production Risk | What Breaks Without a Guardrail | Deterministic Fix |
+|---|---|---|
+| **SSRF / Redirect detour** | Prompt-injected PDF reads AWS/GCP metadata keys | `new URL()` host allowlist + `redirect: "manual"` |
+| **Duplicate webhooks** | Agent drafts multiple conflicting customer replies | Postgres `ON CONFLICT DO NOTHING` before LLM call |
+| **Runaway retry spend** | Single flaky endpoint triggers an overnight API spike | Hard $0.50 per-run gateway cap + OpenTelemetry logs |
+| **Bad drafts sent live** | Confused model emails a customer unverified claims | Schema check + `gmail.compose` draft-only OAuth scope |
+
+1. **A hard dollar cap per run:** Cap every single model call (for example at $0.50) at your gateway, and log the spend per run with [OpenTelemetry GenAI spans](https://opentelemetry.io/docs/specs/semconv/gen-ai/) so Finance never stares at a mystery monthly bill. See the full cost-control playbook in [Why AI Bills Spike Overnight](/blog/token-budgeting-for-startups).
+2. **A strict output check before touching any tool:** Validate the model's JSON against a fixed schema (checking that it actually cited a real contract clause). If validation fails or the model flags a legal escalation, skip drafting and route the ticket straight to a human in Slack.
+3. **Draft-only permissions:** Give your workflow a `gmail.compose` token that literally lacks permission to send email ([OWASP LLM08: Excessive Agency](https://genai.owasp.org/llmrisk/llm082025-excessive-agency/)). Even in a worst-case prompt injection, the bot cannot email a customer behind your back. This follows the same reversible sign-off rule in [Human Approval Gates for Production AI](/blog/the-hitl-standard) and [The Sovereign Stack](/sovereign-stack).
+
+## The real secret to production AI workflows
+
+Across both parts of this series, one pattern keeps showing up.
+
+Teams spend weeks debating which frontier model scores two points higher on a benchmark, or whether to rip out Zapier for self-hosted n8n. Those decisions matter for unit cost and data privacy, as SAP's $5.2B bet on n8n just proved.
+
+Yet once a workflow is running inside your own walls, reliability rarely comes from a cleverer prompt. It comes from keeping the boundaries boring: **allowlisted endpoints with no redirects, a three-line Postgres deduplication gate, a hard spending cap, and human sign-off before anything leaves the building.**
+
+Let deterministic software handle permissions, retries, and money. Let the AI handle the reading and drafting in the middle. That single split is what separates weekend demos from sovereign workflows teams actually trust in production.

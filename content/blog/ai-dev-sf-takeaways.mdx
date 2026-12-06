@@ -108,10 +108,10 @@ The four-legged identity problem (User → Agent → MCP → API) is now the def
 
 The four RFCs that complete the OAuth story for agents:
 
-- **RFC 9728**, resource metadata; tells the agent which auth server to use.
-- **RFC 8414**, auth-server discovery; tells the agent how to interact.
-- **RFC 7591**, dynamic client registration; lets agents register themselves.
-- **RFC 8693**, token exchange; preserves user identity across audience changes downstream.
+- **RFC 9728**, resource metadata. Tells the agent which auth server to use.
+- **RFC 8414**, auth-server discovery. Tells the agent how to interact.
+- **RFC 7591**, dynamic client registration. Lets agents register themselves.
+- **RFC 8693**, token exchange. Preserves user identity across audience changes downstream.
 
 Build a broker layer that handles exchange, scope narrowing, and audit. Skipping this ships agents with shared God-mode credentials and no chain of custody. [The 4-legged identity, long version](/blog/the-4-legged-identity).
 
@@ -121,8 +121,8 @@ Docker's framing: sandboxes are blast walls, not steering wheels. Pair them with
 What `docker/cagent` ships as the OSS reference:
 
 - Hard security boundary per agent (MicroVM layer).
-- Filesystem and network control by default; `curl pastebin.com` is blocked unless explicitly allowed by policy.
-- Scoped credentials per sandbox; no secrets inside the VM.
+- Filesystem and network control by default. `curl pastebin.com` is blocked unless explicitly allowed by policy.
+- Scoped credentials per sandbox. No secrets inside the VM.
 - Fast spin-up for one sandbox per agent, including subagents.
 
 As subagent orchestration scales, every subagent needs its own sandbox. Your laptop will not hold hundreds of them. The cloud will. [Ethical autonomy](/blog/eu-ai-act-deadline) covers the patterns.

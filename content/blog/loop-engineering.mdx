@@ -123,7 +123,7 @@ Notice what happens when `maxIterations` or `maxCostUsd` trips at two in the mor
 
 First, track **First-Pass Verifier Rate**: the share of scoped tickets clearing `tsc`, unit tests, and schema checks on Attempt 1. Whenever first-pass convergence drops below fifty percent, tighten `AGENTS.md` or split the ticket into smaller steps instead of raising `maxIterations`.
 
-Second, monitor **Three-Try Convergence Rate** alongside **All-In Cost per Merged PR**, dividing total orchestrator and worker spend strictly by merged pull requests to expose chatty models that burn retries without converging. Fourth, measure **Human Review Time to Merge**; if reviewers need twenty minutes instead of two, shrink the trigger blast radius.
+Second, monitor **Three-Try Convergence Rate** alongside **All-In Cost per Merged PR**, dividing total orchestrator and worker spend strictly by merged pull requests to expose chatty models that burn retries without converging. Fourth, measure **Human Review Time to Merge**. If reviewers need twenty minutes instead of two, shrink the trigger blast radius.
 
 Logging these four numbers in a simple weekly table ends emotional debates over which coding model "feels smarter" in ad-hoc chats. Models and prompt revisions earn production traffic strictly by raising three-try convergence or lowering cost per merged diff against your [simulation sandbox](/blog/why-every-agent-needs-a-simulation-sandbox).
 

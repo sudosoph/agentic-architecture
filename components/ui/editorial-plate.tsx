@@ -47,6 +47,8 @@ export type PlateKey =
   | 'stressTestBench'
   | 'confSf'
   | 'confNyc'
+  | 'mcpPlugs'
+  | 'bouncerRedirect'
 
 export const EDITORIAL_PLATES: Record<PlateKey, EditorialPlateSpec> = {
   desk: {
@@ -249,6 +251,16 @@ export const EDITORIAL_PLATES: Record<PlateKey, EditorialPlateSpec> = {
     alt: 'Clear acrylic museum cube protecting a minimalist white-oak, brass, and forest-emerald geometric structure on travertine',
     caption: 'Pre-Production Simulation Sandboxes · Stress-testing tool calls against synthetic fixtures before live rollout.',
   },
+  mcpPlugs: {
+    src: '/images/editorial-mcp-plugs.jpg',
+    alt: 'Illustration comparing tangled legacy connectors against one clean universal MCP hub',
+    caption: 'How MCP turns messy custom integrations into one open plug standard.',
+  },
+  bouncerRedirect: {
+    src: '/images/editorial-bouncer-redirect.jpg',
+    alt: 'Illustration showing a security gate blocking a hidden PDF detour toward cloud keys',
+    caption: 'How blocking HTTP redirects stops a sneaky PDF from detouring past your security check to your cloud keys.',
+  },
 }
 
 // 100% 1:1 unique mapping across all 37 active blog essays (zero shared hero images)
@@ -293,6 +305,8 @@ const POST_PLATE_MAP: Record<string, PlateKey> = {
   'seven-workflow-model-stress-test': 'stressTestBench',
   'ai-dev-sf-takeaways': 'confSf',
   'ai-agent-conf-nyc-takeaways': 'confNyc',
+  'why-sap-backed-n8n-and-when-zapier-wins': 'mcpPlugs',
+  'two-bugs-that-break-private-ai-workflows': 'bouncerRedirect',
 }
 
 export function getPlateForPost(slug: string, track?: BlogTrack): EditorialPlateSpec {
