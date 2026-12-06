@@ -54,9 +54,9 @@ export type PlateKey =
 
 export const EDITORIAL_PLATES: Record<PlateKey, EditorialPlateSpec> = {
   desk: {
-    src: '/images/studio-desk.jpg',
-    alt: 'Sunlit oak architectural desk with a geometric diagram notebook, deep green ceramic cup, and silver laptop',
-    caption: 'Studio Workspace · Plain-text operating rules, clean boundaries, and calm daily systems.',
+    src: '/images/charts/which-ai-model-map.png',
+    alt: 'Three clear model lanes covering fast daily work, deep planning, and private local open weights',
+    caption: 'Three clear model lanes cover almost every real team workflow without overlapping subscriptions.',
   },
   workflow: {
     src: '/images/workflow-flatlay.jpg',
@@ -84,9 +84,9 @@ export const EDITORIAL_PLATES: Record<PlateKey, EditorialPlateSpec> = {
     caption: 'Workflow Readiness · Scoring recurring operational bottlenecks before writing automation code.',
   },
   security: {
-    src: '/images/security-vault-keys.jpg',
-    alt: 'Machined solid brass security token and brushed aluminum key fob resting on dark slate and architectural vellum',
-    caption: 'Human-in-the-Loop Gates · Holding external actions behind reversible ten-second human verification.',
+    src: '/images/charts/hitl-draft-gate.png',
+    alt: 'Automate reversible prep while gating external sends, payments, and live state edits behind a 10-second human approval',
+    caption: 'Automate research and staging, then keep external sends and payments behind a 10-second human click.',
   },
   inbox: {
     src: '/images/calm-inbox-morning.jpg',
@@ -189,9 +189,9 @@ export const EDITORIAL_PLATES: Record<PlateKey, EditorialPlateSpec> = {
     caption: "AI Agent Conference NYC · Notes on trust, review, and the work below the waterline.",
   },
   stressTestBench: {
-    src: '/images/workflow-stress-test-bench.jpg',
-    alt: 'Overhead architectural drafting flat-lay with a matte aluminum stopwatch, seven aligned brass index tabs, forest-green fountain pen, and steel ruler',
-    caption: 'Seven-Workflow Stress Test · Measuring failure modes, run cost, and complexity boundaries on real desk inputs.',
+    src: '/images/charts/seven-workflows-benchmark.png',
+    alt: 'Recommended production token volume allocation across frontier cloud, fast workhorse, and private local open-weight models',
+    caption: 'Reserve frontier models for hard multi-step planning and route high-volume private work locally.',
   },
   stateCatalog: {
     src: '/images/agent-state-memory.jpg',
@@ -239,9 +239,9 @@ export const EDITORIAL_PLATES: Record<PlateKey, EditorialPlateSpec> = {
     caption: 'Open-Weight Hosting Tiers · Comparing serverless endpoints, dedicated VPC GPUs, and local unified memory.',
   },
   tokenBudgetDial: {
-    src: '/images/token-budget-controls.jpg',
-    alt: 'Minimalist matte-black and brass unnumbered rotary instrument beside a blank cream grid card and silver pen on white oak',
-    caption: 'Hard Token Circuit Breakers · Preventing runaway retry loops with per-run ceilings and prompt caching.',
+    src: '/images/charts/token-budget-circuit-breaker.png',
+    alt: 'Three code guards stopping overnight webhook retry token spikes at $0.50 max',
+    caption: 'Hard per-run dollar caps, prompt caching, and right-sized routing stop surprise overnight bills.',
   },
   founderScaleModel: {
     src: '/images/founder-prototype-studio.jpg',
