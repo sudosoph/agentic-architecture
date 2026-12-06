@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button'
 export const metadata: Metadata = {
   title: 'Systems Research, Monograph & University Syllabi',
   description:
-    'Published AI systems benchmarks, The Sovereign Stack 12-chapter monograph, university syllabi, open-source labs, and CTO technical advisory by Sophia Stein.',
+    'Published AI systems benchmarks, The Sovereign Stack 12-chapter monograph, university syllabi, and technical advisory from Agentic Architect.',
   alternates: { canonical: '/research' },
 }
 
@@ -17,14 +17,14 @@ const PILLARS = [
   {
     badge: '12 Chapters + Hardware Sizer',
     title: 'The Sovereign Stack (Monograph & Manuals)',
-    body: 'Vendor-neutral engineering benchmarks across 512GB unified-memory nodes, hybrid open-weight routing, MCP security audits, and deterministic loop verifiers.',
+    body: 'Vendor-neutral engineering benchmarks across unified-memory workstations, hybrid open-weight routing, MCP security audits, and deterministic loop verifiers.',
     href: '/sovereign-stack',
     cta: 'Open Monograph & Sizer',
   },
   {
-    badge: 'Seminar Syllabi + Keynotes',
-    title: 'University Teaching, Speaking & Open Labs',
-    body: 'Two 15-week university and executive seminar syllabi, technical talks on private local AI at Women Who Code, internal workshops led at Google, and my open-source Boulder Startup Week lab.',
+    badge: 'Seminar Syllabi + Workshops',
+    title: 'University Teaching & Team Workshops',
+    body: 'Two 15-week university and executive seminar syllabi, technical talks on private local AI at Women Who Code, and hands-on workshops for engineering and business teams.',
     href: '/teaching',
     cta: 'View Syllabi & Speaking',
   },
@@ -78,21 +78,21 @@ export default function ResearchPage() {
         ))}
       </section>
 
-      {/* Open-Source Workshop Strip */}
+      {/* Free Courses Strip */}
       <Card className="p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="space-y-1">
-          <p className="text-xs font-medium text-muted">Open-Source Lab Curriculum</p>
+          <p className="text-xs font-medium text-muted">Practical Learning Track</p>
           <h2 className="font-display text-xl font-semibold tracking-[-0.02em] text-fg">
-            Boulder Startup Week: 17-Step Autonomous Workflow Lab
+            Free Plain-English AI Workflow Courses (Zero Coding Required)
           </h2>
           <p className="text-sm text-muted">
-            Full lecture slides, reproducible setup scripts, and handouts from my live Boulder
-            Startup Week workflow build lab (part of 3 live public workshops with 300+ participants).
+            Start with four free self-paced lessons and a short email course built for non-technical
+            operators, managers, and technical leads.
           </p>
         </div>
         <div className="flex flex-wrap gap-3 shrink-0">
-          <Button variant="outline" size="sm" href="/bsw">
-            Open BSW Lab Archive
+          <Button variant="outline" size="sm" href="/courses">
+            Start Free Courses
           </Button>
           <Button variant="ghost" size="sm" href="/stack">
             Reference Stack &amp; Rigs

@@ -21,9 +21,9 @@ export default function CoursesPage() {
   return (
     <div className="space-y-14">
       <PageHeader
-        meta="Courses"
-        title="Learn to build AI workflows your team can run."
-        description="Start with four free lessons and a short email course. A live cohort is in development."
+        meta="Courses · Zero coding required to start"
+        title="Learn practical AI workflows you can use today."
+        description="Plain-English lessons and a short email course built for non-technical operators, managers, founders, and builders. A live cohort is in development."
       />
 
       <section className="space-y-5">
@@ -84,8 +84,9 @@ export default function CoursesPage() {
             Coming next: a live cohort
           </h2>
           <p className="text-sm text-muted leading-relaxed">
-            I&apos;m developing a four-week live course for team leads and builders. Email course
-            subscribers hear first. Training a whole team now? I run private versions.
+            A four-week live course for team leads, non-technical operators, and builders is in
+            development. Email course subscribers hear first. Training a whole team now? Private
+            team sessions are available.
           </p>
         </div>
         <Button variant="outline" size="md" href={SITE_CONFIG.cal.speaking}>

@@ -10,7 +10,7 @@ import { SITE_CONFIG } from '@/lib/site-config'
 export const metadata: Metadata = {
   title: 'Workflow Templates & Step-by-Step AI Guides',
   description:
-    'Copy-paste AI workflow templates, bottleneck scorecards, lead dossier blueprints, and beginner-friendly build guides by Sophia Stein.',
+    'Copy-paste AI workflow templates, readiness scorecards, and beginner-friendly build guides from Agentic Architect.',
   alternates: { canonical: '/guides' },
 }
 
@@ -117,9 +117,9 @@ export default function GuidesPage() {
           ))}
         </div>
         <p className="text-xs text-muted pt-1">
-          Looking for slides or handouts from our Boulder Startup Week lab? Visit the{' '}
-          <Link href="/bsw" className="text-fg underline underline-offset-3 decoration-border">
-            workshop archive
+          New to AI workflows or prefer a zero-coding starting point?{' '}
+          <Link href="/courses" className="text-fg underline underline-offset-3 decoration-border">
+            Start with the four free lessons
           </Link>
           .
         </p>

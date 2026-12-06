@@ -12,7 +12,7 @@ const CANONICAL_URL = `${SITE_CONFIG.siteUrl}/what-is-an-agentic-architect`
 export const metadata: Metadata = {
   title: 'What Is an Agentic Architect? Role & Workflow Stack',
   description:
-    'What an Agentic Architect actually designs: the vendor-neutral workflow stack, governance rules, role vs. prompt engineering, and runnable workflows by Sophia Stein.',
+    'What an Agentic Architect actually designs: vendor-neutral AI workflows, safe governance boundaries, and systems your team owns.',
   alternates: {
     canonical: CANONICAL_URL,
   },
@@ -171,7 +171,7 @@ export default function WhatIsAgenticArchitectPage() {
 
       <div className="space-y-16">
         <PageHeader
-          meta="Cornerstone Guide · By Sophia Stein"
+          meta="Cornerstone Guide · Agentic Architect"
           title="What Is an Agentic Architect? The Role, Workflow Stack, and Practical Playbook"
           description="I work as an AI architect specializing in workflow automation and AI engineering. Here is how the role bridges raw models and dependable daily operations across four simple layers your team owns."
         />

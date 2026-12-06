@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   },
 }
 
-const ENTITY_PROFILES = [SITE_CONFIG.substackUrl, SITE_CONFIG.linkedinUrl]
+const ENTITY_PROFILES = [SITE_CONFIG.substackUrl]
 
 const HOME_ENTITY_GRAPH_LD = {
   '@context': 'https://schema.org',
@@ -27,7 +27,7 @@ const HOME_ENTITY_GRAPH_LD = {
       publisher: { '@id': `${SITE_CONFIG.siteUrl}/#organization` },
     },
     {
-      '@type': 'ProfessionalService',
+      '@type': 'Organization',
       '@id': `${SITE_CONFIG.siteUrl}/#organization`,
       name: SITE_CONFIG.siteName,
       legalName: SITE_CONFIG.legalName,
@@ -35,13 +35,6 @@ const HOME_ENTITY_GRAPH_LD = {
       url: SITE_CONFIG.siteUrl,
       logo: `${SITE_CONFIG.siteUrl}/icon.svg`,
       image: `${SITE_CONFIG.siteUrl}/opengraph-image`,
-      founder: { '@id': `${SITE_CONFIG.siteUrl}/#person` },
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Boulder',
-        addressRegion: 'CO',
-        addressCountry: 'US',
-      },
       serviceType: [
         'AI Systems Architecture & Executive Advisory',
         'Applied AI Courses & Team Workshops',
@@ -50,50 +43,41 @@ const HOME_ENTITY_GRAPH_LD = {
       ],
       sameAs: ENTITY_PROFILES,
     },
-    {
-      '@type': 'Person',
-      '@id': `${SITE_CONFIG.siteUrl}/#person`,
-      name: SITE_CONFIG.authorName,
-      jobTitle: 'AI Architect specializing in Workflow Automation & AI Engineering',
-      alumniOf: {
-        '@type': 'CollegeOrUniversity',
-        name: 'Columbia University',
-      },
-      url: `${SITE_CONFIG.siteUrl}/about`,
-      worksFor: { '@id': `${SITE_CONFIG.siteUrl}/#organization` },
-      sameAs: ENTITY_PROFILES,
-    },
   ],
 }
 
 const START_HERE_ESSAYS = [
+  {
+    code: 'Free Courses',
+    question: 'Learn AI workflows step by step (no coding)',
+    detail:
+      'Four plain-English lessons and a short email course built for managers, operators, and builders.',
+    href: '/courses',
+    cta: 'Start free courses →',
+  },
+  {
+    code: 'Model Guide',
+    question: 'Which AI model fits which job right now',
+    detail:
+      'Clear breakdowns across fast everyday tools, deep planners, and private local options.',
+    href: '/blog/which-ai-to-use-right-now',
+    cta: 'Read guide →',
+  },
   {
     code: 'Workflows',
     question: 'Why SAP just backed n8n at $5.2B',
     detail:
       'What Zapier and Make still nail for $0 to $20, and where per-step AI billing breaks.',
     href: '/blog/why-sap-backed-n8n-and-when-zapier-wins',
+    cta: 'Read essay →',
   },
   {
-    code: 'Security',
-    question: 'Two bugs that break private AI workflows',
+    code: 'Agent Commerce',
+    question: 'How AI agents actually shop',
     detail:
-      'How a single PDF hijacks naive MCP fetch tools, and the simple guardrails that stop it.',
-    href: '/blog/two-bugs-that-break-private-ai-workflows',
-  },
-  {
-    code: 'Model Guide',
-    question: 'Which AI model fits which job right now',
-    detail:
-      'Honest breakdowns across fast everyday models, deep planners, and private open weights.',
-    href: '/blog/which-ai-to-use-right-now',
-  },
-  {
-    code: 'Free Book',
-    question: 'The Sovereign Stack (12 chapters)',
-    detail:
-      'Private compute economics, data boundaries, and local hardware vs. cloud break-even math.',
-    href: '/sovereign-stack',
+      'Inside a16z findings across 11,307 runs: price and reviews win while brand recall scores under 1%.',
+    href: '/blog/how-ai-agents-actually-shop',
+    cta: 'Read essay →',
   },
 ]
 
@@ -110,24 +94,24 @@ export default function HomePage() {
       />
 
       <div className="-mx-6 sm:-mx-8 -mt-9 sm:-mt-11 -mb-14 sm:-mb-16 divide-y divide-border">
-        {/* 01. Clean Single-Focus Publication Hero */}
+        {/* 01. Clean Brand-First Publication & Courses Hero */}
         <section
           data-testid="hero-section"
           className="p-6 sm:p-10 lg:p-12 bg-surface space-y-6 reveal-up"
         >
           <div className="space-y-4 max-w-3xl">
-            <p className="font-mono text-xs text-muted">
-              {SITE_CONFIG.authorName} · {SITE_CONFIG.location}
+            <p className="font-mono text-xs text-accent font-medium">
+              {SITE_CONFIG.siteName} · Independent AI Guides &amp; Practical Courses
             </p>
 
             <h1 className="font-display text-3xl sm:text-5xl font-semibold tracking-[-0.032em] text-fg leading-[1.06]">
-              Sovereign AI, workflow automation, and systems your team can actually run.
+              Practical AI workflows, plain-English guides, and courses you can use today.
             </h1>
 
             <p className="text-base sm:text-[17px] text-muted leading-relaxed max-w-2xl">
-              I&apos;m Sophia Stein. Every week I unpack how AI news, benchmarks, and research
-              reshape real workflows and private stacks. I currently lead AI workshops at Google,
-              worked earlier at McKinsey, and studied CS at Columbia.
+              Every week Agentic Architect unpacks what new AI models and tools actually do in real
+              work. Read vendor-neutral guides, take free step-by-step courses with zero coding
+              required, or partner with us on team workshops and advisory.
             </p>
           </div>
 
@@ -136,34 +120,34 @@ export default function HomePage() {
               source="homepage-hero"
               variant="inline"
               buttonVariant="accent"
-              placeholder="Enter your email for weekly essays..."
+              placeholder="Enter your email for weekly guides..."
               buttonLabel="Subscribe"
             />
             <p className="text-xs text-muted leading-relaxed">
               Two independent dispatches a week on Substack (Tuesday deep dive + Friday live
               signal). Vendor-neutral, zero hype.{' '}
               <Link
-                href="/about"
+                href="/courses"
                 className="text-fg font-medium underline underline-offset-3 decoration-border hover:decoration-fg"
               >
-                About Sophia
+                Start free courses →
               </Link>
               {' · '}
               <Link
                 href="/work-with-me"
                 className="text-fg font-medium underline underline-offset-3 decoration-border hover:decoration-fg"
               >
-                Need help with your team&apos;s AI stack? Work with me →
+                Advisory &amp; team builds
               </Link>
             </p>
           </div>
         </section>
 
-        {/* 02. Compact Essential Essays Strip */}
+        {/* 02. Compact Essential Reading & Courses Strip */}
         <section data-testid="start-here-strip" className="bg-surface">
           <div className="px-6 sm:px-8 py-2.5 bg-bg border-b border-border flex items-center justify-between text-xs">
             <span className="font-mono text-[11px] font-medium text-accent">
-              Start Here · Essential Reading
+              Start Here · Courses &amp; Essential Guides
             </span>
             <Link href="/blog" className="text-muted hover:text-fg">
               All {allPosts.length} essays →
@@ -195,7 +179,7 @@ export default function HomePage() {
                     <p className="text-xs text-muted leading-relaxed">{item.detail}</p>
                   </div>
                   <span className="text-xs font-medium text-fg group-hover:text-accent transition-colors">
-                    Read essay →
+                    {item.cta}
                   </span>
                 </Link>
               )

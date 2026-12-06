@@ -100,7 +100,7 @@ export default function SovereignStackOgImage() {
               color: '#5D6472',
             }}
           >
-            <span>Sophia Stein · Boulder, CO</span>
+            <span>Agentic Architect · Free 12-Chapter Book</span>
             <span style={{ color: '#15181E', fontWeight: 700 }}>
               agenticarchitect.ai/sovereign-stack
             </span>

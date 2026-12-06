@@ -116,11 +116,11 @@ export default async function BlogPostPage({ params }: Props) {
         keywords: post.frontmatter.tags.join(', '),
         image: [heroImageUrl, diagramImageUrl],
         author: {
-          '@type': 'Person',
-          '@id': `${SITE_CONFIG.siteUrl}/#person`,
-          name: SITE_CONFIG.authorName,
+          '@type': 'Organization',
+          '@id': `${SITE_CONFIG.siteUrl}/#organization`,
+          name: SITE_CONFIG.siteName,
           url: `${SITE_CONFIG.siteUrl}/about`,
-          sameAs: [SITE_CONFIG.linkedinUrl, SITE_CONFIG.substackUrl],
+          sameAs: [SITE_CONFIG.substackUrl],
         },
         publisher: {
           '@type': 'Organization',
@@ -283,13 +283,13 @@ export default async function BlogPostPage({ params }: Props) {
           <div className="mt-8 pt-8 border-t border-border space-y-4">
             <NewsletterSignup source={`post:${slug}`} />
             <p className="text-xs text-muted leading-relaxed px-1">
-              Written by{' '}
+              Published by{' '}
               <Link href="/about" className="font-medium text-fg hover:text-accent underline underline-offset-3 decoration-border">
-                {SITE_CONFIG.authorName}
-              </Link>{' '}
-              in {SITE_CONFIG.location}. Want practical guides or hands-on help for your team? Read the{' '}
+                {SITE_CONFIG.siteName}
+              </Link>
+              . Want plain-English guides or hands-on help for your team? Start the{' '}
               <Link href="/courses" className="font-medium text-fg hover:text-accent underline underline-offset-3 decoration-border">
-                free lessons &amp; email course
+                free no-code lessons &amp; email course
               </Link>
               , grab the{' '}
               <Link href="/starter-kit" className="font-medium text-fg hover:text-accent underline underline-offset-3 decoration-border">
@@ -297,7 +297,7 @@ export default async function BlogPostPage({ params }: Props) {
               </Link>
               , or explore{' '}
               <Link href="/work-with-me" className="font-medium text-fg hover:text-accent underline underline-offset-3 decoration-border">
-                fractional AI &amp; consulting
+                team advisory &amp; builds
               </Link>
               .
             </p>

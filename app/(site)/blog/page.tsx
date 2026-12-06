@@ -8,7 +8,7 @@ import { NewsletterSignup } from '@/components/site/newsletter-signup'
 export const metadata: Metadata = {
   title: 'Writing · Essays on AI Architecture, Workflows & Strategy',
   description:
-    'Essays and technical field notes on AI workflow design, build-vs-buy strategy, model routing, evaluation harnesses, and private compute by Sophia Stein.',
+    'Plain-English AI guides, model comparisons, workflow economics, and systems architecture essays from Agentic Architect.',
   alternates: {
     canonical: '/blog',
   },

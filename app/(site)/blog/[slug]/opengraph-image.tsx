@@ -119,7 +119,7 @@ export default async function BlogPostOpenGraphImage({
                 <line x1="18.5" y1="37" x2="45.5" y2="37" stroke="#FFFFFF" strokeWidth="3.4" />
               </svg>
               <span style={{ fontSize: '18px', fontWeight: 600, color: '#15181E' }}>
-                Sophia Stein · Boulder, CO
+                Agentic Architect
               </span>
             </div>
             <span style={{ fontSize: '17px', color: '#5D6472', fontWeight: 600 }}>

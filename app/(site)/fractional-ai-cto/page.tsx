@@ -7,7 +7,7 @@ import { Badge } from '@/components/ui/badge'
 import { SITE_CONFIG } from '@/lib/site-config'
 
 export const metadata: Metadata = {
-  title: 'Fractional Chief AI Officer (CAIO) & Fractional AI CTO · Sophia Stein',
+  title: 'Fractional Chief AI Officer (CAIO) & Fractional AI CTO',
   description:
     'Part-time executive AI leadership, production architecture oversight, and governance for mid-market organizations, regulated groups, and engineering teams.',
   alternates: { canonical: '/fractional-ai-cto' },

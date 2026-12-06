@@ -100,7 +100,7 @@ export default function PillarOpenGraphImage() {
               color: '#5D6472',
             }}
           >
-            <span>Sophia Stein · Boulder, CO</span>
+            <span>Agentic Architect · Editorial Guide</span>
             <span style={{ color: '#15181E', fontWeight: 700 }}>
               agenticarchitect.ai/what-is-an-agentic-architect
             </span>

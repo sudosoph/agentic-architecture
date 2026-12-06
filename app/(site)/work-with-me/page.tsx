@@ -7,7 +7,7 @@ import { Badge } from '@/components/ui/badge'
 import { SITE_CONFIG } from '@/lib/site-config'
 
 export const metadata: Metadata = {
-  title: 'Work With Sophia · Fractional AI Leadership, Diagnostics & Build Sprints',
+  title: 'Advisory & Team Builds · Fractional AI Leadership, Diagnostics & Build Sprints',
   description:
     'Fractional Chief AI Officer and Fractional AI CTO support, two-week AI diagnostics, and embedded build sprints for companies that want AI systems their teams own.',
   alternates: { canonical: '/work-with-me' },
@@ -136,9 +136,9 @@ export default function WorkWithMePage() {
       />
       <div className="space-y-14">
         <PageHeader
-          meta="Boulder, CO & remote"
-          title="Work with me"
-          description="I work with a small number of companies as a part-time AI lead, through focused diagnostics, and on hands-on build sprints."
+          meta="Advisory · Diagnostics · Team Builds"
+          title="Work with Agentic Architect"
+          description="We partner with a small number of companies as a part-time AI lead, through focused diagnostics, and on hands-on build sprints."
         />
 
         <section id="offers" className="grid grid-cols-1 lg:grid-cols-3 gap-5 scroll-mt-20">

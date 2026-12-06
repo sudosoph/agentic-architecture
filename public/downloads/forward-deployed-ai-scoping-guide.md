@@ -1,5 +1,5 @@
 # Forward Deployed AI Engineering & Workflow Automation · Scoping Guide
-# Agentic Architecture LLC · Sophia Stein
+# Agentic Architect · https://agenticarchitect.ai
 # Schedule a 20-Minute Scoping Call: https://cal.com/sophia-stein/scoping
 
 ## Why Forward Deployed Workflow Engineering Beats Slide Decks & Tool Sprawl

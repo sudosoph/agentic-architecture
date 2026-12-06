@@ -7,7 +7,7 @@ import { SITE_CONFIG } from '@/lib/site-config'
 export const metadata: Metadata = {
   title: 'Now',
   description:
-    'What Sophia Stein is writing, teaching, and available for right now in Boulder, CO: living model guides, team workshops, stack diagnostics, and university teaching.',
+    'What Agentic Architect is publishing, teaching, and building right now: living model guides, free courses, team workshops, and stack diagnostics.',
   alternates: { canonical: '/now' },
 }
 
@@ -15,7 +15,7 @@ export default function NowPage() {
   return (
     <div className="space-y-12">
       <PageHeader
-        meta="Updated November 2026 · Boulder, Colorado"
+        meta="Updated December 2026 · Agentic Architect"
         title="What I Am Focused On Right Now"
         description="A snapshot of active writing, courses, workshops, academic teaching, and advisory mandates, following Derek Sivers’ /now page convention."
       />

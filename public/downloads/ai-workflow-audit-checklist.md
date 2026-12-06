@@ -1,5 +1,5 @@
 # AI Workflow Audit Checklist (1-Page Executive Rubric)
-Agentic Architecture LLC · Sophia Stein · https://agenticarchitect.ai/work-with-me
+Agentic Architect · https://agenticarchitect.ai/work-with-me
 Book a 20-minute scoping call: https://cal.com/sophia-stein/scoping
 
 Use this scorecard before renewing AI seats or starting a new automation build. Any workflow that fails two or more checks below is a strong candidate for a focused Two-Week AI Diagnostic.

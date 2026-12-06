@@ -170,15 +170,15 @@ describe('Google Discoverability, Technical SEO & Exact-Match Brand Authority', 
 
     const types = parsed['@graph'].map((node: { '@type': string }) => node['@type'])
     expect(types).toContain('WebSite')
-    expect(types).toContain('ProfessionalService')
-    expect(types).toContain('Person')
+    expect(types).toContain('Organization')
+    expect(types).not.toContain('Person')
 
     const org = parsed['@graph'].find(
-      (node: { '@type': string }) => node['@type'] === 'ProfessionalService',
+      (node: { '@type': string }) => node['@type'] === 'Organization',
     )
     expect(org.sameAs).toContain('https://agenticarchitectai.substack.com')
-    expect(org.sameAs).toContain('https://www.linkedin.com/in/sophiastein')
     expect(JSON.stringify(parsed)).not.toContain('sudosoph')
+    expect(JSON.stringify(parsed)).not.toContain('Sophia Stein')
   })
 
   it('renders /what-is-an-agentic-architect pillar page with 4-layer stack, comparison table, schema, and sitemap entry', () => {

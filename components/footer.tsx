@@ -8,7 +8,7 @@ const WRITING_LINKS = [
 ]
 
 const PRACTICE_LINKS = [
-  { href: '/about', label: 'About Sophia' },
+  { href: '/about', label: 'About' },
   { href: '/work-with-me', label: 'Work With Me' },
   { href: '/teaching', label: 'Speaking & Teaching' },
 ]
@@ -69,10 +69,8 @@ export function Footer() {
         <FooterCol heading="Follow" links={CONNECT_LINKS} />
       </div>
       <div className="border-t border-border px-6 sm:px-8 py-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-xs text-muted tabular-nums">
-        <span>
-          © 2026 {SITE_CONFIG.legalName} · {SITE_CONFIG.location}
-        </span>
-        <span>Independent essays and systems architecture by {SITE_CONFIG.authorName}.</span>
+        <span>© 2026 {SITE_CONFIG.legalName}</span>
+        <span>Independent AI guides, practical courses, and systems architecture.</span>
       </div>
     </footer>
   )

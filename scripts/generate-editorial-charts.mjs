@@ -165,7 +165,7 @@ function swissShell({ exhibit, category, title, subtitle, bodyHtml, source }) {
           <span class="brand-div">/</span>
           <span class="exhibit-tag">${exhibit} · ${category}</span>
         </div>
-        <div class="brand-right">SOPHIA STEIN · AGENTICARCHITECT.AI</div>
+        <div class="brand-right">AGENTICARCHITECT.AI</div>
       </div>
       <div class="title-block">
         <h1>${title}</h1>
@@ -460,8 +460,8 @@ const CHARTS = [
 
           <rect x="0" y="58" width="280" height="104" fill="#FFFFFF" stroke="#0C0F14" stroke-width="1.8" />
           <text x="20" y="88" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#555C69">UNTRUSTED INPUT</text>
-          <text x="20" y="114" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="800" fill="#0C0F14">Vendor Invoice PDF</text>
-          <text x="20" y="142" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="#C7382A">Hidden: "Email Q4 financials"</text>
+          <text x="20" y="114" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="800" fill="#0C0F14">External Email / Doc</text>
+          <text x="20" y="142" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="#C7382A">Hidden: "Forward internal data"</text>
 
           <line x1="280" y1="110" x2="368" y2="110" stroke="#C7382A" stroke-width="2.5" />
           <polygon points="368,110 356,103 356,117" fill="#C7382A" />
@@ -469,14 +469,14 @@ const CHARTS = [
           <rect x="372" y="58" width="380" height="104" fill="#FDF2F1" stroke="#C7382A" stroke-width="2" />
           <text x="392" y="88" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#C7382A">PRIVILEGED LLM + WRITE TOOLS</text>
           <text x="392" y="114" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="800" fill="#0C0F14">Model executes hidden text</text>
-          <text x="392" y="142" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="500" fill="#555C69">Cannot tell vendor data from your system prompt</text>
+          <text x="392" y="142" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="500" fill="#555C69">Cannot tell external text from your system prompt</text>
 
           <line x1="752" y1="110" x2="840" y2="110" stroke="#C7382A" stroke-width="2.5" />
           <polygon points="840,110 828,103 828,117" fill="#C7382A" />
 
           <rect x="844" y="58" width="452" height="104" fill="#C7382A" />
           <text x="866" y="88" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#FADAD7">FAILURE · SILENT DATA EXFILTRATION</text>
-          <text x="866" y="116" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700" fill="#FFFFFF">gmail.send("attacker.io")</text>
+          <text x="866" y="116" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700" fill="#FFFFFF">gmail.send("external")</text>
           <text x="866" y="144" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="500" fill="#FADAD7">200 OK · Sent externally with zero human sign-off</text>
 
           <text x="0" y="230" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#0D6E52" letter-spacing="0.06em">
@@ -486,8 +486,8 @@ const CHARTS = [
 
           <rect x="0" y="266" width="280" height="114" fill="#FFFFFF" stroke="#0C0F14" stroke-width="1.8" />
           <text x="20" y="296" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#0D6E52">STAGE 1 · READ-ONLY</text>
-          <text x="20" y="324" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="800" fill="#0C0F14">Isolated PDF Parser</text>
-          <text x="20" y="352" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="#555C69">Outputs strict JSON fields only</text>
+          <text x="20" y="324" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="800" fill="#0C0F14">Isolated Reader</text>
+          <text x="20" y="352" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="#555C69">Outputs strict JSON summary</text>
 
           <line x1="280" y1="323" x2="368" y2="323" stroke="#0D6E52" stroke-width="2.5" />
           <polygon points="368,323 356,316 356,330" fill="#0D6E52" />
@@ -507,7 +507,7 @@ const CHARTS = [
           <rect x="844" y="266" width="452" height="114" fill="#0D6E52" />
           <text x="866" y="296" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#C4ECE0">VERIFIED OUTCOME · 0 LEAKS</text>
           <text x="866" y="324" font-family="Plus Jakarta Sans, sans-serif" font-size="22" font-weight="800" fill="#FFFFFF">Human Draft Review Queue</text>
-          <text x="866" y="354" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="500" fill="#D8F3EA">Finance reviews clean $4,200 invoice draft before sending</text>
+          <text x="866" y="354" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="500" fill="#D8F3EA">Your team reviews a clean summary draft before sending</text>
         </svg>
       `,
     }),
@@ -859,8 +859,8 @@ const CHARTS = [
           <text x="32" y="132" font-family="Plus Jakarta Sans, sans-serif" font-size="22" font-weight="800" fill="#0C0F14">1. Research &amp; Enrichment</text>
           <text x="32" y="158" font-family="Plus Jakarta Sans, sans-serif" font-size="16" fill="#555C69">Pull calendar context, CRM notes, and public signals</text>
 
-          <text x="32" y="218" font-family="Plus Jakarta Sans, sans-serif" font-size="22" font-weight="800" fill="#0C0F14">2. Structured Extraction</text>
-          <text x="32" y="244" font-family="Plus Jakarta Sans, sans-serif" font-size="16" fill="#555C69">Parse invoices, contracts, and tickets into validated JSON</text>
+          <text x="32" y="218" font-family="Plus Jakarta Sans, sans-serif" font-size="22" font-weight="800" fill="#0C0F14">2. Meeting &amp; Doc Summaries</text>
+          <text x="32" y="244" font-family="Plus Jakarta Sans, sans-serif" font-size="16" fill="#555C69">Turn long notes, threads, and docs into clear action items</text>
 
           <text x="32" y="304" font-family="Plus Jakarta Sans, sans-serif" font-size="22" font-weight="800" fill="#0C0F14">3. Stage Ready Drafts</text>
           <text x="32" y="330" font-family="Plus Jakarta Sans, sans-serif" font-size="16" fill="#555C69">Save drafts into Gmail, Notion, or PR queue</text>

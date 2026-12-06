@@ -29,11 +29,11 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   applicationName: SITE_CONFIG.siteName,
   title: {
-    default: `${SITE_CONFIG.siteName} | ${SITE_CONFIG.authorName}`,
+    default: `${SITE_CONFIG.siteName} | Practical AI Workflows, Guides & Courses`,
     template: `%s | ${SITE_CONFIG.siteName}`,
   },
   description:
-    'Essays on AI systems architecture and strategy, weekly field notes on Substack, free applied AI lessons, and fractional AI advisory by Sophia Stein.',
+    'Plain-English AI guides, model comparisons, free no-code courses, and systems advisory from Agentic Architect.',
   metadataBase: new URL(SITE_CONFIG.siteUrl),
   alternates: {
     types: {

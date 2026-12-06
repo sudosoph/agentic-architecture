@@ -14,7 +14,7 @@ export default function ContactPage() {
   return (
     <div className="space-y-8">
       <PageHeader
-        meta="Direct Inbox · Boulder, CO"
+        meta="Direct Inbox · Agentic Architect"
         title="Contact"
         description="Advisory inquiries, speaking and workshop invitations, sponsorship questions, or general notes all land directly in the same inbox. Replies typically go out within one business day."
       />

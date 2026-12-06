@@ -8,6 +8,10 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 Every session, subagent, and automated cron job in this workspace MUST follow these hard rules (also enforced by `scripts/brand-quality-gate.mjs` and `.agents/skills/editorial-and-site-qc/SKILL.md`):
 
+## 0. Brand-First Identity & Audience Standard
+- **Strict Publication Brand (`Agentic Architect`):** Keep the homepage, blog posts, courses, charts/exhibits, OpenGraph cards, and footer strictly branded as **Agentic Architect** (matching Stratechery, Every, ByteByteGo). **Do NOT put Sophia's personal name or Boulder location on the site, charts, or blog bylines** — reserve her background (leading AI workshops at Google, earlier McKinsey, CS at Columbia, university lecturing) strictly for `/about` in the context of advisory and university teaching.
+- **Audience priority (Read & Take Courses, Including Non-Technical Readers):** Lead with plain-English clarity, zero-coding courses (`/courses`), model comparisons, and practical everyday workflows (email/inbox triage, meeting prep, research synthesis, choosing tools). **Stop recycling niche BSW or PDF-invoice-parsing tropes.**
+
 ## 1. Visual & Diagram Standard (Substack, Blog & Socials)
 - **Banned permanently:** Cartoon AI art (`editorial-*.jpg` smiling laptops, scared robots, talking paper), decorative 3D objects on stone (`studio-*.jpg` inserted into Substack bodies), boring 4-box PowerPoint flowcharts, and **generic Claude/AI rounded pastel SaaS cards with pill badges, drop shadows, or `✓`/`✕` bullet lists**.
 - **Approved format:** Branded **Agentic Architect Swiss Editorial Exhibits** rendered programmatically at 2x Retina (`scripts/generate-editorial-charts.mjs`), directly matching `app/globals.css` and `components/nav.tsx`:

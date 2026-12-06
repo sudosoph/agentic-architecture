@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og'
 import { SITE_CONFIG } from '@/lib/site-config'
 
-export const alt = `${SITE_CONFIG.siteName} · ${SITE_CONFIG.authorName}`
+export const alt = `${SITE_CONFIG.siteName} · Practical AI Guides & Courses`
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -78,8 +78,8 @@ export default function OpenGraphImage() {
                 lineHeight: 1.45,
               }}
             >
-              Systems architecture essays, weekly Substack field notes, and hands-on courses by
-              Sophia Stein.
+              Plain-English AI guides, model comparisons, and practical courses built for everyday
+              teams and engineers.
             </div>
           </div>
 
@@ -94,7 +94,7 @@ export default function OpenGraphImage() {
               color: '#5D6472',
             }}
           >
-            <span>Sophia Stein · Boulder, CO</span>
+            <span>Independent AI Publication &amp; Courses</span>
             <span style={{ color: '#106952', fontWeight: 700 }}>agenticarchitect.ai</span>
           </div>
         </div>

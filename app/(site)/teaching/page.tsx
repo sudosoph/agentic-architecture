@@ -5,9 +5,9 @@ import { Button } from '@/components/ui/button'
 import { SITE_CONFIG } from '@/lib/site-config'
 
 export const metadata: Metadata = {
-  title: 'Speaking, Team Workshops & University Teaching · Sophia Stein',
+  title: 'Speaking, Team Workshops & University Courses',
   description:
-    'Hands-on AI workshops for business and engineering teams, conference talks, and university courses on applied AI by Sophia Stein.',
+    'Hands-on AI workshops for business and engineering teams, conference talks, and university courses on applied AI from Agentic Architect.',
   alternates: { canonical: '/teaching' },
 }
 
