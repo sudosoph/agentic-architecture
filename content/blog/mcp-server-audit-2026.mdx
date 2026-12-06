@@ -87,7 +87,7 @@ Database MCP servers belong exclusively on read-only Postgres replicas with stat
 
 Finally, maintain a version-controlled `mcp-allowlist.json` inside your repository and fail CI whenever an unapproved server URL or unpinned `@latest` package appears. Wire deterministic tool-order assertions into your [six-layer evaluation harness](/blog/eval-harness-catches-regressions) and [closed-loop verifiers](/blog/loop-engineering) so routine prompt updates never trigger unauthorized write calls silently.
 
-## Steal this starter spec: 7-point MCP security sign-off sheet
+## Practical reference spec: 7-point MCP security sign-off sheet
 
 Require an engineering lead to complete this seven-point sign-off in your repository before adding any MCP server to shared developer configs or CI runners:
 

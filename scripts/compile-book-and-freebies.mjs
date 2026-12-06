@@ -101,7 +101,7 @@ export function compileBookAndFreebies(rootDir = process.cwd()) {
   const manuscriptPath = path.join(bookDir, 'the-sovereign-stack-manuscript.md')
   fs.writeFileSync(manuscriptPath, manuscriptText, 'utf8')
 
-  const freebieCost = sanitizeProse(`# Field Manual 01: Cut Your AI & SaaS Bill by 84%
+  const freebieCost = sanitizeProse(`# Field Manual 01: Self-Hosted Ops & Workload-Based Model Routing
 
 By Sophia Stein · Agentic Architect (https://agenticarchitect.ai/sovereign-stack)
 
@@ -118,13 +118,13 @@ Instead of paying recurring per-seat markups across disconnected scheduling, wor
 | Uptime & Alerts | Uptime Kuma | ~80 MB | Health checks & alerts |
 | Shared Database & Backups | Postgres 16 + daily Restic | ~400 MB | Encrypted state & off-site backups |
 
-## 2. Workload-Based Model Routing Cascade (70% to 84% API Savings)
+## 2. Workload-Based Model Routing
 
 Never route 100% of background classification, schema extraction, or test scaffolding turns to your priciest reasoning model:
 
-1. **Tier 0 · Fast Router / Subagent (~80% of volume):** Route triage, JSON extraction, and file scans to fast flash tiers, \`DeepSeek V4.1 Flash\` (MIT), or local \`Qwen 3.8-27B\` (Apache 2.0, \`17 GB\` @ 4-bit).
-2. **Tier 1 · Loop Orchestrator (~15% of volume):** Use balanced workhorse models for multi-step coding and multimodal synthesis with capped output tokens.
-3. **Tier 2 · Deliberate Escalation (~5% of volume):** Reserve deep reasoning models strictly for ambiguous cross-repository deadlocks and final synthesis paired with written SOP guardrails.
+1. **Routine Execution & Extraction (Fast Open Weights):** Route triage, JSON extraction, and file scans to fast flash tiers, \`DeepSeek V4.1 Flash\` (MIT), or local \`Qwen 3.8-27B\` (Apache 2.0, \`17 GB\` @ 4-bit).
+2. **Multimodal & Daily Orchestration:** Use balanced workhorse models for multi-step coding and multimodal synthesis with capped output tokens.
+3. **Deep Architectural Escalation:** Reserve deep reasoning models strictly for ambiguous cross-repository deadlocks and final synthesis paired with written SOP guardrails.
 
 Full notes:
 - https://agenticarchitect.ai/blog/gemini-4-neon-vs-deepseek-v4

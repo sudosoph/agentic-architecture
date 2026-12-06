@@ -102,7 +102,7 @@ Keep them in a Git-backed folder or shared drive synced to your desktop workspac
 **How do you get a whole department using the same folder rules?**
 Roll out one Monday bottleneck at a time using the playbook in [Why Team AI Trainings Fail and What Sticks](/blog/why-team-ai-trainings-fail-and-what-sticks) and audit data tiers against [AI Vendor Data Liability and Seat Compression](/blog/ai-vendor-data-liability-and-seat-compression).
 
-Once these three loops run smoothly, see how they expand into a full [AI Chief of Staff](/blog/ai-chief-of-staff), explore step-by-step workspace lessons in [The Agentic Architect Lab](/courses), or join my next [Free 60-Minute Live Briefing](/masterclass).
+Once these three loops run smoothly, see how they expand into a full [AI Chief of Staff](/blog/ai-chief-of-staff), explore step-by-step workspace lessons in [free lessons and email course](/courses), or explore [Fractional AI and consulting](/work-with-me).
 
 ---
 
@@ -183,7 +183,7 @@ Formula: Score = (Volume * 2) + Variability + Safety + Signal (Max 25)
 
 Capture concrete actions ("reconcile Stripe payouts against QuickBooks") rather than vague departments ("finance"), and cap scoring at two minutes per row. Remember that readiness scores rank business return rather than integration effort, so verify API access before committing a sprint.
 
-Once your top three tasks emerge, wire them using the patterns in [Back-Office Workflows to Automate Before Your Next Hire](/blog/ai-back-office) or build them step by step inside [The Agentic Architect Lab](/courses).
+Once your top three tasks emerge, wire them using the patterns in [Back-Office Workflows to Automate Before Your Next Hire](/blog/ai-back-office) or build them step by step inside [free lessons and email course](/courses).
 
 ---
 
@@ -235,7 +235,7 @@ Keeping a named human on irreversible actions also prevents governance collapse.
 
 A structured Level 2 approval gate keeps an informed human accountable for the commitment. Better yet, positioning workflows around **increasing operator capacity** rather than replacing headcount eliminates internal resistance and turns every rejected draft into a sharper rule.
 
-## Steal this starter spec: 2-assumption approval card for Level 2 queues
+## Practical reference spec: 2-assumption approval card for Level 2 queues
 
 To keep human review under ten seconds in Slack or your internal dashboard, never present a bare draft without its load-bearing facts. Format every staged action with this **2-Assumption Approval Card**:
 
@@ -325,7 +325,7 @@ In my own workflow, raw OAuth refresh tokens never enter the LLM context window.
 
 Outbound actions follow the [Human-in-the-Loop standard](/blog/the-hitl-standard) and my [draft-first inbox pattern](/blog/the-zero-inbox-agent). The agent reads calendar availability freely, stages email replies inside Gmail Drafts, and halts any external message or card charge at an explicit phone confirmation tap.
 
-## Steal this starter spec: Personal agent security checklist
+## Practical reference spec: Personal agent security checklist
 
 Run this six-point check before connecting any texting assistant or agentic browser to personal or company accounts:
 
@@ -388,7 +388,7 @@ Executing those read-only MCP calls in parallel branches inside n8n hands your l
 
 Keeping your [Draft-First human gate](/blog/the-hitl-standard) in place catches subtle tone and policy errors before anything leaves your outbox. Running the models locally or inside your own VPC also guarantees confidential client negotiations and internal personnel threads never enter a third-party vendor's training or logging pipeline.
 
-## Steal this starter spec: Inbox-rules.md configuration and failure checks
+## Practical reference spec: Inbox-rules.md configuration and failure checks
 
 Plain-text escalation and reply rules matter far more than model parameter count. Drop this `inbox-rules.md` policy into your workspace alongside the templates in my [Starter Kit](/starter-kit):
 
@@ -443,7 +443,7 @@ Before touching n8n or a scraper API, narrow your watch list to five specific su
 | **Product Releases** | Public changelog, docs nav, release notes | Daily | Named new capability, integration, or model support |
 | **Hiring Velocity** | Careers board and LinkedIn job listings | Weekly | Four or more roles in one dept or an executive search |
 | **Capital & Partnerships** | Newsroom, regulatory filings, partner page | Weekly | Confirmed funding round, acquisition, or OEM deal |
-| **Strategic Positioning** | Homepage hero copy and primary demo flow | Monthly | ICP shift, category rename, or new headline promise |
+| **Strategic Positioning** | Homepage hero copy and primary demo flow | Monthly | target-market shift, category rename, or new headline promise |
 
 Pricing pages deliver the highest immediate leverage because packaging changes directly expose where a rival is winning or losing deals. When a competitor quietly drops per-seat minimums or introduces a usage-based starter tier, sales teams feel that shift in live discovery calls within days.
 
@@ -467,7 +467,7 @@ Every non-empty diff passes to a fast classifier prompt that outputs `category`,
 
 Only items scoring `2` (digest-worthy pricing or hiring shifts) or `3` (major feature launch) reach the weekly email. That hard threshold makes this pipeline a clean plug-in for a broader [AI Chief of Staff](/blog/ai-chief-of-staff) Monday briefing.
 
-## Steal this starter spec: Monday competitor digest and classifier rules
+## Practical reference spec: Monday competitor digest and classifier rules
 
 Use this exact classifier rubric and Monday output template so your weekly briefing stays scannable in under five minutes:
 
@@ -478,7 +478,7 @@ Classifier Scoring Rubric:
 - Score 0 (Noise): Typo fixes, testimonial swaps, CSS/layout tweaks, cookie copy.
 - Score 1 (Log Only): Single junior job post, minor docs clarification.
 - Score 2 (Monday Digest): Any price/tier change, 4+ roles in one dept, new integration.
-- Score 3 (Immediate Slack + Digest): Major product launch, acquisition, ICP pivot.
+- Score 3 (Immediate Slack + Digest): Major product launch, acquisition, target-market pivot.
 - Tie-breaker: When ambiguous, always assign the lower score.
 
 ---
@@ -500,7 +500,7 @@ Suppressed cosmetic diffs in noise log: {noise_count} ([Inspect archive]({log_ur
 
 Watch for three predictable failure modes once your loop is running. First, rotating A/B hero tests can trigger repetitive diffs, so instruct your classifier to suppress headlines already logged within the past thirty days. Second, if a target's daily diff goes blank for two straight weeks, verify via a residential proxy that bot protection is not serving an empty shell. Finally, audit your suppressed noise log once a quarter so real positioning shifts never get buried.
 
-If you run outbound sales, you can pipe these verified weekly competitor diffs straight into pre-call account dossiers using [How to Automate Sales Research Without Sending Robotic Emails](/blog/cold-email-agent), following the structured extraction patterns in [Anthropic's Building Effective Agents guide](https://www.anthropic.com/research/building-effective-agents). Grab the companion templates in the [Starter Kit](/starter-kit) or build the full pipeline inside [The Agentic Architect Lab](/courses).
+If you run outbound sales, you can pipe these verified weekly competitor diffs straight into pre-call account dossiers using [How to Automate Sales Research Without Sending Robotic Emails](/blog/cold-email-agent), following the structured extraction patterns in [Anthropic's Building Effective Agents guide](https://www.anthropic.com/research/building-effective-agents). Grab the companion templates in the [Starter Kit](/starter-kit) or build the full pipeline inside [free lessons and email course](/courses).
 
 ---
 
@@ -559,7 +559,7 @@ For a lean three-to-ten engineer startup running local dev and [git-worktree ver
 
 Step up to the **512GB M5 Ultra** (fast MoE decode) or **DGX Spark** (heavy CUDA prefill and LoRA fine-tuning) when healthcare, legal, or defense residency rules displace $2,000+ per month in dedicated VPC GPU instances. Above 600B active-cluster weights, hosted APIs still beat desk clustering for most startups.
 
-## Steal this starter spec: Local hardware sizing checklist
+## Practical reference spec: Local hardware sizing checklist
 
 Run these five checks before ordering any workstation or office AI node:
 
@@ -632,7 +632,7 @@ Even inside your own private mesh, enforce device-level Tailscale ACL tags (`tag
 
 A desk server only replaces cloud SaaS if it survives overnight kernel updates and brief power flickers without babysitting. Enable BIOS `Restore on AC Power Loss`, wrap `llama-server` in a `systemd` unit with `Restart=always`, and keep Docker Compose services pinned to `unless-stopped` so your tailnet endpoint recovers automatically inside sixty seconds.
 
-## Steal this starter spec: Setup and hardening checklist
+## Practical reference spec: Setup and hardening checklist
 
 Run these commands and checks on Ubuntu LTS or macOS to verify loopback isolation, automatic restarts, and device ACLs:
 
@@ -718,7 +718,7 @@ One subtle billing trap surfaced during my `Neon` and `Kimi K3.1` runs: leaving 
 
 Combine that cap with prefix context caching on long system prompts or 100-page reference packets. Caching cuts repeated input reads sharply, turning multimodal synthesis into a predictable daily operating line item.
 
-## Steal this starter spec: model routing rulebook
+## Practical reference spec: model routing rulebook
 
 Drop this configuration directly into your gateway or service config to mirror my current routing setup:
 
@@ -909,7 +909,7 @@ Database MCP servers belong exclusively on read-only Postgres replicas with stat
 
 Finally, maintain a version-controlled `mcp-allowlist.json` inside your repository and fail CI whenever an unapproved server URL or unpinned `@latest` package appears. Wire deterministic tool-order assertions into your [six-layer evaluation harness](/blog/eval-harness-catches-regressions) and [closed-loop verifiers](/blog/loop-engineering) so routine prompt updates never trigger unauthorized write calls silently.
 
-## Steal this starter spec: 7-point MCP security sign-off sheet
+## Practical reference spec: 7-point MCP security sign-off sheet
 
 Require an engineering lead to complete this seven-point sign-off in your repository before adding any MCP server to shared developer configs or CI runners:
 
@@ -987,7 +987,7 @@ System prompts also accumulate contradictory patches over months of firefighting
 
 Whenever I evaluate a cheaper workhorse model for [startup token budgeting](/blog/token-budgeting-for-startups) or local rigs from [The Sovereign Stack](/sovereign-stack), I mirror live traffic silently in shadow mode first. Strip vendor names, verify schema and latency parity alongside [audited MCP tool boundaries](/blog/mcp-server-audit-2026), and only cut traffic over once all six layers stay green.
 
-## Steal this starter spec: 30-row golden eval JSON template
+## Practical reference spec: 30-row golden eval JSON template
 
 In [loop engineering](/blog/loop-engineering) and [daily coding-agent harnesses](/blog/coding-agent-infrastructure), your evaluation dataset *is* your executable specification. Balance your initial thirty fixtures evenly across past production incidents, strict tool-ordering boundaries, and adversarial user inputs so no single blind spot dominates CI. Seed your repository with this template today:
 

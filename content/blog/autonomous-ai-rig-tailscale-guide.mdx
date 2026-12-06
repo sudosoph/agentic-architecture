@@ -95,7 +95,7 @@ Even inside your own private mesh, enforce device-level Tailscale ACL tags (`tag
 
 A desk server only replaces cloud SaaS if it survives overnight kernel updates and brief power flickers without babysitting. Enable BIOS `Restore on AC Power Loss`, wrap `llama-server` in a `systemd` unit with `Restart=always`, and keep Docker Compose services pinned to `unless-stopped` so your tailnet endpoint recovers automatically inside sixty seconds.
 
-## Steal this starter spec: Setup and hardening checklist
+## Practical reference spec: Setup and hardening checklist
 
 Run these commands and checks on Ubuntu LTS or macOS to verify loopback isolation, automatic restarts, and device ACLs:
 

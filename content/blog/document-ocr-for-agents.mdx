@@ -98,7 +98,7 @@ If you keep sensitive documents in-house, pairing LlamaIndex `LiteParse` or `Mar
 
 When benchmarking managed parsers like `Reducto` or `LlamaParse` against `ParseBench`, measure each stage separately rather than trusting a single end-to-end number. Knowing whether layout segmentation or table math failed saves days of blind prompt tweaking.
 
-## Steal this starter spec: Invoice schema and verification gate
+## Practical reference spec: Invoice schema and verification gate
 
 Drop this schema and deterministic verifier contract directly into your ingestion worker. Pair it with a [regression harness](/blog/eval-harness-catches-regressions) of twenty ugly historical PDFs before enabling live ERP writes:
 
