@@ -9,9 +9,9 @@ import { convertMdxToSubstackPayload } from '../scripts/mdx-to-substack.mjs'
 import BlogPostPage, { generateMetadata } from '@/app/(site)/blog/[slug]/page'
 
 describe('Article 1:1 Unique Studio Plates, Diagram PNGs, Internal Link Graph & Structured SEO', () => {
-  it('assigns a 100% unique 1:1 hero studio photograph on disk to every single blog article (zero repeats across 43 posts)', () => {
+  it('assigns a 100% unique 1:1 hero studio photograph on disk to every single blog article (zero repeats across 44 posts)', () => {
     const posts = getAllPosts()
-    expect(posts.length).toBe(43)
+    expect(posts.length).toBe(44)
 
     const seenSrc = new Map<string, string>()
     for (const post of posts) {
@@ -120,9 +120,9 @@ describe('Article 1:1 Unique Studio Plates, Diagram PNGs, Internal Link Graph & 
     expect(screen.getAllByRole('button', { name: /Copy link/i }).length).toBeGreaterThan(0)
   })
 
-  it('ships punchy <=92-char magazine subtitles, unnumbered magazine H2 headers, collapsible 30s summary, and zero robotic bridge lines across all 43 essays', async () => {
+  it('ships punchy <=92-char magazine subtitles, unnumbered magazine H2 headers, collapsible 30s summary, and zero robotic bridge lines across all 44 essays', async () => {
     const posts = getAllPosts()
-    expect(posts.length).toBe(43)
+    expect(posts.length).toBe(44)
 
     const blogDir = path.join(process.cwd(), 'content', 'blog')
     for (const post of posts) {

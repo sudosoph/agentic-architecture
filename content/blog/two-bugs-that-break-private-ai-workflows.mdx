@@ -1,7 +1,7 @@
 ---
 title: "Two Bugs That Break Private AI Workflows"
 slug: two-bugs-that-break-private-ai-workflows
-publishedDate: "2026-12-04"
+publishedDate: "2026-12-03"
 subtitle: "How one sneaky PDF or one duplicate webhook hijacks a VPC agent, and how to stop both."
 description: "How hidden text in a PDF hijacks naive MCP fetch tools inside your VPC, why duplicate webhooks break AI memory, and the simple guardrails that stop both."
 briefing:
@@ -132,4 +132,4 @@ Teams spend weeks debating which frontier model scores two points higher on a be
 
 Yet once a workflow is running inside your own walls, reliability rarely comes from a cleverer prompt. It comes from keeping the boundaries boring: **allowlisted endpoints with no redirects, a three-line Postgres deduplication gate, a hard spending cap, and human sign-off before anything leaves the building.**
 
-Let deterministic software handle permissions, retries, and money. Let the AI handle the reading and drafting in the middle. That single split is what separates weekend demos from sovereign workflows teams actually trust in production (and as shown in [How AI Agents Actually Shop](/blog/how-ai-agents-actually-shop), clean machine-readable boundaries matter just as much when outside agents interact with your product).
+Let deterministic software handle permissions, retries, and money. Let the AI handle the reading and drafting in the middle. That single split is what separates weekend demos from sovereign workflows teams actually trust in production (and see how those exact same caps apply to live agent payments in [What Happens When Your Agent Has a Credit Card](/blog/what-happens-when-your-agent-has-a-credit-card) and [How AI Agents Actually Shop](/blog/how-ai-agents-actually-shop)).

@@ -236,6 +236,11 @@ const EDITORIAL_PLATES = {
     alt: 'Illustration of a shopping robot walking past a glowing billboard to inspect 3 simple product cards',
     caption: 'In a16z tests, personal shopping agents ignored brand billboards and compared an average of 3 pages.',
   },
+  agentCard: {
+    src: '/images/editorial-agent-card.jpg',
+    alt: 'Illustration of an excited robot holding a credit card at checkout while a human holds a $50 cap leash',
+    caption: 'Handing software a payment rail only works when hard dollar caps and merchant locks sit outside the model.',
+  },
 }
 
 const POST_PLATE_MAP = {
@@ -283,6 +288,7 @@ const POST_PLATE_MAP = {
   'why-sap-backed-n8n-and-when-zapier-wins': 'mcpPlugs',
   'two-bugs-that-break-private-ai-workflows': 'bouncerRedirect',
   'how-ai-agents-actually-shop': 'b2aShopping',
+  'what-happens-when-your-agent-has-a-credit-card': 'agentCard',
 }
 
 function getEditorialPlate(slug, track, plateKeyOverride) {

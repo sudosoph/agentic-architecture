@@ -40,12 +40,13 @@ const KNOWN_STATIC_PATHS = new Set([
   '/rss.xml',
 ])
 
-describe('43-Essay Flagship Archive & SEO / GEO Assets', () => {
-  it('places flagship sovereign workflow, B2A research, governance, stress-test, training, routing guide, Bespoke API, FDE, and Chief of Staff essays at the top of the 43-post archive', () => {
+describe('44-Essay Flagship Archive & SEO / GEO Assets', () => {
+  it('places flagship agent-payments, B2A research, sovereign workflow, governance, stress-test, training, routing guide, Bespoke API, FDE, and Chief of Staff essays at the top of the 44-post archive', () => {
     const posts = getAllPosts()
-    expect(posts).toHaveLength(43)
-    const topSlugs = new Set(posts.slice(0, 13).map(p => p.slug))
+    expect(posts).toHaveLength(44)
+    const topSlugs = new Set(posts.slice(0, 14).map(p => p.slug))
     for (const slug of [
+      'what-happens-when-your-agent-has-a-credit-card',
       'how-ai-agents-actually-shop',
       'two-bugs-that-break-private-ai-workflows',
       'why-sap-backed-n8n-and-when-zapier-wins',
@@ -58,7 +59,7 @@ describe('43-Essay Flagship Archive & SEO / GEO Assets', () => {
       'ai-back-office',
       'ai-chief-of-staff',
     ]) {
-      expect(topSlugs.has(slug), `missing ${slug} in top 13`).toBe(true)
+      expect(topSlugs.has(slug), `missing ${slug} in top 14`).toBe(true)
     }
   })
 
@@ -154,13 +155,13 @@ describe('43-Essay Flagship Archive & SEO / GEO Assets', () => {
     expect(indexNowUrls.has('https://agenticarchitect.ai/research')).toBe(true)
   })
 
-  it('serves updated Atom feed at /rss.xml with Agentic Architect branding and 43 entries', async () => {
+  it('serves updated Atom feed at /rss.xml with Agentic Architect branding and 44 entries', async () => {
     const res = await getRss()
     const xml = await res.text()
     expect(xml).toContain('<title>Agentic Architect</title>')
     expect(xml).not.toContain('Local-First AI')
     expect(xml).not.toContain('\u2014')
-    expect((xml.match(/<entry>/g) ?? []).length).toBe(43)
+    expect((xml.match(/<entry>/g) ?? []).length).toBe(44)
   })
 
   it('keeps all guides free of retired localfirstai Substack branding', () => {
