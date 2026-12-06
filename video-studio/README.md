@@ -1,34 +1,30 @@
-# Agentic Architect Faceless Video Studio (\$0 Stack)
+# Agentic Architect Real-Tool Video Studio (\$0 OSS Stack)
 
-Automated **Playwright + Remotion + Free Neural TTS** pipeline for creating faceless educational tutorials, software demos, and LinkedIn/YouTube walkthroughs in the warm cream-paper `agenticarchitect.ai` brand aesthetic.
+100% open-source pipeline for recording **real live software** (Docker `n8n` + local `Ollama` `gemma4:31b`/`qwen3.8:27b` + real MCP server via official `@modelcontextprotocol/inspector` + `agy` CLI) with **0-second kinetic hooks, word-level animated subtitles, clean 2-font diagram cutaways, and zero paid API keys**.
 
-## Cost
-- **Playwright (`playwright-core` + local Chrome):** \$0
-- **Remotion:** \$0 (free license for individuals & teams up to 3 people)
-- **Voiceover (`edge-tts` via `uvx`):** \$0 (or swap `--tts gemini` to use `gemini-api tts`)
+> **Hard Rule:** Mocked HTML toy apps (`demo-apps/*.html`) are permanently banned by `scripts/brand-quality-gate.mjs`. Every demo records real tools running live.
 
-## Quick Start
+## 1. Spin Up Real Local Tools (\$0 Forever)
 
 ```bash
 cd video-studio
-npm install
 
-# Render 16:9 Landscape MP4 (YouTube, blog embed, /work-with-me)
-npm run demo:mcp
+# Start real self-hosted n8n + Postgres wired to local Ollama (http://localhost:5678)
+npm run n8n:up
 
-# Render 1:1 Square MP4 (LinkedIn native feed video)
-npm run demo:mcp:square
-
-# Record any live website (example: agenticarchitect.ai/work-with-me)
-npm run demo:site
-
-# Open interactive Remotion preview in browser
-npm run studio
+# Launch the real invoice-guardrail MCP server inside official MCP Inspector (http://localhost:6274)
+npm run mcp:inspect
 ```
 
-## How to Add a New Faceless Demo
-1. Duplicate `scenarios/mcp-guardrail-demo.json` into `scenarios/<your-topic>.json`.
-2. Point `targetUrl` at any local HTML sandbox, localhost app, or live URL.
-3. List each scene's `narration`, `caption`, Playwright `actions` (`click`, `fill`, `scroll`, `wait`), and `zoom` selector.
-4. Run `npm run demo:build -- --scenario scenarios/<your-topic>.json`.
-5. Output lands in `video-studio/out/<id>-landscape.mp4` (and `-square.mp4` with `--format square`).
+## 2. Record & Render With Word-Level Animated Subtitles
+
+```bash
+# Record live site tour or local n8n/MCP Inspector scenario
+npm run demo:build -- --scenario scenarios/site-diagnostic-tour.json
+
+# Use your own real mic voice memo (auto-strips dead air + extracts word timestamps)
+npm run demo:build -- --scenario scenarios/site-diagnostic-tour.json --audio-file ~/Downloads/my-voice-memo.mp3
+
+# Render 1:1 LinkedIn native square cut
+npm run demo:build -- --scenario scenarios/site-diagnostic-tour.json --format square
+```

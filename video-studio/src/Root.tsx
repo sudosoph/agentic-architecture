@@ -5,29 +5,28 @@ import type { DemoManifest } from './types'
 
 const FALLBACK_MANIFEST: DemoManifest = {
   id: 'preview',
-  title: 'Stopping an MCP Prompt Injection in 40 Seconds',
-  subtitle: 'Why naive AI fetch tools leak company data, and the two guardrails that stop it',
-  kicker: 'AGENTIC ARCHITECT · LIVE WORKFLOW TEARDOWN',
+  title: 'Stopping an MCP Prompt Injection With Real Guardrails',
+  subtitle: 'Real local MCP server + Ollama + Docker n8n at $0 API cost',
+  kicker: 'AGENTIC ARCHITECT · LIVE REAL-TOOL DEMO',
   outroTitle: 'Want workflows your team can trust and own?',
   outroSubtitle: 'Download the 1-page AI Workflow Audit Checklist at agenticarchitect.ai/work-with-me',
   outroUrl: 'agenticarchitect.ai/work-with-me',
-  displayUrl: 'agenticarchitect.ai/workflow-inspector',
+  displayUrl: 'localhost:6274',
   fps: 30,
-  introSec: 3,
-  outroSec: 3.5,
+  introSec: 0,
+  outroSec: 3.0,
   viewport: { width: 1280, height: 760 },
   scenes: [],
 }
 
 function calcTotalFrames(manifest: DemoManifest): number {
   const fps = manifest.fps || 30
-  const intro = Math.round((manifest.introSec || 3) * fps)
-  const outro = Math.round((manifest.outroSec || 3.5) * fps)
+  const outro = Math.round((manifest.outroSec || 3.0) * fps)
   const scenes = (manifest.scenes || []).reduce(
     (sum, s) => sum + Math.max(fps * 3, Math.round((s.durationSec || 5) * fps)),
     0,
   )
-  return Math.max(fps * 5, intro + scenes + outro)
+  return Math.max(fps * 4, scenes + outro)
 }
 
 export const RemotionRoot: React.FC = () => {

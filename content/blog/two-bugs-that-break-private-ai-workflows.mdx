@@ -63,7 +63,7 @@ Webhooks from Salesforce, Stripe, and Gmail press the button repeatedly all the 
 
 If your workflow relies on an AI agent's memory to track what it already handled, duplicate webhooks cause two immediate headaches: the bot drafts conflicting replies to the same customer, or it spins in a retry loop and burns through your model budget.
 
-![How Postgres idempotency tosses duplicate webhook clicks into the skip bin so your AI only drafts one reply](/images/editorial-elevator-idempotency.jpg)
+![One Postgres ON CONFLICT check drops duplicate webhook retries at zero model cost](/images/charts/private-ai-idempotency.png)
 
 The clean fix is to put boring, deterministic plumbing on the outside and treat the LLM strictly as a stateless writing step in the middle:
 

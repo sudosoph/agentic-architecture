@@ -254,24 +254,24 @@ export const EDITORIAL_PLATES: Record<PlateKey, EditorialPlateSpec> = {
     caption: 'Pre-Production Simulation Sandboxes · Stress-testing tool calls against synthetic fixtures before live rollout.',
   },
   mcpPlugs: {
-    src: '/images/editorial-mcp-plugs.jpg',
-    alt: 'Illustration comparing tangled legacy connectors against one clean universal MCP hub',
-    caption: 'How MCP turns messy custom integrations into one open plug standard.',
+    src: '/images/charts/sap-n8n-mcp-shift.png',
+    alt: 'MCP replaces M x N paid middleware connectors with one open protocol standard',
+    caption: 'MCP turns custom integrations into one open standard so private workflows run inside your VPC.',
   },
   bouncerRedirect: {
-    src: '/images/editorial-bouncer-redirect.jpg',
-    alt: 'Illustration showing a security gate blocking a hidden PDF detour toward cloud keys',
-    caption: 'How blocking HTTP redirects stops a sneaky PDF from detouring past your security check to your cloud keys.',
+    src: '/images/charts/private-ai-prompt-injection.png',
+    alt: 'Separating read-only PDF parsing from external write tools blocks indirect prompt injection',
+    caption: 'Isolating untrusted reads from external write tools stops hidden PDF instructions from firing.',
   },
   b2aShopping: {
-    src: '/images/editorial-b2a-shopping.jpg',
-    alt: 'Illustration of a shopping robot walking past a glowing billboard to inspect 3 simple product cards',
-    caption: 'In a16z tests, personal shopping agents ignored brand billboards and compared an average of 3 pages.',
+    src: '/images/charts/b2a-shopping-drivers.png',
+    alt: 'a16z B2A benchmark showing 43% price, 30% reviews, 26% specs, and under 1% brand recognition',
+    caption: 'Across 11,307 live agent runs, price and reviews drove purchases while brand recognition stayed under 1%.',
   },
   agentCard: {
-    src: '/images/editorial-agent-card.jpg',
-    alt: 'Illustration of an excited robot holding a credit card at checkout while a human holds a $50 cap leash',
-    caption: 'Handing software a payment rail only works when hard dollar caps and merchant locks sit outside the model.',
+    src: '/images/charts/agent-card-scoped-token.png',
+    alt: 'Four-step single-use agent payment flow capping spend and merchant scope outside the model',
+    caption: 'Scoped single-use payment tokens enforce hard dollar caps and merchant locks outside the model.',
   },
 }
 

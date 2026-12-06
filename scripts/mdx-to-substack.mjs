@@ -22,9 +22,9 @@ const SUBSTACK_URL = 'https://agenticarchitectai.substack.com'
 
 const EDITORIAL_PLATES = {
   desk: {
-    src: '/images/studio-desk.jpg',
-    alt: 'Sunlit oak architectural desk with a geometric diagram notebook, deep green ceramic cup, and silver laptop',
-    caption: 'Studio Workspace · Plain-text operating rules, clean boundaries, and calm daily systems.',
+    src: '/images/charts/which-ai-model-map.png',
+    alt: 'Three model lanes covering fast daily work, deep coding, and private local open weights',
+    caption: 'Three clear model lanes cover almost every real team workflow without overlapping subscriptions.',
   },
   workflow: {
     src: '/images/workflow-flatlay.jpg',
@@ -52,9 +52,9 @@ const EDITORIAL_PLATES = {
     caption: 'Workflow Readiness · Scoring recurring operational bottlenecks before writing automation code.',
   },
   security: {
-    src: '/images/security-vault-keys.jpg',
-    alt: 'Machined solid brass security token and brushed aluminum key fob resting on dark slate and architectural vellum',
-    caption: 'Human-in-the-Loop Gates · Holding external actions behind reversible ten-second human verification.',
+    src: '/images/charts/hitl-draft-gate.png',
+    alt: 'Automate prep and drafts while holding external sends, payments, and deletes behind a human click',
+    caption: 'Automate research and staging, then keep external sends and payments behind a 10-second human click.',
   },
   inbox: {
     src: '/images/calm-inbox-morning.jpg',
@@ -184,7 +184,7 @@ const EDITORIAL_PLATES = {
   zeroInboxTrays: {
     src: '/images/zero-inbox-buckets.jpg',
     alt: 'Four walnut and matte-aluminum desk sorting trays aligned on sunlit white oak, three clear and one holding two cream cards',
-    caption: 'Draft-First Draft-First Triage · Turning inbox overload into a ten-minute morning approval queue.',
+    caption: 'Draft-first inbox triage turns morning backlog into a ten-minute approval queue.',
   },
   openWeightTiers: {
     src: '/images/open-weight-hosting.jpg',
@@ -192,9 +192,9 @@ const EDITORIAL_PLATES = {
     caption: 'Open-Weight Hosting Tiers · Comparing serverless endpoints, dedicated VPC GPUs, and local unified memory.',
   },
   tokenBudgetDial: {
-    src: '/images/token-budget-controls.jpg',
-    alt: 'Minimalist matte-black and brass unnumbered rotary instrument beside a blank cream grid card and silver pen on white oak',
-    caption: 'Hard Token Circuit Breakers · Preventing runaway retry loops with per-run ceilings and prompt caching.',
+    src: '/images/charts/token-budget-circuit-breaker.png',
+    alt: 'Three budget circuit breakers preventing overnight AI retry spend spikes',
+    caption: 'Hard per-run dollar caps, prompt caching, and right-sized routing stop surprise overnight bills.',
   },
   founderScaleModel: {
     src: '/images/founder-prototype-studio.jpg',
@@ -217,29 +217,29 @@ const EDITORIAL_PLATES = {
     caption: "AI Agent Conference NYC · Notes on trust, review, and the work below the waterline.",
   },
   stressTestBench: {
-    src: '/images/workflow-stress-test-bench.jpg',
-    alt: 'Overhead sunlit travertine workbench with four architectural workflow index cards, mechanical stopwatch, emerald fountain pen, and brushed-aluminum compute module',
-    caption: 'Seven-Workflow Stress Test · Measuring failure modes, circuit breakers, and verified pass rates across real desk artifacts.',
+    src: '/images/charts/seven-workflows-benchmark.png',
+    alt: 'Comparing where frontier cloud models win against fast local open-weight models',
+    caption: 'Reserve frontier models for hard multi-step planning and route high-volume private work locally.',
   },
   mcpPlugs: {
-    src: '/images/editorial-mcp-plugs.jpg',
-    alt: 'Illustration comparing tangled legacy connectors against one clean universal MCP hub',
-    caption: 'How MCP turns messy custom integrations into one open plug standard.',
+    src: '/images/charts/sap-n8n-mcp-shift.png',
+    alt: 'MCP replaces M x N paid middleware connectors with one open protocol standard',
+    caption: 'MCP turns custom integrations into one open standard so private workflows run inside your VPC.',
   },
   bouncerRedirect: {
-    src: '/images/editorial-bouncer-redirect.jpg',
-    alt: 'Illustration showing a security gate blocking a hidden PDF detour toward cloud keys',
-    caption: 'How blocking HTTP redirects stops a sneaky PDF from detouring past your security check to your cloud keys.',
+    src: '/images/charts/private-ai-prompt-injection.png',
+    alt: 'Separating read-only PDF parsing from external write tools blocks indirect prompt injection',
+    caption: 'Isolating untrusted reads from external write tools stops hidden PDF instructions from firing.',
   },
   b2aShopping: {
-    src: '/images/editorial-b2a-shopping.jpg',
-    alt: 'Illustration of a shopping robot walking past a glowing billboard to inspect 3 simple product cards',
-    caption: 'In a16z tests, personal shopping agents ignored brand billboards and compared an average of 3 pages.',
+    src: '/images/charts/b2a-shopping-drivers.png',
+    alt: 'a16z B2A benchmark showing 43% price, 30% reviews, 26% specs, and under 1% brand recognition',
+    caption: 'Across 11,307 live agent runs, price and reviews drove purchases while brand recognition stayed under 1%.',
   },
   agentCard: {
-    src: '/images/editorial-agent-card.jpg',
-    alt: 'Illustration of an excited robot holding a credit card at checkout while a human holds a $50 cap leash',
-    caption: 'Handing software a payment rail only works when hard dollar caps and merchant locks sit outside the model.',
+    src: '/images/charts/agent-card-scoped-token.png',
+    alt: 'Four-step single-use agent payment flow capping spend and merchant scope outside the model',
+    caption: 'Scoped single-use payment tokens enforce hard dollar caps and merchant locks outside the model.',
   },
 }
 
@@ -568,21 +568,30 @@ function blockMdastToProseMirror(
 
 function replaceEditorialSvgFigures(markdown, canonicalUrl, slug = null) {
   const shortUrl = canonicalUrl.replace(/^https?:\/\//, '')
+  const hasBespokeInlineChart = /\/images\/charts\/[^\s)"']+\.png/i.test(String(markdown || ''))
   const hasDiagramPng =
     slug && fs.existsSync(path.join(ROOT, 'public', 'images', 'diagrams', `${slug}.png`))
 
   return String(markdown || '').replace(
     /<figure[^>]*class="editorial-figure"[^>]*>([\s\S]*?)<\/figure>/gi,
     (_full, inner) => {
+      // Avoid duplicating a plain box diagram on Substack when the post already carries crisp bespoke charts
+      if (hasBespokeInlineChart) return ''
       const capMatch = String(inner).match(/<figcaption[^>]*>([\s\S]*?)<\/figcaption>/i)
       const capText = capMatch
         ? capMatch[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
-        : 'See interactive state diagram in the reference edition.'
+        : ''
       if (hasDiagramPng) {
-        const cleanAlt = `Architectural Diagram: ${capText}`.replace(/[\[\]]/g, '')
-        return `\n[![${cleanAlt}](${SITE_URL}/images/diagrams/${slug}.png)](${canonicalUrl})\n`
+        const cleanCaption = capText
+          .replace(/^Figure\s+\d+\s*[:.-]\s*/i, '')
+          .replace(/^Architectural\s+Diagram\s*[:.-]\s*/i, '')
+          .replace(/[\[\]]/g, '')
+          .trim()
+        return `\n[![${cleanCaption}](${SITE_URL}/images/diagrams/${slug}.png)](${canonicalUrl})\n`
       }
-      return `\n> **Architectural Diagram:** ${capText} *(Inspect interactive schematic at [${shortUrl}](${canonicalUrl}))*\n`
+      return capText
+        ? `\n> **Diagram:** ${capText} *(See [${shortUrl}](${canonicalUrl}))*\n`
+        : ''
     },
   )
 }
@@ -689,7 +698,7 @@ function buildDispatchSignoffBlocks(canonicalUrl) {
         },
         {
           type: 'text',
-          text: '. Interactive calculators and filterable tables for this piece live in the ',
+          text: '. Read the full archive in the ',
         },
         {
           type: 'text',
@@ -749,7 +758,7 @@ export function convertCustomMarkdownToSubstackPayload({
   const plate = getEditorialPlate(slug, track, plateKey)
   const coverImageUrl = absolutizeHref(plate.src)
   const coverBlock = imageNodeToProseMirror(
-    { url: coverImageUrl, alt: plate.alt, title: '' },
+    { url: coverImageUrl, alt: plate.caption || plate.alt, title: '' },
     canonicalUrl,
     '',
   )

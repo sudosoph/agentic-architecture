@@ -20,9 +20,9 @@ Never pre-schedule more than **2 weeks ahead** so breaking AI news is never bloc
 
 | Slot | Day & Time (MT) | Substack Section | Target Length & Visuals | Purpose |
 |---|---|---|---|---|
-| **Deep Dive** | Tuesday 9:00 AM | Main / Deep Dives | 850 to 1,150w, 2 editorial ink illustrations, 1 SVG diagram | Bookmarkable architectural, economic, or landmark research breakdowns (a16z, SAP/n8n, private VPC security). |
-| **The Signal** | Friday 9:00 AM | `The Signal` *(opt-outable section)* | 550 to 750w, 1 editorial ink illustration | **Written live every Thursday** from the past 72 hours: 1 Sovereign AI/workflow move, 1 model/benchmark check, 1 viral Show HN build vs. Monday reality. |
-| **Presence Drops** | Mon / Wed / Sat | Substack Notes + LinkedIn *(zero emails)* | 4 to 6 lines + 1 ink visual or live stat | Real-time voice on breaking HN and AI news with zero inbox fatigue. |
+| **Deep Dive** | Tuesday 9:00 AM | Main / Deep Dives | 850 to 1,150w, 1 to 2 clean 2-font annotated charts/diagrams | Bookmarkable architectural, economic, or landmark research breakdowns (a16z, SAP/n8n, private VPC security). |
+| **The Signal** | Friday 9:00 AM | `The Signal` *(opt-outable section)* | 550 to 750w, 1 clean 2-font annotated visual | **Written live every Thursday** from the past 72 hours: 1 Sovereign AI/workflow move, 1 model/benchmark check, 1 viral Show HN build vs. Monday reality. |
+| **Presence Drops** | Mon / Wed / Sat | Substack Notes + LinkedIn *(zero emails)* | 4 to 6 lines + 1 crisp diagram or real receipt | Real-time voice on breaking HN and AI news with zero inbox fatigue. |
 | **Reserve Bench** | Unscheduled Drafts | Substack Drafts | Ready evergreen gems | Used only during travel or holiday weeks. Never blocks timely news. |
 
 ### Standing Draft-Only Automation Checkpoints (Mandatory Gmail Alert Before Anything Drops)
@@ -42,7 +42,7 @@ Every automated job below MUST write its draft/scorecard into Notion Hub (`4243c
 5. **Honest, balanced positioning:** Always credit what free, cheap, or competing tools (such as Zapier Free or Make Core) genuinely do well before showing the exact cost, volume, or privacy threshold where switching pays off.
 6. **Conversational, fun, and modern:** Write like a sharp friend at a whiteboard using real numbers and modern comparisons (no outdated analogies like taxi meters, no stiff compliance-manual phrasing).
 7. **One unified conclusion for everyone:** Never end with AI-template persona rubrics (`What to Do Monday Morning`, `What Changes Depending on Your Seat`, or `PMs / Execs / Students` bullets).
-8. **Visuals must explain, never decorate:** Use warm cream-paper editorial ink-and-wash explainer illustrations (`#FAF8F5` paper, `#1E242B` ink, `#0F766E` teal, `#D97706` amber, minimal crisp labels) and clean SVG schematics. Never use abstract metal-on-stone filler renders or prompt-sounding captions.
+8. **Visuals must be clean, big-text, and genuinely explanatory:** Use programmatic 2-font annotated diagrams and data charts (`Inter` + `JetBrains Mono` only, `>= 18px` body text, `>= 40px` headline, generous whitespace, concise labels, subtle `roughjs` sketch accent or clean vector geometry on `#FAF8F5` paper with `#1E242B` ink, `#0F766E` teal, `#D97706` amber, and `#B91C1C` coral). **Permanently banned:** AI cartoon mascots (`editorial-*.jpg`), decorative 3D objects on stone inside Substack bodies, boring 4-box PowerPoint flowcharts, multi-font cursive soup, and robotic alt-text captions (`"Illustration comparing..."`, `"Architectural Diagram: Figure 1:"`). Always inspect every rendered PNG visually via `read_file` before shipping.
 
 ## 3. How We Measure Whether Content Is Truly Must-Read
 

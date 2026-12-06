@@ -1,13 +1,14 @@
 {
   "name": "agentic-architect-video-studio",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "studio": "remotion studio src/index.ts",
+    "n8n:up": "docker compose -f docker-compose.n8n.yml up -d",
+    "n8n:down": "docker compose -f docker-compose.n8n.yml down",
+    "mcp:inspect": "npx @modelcontextprotocol/inspector node mcp-server/invoice-guardrail-mcp.mjs",
     "demo:build": "node scripts/build-demo.mjs",
-    "demo:mcp": "node scripts/build-demo.mjs --scenario scenarios/mcp-guardrail-demo.json",
-    "demo:mcp:square": "node scripts/build-demo.mjs --scenario scenarios/mcp-guardrail-demo.json --format square",
     "demo:site": "node scripts/build-demo.mjs --scenario scenarios/site-diagnostic-tour.json"
   },
   "dependencies": {

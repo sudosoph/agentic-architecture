@@ -4,14 +4,22 @@ export interface ClickEvent {
   yNorm: number
 }
 
+export interface SubtitleWord {
+  word: string
+  startSec: number
+  endSec: number
+}
+
 export interface RecordedScene {
   id: string
   stepLabel: string
   caption: string
   narration: string
   videoSrc: string
+  diagramSrc?: string | null
   audioSrc: string | null
   durationSec: number
+  words: SubtitleWord[]
   zoom: {
     xNorm: number
     yNorm: number

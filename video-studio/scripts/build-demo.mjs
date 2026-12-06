@@ -44,21 +44,42 @@ function probeDurationSec(mediaPath) {
   return Number.isFinite(sec) ? sec : 0
 }
 
-function generateVoiceover({ text, voice, outPath, ttsMode }) {
-  if (ttsMode === 'none' || !text?.trim()) return null
-  fs.mkdirSync(path.dirname(outPath), { recursive: true })
+function parseSrtTimeSec(ts) {
+  const m = ts.match(/(\d+):(\d+):(\d+)[,.](\d+)/)
+  if (!m) return 0
+  return Number(m[1]) * 3600 + Number(m[2]) * 60 + Number(m[3]) + Number(m[4]) / 1000
+}
 
-  if (ttsMode === 'gemini') {
-    const wavPath = outPath.replace(/\.mp3$/i, '.wav')
-    execFileSync('gemini-api', ['tts', text, '--out', wavPath], { stdio: 'inherit' })
-    execFileSync(FFMPEG_BIN, ['-y', '-i', wavPath, '-c:a', 'libmp3lame', '-b:a', '192k', outPath], {
-      stdio: 'ignore',
+function parseSrtToWords(srtText) {
+  const words = []
+  const blocks = String(srtText || '').trim().split(/\r?\n\r?\n/)
+  for (const block of blocks) {
+    const lines = block.split(/\r?\n/)
+    if (lines.length < 3) continue
+    const timeMatch = lines[1].match(/(.+?)\s*-->\s*(.+)/)
+    if (!timeMatch) continue
+    const start = parseSrtTimeSec(timeMatch[1])
+    const end = parseSrtTimeSec(timeMatch[2])
+    const tokens = lines.slice(2).join(' ').trim().split(/\s+/).filter(Boolean)
+    if (tokens.length === 0) continue
+    const slice = Math.max(0.08, (end - start) / tokens.length)
+    tokens.forEach((word, idx) => {
+      words.push({
+        word,
+        startSec: Number((start + idx * slice).toFixed(3)),
+        endSec: Number((start + (idx + 1) * slice).toFixed(3)),
+      })
     })
-    fs.rmSync(wavPath, { force: true })
-    return outPath
   }
+  return words
+}
 
-  // Default: $0 neural voice via edge-tts (no API key required)
+function generateVoiceover({ text, voice, outPath, ttsMode }) {
+  if (ttsMode === 'none' || !text?.trim()) return { audioPath: null, words: [] }
+  fs.mkdirSync(path.dirname(outPath), { recursive: true })
+  const srtPath = outPath.replace(/\.mp3$/i, '.srt')
+
+  // Default: $0 neural voice via edge-tts + real word/phrase timestamps (no API key required)
   execFileSync(
     'uvx',
     [
@@ -68,21 +89,25 @@ function generateVoiceover({ text, voice, outPath, ttsMode }) {
       '--voice',
       voice || 'en-US-JennyNeural',
       '--rate',
-      '+4%',
+      '+8%',
       '--text',
       text,
       '--write-media',
       outPath,
+      '--write-subtitles',
+      srtPath,
     ],
     { stdio: 'inherit' },
   )
-  return outPath
+  const words = fs.existsSync(srtPath) ? parseSrtToWords(fs.readFileSync(srtPath, 'utf8')) : []
+  return { audioPath: outPath, words }
 }
 
 function resolveTargetUrl(rawUrl) {
-  if (rawUrl.startsWith('file://./')) {
-    const rel = rawUrl.slice('file://./'.length)
-    return `file://${path.resolve(STUDIO_ROOT, rel)}`
+  if (/demo-apps\/.*\.html/i.test(String(rawUrl || ''))) {
+    throw new Error(
+      `Refusing mocked HTML demo app (${rawUrl}). Point targetUrl at real software (http://localhost:5678, http://localhost:6274, or a live site).`,
+    )
   }
   return rawUrl
 }
@@ -289,35 +314,35 @@ async function main() {
   fs.mkdirSync(audioDir, { recursive: true })
   fs.mkdirSync(outDir, { recursive: true })
 
-  console.log(`\n[1/3] Generating voiceovers (mode: ${opts.tts})...`)
+  console.log(`\n[1/3] Generating voiceovers & word-level timestamps (mode: ${opts.tts})...`)
   const audioRelPaths = []
   const audioDurations = []
+  const sceneWords = []
   for (let i = 0; i < scenario.scenes.length; i += 1) {
     const scene = scenario.scenes[i]
     const mp3Path = path.join(audioDir, `scene-${String(i + 1).padStart(2, '0')}-${scene.id}.mp3`)
-    const created = generateVoiceover({
+    const { audioPath: created, words } = generateVoiceover({
       text: scene.narration,
       voice: scenario.voice,
       outPath: mp3Path,
       ttsMode: opts.tts,
     })
+    sceneWords.push(words)
     if (created && fs.existsSync(created)) {
       const dur = probeDurationSec(created)
       audioRelPaths.push(`audio/${scenario.id}/${path.basename(created)}`)
       audioDurations.push(dur)
-      console.log(`  - ${scene.id}: ${dur.toFixed(2)}s (${path.basename(created)})`)
+      console.log(`  - ${scene.id}: ${dur.toFixed(2)}s (${words.length} timed words)`)
     } else {
       audioRelPaths.push(null)
       audioDurations.push(4.5)
     }
   }
 
-  console.log(`\n[2/3] Recording live browser actions via Playwright (${scenario.targetUrl})...`)
+  console.log(`\n[2/3] Recording live software actions via Playwright (${scenario.targetUrl})...`)
   const clips = await recordScenario(scenario, audioDurations, captureDir)
 
-  const displayUrl = scenario.targetUrl.startsWith('http')
-    ? scenario.targetUrl.replace(/^https?:\/\//, '')
-    : `agenticarchitect.ai/${scenario.id}`
+  const displayUrl = scenario.targetUrl.replace(/^https?:\/\//, '')
 
   const manifest = {
     id: scenario.id,
@@ -329,8 +354,8 @@ async function main() {
     outroUrl: scenario.outroUrl,
     displayUrl,
     fps: 30,
-    introSec: 2.8,
-    outroSec: 3.4,
+    introSec: 0,
+    outroSec: 3.0,
     viewport: scenario.viewport || { width: 1280, height: 760 },
     scenes: scenario.scenes.map((scene, idx) => ({
       id: scene.id,
@@ -338,8 +363,10 @@ async function main() {
       caption: scene.caption,
       narration: scene.narration,
       videoSrc: clips[idx].videoRelPath,
+      diagramSrc: scene.diagramSrc || null,
       audioSrc: audioRelPaths[idx],
-      durationSec: Math.max(clips[idx].durationSec, (audioDurations[idx] || 4) + 0.5),
+      words: sceneWords[idx] || [],
+      durationSec: Math.max(clips[idx].durationSec, (audioDurations[idx] || 4) + 0.4),
       zoom: clips[idx].zoom,
       clicks: clips[idx].clicks,
     })),

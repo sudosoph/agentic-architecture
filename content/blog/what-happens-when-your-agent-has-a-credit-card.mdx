@@ -74,7 +74,7 @@ Even with a single-use token, two production bugs show up fast when software tri
 1. **The retry-loop shopping spree:** Just like duplicate webhooks break email drafting in [Two Bugs That Break Private AI Workflows](/blog/two-bugs-that-break-private-ai-workflows), a slow merchant response causes a naive agent to assume checkout failed and click Buy again. Without an idempotency key tied to the purchase order, your helpful assistant orders five identical blenders.
 2. **Prompt-injected cart stuffing:** A malicious product review or hidden page instruction tries to redirect a $35 office supply order to an unapproved seller or add a gift card.
 
-![Comparing a frantic agent buying five duplicate boxes on retries against a single-use 1x payment gate](/images/editorial-retry-blenders.jpg)
+![How Stripe ACP, Visa TAP, and Mastercard AP4M cap agent spend and block retry duplicates](/images/charts/agent-card-three-rails.png)
 
 Fixing both takes seven boring lines of policy code sitting **outside** the LLM before any token gets minted:
 

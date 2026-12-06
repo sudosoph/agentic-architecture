@@ -467,6 +467,42 @@ export function runBrandQualityGate(rootDir = DEFAULT_ROOT) {
     }
   }
 
+  // 7. Visual & Demo Anti-Pattern Gates (No Cartoon AI Art, No Robotic Substack Captions, No Fake HTML Mocks)
+  const publicImagesDir = path.join(rootDir, 'public', 'images')
+  if (fs.existsSync(publicImagesDir)) {
+    for (const img of fs.readdirSync(publicImagesDir)) {
+      if (/^editorial-.*\.(jpg|jpeg|png)$/i.test(img)) {
+        violations.push(
+          `public/images/${img}: banned cartoon AI illustration (replace with clean 2-font programmatic diagram in public/images/charts/)`,
+        )
+      }
+    }
+  }
+
+  const socialDir = path.join(rootDir, 'content', 'social')
+  if (fs.existsSync(socialDir)) {
+    for (const entry of fs.readdirSync(socialDir)) {
+      const payloadPath = path.join(socialDir, entry, 'substack-api-payload.json')
+      if (!fs.existsSync(payloadPath)) continue
+      const rawPayload = fs.readFileSync(payloadPath, 'utf8')
+      if (/\/images\/editorial-/i.test(rawPayload)) {
+        violations.push(`content/social/${entry}/substack-api-payload.json: references banned cartoon image`)
+      }
+      if (/Architectural Diagram:\s*Figure|Illustration comparing/i.test(rawPayload)) {
+        violations.push(
+          `content/social/${entry}/substack-api-payload.json: contains robotic alt-text caption leak`,
+        )
+      }
+    }
+  }
+
+  const mockDemoDir = path.join(rootDir, 'video-studio', 'demo-apps')
+  if (fs.existsSync(mockDemoDir) && fs.readdirSync(mockDemoDir).some(f => f.endsWith('.html'))) {
+    violations.push(
+      'video-studio/demo-apps/: banned mocked HTML demo app (record real local software such as Docker n8n, Ollama, agy, or official MCP Inspector)',
+    )
+  }
+
   return {
     ok: violations.length === 0,
     violationCount: violations.length,
