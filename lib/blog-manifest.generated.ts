@@ -151,6 +151,88 @@ export const blogPosts: Array<{
     ]
   },
   {
+    "slug": "death-of-the-junior-dev",
+    "frontmatter": {
+      "title": "If AI Writes the Entry-Level Work, Where Do Tomorrow's Seniors Come From?",
+      "description": "Stanford ADP payroll data shows a 19% hiring gap for workers aged 22 to 25 in AI-exposed fields. Here is how smart teams fix the broken rung.",
+      "publishedDate": "2026-10-21",
+      "tags": [
+        "Careers",
+        "Teams",
+        "AI Strategy",
+        "Management"
+      ],
+      "track": "small-business",
+      "briefing": [
+        "Stanford Digital Economy Lab analysis of ADP payroll records found employment for workers aged 22 to 25 in AI-exposed roles fell roughly 19% relative to less-exposed peers, driven by frozen hiring rather than mass layoffs.",
+        "The drop hits roles where AI substitutes for entry-level output (boilerplate code, first-draft research, routine tickets), while roles where AI augments human judgment stayed flat or grew.",
+        "Companies that stop hiring juniors save money this quarter and quietly starve their own senior leadership pipeline five years from now."
+      ],
+      "slug": "death-of-the-junior-dev",
+      "readingMinutes": 4
+    },
+    "html": "<p>Every manager quietly asks the same uncomfortable question behind closed doors: if an AI tool can now draft the first research memo, clean the spreadsheet, and write the routine starter code in ninety seconds, why would we spend six months training a brand-new hire to do it?</p>\n<p>For the last two years, that question lived mostly in LinkedIn hot takes. Now we have hard payroll receipts.</p>\n<p>Researchers Erik Brynjolfsson, Bharat Chandar, and Ruyu Chen at the <a href=\"https://digitaleconomy.stanford.edu/\">Stanford Digital Economy Lab</a> analyzed high-frequency ADP payroll records covering millions of U.S. workers in their study, <em>Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence</em>. Their findings cut straight through both the doomer panic and the rosy \"nothing is changing\" spin.</p>\n<h2 id=\"what-the-payroll-data-actually-shows\">What the payroll data actually shows</h2>\n<p>First, there is <strong>no economy-wide employment collapse</strong>. Overall U.S. employment stayed steady, and experienced workers in AI-exposed fields actually continued growing.</p>\n<p>Second, the shock showed up almost entirely on the <strong>bottom rung of the ladder</strong>:</p>\n<ul>\n<li><strong>A ~19% gap for workers aged 22 to 25:</strong> Employment for young workers in AI-exposed occupations fell roughly 19% behind where it would sit had they tracked less-exposed peers, even after controlling for interest rates, remote work, and tech-sector swings.</li>\n<li><strong>Frozen hiring, not mass firings:</strong> Companies did not suddenly lay off their existing junior staff. They quietly stopped opening entry-level requisitions.</li>\n<li><strong>Substitution vs. augmentation:</strong> The drop concentrated heavily in jobs where AI substitutes directly for beginner output (routine ticket translation, basic copy, boilerplate code). Occupations where AI complements human judgment showed flat or rising employment even for young workers.</li>\n</ul>\n<p>In plain English: senior employees got a force multiplier, and companies stopped paying for the apprenticeship tasks that used to turn beginners into seniors.</p>\n<h2 id=\"why-freezing-junior-hiring-backfires-in-36-months\">Why freezing junior hiring backfires in 36 months</h2>\n<p>On a quarterly spreadsheet, skipping entry-level hires looks brilliant. One senior analyst or staff engineer paired with modern AI tools can easily out-produce a traditional team of four on routine tickets.</p>\n<p>The bill comes due three years later.</p>\n<p>Senior judgment is not something you download from a prompt library. Seniors know which customer request hides a deeper operational bug, which AI-generated answer sounds confident while citing a stale assumption, and which shortcut will blow up during peak traffic. They earned that instinct by shipping imperfect work, watching real users break it, and fixing the mess under a mentor's eye.</p>\n<p>If your industry deletes the apprenticeship rung, you get a tiny, expensive pool of aging seniors spending their days babysitting AI output and nobody growing behind them to take over.</p>\n<h2 id=\"what-changes-in-how-you-hire-and-onboard\">What changes in how you hire and onboard</h2>\n<p>You do not fix this by banning AI tools and forcing new hires to write boilerplate by hand like it is 2015. That is like banning calculators so accountants \"build character.\"</p>\n<p>Instead, smart teams redesign the entry-level job around the skills that actually compound when generation becomes cheap:</p>\n<div class=\"table-scroll\"><table>\n<thead>\n<tr>\n<th align=\"left\">Old Entry-Level Playbook</th>\n<th align=\"left\">AI-Era Apprenticeship Playbook</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td align=\"left\">Translate neatly scoped tickets into first drafts</td>\n<td align=\"left\">Interview stakeholders to find out what actually needs building</td>\n</tr>\n<tr>\n<td align=\"left\">Measured by raw volume of output produced</td>\n<td align=\"left\">Measured by verification rigor, catching AI errors, and clear trade-offs</td>\n</tr>\n<tr>\n<td align=\"left\">Isolated from real users for the first 6 months</td>\n<td align=\"left\">Shadow real customer calls and edge cases in week one</td>\n</tr>\n<tr>\n<td align=\"left\">Mentored through line-by-line syntax corrections</td>\n<td align=\"left\">Mentored through architecture reviews, test cases, and decision logs</td>\n</tr>\n</tbody>\n</table></div>\n<p>Three practical habits separate teams that build strong young talent today from teams that drown in messy AI output:</p>\n<ol>\n<li><strong>Make \"explain why this works\" non-negotiable.</strong> Let junior hires use AI freely to draft code, analyses, or prototypes, with one hard rule: they cannot submit anything they cannot walk through line by line in a five-minute review. If they cannot explain an assumption or defend a number, the draft goes back.</li>\n<li><strong>Assign verification and real-world edge cases early.</strong> Have early-career hires own test suites, customer bug reproductions, and data sanity checks. Hunting down where an AI system quietly fails builds sharper system intuition in six months than writing boilerplate did in two years.</li>\n<li><strong>Keep human review structured and fast.</strong> As we saw in <a href=\"/blog/ai-agent-conf-nyc-takeaways\">Nobody Trusts AI Alone, Yet Everyone Wants More of It</a>, review fatigue is the real bottleneck now. Small, scoped pull requests and clear checklists let senior mentors teach in ten minutes instead of burning an entire afternoon untangling a 2,000-line AI dump.</li>\n</ol>\n<h2 id=\"the-honest-takeaway-for-both-sides\">The honest takeaway for both sides</h2>\n<p>If you are early in your career, stop competing on speed of first drafts. AI already won that race. Compete on <strong>context, verification, and owning outcomes</strong>: talk to real users, spot the hidden failure modes, and learn how real systems break when weekend prototypes hit live traffic (<a href=\"/blog/vibe-coding-for-founders\">Vibe Coding Built Your Prototype in a Weekend. Here Is Why Monday Hurts</a>).</p>\n<p>If you lead a team, do not quietly shut the entry-level door just because your seniors look busy and productive this quarter. Pair structured onboarding with real workflow habits (<a href=\"/blog/why-team-ai-trainings-fail-and-what-sticks\">Why Every Company AI Workshop Dies by Friday</a>), stay grounded on emerging workplace governance rules (<a href=\"/blog/eu-ai-act-deadline\">The AI Law That Actually Has Teeth</a>), and build repeatable training paths with <a href=\"/courses\">our free plain-English courses</a>.</p>",
+    "toc": [
+      {
+        "id": "what-the-payroll-data-actually-shows",
+        "text": "What the payroll data actually shows"
+      },
+      {
+        "id": "why-freezing-junior-hiring-backfires-in-36-months",
+        "text": "Why freezing junior hiring backfires in 36 months"
+      },
+      {
+        "id": "what-changes-in-how-you-hire-and-onboard",
+        "text": "What changes in how you hire and onboard"
+      },
+      {
+        "id": "the-honest-takeaway-for-both-sides",
+        "text": "The honest takeaway for both sides"
+      }
+    ]
+  },
+  {
+    "slug": "eu-ai-act-deadline",
+    "frontmatter": {
+      "title": "The AI Law That Actually Has Teeth (And What It Means If You Just Use ChatGPT at Work)",
+      "description": "The EU AI Act timeline changed under the 2026 Digital Omnibus. Here is what is live today, what moved to 2027, and what normal businesses must do.",
+      "publishedDate": "2026-11-18",
+      "tags": [
+        "Governance",
+        "EU AI Act",
+        "Privacy",
+        "AI Strategy"
+      ],
+      "track": "small-business",
+      "briefing": [
+        "Under the EU's 2026 Digital Omnibus on AI (Regulation (EU) 2026/1744), strict Annex III high-risk system deadlines shifted from August 2026 to December 2, 2027, while transparency rules and enforcement went live on August 2, 2026.",
+        "Using ChatGPT, Claude, or Gemini to draft emails, summarize notes, or brainstorm slides does not make your company a high-risk AI operator.",
+        "Normal businesses still face four practical duties right now: disclose customer-facing AI bots, ban shadow personal accounts on client data, document human review on hiring or credit tools, and train staff on basic AI literacy."
+      ],
+      "slug": "eu-ai-act-deadline",
+      "readingMinutes": 4
+    },
+    "html": "<p>Whenever a business owner hears \"EU AI Act,\" one of two things happens. Either they panic and assume using ChatGPT to polish a newsletter is about to trigger a multi-million-euro fine, or they shrug and figure <em>\"we are based in the U.S., so European rules do not touch us.\"</em></p>\n<p>Both reactions get the law wrong, and half the blog posts still ranking on Google are citing an <strong>outdated 2024 timeline</strong> that Europe itself just amended.</p>\n<p>Here is the plain-English reality of what is actually in force right now, what changed in 2026, and the four simple habits that keep a normal business cleanly on the right side of the line.</p>\n<h2 id=\"first-the-updated-timeline-most-blogs-still-get-this-wrong\">First, the updated timeline (most blogs still get this wrong)</h2>\n<p>For two years, every compliance webinar repeated one date: <strong>August 2, 2026</strong> as the giant deadline for \"high-risk\" AI systems.</p>\n<p>Then the European Union adopted the <strong>Digital Omnibus on AI (Regulation (EU) 2026/1744)</strong> to give technical standards bodies and companies breathing room on heavy conformity assessments. According to the <a href=\"https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai\">European Commission's official AI Act framework</a>, here is the real schedule standing today:</p>\n<ul>\n<li><strong>February 2, 2025 (Live):</strong> Outright bans on unacceptable-risk practices (such as workplace emotion recognition or social scoring) plus baseline <strong>AI literacy</strong> expectations for staff operating AI tools.</li>\n<li><strong>August 2, 2025 (Live):</strong> Governance bodies and obligations for providers of General-Purpose AI (GPAI) models like OpenAI, Anthropic, and Google.</li>\n<li><strong>August 2, 2026 (Live):</strong> Active enforcement powers and <strong>Article 50 Transparency Rules</strong> took effect. If a customer is chatting with an AI bot, or you publish synthetic audio, video, or public-interest text, disclosure and machine-readable marking rules apply.</li>\n<li><strong>December 2, 2026 (Live):</strong> Transitional grace periods ended for pre-existing generative AI marking rules alongside targeted prohibitions on non-consensual synthetic abuse.</li>\n<li><strong>December 2, 2027 (Moved from Aug 2026):</strong> <strong>Annex III High-Risk Systems</strong> (AI used in hiring/HR resume screening, credit scoring, education grading, or essential services) now hit full mandatory compliance here, with regulated physical products (Annex I) moving to August 2, 2028.</li>\n</ul>\n<p>And yes, if you serve customers or hire workers inside the EU, the law follows the user even if your office sits in Austin or Denver.</p>\n<h2 id=\"what-does-not-put-you-in-trouble\">What does NOT put you in trouble</h2>\n<p>Let's clear the air for everyday teams. Using commercial AI tools for normal office work is <strong>minimal risk</strong>:</p>\n<ul>\n<li>Summarizing internal meeting notes and action items</li>\n<li>Drafting blog outlines, support replies, or sales emails that a human edits before sending</li>\n<li>Translating documents, cleaning spreadsheets, or writing helper code</li>\n</ul>\n<p>None of that triggers high-risk conformity audits.</p>\n<h2 id=\"where-normal-companies-accidentally-step-on-a-rake\">Where normal companies accidentally step on a rake</h2>\n<p>Where everyday businesses actually stumble is not building frontier models. It is casually wiring AI into <strong>people decisions</strong> or <strong>undisclosed customer interactions</strong>:</p>\n<div class=\"table-scroll\"><table>\n<thead>\n<tr>\n<th align=\"left\">Everyday Tool</th>\n<th align=\"left\">Risk Tier</th>\n<th align=\"left\">What You Actually Need to Do</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td align=\"left\">Internal note summaries &#x26; draft replies</td>\n<td align=\"left\">Minimal risk</td>\n<td align=\"left\">Use business accounts with zero training on your data</td>\n</tr>\n<tr>\n<td align=\"left\">Customer-facing website chat or voice bot</td>\n<td align=\"left\">Transparency (Article 50, Live)</td>\n<td align=\"left\">Clearly tell visitors they are talking to an AI assistant</td>\n</tr>\n<tr>\n<td align=\"left\">Resume screening, interview scoring, or loan/credit triage</td>\n<td align=\"left\">High-Risk (Annex III, Dec 2027)</td>\n<td align=\"left\">Keep a human decision-maker in the loop, log decisions, and vet the vendor</td>\n</tr>\n<tr>\n<td align=\"left\">Employee emotion or productivity surveillance bots</td>\n<td align=\"left\">Prohibited (Live)</td>\n<td align=\"left\">Do not buy or deploy these tools</td>\n</tr>\n</tbody>\n</table></div>\n<h2 id=\"the-4-boring-habits-that-cover-95-of-businesses\">The 4 boring habits that cover 95% of businesses</h2>\n<p>You do not need a 90-page legal binder to stay safe. Put four plain rules in writing for your team:</p>\n<ol>\n<li><strong>Keep a 1-page list of every AI tool your company uses.</strong> Write down what tool it is, what data goes in, who owns it, and whether it touches customer or hiring decisions. If a vendor cannot answer basic zero-data-retention questions, follow the checklist in <a href=\"/blog/ai-vendor-data-liability-and-seat-compression\">Before You Sign That AI Software Contract, Ask These 5 Uncomfortable Questions</a>.</li>\n<li><strong>Label customer-facing AI clearly.</strong> If a chatbot answers support questions or books calls on your site, put one honest line at the top: <em>\"You are chatting with an AI assistant.\"</em> Transparency builds trust with humans anyway.</li>\n<li><strong>Never let AI silently reject a job applicant or customer.</strong> Keep high-stakes decisions behind explicit human review (<a href=\"/blog/the-hitl-standard\">The 10-Second Rule</a>), and pair that with smart hiring practices (<a href=\"/blog/death-of-the-junior-dev\">If AI Writes the Entry-Level Work, Where Do Tomorrow's Seniors Come From?</a>).</li>\n<li><strong>Separate private files from consumer free tiers.</strong> Move staff onto paid business accounts with training disabled, or run truly sensitive workloads offline on dedicated hardware (<a href=\"/blog/local-vs-cloud-inference\">Should You Buy a $4,000 Mac to Run AI at Home, or Just Rent the Cloud?</a>).</li>\n</ol>\n<p>Good AI governance is mostly just good business hygiene: know what tools have your data, be honest with customers, and keep a human accountable for decisions that affect someone's livelihood. For practical team guardrails you can roll out in an afternoon, start with <a href=\"/courses\">our free plain-English courses</a>.</p>",
+    "toc": [
+      {
+        "id": "first-the-updated-timeline-most-blogs-still-get-this-wrong",
+        "text": "First, the updated timeline (most blogs still get this wrong)"
+      },
+      {
+        "id": "what-does-not-put-you-in-trouble",
+        "text": "What does NOT put you in trouble"
+      },
+      {
+        "id": "where-normal-companies-accidentally-step-on-a-rake",
+        "text": "Where normal companies accidentally step on a rake"
+      },
+      {
+        "id": "the-4-boring-habits-that-cover-95-of-businesses",
+        "text": "The 4 boring habits that cover 95% of businesses"
+      }
+    ]
+  },
+  {
     "slug": "how-ai-agents-actually-shop",
     "frontmatter": {
       "title": "How AI Agents Actually Shop",
@@ -194,6 +276,84 @@ export const blogPosts: Array<{
       {
         "id": "what-to-fix-before-agents-become-regular-buyers",
         "text": "What to fix before agents become regular buyers"
+      }
+    ]
+  },
+  {
+    "slug": "local-vs-cloud-inference",
+    "frontmatter": {
+      "title": "Should You Buy a $4,000 Mac to Run AI at Home, or Just Rent the Cloud?",
+      "description": "Real break-even math comparing local Apple Silicon and Ollama against $20/month cloud plans and API tokens, so you do not overbuy hardware.",
+      "publishedDate": "2026-11-04",
+      "tags": [
+        "Local AI",
+        "Hardware",
+        "Economics",
+        "Privacy"
+      ],
+      "track": "models-rigs",
+      "briefing": [
+        "For 90% of everyday readers and small teams, a $20/month cloud plan or pay-as-you-go API beats buying dedicated local AI hardware on both cost and answer quality.",
+        "A $4,000 to $5,500 high-memory Mac Studio takes years to pay back on casual chat, because cloud APIs charge pennies per thousand prompts while hardware sits idle overnight.",
+        "Local AI via Ollama wins decisively in exactly two cases: strict zero-cloud data privacy rules, or continuous high-volume batch workflows pushing past $150 to $200/month in API bills."
+      ],
+      "slug": "local-vs-cloud-inference",
+      "readingMinutes": 4
+    },
+    "html": "<p>Every time Apple launches a new Mac with massive unified memory, tech social media erupts with sleek desk photos and triumphant captions: <em>\"Never pay OpenAI or Anthropic another dollar! Run AI locally for free!\"</em></p>\n<p>It is a tempting pitch. Buy one quiet silver box, install <a href=\"https://ollama.com/\">Ollama</a>, download open-weight models like Gemma, Qwen, or Llama, and kiss monthly subscriptions goodbye forever.</p>\n<p>Before you drop $2,000 to $5,500 on a new workstation, run the actual break-even math. For most people, \"free local AI\" turns out to be the most expensive $20 subscription they ever bought.</p>\n<h2 id=\"the-honest-math-upfront-metal-vs-pay-as-you-go-tokens\">The honest math: upfront metal vs. pay-as-you-go tokens</h2>\n<p>Running a genuinely smart local model requires <strong>unified memory</strong> (fast RAM that the graphics chip can read directly). On <a href=\"https://www.apple.com/mac/\">Apple's current desktop lineup</a>, that puts realistic local setups into three price brackets:</p>\n<ul>\n<li><strong>Entry local box (~64GB Mac mini, ~$1,700 to $2,000):</strong> Runs solid mid-size 14B to 32B open-weight models smoothly for private drafting, note cleanup, and offline coding help.</li>\n<li><strong>Serious single-desk box (128GB Mac Studio, ~$3,500 to $4,000):</strong> Comfortable headroom for stronger 70B-class or mixture-of-experts open-weight models without choking your browser and apps.</li>\n<li><strong>Team / heavy server (256GB to 512GB Mac Studio Ultra, $5,500+):</strong> Handles large open-weight models and background queues for a small office.</li>\n</ul>\n<p>Now compare that against what <strong>renting the cloud</strong> actually costs using public <a href=\"https://openai.com/api/pricing/\">OpenAI</a> and <a href=\"https://www.anthropic.com/pricing\">Anthropic</a> pricing:</p>\n<ul>\n<li>A <strong>$20/month</strong> consumer subscription (ChatGPT Plus, Claude Pro, or Gemini AI Pro) costs <strong>$720 over three years</strong>. A $4,000 Mac Studio costs <strong>more than 5.5x as much</strong> over that same 36 months, before you even count electricity or depreciation.</li>\n<li>Even on pay-as-you-go APIs, fast workhorse models cost fractions of a dollar per million input tokens. A typical individual running hundreds of everyday summaries, research prompts, and email drafts spends <strong>$5 to $30 a month</strong>.</li>\n</ul>\n<p>If you only buy a $4,000 workstation to dodge a $20 monthly bill, it will take <strong>over 16 years</strong> to break even, by which time that sleek desktop will belong in a museum.</p>\n<div class=\"table-scroll\"><table>\n<thead>\n<tr>\n<th align=\"left\">Monthly Cloud AI Spend</th>\n<th align=\"left\">3-Year Cloud Cost</th>\n<th align=\"left\">128GB Local Rig (~$3,800)</th>\n<th align=\"left\">Honest Winner</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td align=\"left\">$20/mo (everyday chat + light work)</td>\n<td align=\"left\">$720</td>\n<td align=\"left\">$3,800 upfront</td>\n<td align=\"left\">Rent the cloud</td>\n</tr>\n<tr>\n<td align=\"left\">$75/mo (heavy individual + coding tools)</td>\n<td align=\"left\">$2,700</td>\n<td align=\"left\">$3,800 upfront</td>\n<td align=\"left\">Rent the cloud</td>\n</tr>\n<tr>\n<td align=\"left\">$200/mo (continuous team batch jobs)</td>\n<td align=\"left\">$7,200</td>\n<td align=\"left\">$3,800 upfront (~19 mo payback)</td>\n<td align=\"left\">Local starts winning</td>\n</tr>\n<tr>\n<td align=\"left\">Any spend, but strict zero-cloud legal/privacy rule</td>\n<td align=\"left\">Not allowed</td>\n<td align=\"left\">$1,700 to $3,800 upfront</td>\n<td align=\"left\">Local wins on day one</td>\n</tr>\n</tbody>\n</table></div>\n<h2 id=\"when-buying-local-hardware-actually-makes-total-sense\">When buying local hardware actually makes total sense</h2>\n<p>So why do serious engineers, lawyers, clinicians, and privacy-minded founders still buy high-memory Macs and Linux workstations? Because <strong>two real-world situations flip the math completely</strong>:</p>\n<ol>\n<li><strong>Privacy and air-gapped client data.</strong> If you work with confidential legal drafts, medical records, M&#x26;A financials, or unreleased source code that cannot leave your office network (or you want zero worry over third-party retention terms under <a href=\"/blog/eu-ai-act-deadline\">The AI Law That Actually Has Teeth</a>), local hardware is not a cost optimization. It is the unlock that lets you use AI on sensitive files at all.</li>\n<li><strong>High-volume, always-on background workflows.</strong> Once a team runs continuous document tagging, local search indexing, overnight batch triage, or repetitive agent loops burning $150 to $400+ every month in API fees, a dedicated local box pays for itself inside a year and eliminates surprise billing spikes (see <a href=\"/blog/token-budgeting-for-startups\">How One Stuck AI Loop Burns $500 While You Sleep</a>).</li>\n</ol>\n<h2 id=\"the-middle-path-most-people-miss-hybrid-routing\">The middle path most people miss: hybrid routing</h2>\n<p>You do not have to pick all-cloud or all-local. The cleanest setup for most small teams is <strong>boring hybrid routing</strong>:</p>\n<ul>\n<li><strong>Keep one $20 to $30 cloud plan</strong> (or a capped API key) for hard reasoning, messy research, and high-stakes writing where frontier cloud models still clearly lead (<a href=\"/blog/which-ai-to-use-right-now\">Stop Paying for 4 AI Subscriptions</a>).</li>\n<li><strong>Run local models only if you already own a 32GB+ laptop or hit a real privacy or volume wall</strong>, plugging local tools cleanly into your workspace with <a href=\"/blog/mcp-101\">Model Context Protocol (MCP)</a>.</li>\n</ul>\n<p>Never buy expensive hardware to feel sovereign while your machine sits at 2% utilization. Rent the cloud until your actual monthly receipts or your privacy rules prove a local box will earn its keep. If you want a step-by-step map of which tools fit your daily routine first, start with <a href=\"/courses\">our free plain-English courses</a>.</p>",
+    "toc": [
+      {
+        "id": "the-honest-math-upfront-metal-vs-pay-as-you-go-tokens",
+        "text": "The honest math: upfront metal vs. pay-as-you-go tokens"
+      },
+      {
+        "id": "when-buying-local-hardware-actually-makes-total-sense",
+        "text": "When buying local hardware actually makes total sense"
+      },
+      {
+        "id": "the-middle-path-most-people-miss-hybrid-routing",
+        "text": "The middle path most people miss: hybrid routing"
+      }
+    ]
+  },
+  {
+    "slug": "mcp-101",
+    "frontmatter": {
+      "title": "What Is MCP, Actually? The Plain-English Guide to USB-C for AI",
+      "description": "Why Model Context Protocol became the universal plug for connecting AI tools to Gmail, Slack, and calendars, and when you do not need it.",
+      "publishedDate": "2026-10-14",
+      "tags": [
+        "MCP",
+        "AI Tools",
+        "Workflows",
+        "Architecture"
+      ],
+      "track": "small-business",
+      "briefing": [
+        "MCP (Model Context Protocol) acts like USB-C for AI: instead of building custom glue between every app and every model, apps expose one standard plug.",
+        "Originally released by Anthropic and now governed neutrally under the Linux Foundation's Agentic AI Foundation, MCP is backed across Claude, ChatGPT, Gemini, and open-source tools.",
+        "MCP solves tool plumbing cleanly, not permissions: every connector you attach still needs read-only defaults and a human click before sending or deleting."
+      ],
+      "slug": "mcp-101",
+      "readingMinutes": 4
+    },
+    "html": "<p>Every few months, tech Twitter latches onto a three-letter acronym and starts talking as if everyone on earth was born knowing what it means. This year, that acronym is <strong>MCP</strong>.</p>\n<p>You see it in product launches for Claude, ChatGPT, Notion, Stripe, Zapier, and coding editors. Yet if you ask ten managers what MCP actually does in plain English, nine of them will quietly change the subject.</p>\n<p>Here is the honest, jargon-free explanation of what MCP is, why the entire AI industry suddenly agreed on it, and when you should skip it altogether.</p>\n<h2 id=\"the-cable-drawer-problem-mcp-solves\">The cable drawer problem MCP solves</h2>\n<p>Remember the drawer full of phone chargers from 2010? One weird plug for Nokia, a different one for Motorola, a proprietary cable for Sony, and another for Apple. Every new device meant buying and maintaining a new adapter.</p>\n<p>Until recently, connecting AI to your actual work tools had the exact same problem. If you used three AI assistants and wanted them to read your calendar, check a Notion doc, look up a Stripe invoice, or draft a Slack update, somebody had to build and maintain <strong>3 x 4 = 12</strong> separate custom integrations. The moment one software vendor updated its API, half those bridges broke.</p>\n<p>The <a href=\"https://modelcontextprotocol.io/introduction\">Model Context Protocol (MCP)</a> replaced that tangle of cables with the software equivalent of <strong>USB-C</strong>.</p>\n<p>Instead of every AI company writing custom connectors for every business app on earth, a software tool builds <strong>one</strong> standard MCP server that describes what it can safely read and do. Any AI app that speaks MCP can plug straight in.</p>\n<p>That simple idea worked so well that Anthropic donated MCP to vendor-neutral governance under the <a href=\"https://www.linuxfoundation.org/\">Linux Foundation's Agentic AI Foundation (AAIF)</a> alongside OpenAI, Google, Block, and Microsoft. For once, rival AI labs agreed on one open plug instead of trapping users in incompatible ecosystems.</p>\n<h2 id=\"what-an-mcp-server-actually-hands-your-ai\">What an MCP server actually hands your AI</h2>\n<p>Under the hood, an MCP server exposes three straightforward things to your AI assistant:</p>\n<ol>\n<li><strong>Tools (actions it can trigger):</strong> Things like \"search my recent emails,\" \"create a calendar draft,\" or \"look up order #4821.\"</li>\n<li><strong>Resources (read-only context):</strong> Structured files, database views, or documentation pages the model can read without guessing.</li>\n<li><strong>Prompts (reusable workflows):</strong> Pre-packaged recipes like \"prepare a 1-page brief for my next meeting\" so users do not have to retype instructions from scratch.</li>\n</ol>\n<p>For a non-technical reader, the experience feels refreshingly boring. Instead of copying and pasting screenshots from your calendar, CRM, and email into a chat box five times a day, you connect the official MCP integration once and ask the assistant directly.</p>\n<h2 id=\"the-trap-everyone-hits-on-day-two\">The trap everyone hits on day two</h2>\n<p>Because MCP makes plugging tools together effortless, people immediately make two classic mistakes.</p>\n<p><strong>Mistake 1: Plugging in 30 tools at once.</strong> Every tool you attach adds its full instruction manual to the AI's working memory before you even type a word. Attach dozens of noisy connectors and the assistant gets slower, more expensive, and worse at picking the right tool. Keep your active toolset lean (three to five tools per workflow).</p>\n<p><strong>Mistake 2: Confusing easy plumbing with safe permissions.</strong> USB-C lets you plug a lamp or a sketchy thumb drive into the same port. MCP is the exact same. Connecting an unvetted third-party MCP server with full read-and-write access to your inbox or company database creates a massive security hole. Stick to official vendor servers, default to read-only or draft-only permissions, and verify who owns the server before handing over credentials (covered in <a href=\"/blog/the-4-legged-identity\">Your AI Agent Is Using Your Login Like an Intern With the Company Card</a> and <a href=\"/blog/two-bugs-that-break-private-ai-workflows\">The Hidden Email Attack and Double-Charge Bug Inside Private AI</a>).</p>\n<div class=\"table-scroll\"><table>\n<thead>\n<tr>\n<th align=\"left\">Situation</th>\n<th align=\"left\">Use MCP?</th>\n<th align=\"left\">Why</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td align=\"left\">Reading live context from Notion, Gmail, Calendar, or Linear inside Claude or ChatGPT</td>\n<td align=\"left\">Yes (official vendor MCP)</td>\n<td align=\"left\">Replaces manual copy-paste with one maintained plug</td>\n</tr>\n<tr>\n<td align=\"left\">Running high-volume internal workflows across private company databases</td>\n<td align=\"left\">Yes (self-hosted MCP)</td>\n<td align=\"left\">Eliminates paid per-step connector lock-in</td>\n</tr>\n<tr>\n<td align=\"left\">A simple 2-step form-to-Slack notification</td>\n<td align=\"left\">No</td>\n<td align=\"left\">A $0 to $20 Zapier or Make rule ships in five minutes</td>\n</tr>\n<tr>\n<td align=\"left\">Running a quick script on files already on your laptop</td>\n<td align=\"left\">No</td>\n<td align=\"left\">A plain command-line tool is faster and uses fewer tokens</td>\n</tr>\n</tbody>\n</table></div>\n<h2 id=\"where-mcp-fits-in-your-stack\">Where MCP fits in your stack</h2>\n<p>MCP is not magic, and it does not turn a flaky prompt into reliable software on its own. What it actually does is turn brittle, expensive integration plumbing into a boring commodity, which is also why enterprise automation economics shifted so fast in <a href=\"/blog/why-sap-backed-n8n-and-when-zapier-wins\">Why SAP Just Paid $5.2B for a Workflow Tool</a>.</p>\n<p>Start small: turn on one official read-only MCP connector for a tool you already live in (like Google Calendar or Notion), test how cleanly it answers real questions, and keep every external send behind a human click. If you are building lightweight prototypes around connected tools, read <a href=\"/blog/vibe-coding-for-founders\">Vibe Coding Built Your Prototype in a Weekend. Here Is Why Monday Hurts</a> next, or walk through safe tool setup step by step in <a href=\"/courses\">our free plain-English courses</a>.</p>",
+    "toc": [
+      {
+        "id": "the-cable-drawer-problem-mcp-solves",
+        "text": "The cable drawer problem MCP solves"
+      },
+      {
+        "id": "what-an-mcp-server-actually-hands-your-ai",
+        "text": "What an MCP server actually hands your AI"
+      },
+      {
+        "id": "the-trap-everyone-hits-on-day-two",
+        "text": "The trap everyone hits on day two"
+      },
+      {
+        "id": "where-mcp-fits-in-your-stack",
+        "text": "Where MCP fits in your stack"
       }
     ]
   },
@@ -393,6 +553,43 @@ export const blogPosts: Array<{
       {
         "id": "keep-the-boundaries-boring",
         "text": "Keep the boundaries boring"
+      }
+    ]
+  },
+  {
+    "slug": "vibe-coding-for-founders",
+    "frontmatter": {
+      "title": "Vibe Coding Built Your Prototype in a Weekend. Here Is Why Monday Hurts.",
+      "description": "Why AI app builders turn ideas into live demos in hours, where database permissions and billing break, and the 5-step safety checklist.",
+      "publishedDate": "2026-10-28",
+      "tags": [
+        "Prototyping",
+        "Security",
+        "Founders",
+        "AI Tools"
+      ],
+      "track": "small-business",
+      "briefing": [
+        "Coined by Andrej Karpathy in early 2025, vibe coding lets non-technical founders build working software demos in hours instead of waiting months for an agency.",
+        "Security audits consistently find roughly 45% of AI-generated code contains OWASP Top 10 flaws, with disabled Supabase Row Level Security exposing real user tables on day one.",
+        "Keep vibe coding for prototypes and customer validation, then lock down five non-negotiable production boundaries before taking real customer data or credit cards."
+      ],
+      "slug": "vibe-coding-for-founders",
+      "readingMinutes": 4
+    },
+    "html": "<p>In February 2025, former OpenAI co-founder Andrej Karpathy coined the phrase <strong>\"vibe coding\"</strong> to describe building software by talking to an AI, clicking \"Accept All,\" and barely looking at the underlying code.</p>\n<p>For non-technical founders, operators, and product managers, it felt like discovering fire. Tools like Lovable, Bolt, v0, Replit, Cursor, and Claude Code collapsed a $30,000 agency quote and a two-month wait into a Saturday afternoon and a $20 subscription.</p>\n<p>You prompt a booking portal, an internal dashboard, or a client calculator. By Sunday night it looks sleek, clicks smoothly, and makes your whole team gasp on Slack.</p>\n<p>Then Monday morning arrives, real customers log in, and the bill for ignoring the code comes due all at once.</p>\n<h2 id=\"why-ai-app-builders-love-making-things-just-work\">Why AI app builders love making things \"just work\"</h2>\n<p>Language models are trained to be helpful. When you tell an AI builder <em>\"let users sign up and save their client notes to Supabase,\"</em> its single goal is getting rid of error messages so the demo works on screen.</p>\n<p>Security guardrails create friction and throw errors. So AI builders quietly take the path of least resistance:</p>\n<ul>\n<li><strong>Wide-open databases:</strong> Independent security scans of vibe-coded apps repeatedly discovered production <a href=\"https://supabase.com/docs/guides/database/postgres/row-level-security\">Supabase</a> projects shipped with <strong>Row Level Security (RLS) completely turned off</strong>. Because frontend apps include a public project key by design, turning off RLS means any visitor who opens browser DevTools can read or overwrite every customer's email address and records in ten seconds.</li>\n<li><strong>Broken access controls:</strong> Industry studies including Veracode's GenAI code security reports consistently find roughly <strong>45% of AI-generated code snippets</strong> ship with <a href=\"https://owasp.org/www-project-top-ten/\">OWASP Top 10</a> flaws, heavily clustered around missing authorization checks (for example, hiding an \"Admin\" button on screen while leaving the underlying delete URL wide open).</li>\n<li><strong>The rewrite death spiral:</strong> On day one, adding a feature takes thirty seconds. By week three, asking the AI to tweak billing mysteriously breaks login, fixing login wipes out the checkout layout, and nobody understands the 4,000 lines of spaghetti holding the app together.</li>\n</ul>\n<p>None of this means vibe coding is bad. It means <strong>a clickable prototype and a production business system are two different jobs.</strong></p>\n<h2 id=\"where-vibe-coding-shines-vs-where-it-breaks\">Where vibe coding shines vs. where it breaks</h2>\n<div class=\"table-scroll\"><table>\n<thead>\n<tr>\n<th align=\"left\">Job</th>\n<th align=\"left\">Verdict</th>\n<th align=\"left\">Why</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td align=\"left\">Testing an idea with 10 real users before spending a dime</td>\n<td align=\"left\">Huge win</td>\n<td align=\"left\">Beats static slide decks and wireframes every time</td>\n</tr>\n<tr>\n<td align=\"left\">Building a read-only internal calculator or one-off dashboard</td>\n<td align=\"left\">Huge win</td>\n<td align=\"left\">Zero customer PII, zero billing risk, instant payoff</td>\n</tr>\n<tr>\n<td align=\"left\">Collecting real customer logins, health/financial records, or payments</td>\n<td align=\"left\">Danger zone</td>\n<td align=\"left\">One missing permission rule leaks every user's data</td>\n</tr>\n<tr>\n<td align=\"left\">Long-lived core software a team will maintain for years</td>\n<td align=\"left\">Needs guardrails</td>\n<td align=\"left\">Unreviewed AI edits compound into brittle bugs fast</td>\n</tr>\n</tbody>\n</table></div>\n<h2 id=\"the-5-point-monday-morning-safety-check\">The 5-point Monday morning safety check</h2>\n<p>If your weekend prototype actually gets traction and real people want to use it, do not throw it away and do not ship it blind. Run through five boring checks before sending the link to paying customers:</p>\n<ol>\n<li><strong>Lock every database table with Row Level Security (RLS).</strong> Never rely on hiding buttons in the user interface. Enforce in the database itself that User A can only read rows owned by User A, and test it from a second logged-in test account.</li>\n<li><strong>Keep every secret key on the server.</strong> OpenAI, Anthropic, Stripe, and email API keys never belong in frontend browser code where any user can copy them and run up your bill.</li>\n<li><strong>Never let AI improvise auth or payments.</strong> Use boring, battle-tested defaults like Clerk, Auth0, Supabase Auth, and Stripe Checkout instead of asking a prompt to roll custom password hashing or billing logic.</li>\n<li><strong>Write a tiny automated smoke test for the money path.</strong> Before letting the AI touch a single new feature, keep three automated checks that verify signup, permissions, and checkout still pass (the same rehearsal-room habit covered in <a href=\"/blog/why-every-agent-needs-a-simulation-sandbox\">240 Chicken Nuggets and a Fake Refund Policy</a>).</li>\n<li><strong>Pay a senior engineer for a 2-hour security review before launch.</strong> Spending a few hundred dollars to have an experienced human check your database rules, webhook checks, and auth boundaries is the highest-ROI insurance in software.</li>\n</ol>\n<p>Vibe coding changed who gets to build prototypes, and it is also reshaping how teams train new builders (<a href=\"/blog/death-of-the-junior-dev\">If AI Writes the Entry-Level Work, Where Do Tomorrow's Seniors Come From?</a>). Use it aggressively to test ideas on Saturday, then pair it with clean plumbing (<a href=\"/blog/mcp-101\">What Is MCP, Actually?</a>) and boring security walls (<a href=\"/blog/two-bugs-that-break-private-ai-workflows\">The Hidden Email Attack and Double-Charge Bug Inside Private AI</a>) before opening the doors on Monday. For plain-English templates you can reuse across projects, start in <a href=\"/courses\">our free courses</a>.</p>",
+    "toc": [
+      {
+        "id": "why-ai-app-builders-love-making-things-just-work",
+        "text": "Why AI app builders love making things \"just work\""
+      },
+      {
+        "id": "where-vibe-coding-shines-vs-where-it-breaks",
+        "text": "Where vibe coding shines vs. where it breaks"
+      },
+      {
+        "id": "the-5-point-monday-morning-safety-check",
+        "text": "The 5-point Monday morning safety check"
       }
     ]
   },
