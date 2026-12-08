@@ -3,13 +3,13 @@ import { getAllPosts, getPost, getPostsByTrack } from '@/lib/mdx'
 
 const VALID_TRACKS = new Set(['small-business', 'models-rigs', 'engineering'])
 
-describe('Blog manifest, 3-track taxonomy, staggered dates, and 44-essay SVG hygiene', () => {
-  it('returns 44 sorted non-draft essays with unique staggered dates, readingMinutes >= 1, and valid 3-track assignment', () => {
+describe('Curated 14-Essay Flagship Archive, 3-Track Taxonomy & Staggered Dates', () => {
+  it('returns 14 sorted non-draft essays with unique staggered dates, readingMinutes >= 1, and valid 3-track assignment', () => {
     const posts = getAllPosts()
-    expect(posts).toHaveLength(44)
+    expect(posts).toHaveLength(14)
 
     const uniqueDates = new Set(posts.map(p => p.publishedDate))
-    expect(uniqueDates.size).toBe(44)
+    expect(uniqueDates.size).toBe(14)
 
     for (let i = 0; i < posts.length; i++) {
       const p = posts[i]
@@ -25,43 +25,27 @@ describe('Blog manifest, 3-track taxonomy, staggered dates, and 44-essay SVG hyg
     }
   })
 
-  it('filters posts cleanly via getPostsByTrack', () => {
+  it('filters posts cleanly via getPostsByTrack with zero empty categories', () => {
     const all = getAllPosts()
     const sb = getPostsByTrack('small-business')
     const mr = getPostsByTrack('models-rigs')
     const eng = getPostsByTrack('engineering')
 
-    expect(sb.length).toBeGreaterThanOrEqual(10)
-    expect(mr.length).toBeGreaterThanOrEqual(8)
-    expect(eng.length).toBeGreaterThanOrEqual(8)
+    expect(sb.length).toBeGreaterThanOrEqual(3)
+    expect(mr.length).toBeGreaterThanOrEqual(3)
+    expect(eng.length).toBeGreaterThanOrEqual(3)
     expect(sb.length + mr.length + eng.length).toBe(all.length)
     expect(getPostsByTrack()).toHaveLength(all.length)
   })
 
-  it('embeds custom inline SVG schematics across at least 8 flagship essays', () => {
-    const posts = getAllPosts()
-    let svgPosts = 0
-    for (const meta of posts) {
-      const full = getPost(meta.slug)
-      if (full?.html.includes('<svg')) svgPosts++
-    }
-    expect(svgPosts).toBeGreaterThanOrEqual(8)
-  })
-
-  it('keeps agent-ready-tasks consequence scale additive and aligned with starter-kit', () => {
-    const post = getPost('agent-ready-tasks')
-    expect(post).not.toBeNull()
-    expect(post!.html).not.toContain("Wait, that's the same")
-    expect(post!.html).toContain('= 19')
-    expect(post!.html).toContain('consequence 5')
-  })
-
-  it('returns null for nonexistent or retired post slug', () => {
+  it('returns null for nonexistent or retired thin post slugs', () => {
     expect(getPost('does-not-exist-anywhere')).toBeNull()
     expect(getPost('productive-friction-interview-ai')).toBeNull()
+    expect(getPost('gemini-4-neon-vs-deepseek-v4')).toBeNull()
+    expect(getPost('document-ocr-for-agents')).toBeNull()
   })
 
-  it('enforces zero em-dashes, zero TL;DR openers, and clean H2s across every post', () => {
+  it('enforces zero em-dashes, zero TL;DR openers, zero inline AI stock photos, and clean H2s across every post', () => {
     const posts = getAllPosts()
     for (const meta of posts) {
       expect(meta.title, `${meta.slug} title em-dash`).not.toContain('\u2014')
@@ -70,6 +54,7 @@ describe('Blog manifest, 3-track taxonomy, staggered dates, and 44-essay SVG hyg
       const full = getPost(meta.slug)
       expect(full, `${meta.slug} full post`).not.toBeNull()
       expect(full!.html, `${meta.slug} html em-dash`).not.toContain('\u2014')
+      expect(full!.html, `${meta.slug} inline AI jpg`).not.toMatch(/\/images\/inline-.*\.jpg/i)
       expect(full!.html, `${meta.slug} TL;DR opener`).not.toMatch(/<strong>TL;DR\.?<\/strong>/i)
     }
   })

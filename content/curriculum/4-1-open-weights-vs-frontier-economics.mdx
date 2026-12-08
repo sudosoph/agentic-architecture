@@ -38,7 +38,7 @@ Real throughput runs below that ceiling, but the ratio instantly prevents bad ha
 - **Dense models** read their entire active footprint on every token, so a 40 GB quantized model on an 800 GB/s machine tops out below 20 tokens per second.
 - **Mixture-of-Experts (MoE) models** keep the full model loaded in RAM but activate only a small slice per token, delivering dramatically higher speed as long as the machine has enough total memory to hold the full weights.
 
-For full hardware sizing and cost break-even numbers across local workstations and cloud GPUs, see [Local vs. Cloud Inference Break-Even](/blog/local-vs-cloud-inference) and [Three Ways to Run Open-Weight Models](/blog/three-ways-to-run-open-weight-models).
+For practical data-retention and private security trade-offs across cloud and self-hosted setups, see [Before You Sign That AI Software Contract](/blog/ai-vendor-data-liability-and-seat-compression) and [The Hidden Email Attack and Double-Charge Bug Inside Private AI](/blog/two-bugs-that-break-private-ai-workflows).
 
 ## Check two hidden traps before going live
 

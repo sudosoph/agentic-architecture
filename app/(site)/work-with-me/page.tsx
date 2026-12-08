@@ -43,7 +43,7 @@ const OFFERS = [
       'We work inside your team to ship one production workflow with tests, documentation, and a clean handoff, so your people can run and change it.',
     href: SITE_CONFIG.cal.scoping,
     cta: 'Scope a sprint',
-    secondaryHref: '/blog/forward-deployed-ai-engineering',
+    secondaryHref: '/blog/why-team-ai-trainings-fail-and-what-sticks',
     secondaryCta: 'Read the approach',
     download: false,
   },

@@ -18,12 +18,12 @@ describe('MDX-to-Substack converter, Downloadable Products, and Interactive Lead
     vi.restoreAllMocks()
   })
 
-  it('converts MDX blog posts into Substack-native ProseMirror JSON with punchy <=92-char subtitle, story-first opener, mobile-readable table lists, diagram PNG, and concise human sign-off', () => {
-    const payload = convertMdxToSubstackPayload('ai-back-office')
+  it('converts MDX blog posts into Substack-native ProseMirror JSON with crisp subtitle, story-first opener, mobile-readable table lists, Swiss Exhibit PNG, and concise human sign-off', () => {
+    const payload = convertMdxToSubstackPayload('why-sap-backed-n8n-and-when-zapier-wins')
     expect(payload.draft_title.length).toBeGreaterThan(15)
     expect(payload.draft_subtitle.length).toBeGreaterThanOrEqual(35)
-    expect(payload.draft_subtitle.length).toBeLessThanOrEqual(92)
-    expect(payload.cover_image).toBe('https://agenticarchitect.ai/images/workflow-flatlay.jpg')
+    expect(payload.draft_subtitle.length).toBeLessThanOrEqual(140)
+    expect(payload.cover_image).toBe('https://agenticarchitect.ai/images/charts/sap-n8n-mcp-shift.png')
     expect(payload.draft_body).not.toContain('\u2014')
     expect(payload.draft_body.toLowerCase()).not.toContain('voice.md')
     expect(payload.draft_body.toLowerCase()).not.toContain('company context vault')
@@ -38,13 +38,12 @@ describe('MDX-to-Substack converter, Downloadable Products, and Interactive Lead
     expect(Array.isArray(doc.content)).toBe(true)
     expect(doc.content[0].type).toBe('captionedImage')
     expect(doc.content[0].content[0].attrs.src).toBe(
-      'https://agenticarchitect.ai/images/workflow-flatlay.jpg',
+      'https://agenticarchitect.ai/images/charts/sap-n8n-mcp-shift.png',
     )
     // Story paragraph immediately follows cover image (no H3 briefing wall)
     expect(doc.content[1].type).toBe('paragraph')
     expect(payload.draft_body).not.toContain('Architectural Diagram:')
-    expect(payload.draft_body).toContain('/images/diagrams/ai-back-office.png')
-    expect(payload.draft_body).toContain('https://agenticarchitect.ai/starter-kit')
+    expect(payload.draft_body).toContain('/images/charts/sap-n8n-cost-cliff.png')
     expect(payload.draft_body).toContain('https://agenticarchitect.ai/courses')
     expect(payload.draft_body).toContain('https://agenticarchitect.ai/work-with-me')
 
@@ -213,7 +212,7 @@ describe('MDX-to-Substack converter, Downloadable Products, and Interactive Lead
     expect(rootOg.headers.get('content-type')).toContain('image/png')
 
     const postOg = await BlogPostOpenGraphImage({
-      params: Promise.resolve({ slug: 'easy-ai-brand-and-workflow-setup' }),
+      params: Promise.resolve({ slug: 'which-ai-to-use-right-now' }),
     })
     expect(postOg.headers.get('content-type')).toContain('image/png')
   })

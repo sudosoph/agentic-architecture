@@ -18,13 +18,13 @@ describe('Blog query compatibility, ContactForm 503 fallback, and OKLCH tokens',
     vi.restoreAllMocks()
   })
 
-  it('filters BlogPage cleanly for ?track=, legacy ?theme=local-models, ?tag=, and repeated array params', async () => {
+  it('filters BlogPage cleanly for ?track=, ?theme=, ?tag=, and repeated array params', async () => {
     const themeView = await BlogPage({
-      searchParams: Promise.resolve({ theme: 'local-models' }),
+      searchParams: Promise.resolve({ theme: 'agent-architecture' }),
     })
     const { container: c1, unmount: u1 } = render(themeView)
-    expect(c1.textContent).toContain('Local models')
-    expect(c1.querySelectorAll('a[href^="/blog/"]').length).toBeGreaterThanOrEqual(7)
+    expect(c1.textContent).toContain('Agent architecture')
+    expect(c1.querySelectorAll('a[href^="/blog/"]').length).toBeGreaterThanOrEqual(4)
     u1()
 
     const arrayTagView = await BlogPage({
@@ -33,14 +33,14 @@ describe('Blog query compatibility, ContactForm 503 fallback, and OKLCH tokens',
       }),
     })
     const { container: c2, unmount: u2 } = render(arrayTagView)
-    expect(c2.querySelectorAll('a[href^="/blog/"]').length).toBeGreaterThanOrEqual(3)
+    expect(c2.querySelectorAll('a[href^="/blog/"]').length).toBeGreaterThanOrEqual(2)
     u2()
 
     const trackView = await BlogPage({
       searchParams: Promise.resolve({ track: 'small-business' }),
     })
     const { container: c3, unmount: u3 } = render(trackView)
-    expect(c3.querySelectorAll('a[href^="/blog/"]').length).toBeGreaterThanOrEqual(10)
+    expect(c3.querySelectorAll('a[href^="/blog/"]').length).toBeGreaterThanOrEqual(6)
     u3()
   })
 

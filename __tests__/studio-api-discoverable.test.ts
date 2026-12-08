@@ -19,7 +19,7 @@ describe('/api/studio Discoverable Pack & Hybrid Channel Publishing', () => {
     const data = JSON.parse(raw)
     expect(data.configuredChannels.bluesky).toBe(true)
     expect(data.topics).toHaveLength(25)
-    expect(data.posts.length).toBeGreaterThanOrEqual(37)
+    expect(data.posts.length).toBeGreaterThanOrEqual(14)
   })
 
   it('generates deterministic omnichannel packs via generate-omnichannel-pack', async () => {

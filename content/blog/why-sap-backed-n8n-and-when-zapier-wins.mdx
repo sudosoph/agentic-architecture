@@ -1,134 +1,79 @@
 ---
-title: "Why SAP Just Backed n8n at $5.2 Billion"
+title: "Why SAP Just Paid $5.2B for a Workflow Tool (And When $20 Zapier Still Wins)"
 slug: why-sap-backed-n8n-and-when-zapier-wins
 publishedDate: "2026-12-02"
-subtitle: "What Zapier and Make still nail for $0 to $20, and where per-step AI pricing breaks."
-description: "What Zapier and Make still do great for free or cheap, how MCP killed the connector moat, and why multi-step AI loops are moving into private clouds."
+subtitle: "What Zapier and Make still nail for $0 to $20, how open standards eroded connector moats, and where per-step AI pricing breaks."
+description: "What Zapier and Make still do great for free or cheap, how MCP turned paid connectors into open plumbing, and why multi-step AI loops move into flat-rate private clouds."
 briefing:
-  - "Zapier Free (100 tasks) and Make Core ($9 to $16/mo for 10,000 credits) remain the smartest, fastest choice for simple 2-to-5 step non-sensitive automations."
-  - "The Model Context Protocol (MCP) crossed 21,000+ servers and 41% enterprise adoption, turning paid connector libraries into open commodity plumbing."
-  - "Multi-step AI agent loops burn ~20 steps per event, costing 10x to 20x more on per-step SaaS meters than on self-hosted VPC infrastructure."
+  - "Zapier Free and Make Core remain the fastest, cheapest choice for simple 2-to-5 step non-sensitive automations without touching a server."
+  - "The Model Context Protocol (MCP) turned proprietary connector libraries into an open standard adopted across major AI labs and enterprise tools."
+  - "Multi-step AI agent loops often burn 15 to 20 steps per event, turning per-step SaaS meters 10x more expensive than flat-rate self-hosted orchestration."
 track: "small-business"
 tags: ["workflows", "mcp", "economics", "sovereign-ai"]
 draft: false
 ---
 
-In May 2026, SAP invested in **n8n**, a fair-code workflow tool you can self-host, at a **$5.2 billion valuation**. That more than doubled n8n's valuation in seven months ([DevToolLab](https://devtoollab.com/blog/n8n-vs-zapier-vs-make) and [AYAutomate](https://www.ayautomate.com/blog/make-vs-n8n-vs-zapier)).
+When enterprise software giant SAP backed fair-code workflow engine **n8n** at a **$5.2 billion valuation**, it raised an obvious question. On paper, Zapier, Make, Workato, UiPath, and n8n all advertise AI steps, agent builders, and modern integrations.
 
-That is worth paying attention to because, on paper, every automation platform looks identical right now. Zapier, Make, Workato, UiPath, and n8n all advertise AI agents, LLM steps, and MCP support.
+If everyone ships the same buzzwords, why is enterprise capital suddenly repricing a self-hosted workflow tool?
 
-So if everyone has the same features, why is big enterprise capital suddenly repricing a self-hosted engine?
-
-To answer that fairly, you have to start with what existing SaaS tools still do genuinely well, and then look at the exact point where their pricing and data model break.
+To answer that fairly, start with what existing cloud automation tools still do genuinely well, and then look at the exact point where their billing and privacy model breaks.
 
 ## What Zapier and Make still nail for $0 to $20
 
-A lot of AI commentary loves declaring Zapier and Make dead. That is bad advice. For huge chunks of real business work, they are still the fastest, cheapest choice you can make.
+A lot of tech commentary loves declaring Zapier and Make obsolete. That is bad advice. For huge chunks of everyday business work, they remain the fastest, smartest choice you can make.
 
-Look at what their entry tiers actually give you without touching a server or writing a line of infrastructure code:
+Look directly at what their official entry plans give you without touching a server or hiring an engineer:
 
-- **Zapier Free ($0/mo)** gives you **100 tasks a month** for simple 2-step automations, like dropping a website form into Slack or logging a new calendar booking in a spreadsheet. **Zapier Professional (~$20 to $30/mo)** unlocks multi-step workflows, webhooks, and 750 tasks a month.
-- **Make Free ($0/mo)** includes **1,000 credits a month** across 2 active scenarios. **Make Core ($9 to $16/mo)** jumps straight to **10,000 credits a month**, unlimited scenarios, visual branching, and custom HTTP requests.
+- **[Zapier](https://zapier.com/pricing)** gives you a free tier (100 tasks/month) for simple two-step automations like dropping a web form into Slack, and a Professional tier starting around **$20 to $30/month** for multi-step flows and webhooks.
+- **[Make](https://www.make.com/en/pricing)** includes 1,000 free monthly credits and jumps to **10,000 credits/month** on its Core plan (roughly **$9 to $16/month**) with visual branching and HTTP calls.
 
-If you are a solo operator, a PM prototyping an internal alert, or a small team wiring up 2 to 5 simple steps on non-sensitive data, **use Zapier or Make**. Spinning up Docker containers and babysitting your own server to save $15 a month is a waste of your week.
+If you are a solo operator, a manager automating a weekly report ping, or a small team wiring 2 to 5 simple steps on non-sensitive data, **use Zapier or Make.** Babysitting Docker containers to save \$15 a month is a waste of your week.
 
-The problem only starts when you move from simple linear automations to **high-volume AI agents** and **sensitive enterprise data**.
+The problem only hits when you move from short linear triggers to **multi-step AI loops** and **confidential company data**.
 
-## Why connectors stopped being a moat
+## Why paid connector libraries stopped being a moat
 
-For ten years, Zapier and Make earned their margin by solving an annoying plumbing problem.
+For ten years, cloud automation tools earned their margin by solving annoying plumbing. If your company used 10 apps that needed to talk to 50 tools like Salesforce, Jira, Slack, and Google Workspace, somebody had to build and maintain hundreds of fragile integrations. Paying a monthly middleware bill beat spending engineering sprints fixing broken connections.
 
-If your team ran 10 apps that needed to talk to 50 business tools like Salesforce, Jira, Slack, and Postgres, somebody had to build and maintain 500 custom integrations. Paying a monthly middleware bill beat spending engineering sprints fixing broken OAuth tokens.
+The **[Model Context Protocol (MCP)](https://modelcontextprotocol.io/introduction)** flipped that math. It works like USB-C for AI tools. Instead of renting third-party connectors, software vendors and internal IT teams expose one open MCP server with standard tools, read-only context, and reusable prompts.
 
-The **Model Context Protocol (MCP)** flipped that math. It works like USB-C for AI tools. Instead of renting third-party connectors, any software vendor or internal IT team exposes one open **MCP Server** with three standard pieces:
-- **Tools:** actions the AI can run, like looking up a ticket or staging a draft
-- **Resources:** read-only context it can inspect, like a contract PDF or schema
-- **Prompts:** reusable workflow templates shipped alongside the system
+Once Anthropic, OpenAI, Google, and Microsoft converged around MCP and moved governance under open foundation stewardship, having thousands of prebuilt third-party connectors stopped being an untouchable moat and started becoming table stakes.
 
-After Anthropic launched MCP and OpenAI, Google, and Microsoft adopted it, Anthropic donated the protocol to the **Linux Foundation's Agentic AI Foundation** in December 2025 ([AAIF analysis](https://ailog.page/why-anthropic-gave-mcp-to-the-linux-foundation-and-what-it-means-for-ai)). By mid-2026, public registries crossed **21,000+ MCP servers** with **41% enterprise adoption** ([MCP Timeline](https://gingerlabs.ai/blog/mcp-adoption-timeline) and [Enterprise Standard Report](https://www.beri.net/article/mcp-enterprise-standard-2026)).
+## The Per-Step Cliff: where metered pricing breaks
 
-<figure class="editorial-figure">
-  <svg viewBox="0 0 720 210" role="img" aria-label="Comparison of legacy SaaS middleware connectors versus open MCP servers and flat-rate private orchestration">
-    <rect x="12" y="16" width="326" height="176" rx="6" fill="#F7F8FA" stroke="#DCE0E6" />
-    <text x="28" y="42" fill="#5D6472" font-size="11" font-weight="600">BEFORE MCP · PAID MIDDLEWARE (M x N)</text>
-    <rect x="28" y="60" width="84" height="44" rx="5" fill="#FFFFFF" stroke="#DCE0E6" />
-    <text x="44" y="86" fill="#15181E" font-size="12" font-weight="600">AI App</text>
-    <line x1="112" y1="82" x2="136" y2="82" stroke="#5D6472" stroke-width="1.5" />
-    <rect x="136" y="54" width="96" height="58" rx="5" fill="#FFFFFF" stroke="#5D6472" />
-    <text x="148" y="78" fill="#15181E" font-size="11" font-weight="600">SaaS Glue</text>
-    <text x="148" y="96" fill="#5D6472" font-size="10">Per-step tax</text>
-    <line x1="232" y1="70" x2="256" y2="62" stroke="#5D6472" stroke-width="1.5" />
-    <line x1="232" y1="82" x2="256" y2="82" stroke="#5D6472" stroke-width="1.5" />
-    <line x1="232" y1="94" x2="256" y2="104" stroke="#5D6472" stroke-width="1.5" />
-    <rect x="256" y="48" width="66" height="24" rx="4" fill="#FFFFFF" stroke="#DCE0E6" />
-    <text x="276" y="64" fill="#15181E" font-size="10">CRM</text>
-    <rect x="256" y="74" width="66" height="24" rx="4" fill="#FFFFFF" stroke="#DCE0E6" />
-    <text x="275" y="90" fill="#15181E" font-size="10">Docs</text>
-    <rect x="256" y="100" width="66" height="24" rx="4" fill="#FFFFFF" stroke="#DCE0E6" />
-    <text x="279" y="116" fill="#15181E" font-size="10">DB</text>
-    <text x="28" y="166" fill="#5D6472" font-size="11">Data exits VPC + metered per step</text>
-    <rect x="364" y="16" width="344" height="176" rx="6" fill="#F4FBF8" stroke="#1E6B52" />
-    <text x="380" y="42" fill="#1E6B52" font-size="11" font-weight="600">WITH MCP · OPEN STANDARD (M + N)</text>
-    <rect x="380" y="60" width="98" height="44" rx="5" fill="#FFFFFF" stroke="#1E6B52" />
-    <text x="392" y="80" fill="#15181E" font-size="11" font-weight="600">VPC Engine</text>
-    <text x="392" y="95" fill="#1E6B52" font-size="10">n8n or code</text>
-    <line x1="478" y1="82" x2="504" y2="82" stroke="#1E6B52" stroke-width="1.5" />
-    <rect x="504" y="60" width="76" height="44" rx="5" fill="#1E6B52" stroke="#1E6B52" />
-    <text x="524" y="86" fill="#FFFFFF" font-size="12" font-weight="600">MCP</text>
-    <line x1="580" y1="70" x2="608" y2="60" stroke="#1E6B52" stroke-width="1.5" />
-    <line x1="580" y1="82" x2="608" y2="82" stroke="#1E6B52" stroke-width="1.5" />
-    <line x1="580" y1="94" x2="608" y2="106" stroke="#1E6B52" stroke-width="1.5" />
-    <rect x="608" y="48" width="86" height="24" rx="4" fill="#FFFFFF" stroke="#1E6B52" />
-    <text x="618" y="64" fill="#15181E" font-size="10">CRM Server</text>
-    <rect x="608" y="74" width="86" height="24" rx="4" fill="#FFFFFF" stroke="#1E6B52" />
-    <text x="618" y="90" fill="#15181E" font-size="10">VPC DB</text>
-    <rect x="608" y="100" width="86" height="24" rx="4" fill="#FFFFFF" stroke="#1E6B52" />
-    <text x="618" y="116" fill="#15181E" font-size="10">Tickets</text>
-    <text x="380" y="166" fill="#1E6B52" font-size="11" font-weight="600">Flat infra cost + data stays inside your VPC</text>
-  </svg>
-  <figcaption>Figure 1: MCP removes the third-party connector tax so self-hosted workflows plug directly into internal and vendor tools.</figcaption>
-</figure>
+Once connectors stop locking you in, the billing unit decides everything.
 
-Notice what drops out on the right side of that diagram: the middleman. Once your core tools speak MCP natively, having thousands of prebuilt connectors stops being a moat and becomes table stakes.
+Traditional automations were short straight lines. A new form arrives, a spreadsheet row gets added, and Slack posts a ping. That is **3 steps**.
 
-## Where per-step pricing breaks
-
-Once connectors stop locking you in, the billing model becomes the deciding factor.
-
-Traditional workflows were short straight lines. A customer emails support, a ticket opens, and Slack posts a ping. That is **3 steps**.
-
-A real AI workflow does far more work per event. Take a customer contract escalation: the workflow classifies urgency, pulls CRM and SLA records in parallel, parses an attached PDF, drafts a reply, checks whether the draft cited a real contract clause, retries once if a citation is missing, stages a Gmail draft, and logs the cost.
+A real AI workflow does far more work on a single event. Take a customer escalation: the workflow classifies urgency, pulls account notes and past tickets, reads an attached document, drafts a reply, verifies that every claim matches company policy, retries once if a check fails, stages a draft in Gmail, and logs the run.
 
 ![Per-step pricing works at 3 steps and breaks at 20 across 5,000 monthly AI runs](/images/charts/sap-n8n-cost-cliff.png)
 
-One customer email now triggers **about 20 billable steps**. Multiply that across 5,000 monthly escalations (roughly 100,000 steps) and compare the real monthly bills:
+One incoming message now triggers **around 20 billable steps**. Multiply that across 5,000 monthly runs (roughly 100,000 steps) and compare official billing models:
 
-| Platform | How You Are Billed | ~5,000 AI Escalations / mo | Where Your Data Runs |
-|---|---|---|---|
-| **Zapier** | Per action step | **$700 to $1,000+/mo** | Zapier's shared cloud |
-| **Make** | Per module credit | **$300 to $500/mo** | Make's shared cloud |
-| **Self-Hosted n8n** | Flat server rent (whole 20-step loop = 1 run) | **~$24 to $80/mo** | Your own private VPC |
-| **Workato / UiPath** | Enterprise platform license | Annual IT contract | Governed cloud or on-prem |
+| Platform | How You Are Billed | ~5,000 Multi-Step AI Runs / mo | Where Your Data Runs |
+| :--- | :--- | :--- | :--- |
+| **[Zapier](https://zapier.com/pricing)** | Per action step | **Hundreds to $1,000+/mo** at 100K tasks | Zapier's multi-tenant cloud |
+| **[Make](https://www.make.com/en/pricing)** | Per module credit | **Roughly $100 to $500/mo** depending on retries | Make's multi-tenant cloud |
+| **[Self-Hosted n8n](https://n8n.io/pricing/)** | Flat server rent (whole 20-step loop = 1 execution) | **~$20 to $80/mo** in plain cloud compute | Your own private VPC |
+| **Workato / UiPath** | Enterprise platform contract | Custom annual license | Governed cloud or on-prem |
 
-*(Ranges synthesized from 2026 pricing benchmarks across [NodeWave](https://www.nodewave.io/blog/make-vs-zapier-vs-n8n), [PricePulse](https://www.getpricepulse.com/blog/automation-tools-pricing-guide-2026.html), and [Layer3Labs](https://www.layer3labs.io/comparisons/zapier-vs-n8n).)*
+It is the exact same economic shift that forced mobile carriers from per-text plans to unlimited data. Per-step pricing makes total sense for occasional 3-step triggers, and breaks down the moment AI loops run 20 steps at a time and retry whenever an external service hiccups. That same compounding cost trap hits model APIs too, broken down in [How One Stuck AI Loop Burns $500 While You Sleep](/blog/token-budgeting-for-startups).
 
-It is the same shift we saw when mobile carriers moved from per-text plans to unlimited data. Per-step pricing makes total sense for occasional 3-step triggers, and falls apart the moment AI loops run 20 steps at a time and retry whenever an API flakes. That same compounding cost trap shows up on model APIs too, which I break down in [Why AI Bills Spike Overnight](/blog/token-budgeting-for-startups).
+## Three clear lanes instead of one winner
 
-## Three distinct lanes
+Because of that split, the workflow market is sorting cleanly into three lanes:
 
-Because of that split, the workflow market is sorting itself into three clear lanes rather than one winner-take-all race:
-
-1. **Fast, lightweight glue (Zapier and Make):** Still the right pick for low-volume, non-sensitive automations where getting live in ten minutes matters more than unit cost.
-2. **Enterprise governance (UiPath and Workato):** Neither got wiped out because CISOs will not let unmanaged agents touch ERPs or financial systems. **UiPath** hit ~$1.90B ARR and its first full-year GAAP profit in FY2026 by pairing legacy automation with **Maestro**, MCP, and on-prem compliance ([Automation Atlas](https://automationatlas.io/tools/uipath)). **Workato** made the same play with governed Enterprise MCP skills ([Workato](https://www.workato.com/the-connector/rpa-to-agentic-ai-japan)).
-3. **Sovereign VPC orchestration (Self-hosted n8n and custom code):** Winning teams that run multi-step AI loops at scale and refuse to route sensitive customer or ERP data through multi-tenant SaaS middleware. That is the exact bet behind SAP's $5.2B valuation of n8n, and it pairs directly with the vendor retention trade-offs in [AI Vendor Data Liability and Seat Compression](/blog/ai-vendor-data-liability-and-seat-compression).
+1. **Fast, lightweight glue (Zapier and Make):** Still the right call for low-volume, non-sensitive automations where shipping in ten minutes matters more than unit cost.
+2. **Enterprise governance (UiPath and Workato):** Big companies still pay for strict audit logs, role controls, and IT governance around ERP and financial systems.
+3. **Private flat-rate orchestration (Self-hosted n8n and lightweight code):** Winning teams that run high-volume AI loops or refuse to route sensitive client and employee records through third-party middleware.
 
 ## The simple rule of thumb
 
-You do not need to pick a side out of ideology. Just match the tool to the job:
+Do not pick a workflow tool out of ideology. Match the billing model to the job:
 
-- **Under 5 steps, low volume, non-sensitive data:** Start on Zapier or Make for $0 to $20 a month and ship today.
-- **Multi-step AI loops, high volume, or private customer data:** Move into your own private cloud on self-hosted n8n or lightweight code before per-step fees and security reviews catch up with you. If you are planning that migration for a larger team, see how I scope private stacks on [Work With Me](/work-with-me).
+- **Under 5 steps, low volume, non-sensitive data:** Start on Zapier or Make for \$0 to \$20 a month and ship this afternoon.
+- **Multi-step AI loops, steady volume, or private customer data:** Move into your own private cloud on self-hosted n8n or simple code before per-step fees and security reviews catch up with you.
 
-There is one big catch, though. Moving an AI workflow into your own private VPC fixes the monthly bill overnight, but it introduces two sneaky security and reliability bugs if you wire it up casually.
-
-In Part 2, [Two Bugs That Break Private AI Workflows](/blog/two-bugs-that-break-private-ai-workflows), we look at both failure modes visually and walk through the surprisingly small set of guardrails that stop them. And if you want to see how this same agentic shift is rewiring consumer purchasing, read [How AI Agents Actually Shop](/blog/how-ai-agents-actually-shop).
+There is one big catch, though. Moving a workflow into your own private network fixes the monthly bill immediately, but introduces two sneaky security and duplicate-run bugs if wired up casually. Read Part 2, [The Hidden Email Attack and Double-Charge Bug Inside Private AI](/blog/two-bugs-that-break-private-ai-workflows), or check our [free plain-English courses](/courses) to map which workflows belong where.

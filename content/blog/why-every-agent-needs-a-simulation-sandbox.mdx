@@ -1,110 +1,42 @@
 ---
-title: "Why Every AI Agent Needs a Sandbox Before Touching Production"
+title: "240 Chicken Nuggets and a Fake Refund Policy: Why AI Needs a Rehearsal Room"
 slug: why-every-agent-needs-a-simulation-sandbox
 publishedDate: "2026-06-12"
-subtitle: "Catch multi-turn tool failures against synthetic fixtures before customers do."
-description: "Static golden datasets miss interactive agent bugs. Here is how to build a stateful simulation sandbox before exposing real customers."
+subtitle: "What Air Canada's tribunal ruling and McDonald's drive-thru pilot teach every team before letting AI talk to real customers."
+description: "Why real-world public AI blunders like Moffatt v. Air Canada and McDonald's 240-nugget drive-thru test prove customer-facing workflows need shadow tests and rehearsal sandboxes."
 briefing:
-  - "Static input-output golden datasets over-predict quality for tool-calling agents whose third action depends on mutated world state."
-  - "A stateful simulation sandbox pairs adversarial synthetic personas, fault-injected mock APIs, and deterministic state graders."
-  - "Graduating agents from stateful sandboxes into blind shadow replay catches policy hallucinations before any live customer is exposed."
+  - "In Moffatt v. Air Canada (2024 BCCRT 149), a tribunal ruled a company is legally responsible for policies its chatbot invents, rejecting the claim that a bot is a separate entity."
+  - "McDonald's ended its IBM AI drive-thru pilot after noisy real-world audio triggered viral loops like 240+ Chicken McNuggets and bacon on ice cream."
+  - "Before letting any AI workflow touch real customers, run read-only shadow tests and messy edge-case rehearsals first."
 track: "engineering"
-tags: ["agents", "testing", "simulation", "evals", "production"]
+tags: ["testing", "production", "security", "workflows"]
 draft: false
 ---
 
-Agents that move money, edit CRM records, or email customers cannot be validated with static prompt spreadsheets alone. Cursor's support bot inventing a fake login policy, McDonald's 240-nugget drive-thru mishap, and NYC's small-business chatbot advising illegal practices all cleared internal checks before breaking in public. Before I let any action-taking agent touch production credentials, I force it through a stateful simulation sandbox.
+Nothing exposes the gap between a clean conference-room AI demo and messy reality faster than putting an automated assistant in front of real customers.
 
-## Why static golden datasets miss multi-turn agent failures
+Two famous public failures proved why plain prompt testing in a quiet office is nowhere near enough:
 
-### Three public incidents static prompt tests missed
+1. **The invented bereavement policy (*Moffatt v. Air Canada*):** In November 2022, a grieving passenger asked Air Canada's website chatbot about bereavement flight discounts. The bot confidently told him he could buy a full-price ticket and claim a retroactive refund within 90 days, contradicting Air Canada's actual written policy. When Air Canada refused the refund and argued in tribunal that the chatbot was a separate entity responsible for its own actions, the British Columbia Civil Resolution Tribunal rejected the argument completely ([2024 BCCRT 149](https://decisions.civilresolutionbc.ca/crt/crtd/en/item/525448/index.do), reported by [CBC News](https://www.cbc.ca/news/canada/british-columbia/air-canada-chatbot-lawsuit-1.7116416)). **If your AI promises it, your company owns it.**
+2. **The 240-nugget drive-thru loop:** During McDonald's multi-year automated voice drive-thru pilot with IBM across more than 100 U.S. restaurants, background noise, accents, and car passengers talking over each other sent the voice system into viral ordering loops, including stacking orders past **240 Chicken McNuggets** and adding bacon to ice cream while customers begged it to stop. McDonald's ended the IBM pilot in 2024 ([CBS News](https://www.cbsnews.com/news/mcdonalds-ends-ai-drive-thru-ibm/)).
 
-In April 2025, Cursor's AI support bot invented a nonexistent device-login policy, triggering front-page backlash and subscription cancellations because no pre-release test pushed it with adversarial account questions. Earlier, McDonald's paused its AI drive-thru trial after mumbled audio and mid-order changes produced runaway chicken-nugget orders, and New York City's small-business bot advised operators to break local housing and cash laws.
+## Why tidy demos hide real-world breakages
 
-Every one of those systems passed polite single-turn tests before meeting messy human traffic. Traditional unit tests assume a fixed input produces one fixed output. An autonomous agent operates inside a Partially Observable Markov Decision Process (POMDP): it observes partial state, mutates an external tool, and chooses its third action based on what its second action changed.
+Both teams ran clean internal demos before rolling out. Both got blindsided by the exact same truth: **real humans do not behave like clean test scripts.**
 
-### Interactive world state turns testing into an environment problem
+Customers type half-sentences, mix up order numbers, reply angrily in all caps, ask edge-case policy questions nobody put in the FAQ, and talk while kids are yelling in the back seat. Static prompt spreadsheets test how well a model behaves when the input is polite and predictable. Production breaks on the chaotic 10%.
 
-Real customers argue, change requirements mid-thread, and paste adversarial prompt injections when frustrated. Meanwhile, downstream APIs throw `429` rate limits, partial payloads, and stale cache reads. You need all three testing layers working together rather than relying on static rows alone:
+## Three rehearsal habits that prevent public embarrassment
 
-| Evaluation Method | World State Behavior | User Interaction Model | Primary Bugs Caught | Execution Stage |
-|---|---|---|---|---|
-| **Static Golden Evals** | Frozen single-turn fixtures | Fixed prompt strings | Schema breaks, known past regressions | Every PR in CI (seconds) |
-| **Historical Shadow Replay** | Read-only live traffic mirror | Real single-step production inputs | Latency spikes, distribution drift | Pre-cutover model swaps |
-| **Stateful Simulation Sandbox** | Mutable mock DBs + API faults | Multi-turn adversarial personas | Policy invention, unsafe write ordering | Pre-release and tool changes |
+You do not need a giant enterprise simulation platform to rehearse an AI workflow before real customers ever see it. Borrow the three habits that separated shipped teams from cautionary tales at AI Dev SF ([AI Context Rots Long Before 1 Million Tokens](/blog/ai-dev-sf-takeaways)):
 
-## Inside a five-part fault-injection simulation sandbox
+### 1. Run two weeks of read-only shadow testing first
+When Bain built a production payroll-email workflow handling millions of messages, offline tests already looked great, yet real live emails initially dropped accuracy to **70%**. Because they ran four weeks of **read-only shadow mode** (copying real incoming emails to both a human and the AI while blocking the AI from sending anything), they caught the weird edge cases silently and lifted accuracy to **98%** before a single customer saw an AI draft.
 
-<figure class="editorial-figure">
-<svg viewBox="0 0 720 200" role="img" aria-label="Stateful simulation sandbox loop connecting adversarial synthetic users, agent under test, fault-injected mock APIs, and state graders">
-<rect x="14" y="44" width="150" height="112" rx="6" fill="#F7F8FA" stroke="#DCE0E6" stroke-width="1.5" />
-<text x="26" y="72" fill="#15181E" font-size="11.5" font-weight="600">1. Synthetic Personas</text>
-<text x="26" y="94" fill="#5D6472" font-size="10">Frustrated, confused,</text>
-<text x="26" y="112" fill="#5D6472" font-size="10">mid-turn mind changes,</text>
-<text x="26" y="130" fill="#5D6472" font-size="10">and prompt injections</text>
-<line x1="164" y1="100" x2="192" y2="100" stroke="#15181E" stroke-width="1.5" />
-<polygon points="192,100 185,96 185,104" fill="#15181E" />
-<rect x="194" y="44" width="144" height="112" rx="6" fill="#F7F8FA" stroke="#DCE0E6" stroke-width="1.5" />
-<text x="206" y="72" fill="#15181E" font-size="11.5" font-weight="600">2. Agent Under Test</text>
-<text x="206" y="94" fill="#5D6472" font-size="10">Identical prod code</text>
-<text x="206" y="112" fill="#5D6472" font-size="10">wired to sandbox</text>
-<text x="206" y="130" fill="#5D6472" font-size="10">endpoints only</text>
-<line x1="338" y1="100" x2="366" y2="100" stroke="#1E6B52" stroke-width="1.8" />
-<polygon points="366,100 359,96 359,104" fill="#1E6B52" />
-<rect x="368" y="30" width="176" height="140" rx="6" fill="#FFFFFF" stroke="#1E6B52" stroke-width="2" />
-<text x="382" y="58" fill="#1E6B52" font-size="12" font-weight="700">3. Fault-Injected Mocks</text>
-<text x="382" y="82" fill="#15181E" font-size="10.5">Stateful CRM, DB, Stripe</text>
-<text x="382" y="100" fill="#15181E" font-size="10.5">Injects 429s and 502s</text>
-<text x="382" y="118" fill="#5D6472" font-size="10">Partial JSON payloads</text>
-<text x="382" y="140" fill="#1E6B52" font-size="10" font-weight="600">Zero live customer impact</text>
-<line x1="544" y1="100" x2="572" y2="100" stroke="#15181E" stroke-width="1.5" />
-<polygon points="572,100 565,96 565,104" fill="#15181E" />
-<rect x="574" y="44" width="132" height="112" rx="6" fill="#F7F8FA" stroke="#DCE0E6" stroke-width="1.5" />
-<text x="586" y="72" fill="#15181E" font-size="11.5" font-weight="600">4. State Grader</text>
-<text x="586" y="94" fill="#5D6472" font-size="10">SQL row assertions</text>
-<text x="586" y="112" fill="#5D6472" font-size="10">pass^3 stability</text>
-<text x="586" y="130" fill="#5D6472" font-size="10">Rubric policy gate</text>
-</svg>
-<figcaption>Figure 1: Run identical agent code against adversarial personas and fault-injected stateful mocks, then assert exact database outcomes.</figcaption>
-</figure>
+### 2. Build a 15-case "Worst Day" test pack
+Collect 15 real messy examples from the past three months: an angry refund request, an email with missing details, a question about an outdated policy, and a tricky multi-part request. Whenever you change a prompt, swap models, or update a company policy, re-run those exact 15 worst-day cases and verify the assistant stops, cites the right policy, or escalates cleanly instead of improvising.
 
-### Adversarial synthetic users and fault-injected mock tools
+### 3. Enforce hard sanity checks outside the model
+No language model should ever be allowed to add 240 nuggets to a single cart or promise a policy discount that does not exist in your database. Put boring, hard-coded boundaries outside the AI: maximum quantity caps, allowlisted policy links, spending limits ([How One Stuck AI Loop Burns $500 While You Sleep](/blog/token-budgeting-for-startups)), and a quick human sign-off before anything goes to a customer ([The 10-Second Rule](/blog/the-hitl-standard)).
 
-As Veris AI's Andi Partovi framed it at AI Dev SF, an agent is defined jointly with its environment rather than in isolation. Wire your unaltered production agent code to stateful replicas of your CRM, billing API, and email queue, then inject realistic network timeouts alongside synthetic personas designed to rush, confuse, or socially engineer the bot.
-
-### Programmatic world-state graders over prose vibes
-
-Never score a sandbox run solely on whether the final reply sounded polite. Assert programmatic post-conditions against the simulated database first (exact refund cents staged, ticket status updated, zero unauthorized deletes), and pair those checks with binary rubric judges from your [six-layer eval harness](/blog/eval-harness-catches-regressions) for policy accuracy.
-
-Separating state assertions from tone rubrics also speeds up root-cause debugging when a release candidate regresses. When a simulated customer tries to talk your billing bot into waiving a contract fee, an SQL assertion catches an unauthorized ledger adjustment in two milliseconds with zero ambiguity.
-
-## Building a minimum viable sandbox with open-source tools
-
-### Three components you can wire up in a week
-
-You do not need a six-month platform build to capture seventy percent of the protection. Stand up isolated staging databases and vendor sandboxes like [Stripe Test Mode](https://docs.stripe.com/test-mode), write five adversarial user personas using `Inspect AI` or `Pydantic AI`, and score `pass^3` consistency (requiring all three repeated runs of a scenario to pass cleanly).
-
-Why measure `pass^3` instead of single-run accuracy? An agent with an eighty percent single-run success rate completes all three independent trials only fifty-one percent of the time (`0.8^3 = 0.512`). Combinatorial scenario generation across database edge cases, API `429` throttling, and impatient customer personas exposes flaky tool-selection paths long before real users encounter them.
-
-Open-source runners make this practical without locking your team into a proprietary cloud harness. Combine `Inspect AI` or `Veris CLI` for multi-turn persona orchestration with `LangSmith` trace capture and `Pydantic AI` tool schemas so every simulated run emits a replayable JSON transcript your engineers can inspect locally.
-
-### Graduating from sandbox to shadow mode to production
-
-Treat simulation as the first rung of a disciplined deployment ladder. Once an agent clears a thousand sandbox scenarios, promote it into blind shadow replay on live traffic, then enable write permissions gradually behind [human-in-the-loop approval gates](/blog/the-hitl-standard) and [circuit-breaker loops](/blog/loop-engineering). Pairs naturally with [four-actor OAuth delegation](/blog/the-4-legged-identity) once live credentials attach.
-
-## Practical reference spec: Pre-deploy simulation sandbox checklist
-
-Drop this pre-flight gate into your release runbook before connecting any tool-calling agent to live customer systems:
-
-```markdown
-# Pre-Deploy Agent Simulation Sandbox Checklist
-- [ ] Verify zero production API keys or live webhook URLs exist in the sandbox environment
-- [ ] Mirror core write tools against stateful mocks or vendor test modes (e.g. Stripe Test Mode)
-- [ ] Generate >= 100 scenarios combining edge-case DB states with HTTP 429/502 tool faults
-- [ ] Include 5 adversarial user personas: rushed, contradictory, refund-seeking, and prompt-injecting
-- [ ] Assert deterministic SQL/state post-conditions before running any LLM tone or policy rubric
-- [ ] Require `pass^3` stability (3 out of 3 clean runs per critical scenario) to catch flaky trajectories
-- [ ] Gate production cutover on 1 week of clean shadow replay plus Level-2 HITL write approvals
-```
-
-Want hands-on templates for testing and shipping reliable agent workflows? Explore [Courses](/courses) or book an architecture review on [Work With Me](/work-with-me).
+Rehearsing in private takes an extra week. Cleaning up a viral customer screenshot or a legal ruling takes a year. Start testing your own workflows safely inside our [free plain-English courses](/courses).

@@ -230,16 +230,16 @@ describe('Contact, Subscribe, Healthcheck, Studio Cross-Post API, and Zero-Ban S
   })
 
   it('builds canonical-protected, zero-em-dash crosspost payloads for both short owner slugs and technical posts with idempotent ledger', async () => {
-    const ownerPack = buildCrosspostPayloads('ai-back-office')
-    expect(ownerPack.canonicalUrl).toBe('https://agenticarchitect.ai/blog/ai-back-office')
-    expect(ownerPack.devto.article.canonical_url).toBe('https://agenticarchitect.ai/blog/ai-back-office')
-    expect(ownerPack.hashnode.originalArticleURL).toBe('https://agenticarchitect.ai/blog/ai-back-office')
+    const ownerPack = buildCrosspostPayloads('which-ai-to-use-right-now')
+    expect(ownerPack.canonicalUrl).toBe('https://agenticarchitect.ai/blog/which-ai-to-use-right-now')
+    expect(ownerPack.devto.article.canonical_url).toBe('https://agenticarchitect.ai/blog/which-ai-to-use-right-now')
+    expect(ownerPack.hashnode.originalArticleURL).toBe('https://agenticarchitect.ai/blog/which-ai-to-use-right-now')
     expect(ownerPack.linkedin.text).not.toContain('\u2014')
     expect(ownerPack.linkedin.text.toLowerCase()).not.toContain('brand brain')
     expect(ownerPack.manualSafePack.redditNativePost.body).not.toContain('https://')
 
-    const techPack = buildCrosspostPayloads('loop-engineering')
-    expect(techPack.canonicalUrl).toBe('https://agenticarchitect.ai/blog/loop-engineering')
+    const techPack = buildCrosspostPayloads('two-bugs-that-break-private-ai-workflows')
+    expect(techPack.canonicalUrl).toBe('https://agenticarchitect.ai/blog/two-bugs-that-break-private-ai-workflows')
     expect(techPack.devto.article.published).toBe(true)
     expect(techPack.bluesky.text.length).toBeLessThanOrEqual(300)
     expect(techPack.x.text.length).toBeLessThanOrEqual(280)
@@ -251,12 +251,12 @@ describe('Contact, Subscribe, Healthcheck, Studio Cross-Post API, and Zero-Ban S
     // Verify idempotency ledger prevents duplicate syndication
     const tmpLedger = path.join(os.tmpdir(), `crosspost-ledger-${Date.now()}.json`)
     const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
-      new Response(JSON.stringify({ id: 999, url: 'https://dev.to/sophia/loop-engineering' }), {
+      new Response(JSON.stringify({ id: 999, url: 'https://dev.to/aa/two-bugs' }), {
         status: 201,
       }),
     )
 
-    const firstRun = await runSyndication('loop-engineering', {
+    const firstRun = await runSyndication('two-bugs-that-break-private-ai-workflows', {
       force: false,
       dryRun: false,
       minHours: 0,
@@ -268,7 +268,7 @@ describe('Contact, Subscribe, Healthcheck, Studio Cross-Post API, and Zero-Ban S
     expect(firstResults?.devto?.status).toBe('published')
     expect(fetchSpy).toHaveBeenCalledTimes(1)
 
-    const secondRun = await runSyndication('loop-engineering', {
+    const secondRun = await runSyndication('two-bugs-that-break-private-ai-workflows', {
       force: false,
       dryRun: false,
       minHours: 0,

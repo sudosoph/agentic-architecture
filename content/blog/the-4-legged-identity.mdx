@@ -1,109 +1,52 @@
 ---
-title: "OAuth Was Built for Three Actors. AI Agents Are the Fourth."
+title: "Your AI Agent Is Using Your Login Like an Intern With the Company Card"
 slug: the-4-legged-identity
 publishedDate: "2026-06-22"
-subtitle: "How RFC 8693 token exchange restores per-user audit trails when agents call APIs."
-description: "Classical OAuth breaks when an AI agent acts between users and APIs. Here is how RFC 8693 token exchange restores per-user auditability."
+subtitle: "Why handing an AI assistant your personal API key or full Google login breaks security and audit logs, explained in plain English."
+description: "Why classical three-party OAuth breaks when AI agents act on your behalf, why shared admin keys are dangerous, and how scoped delegation keeps permissions safe."
 briefing:
-  - "Handing an AI agent a shared service key erases user identity at downstream APIs and grants every prompt-injected turn union permissions."
-  - "RFC 8693 OAuth 2.0 Token Exchange binds both the human subject_token and the acting agent actor_token into an audience-scoped credential."
-  - "Selecting an identity provider with native token exchange earns enterprise security sign-off and EU AI Act audit lineage."
+  - "Traditional OAuth was built for three actors (you, an app, and a login server). Adding an autonomous AI agent creates a fourth actor that breaks old permission assumptions."
+  - "Connecting an AI tool with full read-write-send access is like handing a day-one intern your personal badge and company credit card with no spending limit."
+  - "Safe setups use narrow, task-specific permissions (read + draft only), short-lived tokens, and clear logs showing which human approved which agent action."
 track: "engineering"
-tags: ["identity", "oauth", "agents", "mcp", "security"]
+tags: ["identity", "oauth", "security", "mcp"]
 draft: false
 ---
 
-Classical OAuth solved three-party authorization between a user, an application, and an identity provider cleanly for a decade. Adding an autonomous agent and an MCP server introduces a fourth actor, causing downstream APIs to see a shared bot credential instead of the originating human. Fixing that blind spot with [RFC 8693](https://datatracker.ietf.org/doc/html/rfc8693) token exchange is what separates regulated deployments from stalled pilots.
+Imagine hiring a smart summer intern on Monday morning and, instead of setting up an intern account with limited access, you hand them your personal laptop login, your corporate credit card, and your email password so they can "get stuff done faster."
 
-## Why adding an AI agent breaks classical three-legged OAuth
+Nobody would run a real office that way. Yet that is **exactly** how thousands of teams are connecting AI agents to Gmail, Slack, Google Drive, and CRMs right now.
 
-In classical three-legged OAuth, a user authorizes an app, the identity provider (IdP) mints a user-scoped token, and the downstream API sees both who is acting and which app called it. Insert an AI orchestrator and a remote [Model Context Protocol server](/blog/mcp-101) into the middle, and the triangle turns into a four-actor chain: User to Agent to MCP Server to Downstream API.
+## Why logins break when software acts for you
 
-### How shared credentials create union permissions and blind audit logs
+For more than a decade, modern sign-in (known to engineers as **OAuth 2.0**, standardized in [RFC 6749](https://datatracker.ietf.org/doc/html/rfc6749)) assumed **three actors**:
 
-When an MCP server authenticates downstream using a single static service credential, three security guarantees collapse simultaneously. First, the server must hold permissions broad enough for every employee's tasks, granting every prompt-injected session the union of everyone's access. Second, cross-tenant bugs can leak another user's records, while API audit logs record only the bot's service account rather than the originating human.
+1. **You** (the human user)
+2. **The app** (for example, a calendar tool you clicked Allow on)
+3. **The service holding your data** (for example, Google or Salesforce)
 
-### Why three common production workarounds fail at scale
+When you add an **AI agent** that decides which tools to call on its own, a **fourth actor** enters the room:
 
-Most teams initially reach for one of three flawed shortcuts. Static client credentials erase user identity completely. Upfront pre-injected token bundles fail whenever an agent selects tools dynamically at runtime. And out-of-band login popups wreck multi-step workflows with constant browser interrupts. Per-hop token exchange is the only architecture that scales cleanly.
+**You -> The AI Agent -> Tool Connector (MCP) -> Your Company Data**
 
-## How RFC 8693 delegated token exchange preserves user lineage
+Suddenly, every security assumption gets fuzzy. When the agent queries your CRM or creates a draft, the audit log just shows *your* name. If the agent gets tricked by a hidden prompt injection inside an incoming email ([OWASP LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)) and tries to forward sensitive files, the mail server thinks **you** personally clicked Send because the bot is wearing your badge.
 
-<figure class="editorial-figure">
-<svg viewBox="0 0 720 200" role="img" aria-label="Four-actor OAuth token exchange flow binding human subject token and agent actor token into an audience-scoped API credential">
-<rect x="14" y="52" width="118" height="96" rx="6" fill="#F7F8FA" stroke="#DCE0E6" stroke-width="1.5" />
-<text x="26" y="82" fill="#15181E" font-size="11.5" font-weight="600">1. Human User</text>
-<text x="26" y="102" fill="#5D6472" font-size="10">Signs in via SSO</text>
-<text x="26" y="120" fill="#5D6472" font-size="10">Mints subject_token</text>
-<line x1="132" y1="100" x2="158" y2="100" stroke="#15181E" stroke-width="1.5" />
-<polygon points="158,100 151,96 151,104" fill="#15181E" />
-<rect x="160" y="52" width="142" height="96" rx="6" fill="#F7F8FA" stroke="#DCE0E6" stroke-width="1.5" />
-<text x="172" y="82" fill="#15181E" font-size="11.5" font-weight="600">2. Agent and MCP</text>
-<text x="172" y="102" fill="#5D6472" font-size="10">Attaches own</text>
-<text x="172" y="120" fill="#5D6472" font-size="10">actor_token ID</text>
-<line x1="302" y1="100" x2="328" y2="100" stroke="#1E6B52" stroke-width="1.8" />
-<polygon points="328,100 321,96 321,104" fill="#1E6B52" />
-<rect x="330" y="30" width="206" height="140" rx="6" fill="#FFFFFF" stroke="#1E6B52" stroke-width="2" />
-<text x="346" y="58" fill="#1E6B52" font-size="12" font-weight="700">3. RFC 8693 IdP Broker</text>
-<text x="346" y="82" fill="#15181E" font-size="10.5">Verifies subject + actor</text>
-<text x="346" y="100" fill="#15181E" font-size="10.5">Applies RFC 8707 audience</text>
-<text x="346" y="118" fill="#5D6472" font-size="10">Narrows read/write scopes</text>
-<text x="346" y="140" fill="#1E6B52" font-size="10" font-weight="600">Short TTL (5-15 min)</text>
-<line x1="536" y1="100" x2="562" y2="100" stroke="#15181E" stroke-width="1.5" />
-<polygon points="562,100 555,96 555,104" fill="#15181E" />
-<rect x="564" y="52" width="142" height="96" rx="6" fill="#F7F8FA" stroke="#DCE0E6" stroke-width="1.5" />
-<text x="576" y="82" fill="#15181E" font-size="11.5" font-weight="600">4. Downstream API</text>
-<text x="576" y="102" fill="#5D6472" font-size="10">Sees sub: user_x</text>
-<text x="576" y="120" fill="#5D6472" font-size="10">and act: mcp_y</text>
-</svg>
-<figcaption>Figure 1: RFC 8693 token exchange mints a short-lived, audience-scoped JWT carrying both the human delegator and the acting agent.</figcaption>
-</figure>
+## Why shared API keys are even worse
 
-### Binding subject_token, actor_token, and audience at every hop
+Some teams skip OAuth altogether and paste one shared admin API key into a workflow server so the AI can read every channel, every customer record, and every document across the company.
 
-RFC 8693 solves delegation through two inputs to the IdP's `/token` endpoint: a mandatory `subject_token` identifying the human user, and an `actor_token` identifying the agent or MCP server executing the hop. Paired with RFC 8707 Resource Indicators (covered in my [MCP security audit](/blog/mcp-server-audit-2026)), the IdP mints a short-lived token bound to one downstream API with an immutable nested `act` claim.
+That creates two instant disasters:
 
-### Deploying a central token-exchange broker in production
+- **Zero least privilege:** An intern asking the AI to summarize marketing notes accidentally gets answers pulled from confidential HR or executive folders the admin key can read.
+- **Zero chain of custody:** When something goes wrong, nobody can tell whether a human, a specific workflow, or a rogue prompt triggered the action.
 
-Rather than duplicating OAuth cryptography inside twenty separate tool servers, high-trust engineering teams run a thin token-exchange broker in front of downstream APIs. The broker validates inbound user sessions, exchanges tokens against your IdP, caches five-minute downstream credentials in memory, and writes an append-only audit record pairing human `sub` and agent `act` identities.
+## Four plain rules for safe AI permissions
 
-When a hospital scheduling agent or fintech reconciliation workflow runs behind that broker, downstream row-level security policies continue working unchanged. Every database read and API mutation reflects the exact permissions of the logged-in clinician or analyst rather than a god-mode service key, satisfying security teams without slowing developer velocity.
+Whether you are an engineer implementing modern token exchange ([RFC 8693: OAuth 2.0 Token Exchange](https://datatracker.ietf.org/doc/html/rfc8693) and the [MCP Authorization Specification](https://modelcontextprotocol.io/specification/latest/basic/authorization)) or a non-technical manager deciding whether to click "Connect to Google," apply four simple rules:
 
-## Identity provider support matrix in 2026
+1. **Grant the narrowest possible permission:** If a workflow only needs to summarize meetings or stage email drafts, grant **Read** and **Draft** access only, never **Send**, **Delete**, or **Admin** ([AI Inbox Summaries Are a Trap](/blog/the-zero-inbox-agent)).
+2. **Never use one shared admin key for a whole team:** Every automated action should inherit the exact folder and file permissions of the specific person running it, never more.
+3. **Use short-lived, capped credentials for high-stakes actions:** Just as modern payment rails replace raw credit cards with single-use, merchant-locked tokens ([What Happens When Your Agent Has a Credit Card](/blog/what-happens-when-your-agent-has-a-credit-card)), sensitive workflows should receive narrow temporary tokens that expire in minutes.
+4. **Keep irreversible actions behind a human click:** Even with scoped logins, external emails, record deletes, and financial approvals stay behind [The 10-Second Rule](/blog/the-hitl-standard).
 
-Token exchange has been an IETF standard since 2020, yet vendor support remains uneven across enterprise identity stacks:
-
-| Identity Provider | RFC 8693 Token Exchange | Nested `act` Claim Support | Production Deployment Guidance |
-|---|---|---|---|
-| **Keycloak** | First-class native | Full standard support | Top self-hosted open-source default |
-| **ZITADEL** | First-class native | Full standard support | Clean cloud or self-hosted agent auth |
-| **Authentik** | Supported (2026.x) | Supported | Strong fit for internal Kubernetes stacks |
-| **Okta** | Custom claims workaround | Partial via custom hooks | Budget extra broker engineering time |
-| **Microsoft Entra ID** | Proprietary On-Behalf-Of | Entra-specific claims | Works cleanly inside pure Azure tenants |
-| **Auth0** | Custom Actions required | Custom token shaping | Viable with an explicit broker service |
-| **AWS Cognito** | Not supported | None | Place Keycloak or an auth broker in front |
-
-## When simple credentials suffice vs. when to ship full delegation
-
-### Matching auth investment to blast radius and compliance rules
-
-You do not need RFC 8693 on a single-user local coding agent or a container-isolated `stdio` rig from [The Sovereign Stack](/sovereign-stack), where OS environment variables and file permissions are cleaner. Conversely, multi-tenant SaaS products, healthcare or financial workflows, and systems facing [EU AI Act audit lineage rules](/blog/eu-ai-act-deadline) require per-hop delegation paired with [human approval gates](/blog/the-hitl-standard) on destructive writes.
-
-### Copy-paste agent OAuth delegation checklist
-
-Run through this seven-item checklist before granting any multi-user agent access to production APIs:
-
-```markdown
-# 4-Actor Agent OAuth Readiness Checklist
-- [ ] Ban shared admin API keys and service-account tokens across multi-user MCP servers
-- [ ] Confirm your IdP supports RFC 8693 (`token-exchange`) or Microsoft Entra On-Behalf-Of
-- [ ] Require both `subject_token` (human user) and `actor_token` (agent/MCP ID) on every hop
-- [ ] Enforce RFC 8707 `resource` audience binding so tokens cannot replay against sibling APIs
-- [ ] Cap exchanged access token TTL between 5 and 15 minutes with zero refresh privileges
-- [ ] Strip write scopes by default; mint elevated scopes only after an explicit HITL approval
-- [ ] Log `sub`, `act`, tool name, and target resource URI together in an immutable audit sink
-```
-
-Read the full [RFC 8693 OAuth 2.0 Token Exchange](https://datatracker.ietf.org/doc/html/rfc8693) spec alongside my consumer agent teardown in [Are Texting and Browser AI Agents Safe for Your Inbox?](/blog/instinct-ai-vs-tab-review) before approving any workspace integration that asks for broad delegation.
-
-If you are architecting enterprise agent identity for a regulated customer rollout, explore [Fractional AI CTO advisory](/fractional-ai-cto) or get in touch on [Work With Me](/work-with-me).
+This exact four-actor permission challenge was one of the loudest security warnings on stage at AI Dev SF ([AI Context Rots Long Before 1 Million Tokens](/blog/ai-dev-sf-takeaways)). Treat every AI connector like a brand-new intern: start with read-only access, check their drafts, and never hand over the master key. For a guided walkthrough on safe team rollouts, inspect our [upcoming curricula on /courses](/courses#tracks).

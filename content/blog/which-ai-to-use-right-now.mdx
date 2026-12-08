@@ -1,131 +1,62 @@
 ---
-title: "Which AI Model and Workspace Setup to Use for Every Job"
+title: "Stop Paying for 4 AI Subscriptions: Which One Actually Fits Your Work"
 slug: which-ai-to-use-right-now
 publishedDate: "2026-11-26"
-subtitle: "Match everyday work, deep reasoning, and private data to the right setup."
-description: "Stop forcing one browser chat tab to handle strategy, diligence, spreadsheets, and private files. Match each recurring job to the right model and workspace."
+subtitle: "A plain-English, vendor-neutral map of ChatGPT, Claude, Gemini, Perplexity, NotebookLM, and private local AI so you only pay for what you use."
+description: "Stop paying for overlapping AI chat seats while still pasting tiny prompts into empty tabs. Match everyday writing, research, meetings, and private files to the right workspace."
 briefing:
-  - "Teams paying over $200 per month in overlapping AI seats still stall when operators paste short prompts into one empty browser tab."
-  - "High-output teams separate work by constraint: everyday folder workhorses, frontier deep reasoning, citation-locked research, and private zero-retention compute."
-  - "Pairing a shared Markdown context folder with Draft-First human review gates takes under an hour and retires overlapping wrapper spend."
-track: "small-business"
-tags: ["workflows", "operations", "cost", "context-engineering", "hitl"]
+  - "Most professionals pay for three or four overlapping AI tools while still starting every task from a blank chat box."
+  - "One $20/month core workspace (Claude, ChatGPT, or Google Workspace Gemini) with saved project folders covers roughly 80% of daily knowledge work."
+  - "Separate tools by data privacy and job type: everyday drafting, deep reasoning, cited web search, and strictly private or zero-retention workflows."
+track: "models-rigs"
+tags: ["workflows", "operations", "cost", "context-engineering"]
+draft: false
 ---
 
-Most organizations do not have an AI model problem. They have a workspace harness and routing problem. Walk into almost any twenty-to-two-hundred-person firm today and you see two expensive habits side by side. Finance pays over $200 per employee in overlapping AI subscriptions, while staff either type twelve-word prompts into blank chat tabs or rely on fragile single-model SaaS integrations that lose context the moment inputs get messy.
+Open a typical founder or manager's credit card statement right now and you will see the same quiet clutter: a ChatGPT subscription, a Claude seat, an AI meeting note-taker, a writing add-on inside Google Docs, and two niche marketing tools nobody logged into since last quarter.
 
-*Updated Quarterly Living Edition:* As model capabilities shift each quarter, evaluate tools across three distinct layers: the **Model** (raw reasoning or extraction engine), the **App** (consumer chat window), and the **Harness** (shared context folders, routing rules, verification checks, and human sign-off). Instead of hunting for one magical chatbot, match each recurring job to the setup built for its constraint.
+Yet despite paying for four or five subscriptions, most people still open an empty browser tab, type a twelve-word prompt, and sigh when the output sounds stiff and generic.
 
-<figure class="editorial-figure">
-  <svg viewBox="0 0 720 228" role="img" aria-label="Workload-based AI job routing architecture from messy business inputs to verified draft outputs">
-    <rect x="14" y="16" width="156" height="196" rx="5" fill="#F7F8FA" stroke="#DCE0E6" />
-    <text x="28" y="42" fill="#15181E" font-size="12" font-weight="600">01. Shared Context</text>
-    <text x="28" y="64" fill="#5D6472" font-size="11">Plain local folder:</text>
-    <text x="28" y="84" fill="#5D6472" font-size="11">- Operating SOPs</text>
-    <text x="28" y="102" fill="#5D6472" font-size="11">- Qualification rules</text>
-    <text x="28" y="120" fill="#5D6472" font-size="11">- 5 gold examples</text>
-    <text x="28" y="138" fill="#5D6472" font-size="11">- Reusable SKILL.md</text>
-    <text x="28" y="172" fill="#1E6B52" font-size="10.5" font-weight="600">Written once, reused</text>
-    <text x="28" y="188" fill="#1E6B52" font-size="10.5" font-weight="600">across every tool</text>
-    <line x1="170" y1="114" x2="202" y2="114" stroke="#15181E" stroke-width="1.4" />
-    <rect x="202" y="16" width="314" height="44" rx="5" fill="#FFFFFF" stroke="#1E6B52" stroke-width="1.5" />
-    <text x="218" y="35" fill="#1E6B52" font-size="11.5" font-weight="600">Folder and Skill Workhorse (Daily Ops)</text>
-    <text x="218" y="51" fill="#5D6472" font-size="10.5">Inbox triage, meeting prep, SOP drafts, CSV cleanup</text>
-    <rect x="202" y="67" width="314" height="44" rx="5" fill="#F7F8FA" stroke="#DCE0E6" />
-    <text x="218" y="86" fill="#15181E" font-size="11.5" font-weight="600">Frontier Deep Reasoning (Hard Decisions)</text>
-    <text x="218" y="102" fill="#5D6472" font-size="10.5">Pricing wargames, contract redlines, system architecture</text>
-    <rect x="202" y="118" width="314" height="44" rx="5" fill="#F7F8FA" stroke="#DCE0E6" />
-    <text x="218" y="137" fill="#15181E" font-size="11.5" font-weight="600">Citation-Locked Research (Live External Facts)</text>
-    <text x="218" y="153" fill="#5D6472" font-size="10.5">Prospect dossiers, M+A diligence, regulatory synthesis</text>
-    <rect x="202" y="169" width="314" height="44" rx="5" fill="#F7F8FA" stroke="#DCE0E6" />
-    <text x="218" y="188" fill="#15181E" font-size="11.5" font-weight="600">Zero-Retention &amp; Open Weights (Confidential Data)</text>
-    <text x="218" y="204" fill="#5D6472" font-size="10.5">Board financials, legal discovery, private batch extraction</text>
-    <line x1="516" y1="114" x2="548" y2="114" stroke="#15181E" stroke-width="1.4" />
-    <rect x="548" y="16" width="158" height="196" rx="5" fill="#FFFFFF" stroke="#15181E" />
-    <text x="562" y="42" fill="#15181E" font-size="12" font-weight="600">03. Approval Gate</text>
-    <text x="562" y="66" fill="#5D6472" font-size="11">Staged in Drafts:</text>
-    <text x="562" y="88" fill="#5D6472" font-size="11">- Schema verified</text>
-    <text x="562" y="106" fill="#5D6472" font-size="11">- Source links intact</text>
-    <text x="562" y="124" fill="#5D6472" font-size="11">- Budget ceiling met</text>
-    <text x="562" y="166" fill="#15181E" font-size="11" font-weight="600">Quick human</text>
-    <text x="562" y="182" fill="#15181E" font-size="11" font-weight="600">sign-off to ship</text>
-  </svg>
-  <figcaption>Figure 1: Routing recurring business work by task constraint while keeping operating rules in one portable folder and external actions behind an approval gate.</figcaption>
-</figure>
+You do not have a "wrong AI" problem. You have an **overlapping tools plus blank-chat** problem.
 
-## Match recurring business jobs to the right setup
+## The simple map: one core workspace plus one specialty tool
 
-Models fail in production when operators ask a fast chat model to guess unstated company policies or ask an offline model to invent market citations. Match every weekly job to the setup built for its constraint:
+Instead of subscribing to every release hype cycle, match tools to the four jobs that make up a real work week.
 
-| Recurring Business Job | Winning Setup Right Now | Where Single-Tab Chat Breaks | Target Monthly Cost |
+![Three clear model lanes cover almost every real team workflow without overlapping subscriptions](/images/charts/which-ai-model-map.png)
+
+| Everyday Job | Best Fit Right Now | Official Team Privacy Standard | What to Stop Paying For |
 | :--- | :--- | :--- | :--- |
-| **1. Daily Ops, Briefs, and Inbox Triage** | Folder workspace (Claude Cowork or desktop harness) reading `SKILL.md` rules and staging drafts | Browser tabs forget pricing boundaries and tone every new thread | **$20/mo** core workspace seat |
-| **2. Strategy, Pricing, and Architecture** | Frontier extended-reasoning tier pointed at rival pricing, win/loss notes, and unit economics | Fast default models flatten trade-offs into polite cliches | Included or **$3 to $8/mo** API |
-| **3. Account Dossiers and Market Diligence** | Citation-locked search connector producing a verbatim source table before synthesis | Unconnected models fabricate plausible competitor numbers | **$0 to $10/mo** metered search |
-| **4. Spreadsheets and RevOps Cleanup** | Sandboxed code workspace reading raw CSVs and writing auditable Python or SQL formulas | Asking a text model to add 4,000 rows in prose corrupts totals | **$0** built-in or local sandbox |
-| **5. Internal Tools and Prototypes** | Terminal/folder agent harness running schema and test checks ([loop engineering](/blog/loop-engineering)) | Copy-pasting code snippets loses multi-file state by edit three | **$8 to $15/mo** workhorse API |
-| **6. Regulated Legal and Board Financials** | Zero-Data-Retention APIs or local open-weight nodes ([The Sovereign Stack](/sovereign-stack)) | Consumer tabs and thin SaaS wrappers expand compliance risk | **$0 marginal** local or ZDR API |
+| **Writing, strategy & daily drafting** | **[Claude](https://www.anthropic.com/pricing)** (Projects) or **[ChatGPT](https://openai.com/chatgpt/pricing/)** (Projects) | Team plans (~$20 to $25/user/mo) do not train on business workspace data by default | Standalone "AI copywriting" wrappers |
+| **Email, Docs, Drive & meetings** | **[Gemini in Google Workspace](https://workspace.google.com/solutions/ai/)** (or Copilot inside Microsoft 365) | Protected under existing Workspace Data Processing Addendum, zero training | Extra note-takers that duplicate built-in summaries |
+| **Fast web research & source checks** | **[Perplexity](https://www.perplexity.ai/)** or **[NotebookLM](https://notebooklm.google/)** (for your own uploaded PDFs and decks) | Good for public research and grounded document Q&A | Asking an offline chat model for current market facts |
+| **Confidential legal, HR, or board files** | **Enterprise Zero-Data-Retention APIs** or **private open-weight models** running on your own hardware | Zero external logging or full local isolation | Pasting sensitive files into consumer free tiers |
 
-### Why one core seat plus metered APIs beats wrapper bloat
+Look at how fast the monthly bill shrinks once you organize by job instead of by hype. For most non-technical operators, **one core $20/month workspace (Claude or ChatGPT) plus whatever AI is already bundled inside Google Workspace or Microsoft 365** replaces three or four extra tools immediately.
 
-Look closely at the cost column. One $20 folder-connected seat paired with $10 to $25 of metered search and workhorse APIs outperforms five overlapping $40 single-purpose SaaS wrappers while shrinking your security blast radius. For side-by-side run logs, failure modes, and exact dollar costs across real desk tasks, see [I Put Frontier and Local Models Through 7 Real Workflows: What Broke](/blog/seven-workflow-model-stress-test).
+## Why your workspace folder beats every new model launch
 
-![Different kinds of work belong in different setups: everyday tasks, hard judgment calls, live research, and private data.](/images/inline-model-routing-lanes.jpg)
+The biggest productivity gap in 2026 is not between people who know Python and people who do not. It is between **blank-tab prompters** and **reusable-folder users**.
 
-## Why folder-connected workspaces beat browser chat tabs
+Every time you start from a blank chat window, the model has to guess who your audience is, what your company actually does, how short your emails should be, and what promises you are never allowed to make.
 
-The sharpest productivity divide in 2026 is not between engineers and non-coders. It is between **browser-tab prompters** and **folder-first operators**.
+Inside **Claude Projects**, **ChatGPT Projects**, or **Gemini Gems**, spend fifteen minutes uploading three plain items once:
 
-### Four plain files that end Monday morning prompt amnesia
+1. **A one-page role brief:** Who you serve, what you are working on, and your non-negotiable accuracy rules (for example: *"If a number or date is missing from my notes, stop and ask instead of guessing"*).
+2. **Three real examples of your own best work:** Actual emails, updates, or memos you already wrote and liked. Real examples fix tone ten times faster than adjectives like "concise and professional."
+3. **One short quality checklist:** Three plain checks the assistant must verify before handing back a draft.
 
-In a browser tab, context disappears every time you click New Chat. In a folder-connected workspace, any PM, marketer, recruiter, or chief of staff maintains four readable Markdown files:
+That single fifteen-minute folder setup improves output quality far more than switching models every month. For a ready-to-copy starting template, open [Lesson 3.1 in our free courses](/courses/3-1-production-harnesses-multi-model-routing).
 
-1. **`operating-rules.md`**: Product scope boundaries, turnaround promises, and red-line phrases never to send externally.
-2. **`qualification-rubric.md`**: Clear buyer fit and prioritization criteria so triage never treats low-fit spam like a strategic account.
-3. **`examples/`**: Three real sent memos, proposals, or pre-call briefs that set the exact bar for structure and brevity.
-4. **`SKILL.md` intake checklist**: A rule requiring the model to ask up to three clarifying questions when inputs are missing rather than guessing.
+## Know the difference between "no training" and "zero retention"
 
-See how these four files come together in [How to Build an AI Chief of Staff in One Afternoon](/blog/ai-chief-of-staff) and inside [Lesson 1.1: How to Pick the Right AI Model for Each Job](/courses/1-1-2026-ai-landscape-model-matrix).
+One privacy detail trips up almost every small team: checking **"do not train on my data"** inside a consumer or team plan is not the same thing as **zero data retention**.
 
-## Practical reference spec: Team Model Routing Card for your handbook
+- On standard Team plans ([OpenAI Business Data Privacy](https://openai.com/business-data/) and [Anthropic Privacy Center](https://privacy.anthropic.com/)), your prompts are excluded from model training by default, but chat history and abuse-monitoring logs still sit on vendor servers for a retention window (commonly up to 30 days after deletion).
+- That is completely fine for everyday drafts, meeting prep, and public research. It is **not** enough for legally restricted client records, sensitive M&A files, or regulated health data. Those belong behind signed Enterprise zero-retention agreements or private local hosting. Read [Before You Sign That AI Software Contract](/blog/ai-vendor-data-liability-and-seat-compression) for the exact vendor questions to ask.
 
-Pin this routing card inside your team wiki or project folder so every operator picks the right setup in five seconds:
+## Trim your stack in ten minutes this week
 
-```markdown
-# Team AI Model & Workspace Routing Card
-Before opening a prompt, match the task + data sensitivity:
+Open your billing statements, cancel any single-purpose AI writing or summarizing tool you have not opened twice this month, pick one primary workspace where your reusable work folder lives, and keep external messages behind a quick human click ([The 10-Second Rule](/blog/the-hitl-standard)).
 
-- Folder Workhorse (Daily Ops)
-  Use for: Pre-call briefs, inbox drafts, meeting extraction, SOP updates
-  Setup: Workspace connected to `/team-context/` + Gmail/Docs Draft gate
-- Extended Frontier Reasoning (High-Stakes Judgment)
-  Use for: Pricing strategy, contract clause comparison, system design
-  Rule: Attach real numbers + ask for 3 counter-arguments before deciding
-- Citation-Locked Search (External Facts)
-  Use for: Competitor pricing, regulatory lookups, M&A/account dossiers
-  Rule: Require clickable source URL + verbatim quote per factual claim
-- Zero-Retention / Private Open Weights (Confidential Data)
-  Use for: Board financials, customer PII, legal discovery, clinical records
-  Rule: Never paste into consumer chat tabs or unvetted SaaS wrappers
-```
-
-## A forty-five-minute Monday setup for your team
-
-Before approving another software tool or max-tier seat upgrade, run one forty-five-minute pilot on a real team bottleneck.
-
-### Score one chore, wire the folder, and hold at Drafts
-
-Spend the **first fifteen minutes** scoring three weekly tasks with the [Workflow Starter Kit](/starter-kit) and picking the top candidate. Spend the **next fifteen minutes** moving your qualification rubric and three real examples into one shared folder. Spend the **final fifteen minutes** enforcing a draft-first review gate ([The HITL Standard](/blog/the-hitl-standard)) so ten minutes of blank-page writing becomes ten seconds of human verification.
-
-### Compounding department IP instead of private prompt threads
-
-Once your team standardizes on shared folders and workload-based routing, two organizational shifts happen fast. First, finance can retire single-prompt SaaS wrappers using [When to Buy AI Software vs. Build Your Own Workflow](/blog/vertical-ai-vs-bespoke-api-harnesses). Second, instead of your sharpest operator hoarding private chat history, every edit to a shared `SKILL.md` file upgrades the whole department that afternoon.
-
-## Questions teams ask first
-**Should a 20-person company standardize on one enterprise AI vendor or mix models?**
-Keep one daily folder workspace seat for staff while routing automated background jobs through metered APIs ([Anthropic Prompt Caching Guide](https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching)). Before Q1 renewals, audit overlapping wrapper contracts using [AI Vendor Data Liability and Seat Compression](/blog/ai-vendor-data-liability-and-seat-compression).
-
-**How fast can a non-technical team adopt folder-first workflows?**
-Most departments wire their first shared folder and core Draft-First workflows in one afternoon using [Wire a Company Context Folder and 3 AI Workflows](/blog/easy-ai-brand-and-workflow-setup) and reinforce habits with [Why Team AI Trainings Fail and What Sticks](/blog/why-team-ai-trainings-fail-and-what-sticks).
-
-Ready to put this into practice? Read the [free lessons and email course](/courses), review hands-on team workshops on [Speaking and Teaching](/teaching), or explore [Fractional AI and consulting](/work-with-me).
+If you want to map your own five weekly chores step by step, start with [Lesson 1.1: How to Pick the Right AI Model for Each Job](/courses/1-1-2026-ai-landscape-model-matrix) or inspect our upcoming [no-coding courses](/courses#tracks).

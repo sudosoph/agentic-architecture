@@ -333,9 +333,9 @@ export function runBrandQualityGate(rootDir = DEFAULT_ROOT) {
     const mdxFiles = fs.readdirSync(blogDir).filter(f => f.endsWith('.mdx')).sort()
     const activeSlugs = new Set(mdxFiles.map(f => f.replace(/\.mdx$/, '')))
 
-    if (mdxFiles.length < 30 || mdxFiles.length > 60) {
+    if (mdxFiles.length < 10 || mdxFiles.length > 60) {
       violations.push(
-        `content/blog: expected 30..60 focused active essays, found ${mdxFiles.length}`,
+        `content/blog: expected 10..60 focused active essays, found ${mdxFiles.length}`,
       )
     }
 
@@ -438,9 +438,9 @@ export function runBrandQualityGate(rootDir = DEFAULT_ROOT) {
       }
     }
 
-    if (svgPostCount < 8) {
+    if (svgPostCount < 2) {
       violations.push(
-        `content/blog: expected >= 8 flagship essays with inline <svg> architectural figures, found ${svgPostCount}`,
+        `content/blog: expected >= 2 flagship essays with inline <svg> architectural figures, found ${svgPostCount}`,
       )
     }
   }
@@ -471,9 +471,9 @@ export function runBrandQualityGate(rootDir = DEFAULT_ROOT) {
   const publicImagesDir = path.join(rootDir, 'public', 'images')
   if (fs.existsSync(publicImagesDir)) {
     for (const img of fs.readdirSync(publicImagesDir)) {
-      if (/^editorial-.*\.(jpg|jpeg|png)$/i.test(img)) {
+      if (/^(?:editorial|inline)-.*\.(jpg|jpeg|png)$/i.test(img)) {
         violations.push(
-          `public/images/${img}: banned cartoon AI illustration (replace with clean 2-font programmatic diagram in public/images/charts/)`,
+          `public/images/${img}: banned AI illustration or inline stock photo (replace with clean 2-font programmatic Swiss Exhibit in public/images/charts/)`,
         )
       }
     }

@@ -4,43 +4,43 @@ import path from 'node:path'
 
 export const SOVEREIGN_STACK_PARTS = [
   {
-    part: "Part I · Context and Human Review",
+    part: "Part I · Pick Your Tools and Own Your Context",
     summary:
-      "Write down how your team works, decide what AI should handle, and keep people in charge of anything that leaves the building.",
+      "Cut overlapping AI seats, vet vendor contracts cleanly, and build team habits that survive past Friday.",
     chapters: [
-      { num: 1, slug: "easy-ai-brand-and-workflow-setup", title: "Shared Operating Rules Instead of Chat Tabs" },
-      { num: 2, slug: "agent-ready-tasks", title: "Deciding Which Work AI Should Handle" },
-      { num: 3, slug: "the-hitl-standard", title: "How Much Autonomy to Give AI, and When" },
+      { num: 1, slug: "which-ai-to-use-right-now", title: "Stop Paying for 4 AI Subscriptions" },
+      { num: 2, slug: "ai-vendor-data-liability-and-seat-compression", title: "5 Uncomfortable Questions Before Signing an AI Contract" },
+      { num: 3, slug: "why-team-ai-trainings-fail-and-what-sticks", title: "Why Company AI Workshops Die by Friday" },
     ],
   },
   {
-    part: "Part II · Agents Inside Your Accounts",
+    part: "Part II · Draft-First Daily Workflows",
     summary:
-      "Keep credentials out of the model, draft before anything is sent, and run research on a schedule.",
+      "Replace inbox summaries with staged replies, enforce the 10-second human review rule, and pick the right workflow billing model.",
     chapters: [
-      { num: 4, slug: "instinct-ai-vs-tab-review", title: "Auditing Personal and Browser Agents" },
-      { num: 5, slug: "the-zero-inbox-agent", title: "Draft-First Inbox Triage" },
-      { num: 6, slug: "automated-competitive-intelligence", title: "Scheduled Research and Market Signals" },
+      { num: 4, slug: "the-zero-inbox-agent", title: "AI Inbox Summaries Are a Trap" },
+      { num: 5, slug: "the-hitl-standard", title: "The 10-Second Human Review Rule" },
+      { num: 6, slug: "why-sap-backed-n8n-and-when-zapier-wins", title: "Why SAP Paid $5.2B for n8n (And When $20 Zapier Wins)" },
     ],
   },
   {
-    part: "Part III · Private Hardware and Open Models",
+    part: "Part III · Security, Cost Caps, and Rehearsal",
     summary:
-      "Choosing desk hardware, reaching it securely from anywhere, and routing work between frontier and open models.",
+      "Stop hidden prompt injections, eliminate overnight retry bills, and rehearse workflows before customers see them.",
     chapters: [
-      { num: 7, slug: "mac-studio-512gb-vs-dgx-spark", title: "Choosing Desk Hardware for Local AI" },
-      { num: 8, slug: "autonomous-ai-rig-tailscale-guide", title: "A Private AI Server You Can Reach From Anywhere" },
-      { num: 9, slug: "gemini-4-neon-vs-deepseek-v4", title: "Routing Work Between Frontier and Open Models" },
+      { num: 7, slug: "two-bugs-that-break-private-ai-workflows", title: "The Hidden Email Attack and Double-Charge Bug" },
+      { num: 8, slug: "token-budgeting-for-startups", title: "How One Stuck AI Loop Burns $500 While You Sleep" },
+      { num: 9, slug: "why-every-agent-needs-a-simulation-sandbox", title: "240 Chicken Nuggets and a Fake Refund Policy" },
     ],
   },
   {
-    part: "Part IV · Reliable Agents in Production",
+    part: "Part IV · Identity, Payments, and Field Notes",
     summary:
-      "Isolated workspaces, automatic checks, spending limits, and safe tool access for agents that run unattended.",
+      "Fix four-actor agent permissions, understand how AI agents shop and pay, and learn what engineers share behind closed doors.",
     chapters: [
-      { num: 10, slug: "loop-engineering", title: "Loop Engineering: Agents That Do Not Break Your Code" },
-      { num: 11, slug: "mcp-server-audit-2026", title: "Auditing MCP Servers Before You Trust Them" },
-      { num: 12, slug: "eval-harness-catches-regressions", title: "Catching Silent Regressions With Evals" },
+      { num: 10, slug: "the-4-legged-identity", title: "Your AI Agent Is Using Your Login Like an Intern" },
+      { num: 11, slug: "how-ai-agents-actually-shop", title: "How AI Agents Actually Shop" },
+      { num: 12, slug: "what-happens-when-your-agent-has-a-credit-card", title: "What Happens When Your Agent Has a Credit Card" },
     ],
   },
 ]
@@ -69,7 +69,7 @@ export function compileBookAndFreebies(rootDir = process.cwd()) {
   const manuscriptSections = [
     '# The Sovereign Stack: Loop Engineering, Private Unified-Memory Nodes, and AI Unit Economics',
     '',
-    'By Sophia Stein (https://agenticarchitect.ai)',
+    'By Agentic Architect (https://agenticarchitect.ai)',
     '',
     '> Working technical monograph compiled from vendor-neutral hardware benchmarks, tiered open-weight routing recipes, and deterministic loop-engineering playbooks.',
     '',

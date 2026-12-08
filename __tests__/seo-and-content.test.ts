@@ -40,11 +40,11 @@ const KNOWN_STATIC_PATHS = new Set([
   '/rss.xml',
 ])
 
-describe('44-Essay Flagship Archive & SEO / GEO Assets', () => {
-  it('places flagship agent-payments, B2A research, sovereign workflow, governance, stress-test, training, routing guide, Bespoke API, FDE, and Chief of Staff essays at the top of the 44-post archive', () => {
+describe('Curated 14-Essay Flagship Archive & SEO / GEO Assets', () => {
+  it('ships 14 researched flagship essays including agent commerce, private workflow security, conferences, and practical guides', () => {
     const posts = getAllPosts()
-    expect(posts).toHaveLength(44)
-    const topSlugs = new Set(posts.slice(0, 14).map(p => p.slug))
+    expect(posts).toHaveLength(14)
+    const activeSlugs = new Set(posts.map(p => p.slug))
     for (const slug of [
       'what-happens-when-your-agent-has-a-credit-card',
       'how-ai-agents-actually-shop',
@@ -53,13 +53,15 @@ describe('44-Essay Flagship Archive & SEO / GEO Assets', () => {
       'ai-vendor-data-liability-and-seat-compression',
       'why-team-ai-trainings-fail-and-what-sticks',
       'which-ai-to-use-right-now',
-      'seven-workflow-model-stress-test',
-      'vertical-ai-vs-bespoke-api-harnesses',
-      'forward-deployed-ai-engineering',
-      'ai-back-office',
-      'ai-chief-of-staff',
+      'the-hitl-standard',
+      'the-zero-inbox-agent',
+      'token-budgeting-for-startups',
+      'the-4-legged-identity',
+      'why-every-agent-needs-a-simulation-sandbox',
+      'ai-agent-conf-nyc-takeaways',
+      'ai-dev-sf-takeaways',
     ]) {
-      expect(topSlugs.has(slug), `missing ${slug} in top 14`).toBe(true)
+      expect(activeSlugs.has(slug), `missing curated flagship ${slug}`).toBe(true)
     }
   })
 
@@ -165,13 +167,13 @@ describe('44-Essay Flagship Archive & SEO / GEO Assets', () => {
     expect(indexNowUrls.has('https://agenticarchitect.ai/boulder')).toBe(false)
   })
 
-  it('serves updated Atom feed at /rss.xml with Agentic Architect branding and 44 entries', async () => {
+  it('serves updated Atom feed at /rss.xml with Agentic Architect branding and 14 entries', async () => {
     const res = await getRss()
     const xml = await res.text()
     expect(xml).toContain('<title>Agentic Architect</title>')
     expect(xml).not.toContain('Local-First AI')
     expect(xml).not.toContain('\u2014')
-    expect((xml.match(/<entry>/g) ?? []).length).toBe(44)
+    expect((xml.match(/<entry>/g) ?? []).length).toBe(14)
   })
 
   it('keeps all guides free of retired localfirstai Substack branding', () => {

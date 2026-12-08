@@ -83,10 +83,12 @@ describe('BookChapterNav', () => {
     expect(within(nav).getByRole('link', { name: 'Contents' }).getAttribute('href')).toBe(
       '/sovereign-stack',
     )
-    const prev = within(nav).getByRole('link', { name: new RegExp(BOOK_CHAPTERS[3].title.slice(0, 20)) })
-    expect(prev.getAttribute('href')).toBe(`/blog/${BOOK_CHAPTERS[3].slug}`)
-    const next = within(nav).getByRole('link', { name: new RegExp(BOOK_CHAPTERS[5].title.slice(0, 20)) })
-    expect(next.getAttribute('href')).toBe(`/blog/${BOOK_CHAPTERS[5].slug}`)
+    const prev = nav.querySelector(`a[href="/blog/${BOOK_CHAPTERS[3].slug}"]`)
+    expect(prev).not.toBeNull()
+    expect(prev!.textContent).toContain(BOOK_CHAPTERS[3].title.slice(0, 18))
+    const next = nav.querySelector(`a[href="/blog/${BOOK_CHAPTERS[5].slug}"]`)
+    expect(next).not.toBeNull()
+    expect(next!.textContent).toContain(BOOK_CHAPTERS[5].title.slice(0, 18))
     expect(nav.textContent).not.toContain('\u2014')
   })
 })

@@ -67,26 +67,30 @@ describe('Google Discoverability, Technical SEO & Exact-Match Brand Authority', 
     expect(wwwSubpath?.destination).toBe('https://agenticarchitect.ai/:path+')
 
     for (const [oldSlug, newDest] of [
-      ['ai-org-chart-for-small-business-founders', '/blog/ai-back-office'],
-      ['ai-org-chart', '/blog/ai-back-office'],
-      ['how-to-build-an-ai-chief-of-staff-2026', '/blog/ai-chief-of-staff'],
-      ['ai-implementation-program-vs-agency-vs-diy-guide', '/blog/hire-ai-agency-vs-in-house'],
-      ['512gb-unified-memory-mini-pcs-local-llm-2026', '/blog/mac-studio-512gb-vs-dgx-spark'],
-      ['loop-engineering-production-guide-2026', '/blog/loop-engineering'],
-      ['google-latest-models-vs-deepseek-4-1-business-guide', '/blog/gemini-4-neon-vs-deepseek-v4'],
-      ['productive-friction-interview-ai', '/blog/easy-ai-brand-and-workflow-setup'],
-      ['personal-ai-agent-weekend', '/blog/instinct-ai-vs-tab-review'],
-      ['boulders-ai-frontier', '/blog/ai-chief-of-staff'],
-      ['self-hosting-ai-stack-hetzner', '/blog/autonomous-ai-rig-tailscale-guide'],
-      ['hackathon-demo-failure', '/blog/eval-harness-catches-regressions'],
-      ['marathon-month-recap', '/blog/ai-chief-of-staff'],
-      ['pre-release-vs-prod-doc-agent', '/blog/document-ocr-for-agents'],
-      ['self-fixing-docs-agent', '/blog/document-ocr-for-agents'],
-      ['seven-conversations', '/blog/hire-ai-agency-vs-in-house'],
-      ['three-things-i-got-wrong', '/blog/loop-engineering'],
-      ['mcp-security-audit', '/blog/mcp-server-audit-2026'],
+      ['ai-org-chart-for-small-business-founders', '/blog/which-ai-to-use-right-now'],
+      ['ai-org-chart', '/blog/which-ai-to-use-right-now'],
+      ['how-to-build-an-ai-chief-of-staff-2026', '/blog/the-zero-inbox-agent'],
+      ['ai-implementation-program-vs-agency-vs-diy-guide', '/blog/why-team-ai-trainings-fail-and-what-sticks'],
+      ['512gb-unified-memory-mini-pcs-local-llm-2026', '/blog/which-ai-to-use-right-now'],
+      ['loop-engineering-production-guide-2026', '/blog/two-bugs-that-break-private-ai-workflows'],
+      ['google-latest-models-vs-deepseek-4-1-business-guide', '/blog/which-ai-to-use-right-now'],
+      ['productive-friction-interview-ai', '/blog/which-ai-to-use-right-now'],
+      ['personal-ai-agent-weekend', '/blog/the-zero-inbox-agent'],
+      ['boulders-ai-frontier', '/blog/ai-agent-conf-nyc-takeaways'],
+      ['self-hosting-ai-stack-hetzner', '/blog/two-bugs-that-break-private-ai-workflows'],
+      ['hackathon-demo-failure', '/blog/why-every-agent-needs-a-simulation-sandbox'],
+      ['marathon-month-recap', '/blog/ai-dev-sf-takeaways'],
+      ['pre-release-vs-prod-doc-agent', '/blog/two-bugs-that-break-private-ai-workflows'],
+      ['self-fixing-docs-agent', '/blog/two-bugs-that-break-private-ai-workflows'],
+      ['seven-conversations', '/blog/why-team-ai-trainings-fail-and-what-sticks'],
+      ['three-things-i-got-wrong', '/blog/ai-dev-sf-takeaways'],
+      ['mcp-security-audit', '/blog/two-bugs-that-break-private-ai-workflows'],
       ['agent-oauth', '/blog/the-4-legged-identity'],
-      ['eval-harness', '/blog/eval-harness-catches-regressions'],
+      ['eval-harness', '/blog/why-every-agent-needs-a-simulation-sandbox'],
+      ['gemini-4-neon-vs-deepseek-v4', '/blog/which-ai-to-use-right-now'],
+      ['document-ocr-for-agents', '/blog/ai-dev-sf-takeaways'],
+      ['cold-email-agent', '/blog/the-zero-inbox-agent'],
+      ['solo-founder-1m-arr', '/blog/which-ai-to-use-right-now'],
     ]) {
       const rule = redirects.find(r => r.source === `/blog/${oldSlug}`)
       expect(rule?.permanent, `${oldSlug} 308 redirect`).toBe(true)
@@ -155,9 +159,9 @@ describe('Google Discoverability, Technical SEO & Exact-Match Brand Authority', 
     expect(coursesMetadata.alternates?.canonical).toBe('/courses')
 
     const postMeta = await generateBlogPostMetadata({
-      params: Promise.resolve({ slug: 'easy-ai-brand-and-workflow-setup' }),
+      params: Promise.resolve({ slug: 'which-ai-to-use-right-now' }),
     })
-    expect(postMeta.alternates?.canonical).toBe('/blog/easy-ai-brand-and-workflow-setup')
+    expect(postMeta.alternates?.canonical).toBe('/blog/which-ai-to-use-right-now')
   })
 
   it('renders Homepage with linked @graph JSON-LD and zero sudosoph handles', () => {
@@ -280,7 +284,7 @@ describe('Google Discoverability, Technical SEO & Exact-Match Brand Authority', 
     expect(urlMap.has('https://agenticarchitect.ai/courses/2-3-finance-fpa-deterministic-harnesses')).toBe(false)
     expect(urlMap.has('https://agenticarchitect.ai/courses/4-4-zero-port-tailscale-mesh-networking')).toBe(false)
 
-    const augPost = urlMap.get('https://agenticarchitect.ai/blog/cold-email-agent')
+    const augPost = urlMap.get('https://agenticarchitect.ai/blog/the-zero-inbox-agent')
     expect(augPost).toBeDefined()
     expect(new Date(augPost!.lastModified!).getTime()).toBeGreaterThanOrEqual(
       new Date('2026-11-28T00:00:00Z').getTime(),

@@ -27,7 +27,7 @@ You do not need to write code to put all five of these pieces in place:
 1. **Focused context and real examples:** Give the model a short plain-English brief of your rules plus 2 to 3 real finished examples you actually like. Showing real examples outperforms long lists of abstract adjectives every time.
 2. **Permission to stop and ask:** Instruct the workflow explicitly: *"If a required date, name, policy, or number is missing from the source notes, stop and list what is missing instead of guessing."* That single rule eliminates most fabricated details.
 3. **Draft-first boundaries:** Let AI read, summarize, research, and stage drafts freely, while keeping external emails, client commitments, calendar changes, and live record updates behind a quick 10-second human approval. See [the human-in-the-loop review standard](/blog/the-hitl-standard).
-4. **A simple pass/fail check:** Before using any recurring workflow every week, check outputs against 3 to 5 plain yes-or-no criteria. Does every claim trace back to the source notes? Did it match our length limit? Did it avoid inventing next steps? For larger automated pipelines, read [How Eval Harnesses Catch Silent Regressions](/blog/eval-harness-catches-regressions).
+4. **A simple pass/fail check:** Before using any recurring workflow every week, check outputs against 3 to 5 plain yes-or-no criteria. Does every claim trace back to the source notes? Did it match our length limit? Did it avoid inventing next steps? For why testing on messy real cases matters before going live, read [240 Chicken Nuggets and a Fake Refund Policy](/blog/why-every-agent-needs-a-simulation-sandbox).
 5. **Clear step and spending limits:** For automated workflows built in visual tools like Zapier, Make, or n8n, always cap retries and per-run usage so a flaky connection never loops overnight. Read [Why AI Bills Spike Overnight](/blog/token-budgeting-for-startups) for exact caps.
 
 ## Why draft-first review beats full autonomy
@@ -40,4 +40,4 @@ Teams often stall because they aim for 100% hands-off automation on day one. Ful
 
 Take one recurring task you already use AI for, such as weekly status updates, meeting recaps, or client follow-up drafts. Copy the **Reusable Work Folder & Draft-First Rules Template below** into a ChatGPT Project, Claude Project, or Gemini Gem, paste three real examples of your own finished work, and test it on your next real task.
 
-If you want to wire automated draft-first workflows live without writing Python, join the interest list for [Track 02: No-Code Workflow Automation](/courses#tracks) or read [Deterministic Loop Engineering](/blog/loop-engineering).
+If you want to wire automated draft-first workflows live without writing Python, join the interest list for [Track 02: No-Code Workflow Automation](/courses#tracks) or read [The Hidden Email Attack and Double-Charge Bug Inside Private AI](/blog/two-bugs-that-break-private-ai-workflows).

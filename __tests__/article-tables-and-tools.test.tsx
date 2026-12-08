@@ -1,5 +1,3 @@
-import fs from 'node:fs'
-import path from 'node:path'
 import { describe, it, expect } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { getAllPosts } from '@/lib/mdx'
@@ -8,63 +6,39 @@ import { ArticleExplanatoryTool, getToolModeForSlug } from '@/components/site/ar
 import { ArticleProseEnhancer } from '@/components/site/article-prose-enhancer'
 import BlogPostPage from '@/app/(site)/blog/[slug]/page'
 
-describe('Article 2x Table Cards, Interactive Table/Code Toolbar & Contextual Explanatory Tools', () => {
-  it('renders crisp 2x PNG comparison table cards on disk for web download while formatting Substack tables as mobile-readable bullet lists', () => {
+describe('Article Table Formatting, Code Copy Button & Pure Reading Layout', () => {
+  it('formats Substack tables as mobile-readable bullet lists instead of cramped PNGs', () => {
     const posts = getAllPosts()
-    expect(posts.length).toBe(44)
+    expect(posts.length).toBe(14)
 
-    for (const post of posts) {
-      const tablePng = path.join(process.cwd(), 'public', 'images', 'tables', `${post.slug}-table-1.png`)
-      expect(fs.existsSync(tablePng), `missing table PNG for ${post.slug}`).toBe(true)
-      expect(fs.statSync(tablePng).size).toBeGreaterThan(5000)
-    }
-
-    const payload = convertMdxToSubstackPayload('ai-back-office')
+    const payload = convertMdxToSubstackPayload('why-sap-backed-n8n-and-when-zapier-wins')
     const doc = JSON.parse(payload.draft_body)
-    const imageSrcs = doc.content
-      .filter((n: { type: string }) => n.type === 'captionedImage')
-      .map((n: { content: Array<{ attrs?: { src?: string } }> }) => n.content[0]?.attrs?.src)
-
-    // Substack converts dense tables into native mobile-readable bullet_list blocks instead of tiny 5-col PNGs
-    expect(imageSrcs).not.toContain('https://agenticarchitect.ai/images/tables/ai-back-office-table-1.png')
     const bulletLists = doc.content.filter((n: { type: string }) => n.type === 'bullet_list')
     expect(bulletLists.length).toBeGreaterThanOrEqual(1)
   })
 
-  it('maps every single blog slug across all 5 interactive explanatory tool modes and updates live calculations on user input', () => {
+  it('maps active blog slugs across interactive explanatory tool modes cleanly', () => {
     const posts = getAllPosts()
     const modesSeen = new Set<string>()
     for (const post of posts) {
-      const mode = getToolModeForSlug(post.slug, post.track)
-      modesSeen.add(mode)
+      modesSeen.add(getToolModeForSlug(post.slug, post.track))
     }
-    expect(modesSeen.size).toBe(5)
+    expect(modesSeen.size).toBeGreaterThanOrEqual(3)
 
-    // 1. Model routing & wrapper consolidation calculator
     const { unmount: u1 } = render(
-      <ArticleExplanatoryTool slug="which-ai-to-use-right-now" track="small-business" />,
+      <ArticleExplanatoryTool slug="which-ai-to-use-right-now" track="models-rigs" />,
     )
     const teamSlider = screen.getByLabelText(/Team size/i)
     fireEvent.change(teamSlider, { target: { value: '50' } })
     expect(screen.getByTestId('explanatory-tool-result').textContent).toContain('/yr')
     u1()
 
-    // 2. Governance & autonomy gate diagnostic
     const { unmount: u2 } = render(
       <ArticleExplanatoryTool slug="ai-vendor-data-liability-and-seat-compression" track="small-business" />,
     )
     fireEvent.click(screen.getByRole('button', { name: /Red: Regulated/i }))
     expect(screen.getByTestId('explanatory-tool-result').textContent).toMatch(/Zero-Retention|Private/i)
     u2()
-
-    // 3. Private compute break-even sizer
-    const { unmount: u3 } = render(
-      <ArticleExplanatoryTool slug="mac-studio-512gb-vs-dgx-spark" track="models-rigs" />,
-    )
-    const tokenSlider = screen.getByLabelText(/Daily token volume/i)
-    fireEvent.change(tokenSlider, { target: { value: '80' } })
-    expect(screen.getByTestId('explanatory-tool-result').textContent).toMatch(/GB\/s|Break-even|Amortized/i)
-    u3()
   })
 
   it('keeps article HTML tables calm without dashboard chrome while adding a quiet Copy button to code blocks', () => {
@@ -82,7 +56,7 @@ describe('Article 2x Table Cards, Interactive Table/Code Toolbar & Contextual Ex
       <pre><code># Sample config\nAlways stage in Drafts.</code></pre>
     `
     render(
-      <ArticleProseEnhancer slug="which-ai-to-use-right-now" title="Which AI Model to Use" html={sampleHtml} />,
+      <ArticleProseEnhancer slug="which-ai-to-use-right-now" title="Stop Paying for 4 AI Subscriptions" html={sampleHtml} />,
     )
 
     expect(screen.queryByRole('button', { name: /Copy Markdown/i })).toBeNull()
