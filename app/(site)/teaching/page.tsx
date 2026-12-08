@@ -34,16 +34,16 @@ const WORKSHOPS = [
 
 const TALKS = [
   {
-    venue: 'Women Who Code',
-    title: 'Running private, local AI without leaking your data',
+    venue: 'Data & Privacy',
+    title: 'Running private, sovereign AI without leaking company data',
   },
   {
-    venue: 'Keynote',
-    title: 'What AI now makes possible for your organization, and what it changes',
+    venue: 'Leadership',
+    title: 'How to act like an AI manager: delegation, fast review, and safe boundaries',
   },
   {
-    venue: 'Keynote',
-    title: 'Beyond chat tabs: AI systems your team actually owns',
+    venue: 'Operations',
+    title: 'Beyond chat tabs: building cross-domain AI systems your team actually owns',
   },
 ]
 
@@ -78,7 +78,7 @@ export default function TeachingPage() {
       <PageHeader
         meta="Workshops · Talks · University courses"
         title="Speaking & Teaching"
-        description="I currently lead AI workshops for engineering and business teams at Google, and I teach applied AI to companies, conferences, and universities."
+        description="Hands-on applied AI workshops for business and engineering teams, conference sessions, and university guest seminars from Agentic Architect."
       />
 
       <section className="space-y-5">
@@ -91,11 +91,11 @@ export default function TeachingPage() {
               Plan a workshop
             </Button>
             <a
-              href="/downloads/sophia-stein-executive-speaking-and-workshops.pdf"
+              href="/downloads/corporate-ai-workshop-sheet.md"
               download
               className="text-sm font-medium text-muted hover:text-fg underline underline-offset-3"
             >
-              Workshop overview (PDF)
+              Workshop overview
             </a>
           </div>
         </div>
@@ -114,7 +114,7 @@ export default function TeachingPage() {
 
       <section className="space-y-5">
         <h2 className="font-display text-2xl font-semibold tracking-[-0.025em] text-fg">
-          Talks
+          Selected talk topics
         </h2>
         <ul className="divide-y divide-border border-y border-border">
           {TALKS.map(t => (

@@ -373,7 +373,7 @@ export function drawInfographicOnCanvas(
 
   ctx.fillStyle = p.fg
   ctx.font = '600 20px sans-serif'
-  ctx.fillText('Sophia Stein · AI Architect', pad, footY)
+  ctx.fillText('Agentic Architect · agenticarchitect.ai', pad, footY)
   ctx.fillStyle = p.accent
   ctx.font = '600 20px monospace'
   ctx.fillText('agenticarchitect.ai', w - pad - 245, footY)
@@ -441,7 +441,7 @@ function drawCarouselSlideOnCanvas(
 
   ctx.fillStyle = p.fg
   ctx.font = '600 24px sans-serif'
-  ctx.fillText('Sophia Stein · AI Architect', pad, h - 90)
+  ctx.fillText('Agentic Architect · agenticarchitect.ai', pad, h - 90)
   ctx.fillStyle = p.accent
   ctx.font = '600 24px monospace'
   ctx.fillText('Swipe ->', w - pad - 120, h - 90)
@@ -586,7 +586,7 @@ function drawConceptualVideoFrame(
 
   ctx.fillStyle = p.fg
   ctx.font = `600 ${Math.round(w * 0.024)}px sans-serif`
-  ctx.fillText('Sophia Stein · AI Architect', pad, h - 78)
+  ctx.fillText('Agentic Architect · agenticarchitect.ai', pad, h - 78)
   ctx.fillStyle = p.accent
   ctx.font = `600 ${Math.round(w * 0.024)}px monospace`
   ctx.fillText('agenticarchitect.ai', w - pad - Math.round(w * 0.28), h - 78)

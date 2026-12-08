@@ -477,7 +477,7 @@ export function buildOmnichannelPack(rawInput: RepurposeInput): OmnichannelPack 
       tag: '06 / STEAL THE TEMPLATE',
       heading: 'Save This Routing Map for Your Team',
       body: `Measured outcome: ${clampWords(impact, 110)} Explore free starter kits, benchmarks, and syllabi at agenticarchitect.ai.`,
-      highlight: 'Sophia Stein · agenticarchitect.ai',
+      highlight: 'Agentic Architect · agenticarchitect.ai',
     },
   ]
 

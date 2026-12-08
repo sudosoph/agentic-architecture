@@ -8,7 +8,7 @@ import { SITE_CONFIG } from '@/lib/site-config'
 export const metadata: Metadata = {
   title: 'About Agentic Architect',
   description:
-    'Independent AI publication, plain-English courses, and executive systems advisory built for non-technical operators, business leaders, and engineering teams.',
+    'Independent AI publication, plain-English courses, and workflow advisory built for non-technical operators, managers, founders, and engineering teams.',
   alternates: {
     canonical: '/about',
   },
@@ -49,50 +49,39 @@ export default function AboutPage() {
           <p className="text-fg">
             Agentic Architect focuses on the gap between what new AI can actually do and what teams
             use day to day. Capabilities shift every few weeks, yet most people either stay stuck in
-            one-off chat prompts or buy expensive tools that barely change their week.
+            one-off chat tabs or buy expensive wrappers that barely change their week.
           </p>
           <p>
-            Every week we test models on real tasks, publish plain-English guides and free courses
-            built so non-technical professionals can put AI to work immediately, and publish{' '}
-            <Link
-              href="/sovereign-stack"
-              className="text-fg underline underline-offset-3 decoration-border hover:decoration-fg"
-            >
-              The Sovereign Stack
-            </Link>
-            , a free 12-chapter book on running AI privately.
+            Every issue translates live model changes, real unit economics, and security boundaries
+            into plain English. The goal is simple: help readers act like sharp AI managers, build
+            cross-domain leverage without hiring five extra layers, and keep ownership of their own
+            workflows and data.
           </p>
           <p>
-            For advisory, team workshops, and university courses, Agentic Architect is led by an AI
-            engineer and systems architect who currently leads AI workshops for engineering and
-            business teams at Google, worked earlier on enterprise software strategy at McKinsey,
-            studied Computer Science at Columbia, and teaches applied AI as an adjunct and visiting
-            lecturer.
+            Alongside the publication, Agentic Architect runs free plain-English starter lessons,
+            hands-on corporate workshops, and focused advisory engagements for teams moving from
+            scattered experiments to reliable daily systems.
           </p>
         </div>
 
         <Card className="lg:col-span-5 p-6 space-y-4 bg-bg">
-          <p className="text-xs font-semibold text-fg">Advisory &amp; Academic Background</p>
+          <p className="text-xs font-semibold text-fg">Editorial Standards</p>
           <dl className="space-y-2.5 text-sm leading-relaxed">
             <div className="flex justify-between gap-4 border-b border-border pb-2">
-              <dt className="text-muted">Workshops</dt>
-              <dd className="font-medium text-fg text-right">Currently leads AI workshops, Google</dd>
+              <dt className="text-muted">Independence</dt>
+              <dd className="font-medium text-fg text-right">Zero sponsorships or affiliate links</dd>
             </div>
             <div className="flex justify-between gap-4 border-b border-border pb-2">
-              <dt className="text-muted">Strategy</dt>
-              <dd className="font-medium text-fg text-right">Earlier at McKinsey</dd>
+              <dt className="text-muted">Sources</dt>
+              <dd className="font-medium text-fg text-right">Primary docs, filings, and real tests</dd>
             </div>
             <div className="flex justify-between gap-4 border-b border-border pb-2">
-              <dt className="text-muted">Education</dt>
-              <dd className="font-medium text-fg text-right">CS, Columbia University</dd>
+              <dt className="text-muted">Audience</dt>
+              <dd className="font-medium text-fg text-right">Operators, managers, founders, builders</dd>
             </div>
             <div className="flex justify-between gap-4">
-              <dt className="text-muted">University</dt>
-              <dd className="font-medium text-fg text-right">
-                <Link href="/teaching" className="hover:text-accent underline underline-offset-3">
-                  Adjunct &amp; visiting lecturer
-                </Link>
-              </dd>
+              <dt className="text-muted">Core Focus</dt>
+              <dd className="font-medium text-fg text-right">AI management, breadth &amp; sovereign AI</dd>
             </div>
           </dl>
         </Card>
@@ -103,10 +92,10 @@ export default function AboutPage() {
           Editorial independence
         </h2>
         <p className="text-sm sm:text-base text-muted leading-relaxed">
-          Everything published on Agentic Architect is written independently. We do not take paid
+          Everything published on Agentic Architect is written independently. There are no paid
           placements, hidden affiliate links, or vendor sponsorships in essays. When a free or
-          low-cost tool like Zapier or Make is the smarter choice over self-hosting, we say so
-          plainly.
+          low-cost tool like Zapier or Make is the smarter choice over self-hosting, the guide says
+          so plainly.
         </p>
         <div className="flex flex-wrap items-center gap-4 pt-1 text-xs font-medium">
           <a
@@ -117,19 +106,17 @@ export default function AboutPage() {
           >
             Substack →
           </a>
-          <a
-            href={SITE_CONFIG.linkedinUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-fg hover:text-accent underline underline-offset-3 decoration-border"
-          >
-            LinkedIn →
-          </a>
           <Link
             href="/rss.xml"
             className="text-fg hover:text-accent underline underline-offset-3 decoration-border"
           >
             RSS Feed →
+          </Link>
+          <Link
+            href="/contact"
+            className="text-fg hover:text-accent underline underline-offset-3 decoration-border"
+          >
+            Contact →
           </Link>
         </div>
       </section>

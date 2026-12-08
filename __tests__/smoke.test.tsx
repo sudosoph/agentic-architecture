@@ -56,20 +56,20 @@ describe('HomePage & AboutPage (Brand-First Publication & Courses Standard)', ()
     expect(text).not.toContain('\u2014')
   })
 
-  it('renders AboutPage as Agentic Architect with advisory and university background plus editorial independence', () => {
+  it('renders AboutPage as strictly brand-only Agentic Architect with editorial standards and zero personal bio leaks', () => {
     const { container } = render(<AboutPage />)
     const text = container.textContent ?? ''
     const wordCount = text.trim().split(/\s+/).length
     expect(screen.getByRole('heading', { level: 1, name: /About Agentic Architect/i })).toBeTruthy()
     expect(wordCount).toBeLessThanOrEqual(540)
     expect(text).toContain('Editorial independence')
-    expect(text).toContain('leads AI workshops')
-    expect(text).not.toMatch(/Before going independent|Previously at Google|300\+/)
-    expect(text.toLowerCase()).toContain('privately')
-    expect(text).toMatch(/Adjunct|Visiting Lecturer/i)
-    expect(text).toContain('Columbia')
-    expect(text).toContain('McKinsey')
-    expect(text).toContain('Google')
+    expect(text).toContain('Editorial Standards')
+    expect(text).not.toContain('Sophia')
+    expect(text).not.toContain('Boulder')
+    expect(text).not.toContain('Columbia')
+    expect(text).not.toContain('McKinsey')
+    expect(text).not.toContain('leads AI workshops')
+    expect(text).not.toContain('Sovereign Stack')
     const homeLinks = Array.from(container.querySelectorAll('a')).map(a => a.getAttribute('href'))
     expect(homeLinks).toContain('/courses')
     expect(homeLinks).toContain('/work-with-me')

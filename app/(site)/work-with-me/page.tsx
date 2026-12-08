@@ -32,8 +32,8 @@ const OFFERS = [
       'A focused review of your tools, data risks, and highest-value workflows. You get a written plan and one working workflow inside your own accounts.',
     href: SITE_CONFIG.cal.scoping,
     cta: 'Book a diagnostic call',
-    secondaryHref: '/downloads/forward-deployed-ai-scoping-guide.md',
-    secondaryCta: 'Scoping guide',
+    secondaryHref: '/downloads/ai-workflow-audit-checklist.md',
+    secondaryCta: 'Audit checklist',
     download: true,
   },
   {
@@ -51,22 +51,22 @@ const OFFERS = [
 
 const OUTCOMES = [
   {
-    label: 'Diagnostic · Ops & Finance',
-    title: 'Cut overlapping AI seats and ship one reference workflow',
+    label: 'Deliverable 01 · Stack & Cost Clarity',
+    title: 'A written 90-day build-vs-buy and tool consolidation plan',
     detail:
-      'Replaced six scattered subscriptions and manual document triage with a written 90-day build-vs-buy plan and one tested workflow running inside the client cloud.',
+      'A clear audit of which subscriptions to keep, cut, or consolidate, plus plain-English privacy and data-retention rules your team can actually follow.',
   },
   {
-    label: 'Build Sprint · Engineering & Product',
-    title: 'Production workflow with guardrails and pass/fail evals',
+    label: 'Deliverable 02 · Working System',
+    title: 'One tested workflow running inside your own accounts',
     detail:
-      'Shipped a human-approved research and ticket-triage pipeline with prompt-injection boundaries, idempotent retries, and a plain-English runbook the team owns.',
+      'A real workflow wired into your existing tools with draft-first human review gates, prompt-injection boundaries, and hard spending caps.',
   },
   {
-    label: 'Fractional Lead · Scaling Team',
-    title: 'Architecture governance plus live team workshops',
+    label: 'Deliverable 03 · Team Ownership',
+    title: 'Plain-English runbooks and live handoff training',
     detail:
-      'Set zero-data-retention rules, cut unnecessary tool renewals, ran hands-on workshops for functional leads, and handed over cleanly to an internal AI hire.',
+      'Clear documentation, simple pass/fail checks, and live walkthroughs so your own staff can run, adapt, and extend the system without vendor lock-in.',
   },
 ]
 
@@ -113,7 +113,7 @@ export default function WorkWithMePage() {
           '@id': `${SITE_CONFIG.siteUrl}/#organization`,
           name: SITE_CONFIG.siteName,
         },
-        areaServed: ['Boulder, CO', 'Denver, CO', 'United States'],
+        areaServed: 'Worldwide',
       },
       {
         '@type': 'FAQPage',

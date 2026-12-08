@@ -8,9 +8,13 @@ describe('Launch Kit Visuals, Speaker PDF, Maven Pack & Clean Funnel Rules', () 
       'public/downloads/linkedin/sophia-stein-linkedin-banner-1584x396.png',
       'public/downloads/linkedin/carousel-01-4-lane-ai-routing-matrix.pdf',
       'public/downloads/linkedin/carousel-02-q1-saas-renewal-data-liability.pdf',
-      'public/downloads/sophia-stein-executive-speaking-and-workshops.pdf',
+      'public/downloads/corporate-ai-workshop-sheet.md',
       'content/maven/maven-launch-pack.md',
     ]
+
+    expect(
+      fs.existsSync(path.join(process.cwd(), 'public/downloads/sophia-stein-executive-speaking-and-workshops.pdf')),
+    ).toBe(false)
 
     for (const rel of requiredAssets) {
       const abs = path.join(process.cwd(), rel)

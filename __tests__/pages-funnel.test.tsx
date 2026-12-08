@@ -153,7 +153,7 @@ describe('Debloated Core Pages, Multi-Track Courses Hub, and Pruned Legacy Redir
     const workWords = (container.textContent ?? '').trim().split(/\s+/).length
     expect(workWords).toBeLessThanOrEqual(720)
     const scopingDownload = container.querySelector(
-      'a[href="/downloads/forward-deployed-ai-scoping-guide.md"]',
+      'a[href="/downloads/ai-workflow-audit-checklist.md"]',
     )
     expect(scopingDownload).not.toBeNull()
     expect(scopingDownload?.hasAttribute('download')).toBe(true)
@@ -186,19 +186,20 @@ describe('Debloated Core Pages, Multi-Track Courses Hub, and Pruned Legacy Redir
     expect(workTypes).toContain('FAQPage')
   })
 
-  it('renders TeachingPage in concise peer voice without duplicate hero photos or parenthetical resume formulas', () => {
+  it('renders TeachingPage in concise brand-only peer voice without personal bio or resume leaks', () => {
     const { container } = render(<TeachingPage />)
     const text = container.textContent ?? ''
     expect(container.querySelector('figure')).toBeNull()
     expect(text).not.toContain('(systems')
-    expect(text).toContain('Women Who Code')
+    expect(text).not.toContain('Sophia')
+    expect(text).not.toContain('Google')
     expect(text).not.toContain('Boulder Startup Week')
     expect(text).not.toContain('300+')
-    expect(text.toLowerCase()).toContain('local')
-    expect(text).toContain('currently lead AI workshops')
+    expect(text.toLowerCase()).toContain('sovereign')
+    expect(text).toContain('Agentic Architect')
     expect(text).not.toContain('Columbia CS & Campus')
     expect(text).not.toContain('300+ Trained Live')
-    expect(text).toMatch(/Adjunct Faculty|Adjunct Professor|Visiting Lecturer/i)
+    expect(text).toMatch(/Adjunct|Visiting Lecturer/i)
     expect(text).not.toMatch(/CU Boulder|University of Colorado|Leeds School|ATLAS Institute/i)
   })
 

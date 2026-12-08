@@ -127,10 +127,10 @@ describe('Zero-Dependency PDF Packer & Faceless Visual / Conceptual Video Lab', 
         ],
       })
 
-      const footerDraw = textDraws.find(d => d.text.includes('Sophia Stein'))
+      const footerDraw = textDraws.find(d => d.text.includes('Agentic Architect'))
       expect(footerDraw, `missing footer on ${w}x${h}`).toBeTruthy()
       const nonFooter = textDraws.filter(
-        d => !d.text.includes('Sophia Stein') && !d.text.includes('agenticarchitect.ai'),
+        d => !d.text.includes('Agentic Architect') && !d.text.includes('agenticarchitect.ai'),
       )
       for (const d of nonFooter) {
         expect(d.y, `"${d.text}" overflowed footer on ${w}x${h} (y=${d.y}, footer=${footerDraw!.y})`).toBeLessThan(

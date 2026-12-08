@@ -8,10 +8,10 @@ import { ArticleShareBar } from '@/components/site/article-share-bar'
 import { convertMdxToSubstackPayload } from '../scripts/mdx-to-substack.mjs'
 import BlogPostPage, { generateMetadata } from '@/app/(site)/blog/[slug]/page'
 
-describe('Curated 14-Essay Swiss Exhibits, Primary Sourcing, Internal Link Graph & Structured SEO', () => {
+describe('Curated 19-Essay Swiss Exhibits, Primary Sourcing, Internal Link Graph & Structured SEO', () => {
   it('ensures every branded Swiss Exhibit mapped to an active essay exists on disk with zero decorative AI stock renders', () => {
     const posts = getAllPosts()
-    expect(posts.length).toBe(14)
+    expect(posts.length).toBe(19)
 
     let exhibitCount = 0
     for (const post of posts) {
@@ -97,9 +97,9 @@ describe('Curated 14-Essay Swiss Exhibits, Primary Sourcing, Internal Link Graph
     expect(screen.getAllByRole('button', { name: /Copy link/i }).length).toBeGreaterThan(0)
   })
 
-  it('ships crisp subtitles, unnumbered magazine H2 headers, collapsible 30s summary, and zero robotic bridge lines across all 14 essays', async () => {
+  it('ships crisp subtitles, unnumbered magazine H2 headers, collapsible 30s summary, and zero robotic bridge lines across all 19 essays', async () => {
     const posts = getAllPosts()
-    expect(posts.length).toBe(14)
+    expect(posts.length).toBe(19)
 
     const blogDir = path.join(process.cwd(), 'content', 'blog')
     for (const post of posts) {

@@ -228,8 +228,18 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/sovereign-stack',
+        destination: '/blog',
+        permanent: true,
+      },
+      {
         source: '/book',
         destination: '/work-with-me',
+        permanent: true,
+      },
+      {
+        source: '/downloads/sophia-stein-executive-speaking-and-workshops.pdf',
+        destination: '/teaching',
         permanent: true,
       },
       {

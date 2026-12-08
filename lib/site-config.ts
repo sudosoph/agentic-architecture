@@ -1,15 +1,15 @@
 export const SITE_CONFIG = {
   siteName: 'Agentic Architect',
   legalName: 'Agentic Architecture LLC',
-  authorName: 'Sophia Stein',
-  location: 'Boulder, CO',
+  authorName: 'Agentic Architect',
+  location: '',
   siteUrl: 'https://agenticarchitect.ai',
   tagline:
-    'AI architect specializing in workflow automation and AI engineering. Practical guides, hands-on courses, and custom systems you own.',
+    'Independent AI guides, practical plain-English courses, and workflow systems your team actually owns.',
   newsletterName: 'Agentic Architect',
   substackUrl: 'https://agenticarchitectai.substack.com',
   linkedinUrl: 'https://www.linkedin.com/in/sophiastein',
-  email: 'sophia@agenticarchitect.ai',
+  email: 'hello@agenticarchitect.ai',
   cal: {
     hub: 'https://cal.com/sophia-stein',
     masterclass: 'https://cal.com/sophia-stein/masterclass',
@@ -20,8 +20,8 @@ export const SITE_CONFIG = {
   offers: {
     coursesUrl: '/courses',
     masterclassUrl: '/masterclass',
-    starterKitUrl: '/starter-kit',
+    starterKitUrl: '/courses',
     workWithMeUrl: '/work-with-me',
-    bookUrl: '/sovereign-stack',
+    bookUrl: '/blog',
   },
 } as const

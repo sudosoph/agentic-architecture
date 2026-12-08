@@ -617,8 +617,8 @@ export function ArticleExplanatoryTool({
         </div>
         <p className="font-semibold text-accent pt-1 border-t border-border">
           {recommendation}{' '}
-          <Link href="/sovereign-stack" className="text-fg underline underline-offset-2 ml-1 font-normal">
-            Full sizer →
+          <Link href="/blog/local-vs-cloud-inference" className="text-fg underline underline-offset-2 ml-1 font-normal">
+            Break-even guide →
           </Link>
         </p>
       </div>

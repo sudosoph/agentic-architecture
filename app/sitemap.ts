@@ -37,12 +37,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.88,
     },
     {
-      url: `${BASE}/sovereign-stack`,
-      lastModified: LAST_CONTENT_OVERHAUL,
-      changeFrequency: 'monthly',
-      priority: 0.85,
-    },
-    {
       url: `${BASE}/about`,
       lastModified: LAST_CONTENT_OVERHAUL,
       changeFrequency: 'monthly',

@@ -8,7 +8,6 @@ import { NewsletterSignup } from '@/components/site/newsletter-signup'
 import { ArticleShareBar } from '@/components/site/article-share-bar'
 import { ArticleProseEnhancer } from '@/components/site/article-prose-enhancer'
 import { ReadingProgress } from '@/components/site/reading-progress'
-import { BookChapterNav } from '@/components/site/book-chapter-nav'
 import { SITE_CONFIG } from '@/lib/site-config'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -301,8 +300,6 @@ export default async function BlogPostPage({ params }: Props) {
               .
             </p>
           </div>
-
-          <BookChapterNav slug={slug} />
 
           {/* 3. Related Cluster Essays */}
           {relatedPosts.length > 0 && (

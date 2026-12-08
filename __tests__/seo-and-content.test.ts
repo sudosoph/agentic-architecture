@@ -40,10 +40,10 @@ const KNOWN_STATIC_PATHS = new Set([
   '/rss.xml',
 ])
 
-describe('Curated 14-Essay Flagship Archive & SEO / GEO Assets', () => {
-  it('ships 14 researched flagship essays including agent commerce, private workflow security, conferences, and practical guides', () => {
+describe('Curated 19-Essay Flagship Archive & SEO / GEO Assets', () => {
+  it('ships 19 researched flagship essays including agent commerce, private workflow security, conferences, and practical guides', () => {
     const posts = getAllPosts()
-    expect(posts).toHaveLength(14)
+    expect(posts).toHaveLength(19)
     const activeSlugs = new Set(posts.map(p => p.slug))
     for (const slug of [
       'what-happens-when-your-agent-has-a-credit-card',
@@ -113,11 +113,12 @@ describe('Curated 14-Essay Flagship Archive & SEO / GEO Assets', () => {
     }
 
     expect(llms).toContain('https://agenticarchitectai.substack.com')
-    expect(llms).toContain('Women Who Code')
+    expect(llms).not.toContain('Sophia')
+    expect(llms).not.toContain('Boulder')
     expect(llms).not.toMatch(/Listmonk/i)
   })
 
-  it('generates pruned sitemap with core routes, 4 unlocked lessons, and 44 blog post URLs (zero legacy bloat)', () => {
+  it('generates pruned sitemap with core routes, 4 unlocked lessons, and 19 blog post URLs (zero legacy bloat)', () => {
     const entries = sitemap()
     const urls = new Set(entries.map(e => e.url))
 
@@ -126,7 +127,6 @@ describe('Curated 14-Essay Flagship Archive & SEO / GEO Assets', () => {
       'https://agenticarchitect.ai/about',
       'https://agenticarchitect.ai/blog',
       'https://agenticarchitect.ai/courses',
-      'https://agenticarchitect.ai/sovereign-stack',
       'https://agenticarchitect.ai/teaching',
       'https://agenticarchitect.ai/work-with-me',
     ]) {
@@ -134,6 +134,7 @@ describe('Curated 14-Essay Flagship Archive & SEO / GEO Assets', () => {
     }
 
     for (const pruned of [
+      'https://agenticarchitect.ai/sovereign-stack',
       'https://agenticarchitect.ai/library',
       'https://agenticarchitect.ai/accelerator',
       'https://agenticarchitect.ai/academy',
@@ -167,13 +168,14 @@ describe('Curated 14-Essay Flagship Archive & SEO / GEO Assets', () => {
     expect(indexNowUrls.has('https://agenticarchitect.ai/boulder')).toBe(false)
   })
 
-  it('serves updated Atom feed at /rss.xml with Agentic Architect branding and 14 entries', async () => {
+  it('serves updated Atom feed at /rss.xml with Agentic Architect branding and 19 entries', async () => {
     const res = await getRss()
     const xml = await res.text()
     expect(xml).toContain('<title>Agentic Architect</title>')
+    expect(xml).not.toContain('Sophia Stein')
     expect(xml).not.toContain('Local-First AI')
     expect(xml).not.toContain('\u2014')
-    expect((xml.match(/<entry>/g) ?? []).length).toBe(14)
+    expect((xml.match(/<entry>/g) ?? []).length).toBe(19)
   })
 
   it('keeps all guides free of retired localfirstai Substack branding', () => {

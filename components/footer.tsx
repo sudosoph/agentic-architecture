@@ -3,7 +3,6 @@ import { SITE_CONFIG } from '@/lib/site-config'
 
 const WRITING_LINKS = [
   { href: '/blog', label: 'Essays & Playbooks' },
-  { href: '/sovereign-stack', label: 'The Sovereign Stack' },
   { href: '/courses', label: 'Free Courses' },
 ]
 
@@ -15,7 +14,7 @@ const PRACTICE_LINKS = [
 
 const CONNECT_LINKS = [
   { href: SITE_CONFIG.substackUrl, label: 'Substack', external: true },
-  { href: SITE_CONFIG.linkedinUrl, label: 'LinkedIn', external: true },
+  { href: '/contact', label: 'Contact', external: false },
   { href: '/rss.xml', label: 'RSS Feed', external: false },
 ]
 

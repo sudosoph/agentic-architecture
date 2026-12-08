@@ -75,7 +75,7 @@ export function ContactForm() {
   if (status === 'success') {
     return (
       <div className="rounded-lg border border-border bg-surface px-6 py-8 text-sm font-medium text-fg">
-        Message received. I will reply within one to two business days.
+        Message received. Agentic Architect will reply within one to two business days.
       </div>
     )
   }

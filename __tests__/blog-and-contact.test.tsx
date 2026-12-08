@@ -77,7 +77,7 @@ describe('Blog query compatibility, ContactForm 503 fallback, and OKLCH tokens',
     )
     expect(fallbackLink.className).toContain('bg-accent')
     expect(fallbackLink.className).toContain('text-white')
-    expect(fallbackLink.getAttribute('href')).toContain('mailto:sophia@agenticarchitect.ai')
+    expect(fallbackLink.getAttribute('href')).toContain('mailto:hello@agenticarchitect.ai')
     expect(fallbackLink.getAttribute('href')).toContain('Architecture%20Inquiry')
   })
 

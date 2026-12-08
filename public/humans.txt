@@ -1,23 +1,9 @@
-# humanstxt.org - the humans behind agenticarchitect.ai
-
 /* TEAM */
-
-Founder · AI Architect (Workflow Automation & AI Engineering): Sophia Stein
-Background: Computer Science at Columbia · Enterprise software consulting at McKinsey · Internal AI trainings & workshops at Google
+Publication: Agentic Architect
 Site: https://agenticarchitect.ai
-Newsletter: https://agenticarchitectai.substack.com
-LinkedIn: https://www.linkedin.com/in/sophiastein
-Email: sophia@agenticarchitect.ai
-Location: Boulder, Colorado
-
-/* THANKS */
-
-Boulder Startup Week and the 300+ participants across our live hands-on workflow workshops.
-Women Who Code (where our session on local, offline AI was selected as 1 of 80 talks from 3,000+ submissions) and the Front Range builder community.
-The open-source maintainers behind Cal.com, n8n, llama.cpp, Tailscale, Next.js, Tailwind CSS, Cloudflare Workers, and OpenNext.
+Substack: https://agenticarchitectai.substack.com
+Email: hello@agenticarchitect.ai
 
 /* SITE */
-
-Last update: 2026-11-28
-Built with: Next.js 16, React 19, Tailwind CSS v4, MDX, Cloudflare Workers (via OpenNext)
-Standards: Semantic HTML5, OKLCH accessible contrast, portable Markdown
+Standards: Next.js, TypeScript, Tailwind CSS, MDX, Cloudflare Workers
+Editorial Policy: Vendor-neutral, primary sources only, zero paid placements

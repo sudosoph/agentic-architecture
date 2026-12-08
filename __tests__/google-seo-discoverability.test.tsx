@@ -211,23 +211,10 @@ describe('Google Discoverability, Technical SEO & Exact-Match Brand Authority', 
     expect(reply).not.toContain('\u2014')
   })
 
-  it('compiles all 12 Sovereign Stack chapters and 3 OSS/hardware freebies cleanly and renders interactive 512GB sizer', () => {
-    const validSlugs = new Set(getAllPosts().map(p => p.slug))
-    const allChapters = SOVEREIGN_STACK_PARTS.flatMap(p => p.chapters)
-    expect(allChapters).toHaveLength(12)
-    for (const ch of allChapters) {
-      expect(validSlugs.has(ch.slug), `missing chapter post ${ch.slug}`).toBe(true)
-    }
-
-    const { container } = render(<SovereignStackPage />)
-    expect(container.textContent).not.toContain('\u2014')
-    expect(screen.getByTestId('oss-annual-savings').textContent).toBe('$1,392/yr')
-
-    fireEvent.click(screen.getByRole('tab', { name: /512GB Unified Memory/i }))
-    expect(screen.getByTestId('oss-annual-savings').textContent).toBe('$25,200/yr')
+  it('retires /sovereign-stack cleanly with redirect to /blog while keeping free hardware/MCP manuals intact', () => {
+    expect(() => SovereignStackPage()).toThrow(/NEXT_REDIRECT/)
 
     for (const rel of [
-      'content/book/the-sovereign-stack-manuscript.md',
       'public/downloads/cut-your-ai-bill-84-percent-manual.md',
       'public/downloads/private-hardware-and-tailscale-rig-guide.md',
       'public/downloads/trusted-mcp-and-eval-checklist.md',
@@ -240,11 +227,14 @@ describe('Google Discoverability, Technical SEO & Exact-Match Brand Authority', 
     }
   })
 
-  it('renders concise peer-voice AboutPage, Course/Service/FAQ JSON-LD across funnel pages, and restricted Owner Studio', async () => {
+  it('renders brand-only AboutPage, Service/FAQ JSON-LD across funnel pages, and restricted Owner Studio', async () => {
     const { container: aboutContainer } = render(<AboutPage />)
-    expect(aboutContainer.textContent).toContain('Google')
-    expect(aboutContainer.textContent).toContain('McKinsey')
-    expect(aboutContainer.textContent).toContain('Columbia')
+    expect(aboutContainer.textContent).toContain('Editorial Standards')
+    expect(aboutContainer.textContent).toContain('Editorial independence')
+    expect(aboutContainer.textContent).not.toContain('Sophia')
+    expect(aboutContainer.textContent).not.toContain('Boulder')
+    expect(aboutContainer.textContent).not.toContain('McKinsey')
+    expect(aboutContainer.textContent).not.toContain('Columbia')
     expect(aboutContainer.textContent).not.toContain('(systems')
     expect(aboutContainer.textContent?.toLowerCase()).not.toContain('ai org chart')
     expect(aboutContainer.textContent).not.toContain('\u2014')
@@ -302,7 +292,7 @@ describe('Google Discoverability, Technical SEO & Exact-Match Brand Authority', 
     expect(hasOgNoindex).toBe(true)
 
     const footerRaw = fs.readFileSync(path.join(process.cwd(), 'components/footer.tsx'), 'utf8')
-    for (const r of ['/blog', '/sovereign-stack', '/courses', '/about', '/work-with-me', '/teaching', '/rss.xml']) {
+    for (const r of ['/blog', '/courses', '/about', '/work-with-me', '/teaching', '/contact', '/rss.xml']) {
       expect(footerRaw).toContain(`'${r}'`)
     }
   })

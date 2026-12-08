@@ -94,27 +94,7 @@ describe('BookChapterNav', () => {
 })
 
 describe('SovereignStackPage', () => {
-  it('renders a table of contents with all 12 chapters and a link to chapter 1', () => {
-    const { container } = render(<SovereignStackPage />)
-    const toc = container.querySelector('#contents') as HTMLElement
-    expect(toc).not.toBeNull()
-
-    for (const ch of BOOK_CHAPTERS) {
-      expect(toc.textContent, `TOC missing ${ch.title}`).toContain(ch.title)
-      expect(toc.textContent).toContain(`Chapter ${ch.number}`)
-      expect(toc.querySelector(`a[href="/blog/${ch.slug}"]`), `TOC link ${ch.slug}`).not.toBeNull()
-    }
-
-    const start = screen.getByRole('link', { name: /Start reading: Chapter 1/ })
-    expect(start.getAttribute('href')).toBe(`/blog/${BOOK_CHAPTERS[0].slug}`)
-
-    expect(screen.getByTestId('book-total-reading-time').textContent).toMatch(/Total reading time/)
-
-    // Sizer sits below the table of contents.
-    const savings = screen.getByTestId('oss-annual-savings')
-    expect(toc.compareDocumentPosition(savings) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-
-    expect(container.textContent).not.toContain('\u2014')
-    expect(container.textContent).not.toMatch(/\s--\s/)
+  it('redirects retired /sovereign-stack route cleanly to /blog', () => {
+    expect(() => SovereignStackPage()).toThrow(/NEXT_REDIRECT/)
   })
 })

@@ -17,12 +17,12 @@ describe('Footer (Minimal Peer Layout)', () => {
     expect(container.innerHTML).not.toContain('twitter.com')
   })
 
-  it('renders Substack, LinkedIn, and RSS links without bloat', () => {
+  it('renders Substack, Contact, and RSS links without bloat or personal leaks', () => {
     render(<Footer />)
     expect(screen.getByRole('link', { name: /^Substack$/i }).getAttribute('href')).toBe(
       'https://agenticarchitectai.substack.com',
     )
-    expect(screen.getByRole('link', { name: /LinkedIn/i })).toBeTruthy()
+    expect(screen.getByRole('link', { name: /^Contact$/i }).getAttribute('href')).toBe('/contact')
     expect(screen.getByRole('link', { name: /RSS Feed/i }).getAttribute('href')).toBe('/rss.xml')
     expect(screen.getAllByRole('link').length).toBeLessThanOrEqual(10)
   })
