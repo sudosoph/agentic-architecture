@@ -12,7 +12,7 @@ interface Props {
   buttonLabel?: string
   placeholder?: string
   successMessage?: string
-  variant?: 'card' | 'inline'
+  variant?: 'card' | 'stacked' | 'inline'
   buttonVariant?: 'primary' | 'accent'
 }
 
@@ -42,7 +42,7 @@ const SELF_SEGMENT_OPTIONS: Array<{
 export function NewsletterSignup({
   source = 'site',
   headline = 'Weekly field notes on what new AI makes possible',
-  sub = 'One concise dispatch each week bridging frontier capabilities, business implications, and systems you can actually run.',
+  sub = 'Two independent dispatches a week bridging frontier AI capabilities, business trade-offs, and workflows you can actually run.',
   buttonLabel = 'Subscribe',
   placeholder = 'Enter your email...',
   successMessage = `Check your inbox for the Start-Here Field Guide and confirm your subscription to ${SITE_CONFIG.newsletterName}.`,
@@ -174,6 +174,23 @@ export function NewsletterSignup({
 
   if (variant === 'inline') {
     return <div className="pt-1">{formNode}</div>
+  }
+
+  if (variant === 'stacked') {
+    return (
+      <section
+        aria-label="Newsletter signup"
+        className="rounded-md border border-border bg-surface p-6 flex flex-col gap-4"
+      >
+        <div className="space-y-1.5">
+          <h3 className="font-display text-xl font-semibold tracking-[-0.024em] text-fg">
+            {headline}
+          </h3>
+          <p className="text-sm text-muted leading-relaxed">{sub}</p>
+        </div>
+        <div className="w-full min-w-0">{formNode}</div>
+      </section>
+    )
   }
 
   return (

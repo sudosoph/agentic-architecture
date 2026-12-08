@@ -99,6 +99,7 @@ export default function CoursesPage() {
           </ol>
         </div>
         <NewsletterSignup
+          variant="stacked"
           source="courses-email-course"
           headline="Get the email course"
           sub="Free. Unsubscribe any time."
