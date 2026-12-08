@@ -2,81 +2,57 @@
 curriculumId: foundations
 moduleCode: "1.1"
 title: "How to Pick the Right AI Model for Each Job"
-summary: "A plain guide to the four kinds of AI models, what each does well, and how to match everyday work to the cheapest model that does it reliably."
-durationMinutes: 8
+summary: "A plain guide to the four kinds of AI models, what each does well, and how to match everyday writing, research, and meeting work without overpaying."
+durationMinutes: 6
 unlocked: true
-artifact: "Business Task-to-Model Cheat Sheet"
-learningOutcomes: ["Tell the four main kinds of AI models apart and know which everyday jobs each one handles well", "Split a recurring workflow into steps and match each step to the cheapest model that does it reliably", "Judge AI spending by the cost of each finished, checked task instead of the advertised price"]
-upsellBridge: "If you want help matching models to work across a whole team, see how we can work together at /work-with-me."
+artifact: "Everyday Task-to-AI Audit Prompt"
+learningOutcomes: ["Tell the four main kinds of AI models apart without tracking weekly benchmark hype", "Match everyday writing, research, meeting prep, and sensitive files to the right tool", "Judge AI tools by finished, verified output quality instead of headline claims"]
+upsellBridge: "Want hands-on live practice building everyday workflows without coding? Inspect Track 01 on /courses#tracks."
 ---
 
-A 40-person operations team gives everyone the same premium AI chat subscription and uses it for everything: rewriting emails, summarizing supplier contracts, sorting support tickets. Six months later the bill has tripled, the contract summaries still miss important clauses, and nobody can say which uses are worth the money. The problem is not the tool. It is treating every job as if it needs the same model.
+The most common question in team AI sessions is simple: "Which AI is the best right now?" It is a fair question with a frustrating answer, because the best model for untangling a messy quarterly strategy memo is slow and wasteful for summarizing daily meeting notes or sorting incoming requests.
 
-## Stop asking which model is smartest
+You do not need to memorize model names or chase weekly leaderboard drops. Model names change every few months, while the four categories underneath stay remarkably steady.
 
-When I run AI workshops with engineering and business teams, the first question is almost always "Which AI is the best?" It is a fair question with an unhelpful answer, because the best model for drafting a board memo is a wasteful choice for tagging 3,000 support tickets.
+## The four kinds of AI models you will actually use
 
-A better question is: what does this specific step of the work need? Some steps need careful judgment on messy, ambiguous material. Others are repetitive sorting, where speed and price matter far more than brilliance. Most real workflows contain both kinds of steps, which means most teams should use more than one model.
+Nearly every model you encounter across ChatGPT, Claude, Gemini, and private open-weight tools falls into one of four jobs:
 
-This lesson gives you a simple way to sort the work and match it to the right kind of model. You do not need to follow benchmark charts or release announcements to do it well.
-
-## The four kinds of models you will actually use
-
-AI providers release new versions constantly, and the names change every few months. The categories underneath change much more slowly. Nearly every model you will come across fits one of four groups.
-
-| Kind of model | Good at | Poor fit | Relative cost |
+| Kind of model | Best for | Poor fit | Relative speed & cost |
 | :--- | :--- | :--- | :--- |
-| Frontier reasoning model | Ambiguous problems, strategy, tricky analysis, catching subtle errors | High-volume routine sorting | Highest |
-| Everyday workhorse model | Drafting, summarizing, multi-step tasks with tools | Rare, very hard edge cases | Medium |
-| Fast lightweight model | Sorting, tagging, pulling details out of documents at scale | Open-ended planning | Low |
-| Open-weight model you run yourself | Sensitive data that must stay in-house, steady high-volume jobs | Teams with no one to maintain it | Hardware and staff time |
+| **Everyday workhorse** | Drafting emails, summarizing meetings, turning rough notes into memos, working with your uploaded examples | Rare high-stakes analysis with subtle edge cases | Fast / medium |
+| **Deep reasoning model** | Ambiguous planning, reviewing dense contracts, debugging tricky spreadsheets, catching logical gaps | Quick daily edits or high-volume sorting | Slower / highest |
+| **Fast lightweight model** | Sorting, tagging, pulling clean fields out of long lists, running repetitive background steps | Open-ended writing or nuanced judgment | Fastest / lowest |
+| **Private open-weight model** | Confidential client or internal data that cannot leave your network, steady high-volume batches | Teams with nobody to host or maintain it | Hardware + maintenance |
 
-A frontier reasoning model is the most capable model a provider offers. It works through a problem longer before answering, which makes it slower and more expensive, and worth it only when the problem is genuinely hard.
+Most people make one of two expensive mistakes. They either use a heavy reasoning model for everything (waiting 45 seconds for a 3-sentence email reply), or they rely on a fast lightweight model for a complex client proposal and spend an hour fixing shallow phrasing.
 
-An everyday workhorse handles most knowledge work: summarizing a report, drafting a proposal from notes, working through a checklist. For many teams it should be the default.
+## Why tools now act on your files, not just chat
 
-A fast lightweight model is built for volume. If you need to read 500 invoices and pull out the vendor name, date, and total, this is the right tool, and it can cost a small fraction of what the larger models charge.
+Modern AI workspaces are no longer empty text boxes. Features like Claude Projects, ChatGPT Projects, Gemini Gems, and desktop assistants can read folders, follow saved checklists, and produce formatted files you can actually hand to a colleague.
 
-### A quick word on "open" models
+That shift changes where quality comes from:
 
-An open-weight model is one whose underlying files you can download and run on your own computers or private cloud, so your data stays under your control. Not all of them carry the same rights. Some use permissive licenses such as Apache 2.0 or MIT, which allow broad commercial use. Others add conditions, such as limits once your company passes a revenue threshold or restrictions on reselling the model as a service. Have someone read the license before you build a product on one. The [sovereign stack overview](/sovereign-stack) covers when running your own models makes sense.
+- **In a blank chat window**, results depend on how cleverly you phrase a single prompt.
+- **In a shared project folder**, results depend on giving the tool a one-page overview of your work, three real examples you already like, and clear rules on what it must never guess.
 
-## Chat tools now do the work, not just the talking
+It also changes the safety bar. Any tool that can draft emails or touch live calendars should start in **draft-only mode**, where AI prepares the work and a human reviews it in ten seconds before anything goes out. See [the guide to human-in-the-loop review](/blog/the-hitl-standard) for exact boundaries.
 
-The second big change is that AI tools no longer just write paragraphs. Desktop agent tools such as Claude Cowork, and coding tools that work inside a software project, can open folders, read spreadsheets, carry out steps in order, and hand back a finished file.
+## Measure finished work, not subscription features
 
-That changes what good use looks like. A chat window rewards clever questions. A tool that does work rewards good instructions and good inputs: a short file describing your company's rules, examples of finished work you liked, and clear limits on what it may touch.
+Do not judge an AI tool by how impressive a single demo looks. Judge it by two plain numbers on a real task from your own week:
 
-It also changes the risk. A tool that can edit files can edit the wrong ones. Start with read-only access, keep a person reviewing anything that leaves the building, and widen permissions as trust builds. The [guide to levels of human review](/blog/the-hitl-standard) walks through how much oversight different tasks need.
+1. **How much editing does the draft still need?** If you rewrite 70% of every draft, the model either lacks your examples or is too lightweight for the job.
+2. **How reliable is it across five messy real inputs?** Take five real meeting transcripts, status updates, or customer emails from last month and run the same instructions across all five. A good setup handles messy, incomplete input by asking a question instead of inventing facts.
 
-## Price the finished task, not the word
+When teams run that simple five-example test, two patterns show up almost immediately: one strong everyday workhorse covers most knowledge work, and paying for four overlapping AI subscriptions rarely beats using one well-configured workspace. For current tool-by-tool comparisons, read [Which AI to Use Right Now](/blog/which-ai-to-use-right-now).
 
-AI providers charge by the token, which is roughly three quarters of a word. Prices are listed per million tokens, and those numbers make cheap models look like obvious bargains and expensive models look like luxuries. Both impressions can mislead.
+## A clean five-minute weekly audit
 
-What matters is the cost of each finished, checked task. A cheap model that gets a contract summary wrong 30% of the time is expensive once you count the hours people spend catching and fixing its mistakes. An expensive model used to sort simple emails wastes money on every message.
+Pick one recurring chore from your own calendar, such as Monday meeting prep, weekly client status emails, or research summaries:
 
-So track two numbers for any recurring job: what the AI costs per completed item, and how often a person has to correct it. Together they tell you whether to move a step to a cheaper model or a stronger one. The [post on why AI bills spike](/blog/token-budgeting-for-startups) has practical spending controls.
+1. **Split the chore into three plain steps:** gather notes, draft output, final review.
+2. **Assign each step:** let a fast or workhorse model gather and draft, reserve a reasoning model only when the stakes or ambiguity are high, and keep final sign-off human.
+3. **Check data sensitivity before pasting:** keep public and general internal drafts in standard paid workspaces (with model training turned off), and keep confidential client or financial files inside private or zero-retention setups.
 
-## A worked example: the weekly invoice review
-
-Here is an illustrative case based on a common pattern. A finance operations team at a 60-person company reviews about 400 vendor invoices a week. Before, one analyst pasted each invoice into a premium chat tool and asked it to check the total against the purchase order. It took most of two days, and the AI bill for that one job ran around $900 a month.
-
-They split the job into three steps.
-
-1. **Read and extract.** A fast lightweight model pulls the vendor, date, line items, and total from each invoice into a spreadsheet.
-2. **Compare and flag.** An everyday workhorse model compares each invoice with its purchase order and the company's payment rules, and marks anything that does not match.
-3. **Escalate the hard ones.** Only flagged invoices with an unusual problem, or anything over a set dollar amount, go to a frontier reasoning model for a written explanation. A person makes the final call.
-
-After a month, roughly 85% of invoices cleared at step two with no human attention. About 50 a week were flagged, and about 10 went on to step three. The AI cost for the job dropped to around $250 a month, and the analyst's time on it fell from two days to half a day, mostly spent on the genuinely odd cases.
-
-Your numbers will differ. The pattern holds: cheap models handle volume, expensive models handle judgment, and people handle decisions.
-
-## Try this on Monday
-
-1. List five tasks your team does with AI every week, or wants to.
-2. For each one, write down its steps in plain words, such as "read," "sort," "draft," "check," and "decide."
-3. Next to each step, write which of the four kinds of model fits, using the table above. Mark any step that involves sensitive data.
-4. Pick the task with the most volume and estimate what each finished item costs today, including the time people spend fixing errors.
-5. Read the [guide to which AI to use for each job](/blog/which-ai-to-use-right-now), then try running that task's simplest step on a smaller, cheaper model for a week.
-
-If you are not sure which task to start with, the free workflow readiness scorecard in the [starter kit](/starter-kit) helps you choose.
+Use the **1-click copy audit prompt below** to map your own five weekly tasks in under five minutes. If you want to practice this live with a small group, join the interest list for [Track 01: Everyday AI Workflows](/courses#tracks).

@@ -897,6 +897,50 @@ const CHARTS = [
       `,
     }),
   },
+
+  // 13. Lesson 2.1: Buy, Configure, or Build Lean Decision Matrix
+  {
+    file: 'buy-vs-build-decision-grid.png',
+    html: swissShell({
+      exhibit: 'EXHIBIT 13',
+      category: 'TOOL STRATEGY',
+      title: 'Buy, configure, or build: avoid paying per seat for thin wrappers',
+      subtitle: 'Match each team workflow by data moat, exportability, and how specific the work is to your company',
+      source: 'Agentic Architect Curriculum · Lesson 2.1 · Tool & Vendor Evaluation Framework',
+      bodyHtml: `
+        <table class="swiss-table">
+          <thead>
+            <tr>
+              <th style="width:22%">Path</th>
+              <th style="width:28%">Choose It When</th>
+              <th style="width:26%">Best Real Examples</th>
+              <th style="width:24%">Trap to Avoid</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-strong">01 · Buy Specialist<br/><span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#0D6E52;font-weight:600">HIGH MOAT / REGULATED</span></td>
+              <td>Vendor brings licensed data, compliance certs, or deep industry infrastructure</td>
+              <td>E-signature, payroll, regulated contract databases, enterprise search</td>
+              <td class="col-red">Annual per-seat lock-in for a thin prompt wrapper</td>
+            </tr>
+            <tr class="row-hi">
+              <td class="col-strong">02 · Shared Workspace<br/><span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#0D6E52;font-weight:600">BEST FOR 80% OF TEAMS</span></td>
+              <td>Work needs your own examples, tone, and rules across one team</td>
+              <td>Claude Projects, ChatGPT Projects, Gemini Gems with shared context</td>
+              <td class="col-muted">Letting 5 teams buy 5 overlapping AI writing tools</td>
+            </tr>
+            <tr>
+              <td class="col-strong">03 · Build Lean Flow<br/><span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#8F651D;font-weight:600">HIGH VOLUME / CUSTOM</span></td>
+              <td>Workflow spans multiple internal tools or runs on sensitive private data</td>
+              <td>Meeting-to-CRM briefs, inbox draft queues, private document pipelines</td>
+              <td class="col-red">No export format, no review gate, or rebuilding login/auth</td>
+            </tr>
+          </tbody>
+        </table>
+      `,
+    }),
+  },
 ]
 
 async function main() {

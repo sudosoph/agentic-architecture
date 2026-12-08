@@ -12,6 +12,9 @@ import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { NewsletterSignup } from '@/components/site/newsletter-signup'
 import { SITE_CONFIG } from '@/lib/site-config'
+import { LESSON_EXTRAS } from '@/lib/lesson-extras'
+import { EditorialPlate } from '@/components/ui/editorial-plate'
+import { LessonTemplateCard } from '@/components/site/lesson-template-card'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -45,6 +48,7 @@ export default async function CourseModulePage({ params }: Props) {
   const freeLessons = getAllCurriculumModules().filter(m => m.frontmatter.unlocked)
   const railModules = frontmatter.unlocked ? freeLessons : getModulesByCurriculum(curriculum.id)
   const canonicalUrl = `${SITE_CONFIG.siteUrl}/courses/${slug}`
+  const extras = LESSON_EXTRAS[slug]
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -184,8 +188,28 @@ export default async function CourseModulePage({ params }: Props) {
               </Card>
             )}
 
+            {extras?.exhibit && (
+              <EditorialPlate
+                src={extras.exhibit.src}
+                alt={extras.exhibit.alt}
+                caption={extras.exhibit.caption}
+                aspectClass="aspect-[16/9]"
+                priority
+              />
+            )}
+
             {html && (
               <div className="prose max-w-none" dangerouslySetInnerHTML={{ __html: html }} />
+            )}
+
+            {extras?.template && (
+              <LessonTemplateCard
+                slug={slug}
+                title={extras.template.title}
+                subtitle={extras.template.subtitle}
+                whereToUse={extras.template.whereToUse}
+                body={extras.template.body}
+              />
             )}
 
             {!frontmatter.unlocked && (
@@ -207,11 +231,24 @@ export default async function CourseModulePage({ params }: Props) {
               </Card>
             )}
 
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border pt-5 text-sm">
-              <span className="text-muted">{frontmatter.upsellBridge}</span>
-              <Link href="/work-with-me" className="font-medium text-fg underline underline-offset-3">
-                Work with me
-              </Link>
+            <div className="border border-border bg-bg p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="space-y-1">
+                <p className="font-mono text-[11px] font-medium text-accent">
+                  {extras ? `Next Step · ${extras.trackCode}` : 'Next Step'}
+                </p>
+                <p className="text-sm font-semibold text-fg">
+                  {extras
+                    ? `Interested in the live cohort for ${extras.trackTitle}?`
+                    : 'Explore upcoming live curricula'}
+                </p>
+                <p className="text-xs text-muted leading-relaxed">
+                  Inspect the draft syllabus and join the interest list to help choose which track
+                  opens first.
+                </p>
+              </div>
+              <Button variant="primary" size="sm" href="/courses#tracks" className="shrink-0">
+                Inspect live tracks →
+              </Button>
             </div>
           </div>
 

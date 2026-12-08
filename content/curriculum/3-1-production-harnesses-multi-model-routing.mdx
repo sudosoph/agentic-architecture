@@ -2,64 +2,42 @@
 curriculumId: bespoke-systems
 moduleCode: "3.1"
 title: "Why the Setup Around an AI Model Matters More Than the Model"
-summary: "Reliable AI depends on the software around the model: the right context, automatic checks, spending limits, and sending each step to a suitable model."
-durationMinutes: 8
+summary: "Reliable AI depends on the workflow around the model: clean context, draft-first human review, simple quality checks, and clear stopping rules."
+durationMinutes: 6
 unlocked: true
-artifact: "AI Workflow Setup Checklist and Model Routing Plan"
-learningOutcomes: ["Explain why the same AI model succeeds in one setup and fails in another", "Check an AI workflow for missing context, approval steps, automatic checks, and spending limits", "Send each step of a task to a suitable model and add a second opinion for high-stakes outputs"]
-upsellBridge: "If you want a production AI workflow designed and built for your stack, see how we can work together at /work-with-me."
+artifact: "Reusable Work Folder & Draft-First Rules Template"
+learningOutcomes: ["Understand why the exact same AI model fails in a blank chat and succeeds inside a clean setup", "Build a reusable work folder with real examples and explicit draft-only boundaries", "Add simple checks and stopping rules before scaling any workflow across a team"]
+upsellBridge: "Want to build a live no-code workflow with guardrails? Inspect Track 02 on /courses#tracks."
 ---
 
-A support team tests an AI assistant for drafting replies to customer tickets. In the demo it looked impressive. In daily use it forgets what the customer said two messages earlier, invents a refund policy, and once sends the same follow-up over and over in a loop. The team decides they need a smarter model, upgrades, and gets the same problems at a higher price.
+When an AI workflow disappoints a team, the instinct is almost always to blame the model and switch to a newer, more expensive release. Weeks later, the new model makes the exact same mistakes: it forgets key context, invents details when information is missing, or drafts messages in a stiff corporate tone.
 
-## What a harness is, and why it matters more than the model
+Switching models rarely fixes a weak setup. The model is the engine, while the setup around it (what context it reads, what examples it copies, what actions it is allowed to take, and how outputs get checked) determines whether the work is trustworthy.
 
-A harness is all the software wrapped around an AI model: what information it receives, which tools it may use, how its work gets checked, and when it must stop. The model is the engine. The harness is the rest of the car.
+## Think of onboarding a capable new hire
 
-Think of hiring a very bright new employee and giving them no onboarding, no handbook, access to every system, and no manager reviewing their work. They would make mistakes, not because they lack ability but because nobody set them up to succeed. A bare AI model is in the same position.
+Imagine hiring a sharp analyst on Monday morning, handing them zero company handbook, zero examples of finished work, and full permission to email clients directly with no review. Mistakes would be guaranteed, not because the person lacked ability, but because nobody gave them clear inputs or guardrails.
 
-In my experience building and reviewing these systems, swapping one strong model for another usually changes results a little. Fixing the setup around it often changes results a lot. That is good news, because the setup is the part you control.
+An AI model in an empty chat tab is in that exact position. Fixing the setup around the model is almost always faster, cheaper, and far more reliable than waiting for the next model launch.
 
-## What a good setup includes
+## The five building blocks of a dependable workflow
 
-Most reliable AI workflows share the same handful of parts. You do not need all of them on day one, but you should know which ones are missing.
+You do not need to write code to put all five of these pieces in place:
 
-- **The right context.** Context is the information the model sees while doing a task. Give it what it needs, such as your policies, the customer's history, and one good example, and leave out the rest. Long, cluttered conversations make models lose track of details, so good setups summarize old material instead of piling it up.
-- **Asking before guessing.** When key information is missing, the workflow should stop and ask a person rather than fill the gap with something plausible.
-- **Limited tools.** Let the model read and draft freely, but require approval for anything that sends, deletes, pays, or changes records.
-- **Automatic checks.** A check is a small program that tests the output before anyone relies on it. Does the total add up? Does every quote actually appear in the source document? Does the reply mention only policies that exist?
-- **Retry limits and spending caps.** When a check fails, the workflow can feed the error back and let the model try again, but only a few times. A hard cap on steps and cost per task stops runaway loops.
+1. **Focused context and real examples:** Give the model a short plain-English brief of your rules plus 2 to 3 real finished examples you actually like. Showing real examples outperforms long lists of abstract adjectives every time.
+2. **Permission to stop and ask:** Instruct the workflow explicitly: *"If a required date, name, policy, or number is missing from the source notes, stop and list what is missing instead of guessing."* That single rule eliminates most fabricated details.
+3. **Draft-first boundaries:** Let AI read, summarize, research, and stage drafts freely, while keeping external emails, client commitments, calendar changes, and live record updates behind a quick 10-second human approval. See [the human-in-the-loop review standard](/blog/the-hitl-standard).
+4. **A simple pass/fail check:** Before using any recurring workflow every week, check outputs against 3 to 5 plain yes-or-no criteria. Does every claim trace back to the source notes? Did it match our length limit? Did it avoid inventing next steps? For larger automated pipelines, read [How Eval Harnesses Catch Silent Regressions](/blog/eval-harness-catches-regressions).
+5. **Clear step and spending limits:** For automated workflows built in visual tools like Zapier, Make, or n8n, always cap retries and per-run usage so a flaky connection never loops overnight. Read [Why AI Bills Spike Overnight](/blog/token-budgeting-for-startups) for exact caps.
 
-Notice that most of this is ordinary software and process, not AI. That is the point. The [post on loop engineering](/blog/loop-engineering) shows how this works in practice, and the [guide to evaluation harnesses](/blog/eval-harness-catches-regressions) explains how to test a workflow so you notice when it quietly gets worse.
+## Why draft-first review beats full autonomy
 
-## Use different models for different steps
+Teams often stall because they aim for 100% hands-off automation on day one. Full autonomy fails on the messy 10% of real work, destroys trust, and gets quietly abandoned.
 
-Once the setup is solid, the next improvement is tiered model routing: sending each step of a task to the kind of model that suits it. Most steps in a typical workflow are routine, such as reading a ticket and deciding what it is about. A smaller share needs real drafting. A few cases are high-stakes or unclear.
+**Draft-first workflows** flip the equation. When an assistant prepares a clean meeting brief, summarizes a long email thread, or stages a reply in your Drafts folder, it removes 80% of the blank-page friction while keeping human judgment in charge of tone, relationships, and edge cases. Once a workflow earns your trust across dozens of real runs, you know exactly which repetitive steps are safe to automate further.
 
-A sensible pattern looks like this. A fast, inexpensive model sorts and extracts. An everyday workhorse model drafts. A frontier reasoning model, the most capable and most expensive kind, handles only the cases that are high-stakes or where earlier steps were unsure.
+## Upgrade one workflow in 15 minutes
 
-For the most important outputs, such as contract changes or anything with legal or medical consequences, add a second opinion from a model made by a different company. Models from the same family tend to share blind spots, so a different family is more likely to catch what the first one missed. The second model does not rewrite anything. It answers a short list of yes-or-no questions, and any "no" goes to a person.
+Take one recurring task you already use AI for, such as weekly status updates, meeting recaps, or client follow-up drafts. Copy the **Reusable Work Folder & Draft-First Rules Template below** into a ChatGPT Project, Claude Project, or Gemini Gem, paste three real examples of your own finished work, and test it on your next real task.
 
-## Ready-made tools or open ones
-
-The AI labs offer polished tools for this kind of work, including coding assistants and desktop agents. They are often the easiest place to start, and they are tuned to work best with the lab's own models.
-
-Open-source alternatives take more setup but give you more control. You can change the built-in instructions, use models you run on your own hardware, and switch off any automatic fallback to a cloud service, which matters when data must stay in-house. If your organization handles sensitive data, check whether a tool can quietly send work to an outside service when your preferred model is busy. The [sovereign stack overview](/sovereign-stack) explains the trade-offs.
-
-## A worked example: support ticket replies
-
-Here is an illustrative case. A software company's support team of eight handled about 1,500 tickets a week. Their first AI attempt, a single premium model with a long instruction prompt, produced replies that agents had to rewrite about half the time.
-
-They rebuilt the setup and kept everything else the same. A fast model read each ticket and tagged its topic and urgency. The workflow then pulled in only the relevant help articles and the customer's last three tickets. An everyday model drafted a reply. An automatic check confirmed that every policy or link in the reply matched a real help article, and sent failures back for one retry. Tickets about billing disputes or account security skipped the AI draft entirely and went straight to a senior agent.
-
-After six weeks, agents sent about 70% of drafts with light edits or none, up from about half. Invented policies, previously a weekly embarrassment, stopped reaching customers because the check caught them. The AI cost per ticket went down even with the extra steps, because most of the work had moved to a cheaper model.
-
-## Try this on Monday
-
-1. Pick one AI workflow your team uses or is testing, and write down every step from input to finished output.
-2. Using the list above, mark which parts are present and which are missing.
-3. Choose the one mistake that worries you most, and write a simple rule that a program or a person could check before the output is used.
-4. Set a limit on retries and a cap on cost per task, even a rough one.
-5. Identify the riskiest action the workflow can take, such as sending email or changing records, and require a person to approve it.
-
-If you want help designing a production setup for your team, see [how we can work together](/work-with-me).
+If you want to wire automated draft-first workflows live without writing Python, join the interest list for [Track 02: No-Code Workflow Automation](/courses#tracks) or read [Deterministic Loop Engineering](/blog/loop-engineering).

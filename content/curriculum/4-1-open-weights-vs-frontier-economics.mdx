@@ -2,71 +2,51 @@
 curriculumId: sovereign-stack
 moduleCode: "4.1"
 title: "When Running Your Own AI Models Beats Paying for Cloud AI"
-summary: "How to choose between cloud AI and open models you run yourself: speed, data rules, licenses, and when owning the hardware pays off."
-durationMinutes: 9
+summary: "How to weigh cloud AI against open-weight models you host yourself: data rules, hardware speed, model licenses, and real break-even math."
+durationMinutes: 7
 unlocked: true
-artifact: "Private vs. Cloud AI Break-Even Worksheet"
-learningOutcomes: ["Estimate how fast an open model will run on a given computer before you buy it", "Check whether an open model's license allows the way you plan to use it", "Recognize when data rules or steady workloads make running your own models cheaper or safer than cloud AI"]
-upsellBridge: "If you are planning private AI infrastructure for a regulated team, see how we can work together at /work-with-me."
+artifact: "Cloud vs. Private Local Break-Even Checklist"
+learningOutcomes: ["Separate genuine privacy and volume reasons to self-host from unnecessary hardware hype", "Estimate realistic local generation speed using memory bandwidth before buying hardware", "Verify open-weight commercial licenses and turn off hidden cloud fallbacks"]
+upsellBridge: "Planning a private or hybrid AI architecture for a sensitive workload? Inspect Track 04 on /courses#tracks."
 ---
 
-A healthcare services company wants AI to summarize patient intake forms, but its lawyers will not allow patient data to leave the company's own systems. Someone suggests buying a powerful computer and running an open model in-house. Someone else points out that nobody knows how fast it will be, what it will really cost, or whether the license even allows it.
+Every privacy-conscious team hits the same crossroads eventually: stick with paid cloud AI providers under zero-data-retention contracts, or run open-weight models inside your own private cloud or local hardware.
 
-## Two ways to get AI into your workflows
+Neither choice is universally right. Buying local hardware purely out of ideology wastes budget and engineering time, while sending regulated or high-volume steady workloads to expensive cloud APIs creates avoidable legal friction and recurring bills. The right answer comes down to three plain tests: **data rules**, **workload steadiness**, and **task difficulty**.
 
-The first option is a cloud API. An API is a standard way for your software to send a request to another company's service and get a result back. You pay per use, the provider runs the hardware, and you get the most capable models available. Many providers offer zero data retention terms, a written promise not to store your data after answering, and some will sign the specialized agreements that regulated industries require.
+## Cloud APIs vs. private open-weight models
 
-The second option is an open-weight model you run yourself. You download the model's files and run them on your own computers or in a private cloud account you control. Your data never goes to an outside AI company. In exchange, you buy or rent the hardware, someone on your team keeps it running, and you usually give up some capability compared with the very best cloud models.
+| Decision factor | Cloud API usually wins | Private open-weight usually wins |
+| :--- | :--- | :--- |
+| **Usage pattern** | Spiky work (busy for two hours, idle all night) | Steady background jobs running 6+ hours daily |
+| **Task complexity** | Frontier reasoning, messy strategy, hardest coding | Structured extraction, triage, private document summaries |
+| **Data & legal rules** | Legal accepts signed zero-data-retention cloud terms | Contracts or regulations forbid data leaving your network |
+| **Maintenance capacity** | Zero dedicated infrastructure staff | Technical owner able to update models and monitor uptime |
 
-Neither is better in general. The right choice depends on three things: how sensitive the data is, how steady the workload is, and how hard the task is.
+Most mature teams end up **hybrid**: they keep frontier cloud models (under strict zero-retention contracts) for non-sensitive planning and complex writing, while routing high-volume or confidential internal workloads to open-weight models inside their own network.
 
-## How fast will it run? Check the memory first
+## Check memory bandwidth before buying any hardware
 
-Before buying hardware, it helps to understand one fact about how these models work. To produce each new token (a chunk of text, roughly three quarters of a word), the computer must read the active part of the model out of memory. So for a single user, speed is limited mainly by how quickly memory can be read, called memory bandwidth, rather than by raw processing power.
+Before buying a desktop workstation or renting dedicated GPUs, check one number that determines whether a local model feels snappy or painfully slow: **memory bandwidth**.
 
-That gives a useful rule of thumb. Divide the hardware's memory bandwidth by the size of the active part of the model, and you get a rough ceiling on tokens per second for one user. Real speeds come in below that ceiling, but it quickly rules out bad purchases.
+To generate each token (roughly three quarters of a word), the machine reads the active weights of the model from memory. A quick sanity check for single-user speed is:
 
-Here is how it plays out with illustrative numbers. A large traditional model with 70 billion parameters (the numbers a model learns during training), compressed to take up about 40 gigabytes, running on a machine with 800 gigabytes per second of memory bandwidth, tops out around 20 tokens per second. That is readable but sluggish for a person waiting on an answer.
+`Approximate ceiling (tokens/sec) = Hardware memory bandwidth (GB/s) / Active model size in memory (GB)`
 
-Two ideas change the picture. Quantization means compressing a model by storing its numbers with less precision, which shrinks it at a modest cost in quality. Mixture of experts is a design where the model is split into many specialist parts and only a few of them work on each token. A mixture-of-experts model might hold 35 billion parameters in total but use only 3 billion for each token, so it reads far less memory per token and runs many times faster. The catch is that the whole model still has to fit in memory, even though only part of it works at any moment.
+Real throughput runs below that ceiling, but the ratio instantly prevents bad hardware purchases:
 
-## When the cloud wins and when owning wins
+- **Dense models** read their entire active footprint on every token, so a 40 GB quantized model on an 800 GB/s machine tops out below 20 tokens per second.
+- **Mixture-of-Experts (MoE) models** keep the full model loaded in RAM but activate only a small slice per token, delivering dramatically higher speed as long as the machine has enough total memory to hold the full weights.
 
-Do not buy hardware because it feels safer or more independent. Buy it when the data rules, the workload, or the math point that way.
+For full hardware sizing and cost break-even numbers across local workstations and cloud GPUs, see [Local vs. Cloud Inference Break-Even](/blog/local-vs-cloud-inference) and [Three Ways to Run Open-Weight Models](/blog/three-ways-to-run-open-weight-models).
 
-| Situation | Usually the better choice |
-| :--- | :--- |
-| Usage is spiky: busy some hours, idle others | Cloud API |
-| The task needs the most capable model available | Cloud API |
-| Your legal team accepts a provider's no-retention terms | Cloud API |
-| Rules or clients forbid sending the data outside your systems | Run your own |
-| A steady job runs most of the day, every day | Run your own, after checking the math |
-| You need predictable monthly costs for a large, steady batch | Run your own |
+## Check two hidden traps before going live
 
-The steady workload is where the money works. A machine that sits idle most of the day rarely pays for itself. A machine running background jobs eight or more hours a day often does, sometimes within a year, compared with paying per use. The [break-even analysis](/blog/local-vs-cloud-inference) and the [guide to three ways of hosting open models](/blog/three-ways-to-run-open-weight-models) work through real examples.
+1. **Model licenses are not all the same:** Permissive licenses like Apache 2.0 or MIT allow broad commercial and internal use. Custom "open-weight" licenses sometimes cap company revenue or restrict embedding the model inside a commercial product. Always read and save the license file for the exact model version you deploy.
+2. **Silent cloud fallback:** Some orchestration tools quietly fall back to a public cloud API whenever a local endpoint is busy or restarting. On sensitive workloads, explicitly disable external fallback routes and verify network egress rules.
 
-If you do run your own, make sure your software cannot quietly fall back to a cloud service when the local model is busy or offline. Some tools allow that by default, so check the settings.
+## Test the math before spending a dollar
 
-## Read the license before you build
+Before ordering hardware or spinning up dedicated GPU instances, run a 20-example test on your real internal documents using a local runtime like Ollama or a private VPC sandbox, measure actual output accuracy against a cloud baseline, and compare your real monthly token bill against hardware cost plus maintenance hours.
 
-"Open" does not always mean free to use however you like. Some models use permissive licenses such as Apache 2.0 or MIT, which allow commercial use, modification, and including the model in your own product. Others publish their files under custom terms that may limit use above a certain company revenue, restrict offering the model as a paid service, or require attribution.
-
-For internal operations, many licenses are fine. If you plan to put the model inside something you sell, have someone qualified read the license first, and keep a copy of the version you agreed to.
-
-## A worked example: patient intake summaries
-
-Here is an illustrative case. A regional healthcare services company processes about 600 patient intake forms a day and wants a short summary of each ready for clinical staff. Its policy forbids sending patient records to outside AI providers, so the cloud was off the table regardless of price.
-
-The team tested two open-weight models on 200 past forms, comparing the AI summaries with ones staff had written. The smaller, faster model was good enough on about 90% of forms. They bought a single workstation for roughly $9,000 with enough memory to hold the model comfortably, set it to run overnight batches, and turned off every cloud fallback.
-
-Summaries now arrive before the morning shift. Forms the model marks as unclear, about one in ten, go to a nurse for a full read. The team estimated that equivalent cloud usage would have cost around $1,000 a month, so the hardware pays for itself in under a year, plus a few hours a month of IT time. They still use a cloud frontier model for work with no patient data, such as drafting policy documents.
-
-## Try this on Monday
-
-1. List the AI tasks your team runs or plans to run, and mark any involving data that must stay inside your systems.
-2. For each task, note whether the work is steady or spiky, and roughly how many hours a day it would run.
-3. For any task you might run yourself, look up the model's license and write down whether it allows your intended use.
-4. If you are considering hardware, divide its memory bandwidth by the size of the model you want, and check that the result is fast enough for the job.
-5. Compare one month of estimated cloud costs with the hardware price plus staff time, and count how many months it takes to break even.
-
-The [sovereign stack page](/sovereign-stack) collects more on private AI setups, and you can [see how we can work together](/work-with-me) if you are planning one.
+Use the **1-click copy Break-Even Checklist below** to score your own workload cleanly, explore [Track 04: Private & Open-Weight AI Stacks](/courses#tracks), or browse the full [Sovereign Stack guide](/sovereign-stack).
