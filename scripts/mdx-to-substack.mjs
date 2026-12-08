@@ -26,200 +26,15 @@ const EDITORIAL_PLATES = {
     alt: 'Three model lanes covering fast daily work, deep coding, and private local open weights',
     caption: 'Three clear model lanes cover almost every real team workflow without overlapping subscriptions.',
   },
-  workflow: {
-    src: '/images/workflow-flatlay.jpg',
-    alt: 'Overhead flat-lay of four sequential diagram cards linked by brass pins beside a steel ruler on travertine stone',
-    caption: 'Four-Stage Workflow Sequence · Intake context, right-sized routing, deterministic checks, and human sign-off.',
-  },
-  seminar: {
-    src: '/images/seminar-room.jpg',
-    alt: 'Sunlit timber and glass workshop room with linen notebooks arranged along a long wooden table',
-    caption: 'Live Team Workshops · Hands-on workflow labs built around real Monday-morning bottlenecks.',
-  },
-  hardware: {
-    src: '/images/sovereign-hardware.jpg',
-    alt: 'Two minimalist brushed aluminum desktop compute nodes on warm travertine stone in natural daylight',
-    caption: 'Private Compute & Smart Routing · Matching model size, memory bandwidth, and data boundaries.',
-  },
-  contracts: {
-    src: '/images/paper-contracts-ocr.jpg',
-    alt: 'Overhead architectural flat-lay of grid sheets, archival folders, brass optical loupe, and matte black pen on travertine stone',
-    caption: 'Vendor Data Governance · Contractual retention rules, source spans, and auditable policy tiers.',
-  },
-  ledger: {
-    src: '/images/ledger-cost-control.jpg',
-    alt: 'Minimalist matte black calculator, silver drafting pen, and clean graph cards on sunlit white oak',
-    caption: 'Workflow Readiness · Scoring recurring operational bottlenecks before writing automation code.',
-  },
   security: {
     src: '/images/charts/hitl-draft-gate.png',
     alt: 'Automate prep and drafts while holding external sends, payments, and deletes behind a human click',
     caption: 'Automate research and staging, then keep external sends and payments behind a 10-second human click.',
   },
-  inbox: {
-    src: '/images/calm-inbox-morning.jpg',
-    alt: 'Sunlit white-oak morning desk corner with an emerald espresso cup, linen cards in a walnut tray, and a silver laptop',
-    caption: 'Executive Chief of Staff · Morning synthesis, calendar prep, and calm decision staging.',
-  },
-  blueprint: {
-    src: '/images/blueprint-state-grid.jpg',
-    alt: 'Architectural drafting table with geometric circle-and-line drawings, steel compass, and forest-green pencil',
-    caption: 'Deterministic State Machines · Explicit checkpoints, sandboxes, and verification gates.',
-  },
-  boardroom: {
-    src: '/images/executive-board-table.jpg',
-    alt: 'Quiet sunlit white-oak conference table with charcoal linen notebooks, glass carafe, and timber slats',
-    caption: 'Department Build-vs-Buy · Owning cross-system workflows while buying commodity clearing rails.',
-  },
-  terminal: {
-    src: '/images/engineering-terminal-desk.jpg',
-    alt: 'Minimalist aluminum mechanical keyboard on charcoal wool felt beside an open dotted notebook in soft daylight',
-    caption: 'Coding Agent Harnesses · Isolated Git worktrees, versioned repo rules, and automated CI checks.',
-  },
-  network: {
-    src: '/images/network-rack-node.jpg',
-    alt: 'Braided white and forest-green patch cables connected to a brushed aluminum compute module on a travertine shelf',
-    caption: 'Zero-Port Private Networking · Connecting private tailnet nodes and cloud planners safely.',
-  },
-  compIntel: {
-    src: '/images/automated-comp-intel.jpg',
-    alt: 'Overhead sunlit travertine flat-lay with a brass magnifying glass over unmarked bar cards, emerald fountain pen, and silver stopwatch',
-    caption: 'Signal-First Competitive Briefings · Filtering weekly pricing, product, and hiring shifts from web noise.',
-  },
-  coldEmail: {
-    src: '/images/cold-email-research.jpg',
-    alt: 'Morning white-oak desk still life with cream cotton envelopes tied in forest-emerald twine beside a brushed-aluminum slab and espresso cup',
-    caption: 'Account Research Before Outreach · Verified trigger dossiers staged for human review before send.',
-  },
-  paretoScale: {
-    src: '/images/cost-quality-pareto.jpg',
-    alt: 'Precision brass balance scale and three graduated brushed-aluminum cylinder weights on warm travertine stone',
-    caption: 'Cost-Quality Pareto Routing · Reserving deep reasoning for hard planning while workhorses execute.',
-  },
-  engOnboarding: {
-    src: '/images/engineering-onboarding.jpg',
-    alt: 'Two sleek closed silver laptops facing each other on sunlit white oak with charcoal linen notebooks and emerald ceramic cups',
-    caption: 'Modern Engineering Mentorship · Shifting onboarding from boilerplate syntax to architecture and eval rigor.',
-  },
-  docOcr: {
-    src: '/images/document-ocr-pipeline.jpg',
-    alt: 'Side-lit stack of blank ivory vellum sheets beside an optical glass prism casting an emerald light line across dark slate',
-    caption: 'Structured Document Extraction · Bounding-box provenance, schema checks, and human exception queues.',
-  },
-  contextFolders: {
-    src: '/images/context-folder-setup.jpg',
-    alt: 'Four upright archival linen file folders in forest-emerald, warm gray, cream, and charcoal inside a steel desk holder on sunlit oak',
-    caption: 'Shared Context Folder · Portable Markdown operating rules, rubrics, and gold examples your firm owns.',
-  },
-  euGovernance: {
-    src: '/images/eu-privacy-governance.jpg',
-    alt: 'Minimalist honed limestone still life with a dark charcoal clothbound ledger, brass seal stamp, and cream portfolio folder',
-    caption: 'Regulatory & Privacy Readiness · Practical risk classification, provenance logs, and vendor data controls.',
-  },
-  evalCaliper: {
-    src: '/images/eval-regression-gates.jpg',
-    alt: 'Stainless-steel vernier caliper resting diagonally across unmarked geometric grid cards on sunlit white oak',
-    caption: 'Binary Regression Harnesses · Catching silent prompt and model drift across golden production cases.',
-  },
-  forwardSprint: {
-    src: '/images/forward-deployed-sprint.jpg',
-    alt: 'Sunlit white-oak project table with a rolled cream vellum scroll, aluminum triangular ruler, charcoal notebook, and laptop corner',
-    caption: 'Forward Deployed AI Sprints · Shadowing real operators to ship verified workflows in two weeks.',
-  },
-  routingDial: {
-    src: '/images/model-routing-switch.jpg',
-    alt: 'Macro photograph of a machined brushed-aluminum rotary selector dial on matte dark slate with emerald indicator dots',
-    caption: 'Workload-Based Model Routing · Dynamically matching latency, reasoning depth, and cost per task.',
-  },
-  agencyCompare: {
-    src: '/images/agency-vs-inhouse.jpg',
-    alt: 'Symmetrical overhead flat-lay on travertine showing two brushed-aluminum material trays with oak, steel, slate, and emerald tile',
-    caption: 'Execution Path Selection · Weighing external agencies, internal upskilling, and embedded build sprints.',
-  },
-  inboxPrivacy: {
-    src: '/images/browser-inbox-safety.jpg',
-    alt: 'Vertical fluted architectural privacy glass panel separating a matte-silver smartphone and ivory linen notebook on white oak',
-    caption: 'Inbox Permission Boundaries · Protecting OAuth tokens and historical mail threads from broad consumer bots.',
-  },
-  localCloudCube: {
-    src: '/images/local-cloud-breakeven.jpg',
-    alt: 'Compact brushed-aluminum desktop workstation cube on a sunlit white-oak credenza beside a window overlooking crisp sky',
-    caption: 'Inference Break-Even Economics · Knowing exactly when sustained token volume justifies dedicated hardware.',
-  },
-  stateCatalog: {
-    src: '/images/agent-state-memory.jpg',
-    alt: 'Half-open dark walnut archival index-card drawer on a sunlit oak desk with blank cream dividers and one emerald tab',
-    caption: 'Auditable Agent Memory · Separating durable facts, episodic run logs, and versioned workspace state.',
-  },
-  mcpBus: {
-    src: '/images/mcp-connector-bus.jpg',
-    alt: 'Two ivory and one forest-green braided USB-C cables plugged neatly into a milled anodized aluminum hub on dark wool felt',
-    caption: 'Model Context Protocol In Production · Standardized tool schemas, narrow scopes, and clean error boundaries.',
-  },
-  mcpAuditLoupe: {
-    src: '/images/mcp-security-audit.jpg',
-    alt: 'Matte-black and brass inspection loupe beside a brushed-aluminum hardware security key and braided cable on dark slate',
-    caption: 'Connector Supply-Chain Vetting · Pinning commits, isolating credentials, and auditing tool definitions.',
-  },
-  hybridBlocks: {
-    src: '/images/hybrid-open-weights.jpg',
-    alt: 'Three interlocking geometric blocks of brushed aluminum, white oak, and forest-emerald anodized metal on travertine stone',
-    caption: 'Frontier Planners + Open Workhorses · Pairing flagship reasoning with fast permissive extraction.',
-  },
-  orchestrationMetronome: {
-    src: '/images/multi-agent-orchestration.jpg',
-    alt: 'Minimalist white-oak mechanical metronome and solid brass baton on a sunlit oak console casting geometric shadows',
-    caption: 'Controlled Orchestration · Why deterministic coordinators outperform unguarded conversational swarms.',
-  },
-  leanStudio: {
-    src: '/images/lean-team-leverage.jpg',
-    alt: 'Sunlit architectural corner studio with a clean white-oak desk, closed silver laptop, olive branch vase, and leather chair',
-    caption: 'High-Leverage Lean Operations · Automating repeatable prep while humans own trust, taste, and strategy.',
-  },
-  fourRingsOauth: {
-    src: '/images/four-legged-oauth.jpg',
-    alt: 'Four interlocking precision-machined brass and brushed-steel rings arranged on dark slate and cream vellum',
-    caption: 'Four-Actor Agent Identity · Scoped delegation across user, client app, agent runtime, and resource API.',
-  },
-  zeroInboxTrays: {
-    src: '/images/zero-inbox-buckets.jpg',
-    alt: 'Four walnut and matte-aluminum desk sorting trays aligned on sunlit white oak, three clear and one holding two cream cards',
-    caption: 'Draft-first inbox triage turns morning backlog into a ten-minute approval queue.',
-  },
-  openWeightTiers: {
-    src: '/images/open-weight-hosting.jpg',
-    alt: 'Graduated aluminum compute hardware arranged cleanly in order on honed limestone in natural studio light',
-    caption: 'Open-Weight Hosting Tiers · Comparing serverless endpoints, dedicated VPC GPUs, and local unified memory.',
-  },
   tokenBudgetDial: {
     src: '/images/charts/token-budget-circuit-breaker.png',
     alt: 'Three budget circuit breakers preventing overnight AI retry spend spikes',
     caption: 'Hard per-run dollar caps, prompt caching, and right-sized routing stop surprise overnight bills.',
-  },
-  founderScaleModel: {
-    src: '/images/founder-prototype-studio.jpg',
-    alt: 'White architectural foam-core scale building model and steel set-square beside a closed silver laptop on sunlit oak',
-    caption: 'Safe Founder Prototyping · Validating workflows fast while enforcing schema, auth, and billing guardrails.',
-  },
-  sandboxCube: {
-    src: '/images/simulation-sandbox.jpg',
-    alt: 'Clear acrylic museum cube protecting a minimalist white-oak, brass, and forest-emerald geometric structure on travertine',
-    caption: 'Pre-Production Simulation Sandboxes · Stress-testing tool calls against synthetic fixtures before live rollout.',
-  },
-  confSf: {
-    src: "/images/conf-sf-production-ai.jpg",
-    alt: "Overhead travertine flat-lay with a blank conference badge on a charcoal lanyard, sketched box-and-arrow index cards, an emerald-capped pen, and a blank ticket stub",
-    caption: "AI Dev SF · Notes on reliability, context quality, and agent security from the conference floor.",
-  },
-  confNyc: {
-    src: "/images/conf-nyc-agents.jpg",
-    alt: "Window-lit walnut cafe table with an open charcoal notebook of geometric sketches, an emerald ribbon bookmark, a blank badge on a black lanyard, and an espresso",
-    caption: "AI Agent Conference NYC · Notes on trust, review, and the work below the waterline.",
-  },
-  stressTestBench: {
-    src: '/images/charts/seven-workflows-benchmark.png',
-    alt: 'Comparing where frontier cloud models win against fast local open-weight models',
-    caption: 'Reserve frontier models for hard multi-step planning and route high-volume private work locally.',
   },
   mcpPlugs: {
     src: '/images/charts/sap-n8n-mcp-shift.png',
@@ -228,8 +43,8 @@ const EDITORIAL_PLATES = {
   },
   bouncerRedirect: {
     src: '/images/charts/private-ai-prompt-injection.png',
-    alt: 'Separating read-only PDF parsing from external write tools blocks indirect prompt injection',
-    caption: 'Isolating untrusted reads from external write tools stops hidden PDF instructions from firing.',
+    alt: 'Separating read-only email and file parsing from external write tools blocks indirect prompt injection',
+    caption: 'Isolating untrusted reads from external write tools stops hidden instructions from firing.',
   },
   b2aShopping: {
     src: '/images/charts/b2a-shopping-drivers.png',
@@ -241,57 +56,25 @@ const EDITORIAL_PLATES = {
     alt: 'Four-step single-use agent payment flow capping spend and merchant scope outside the model',
     caption: 'Scoped single-use payment tokens enforce hard dollar caps and merchant locks outside the model.',
   },
+  buyVsBuild: {
+    src: '/images/charts/buy-vs-build-decision-grid.png',
+    alt: 'Two-axis decision matrix comparing buy, wire with MCP, build custom, and skip',
+    caption: 'Buy commodity tools, wire repeatable workflows, and reserve custom builds for work that moves revenue.',
+  },
 }
 
 const POST_PLATE_MAP = {
   'which-ai-to-use-right-now': 'desk',
-  'ai-back-office': 'workflow',
-  'why-team-ai-trainings-fail-and-what-sticks': 'seminar',
-  'mac-studio-512gb-vs-dgx-spark': 'hardware',
-  'ai-vendor-data-liability-and-seat-compression': 'contracts',
-  'agent-ready-tasks': 'ledger',
   'the-hitl-standard': 'security',
-  'ai-chief-of-staff': 'inbox',
-  'loop-engineering': 'blueprint',
-  'what-is-an-agentic-architect': 'blueprint',
-  'vertical-ai-vs-bespoke-api-harnesses': 'boardroom',
-  'coding-agent-infrastructure': 'terminal',
-  'autonomous-ai-rig-tailscale-guide': 'network',
-  'automated-competitive-intelligence': 'compIntel',
-  'cold-email-agent': 'coldEmail',
-  'cost-quality-pareto-coding-agents': 'paretoScale',
-  'death-of-the-junior-dev': 'engOnboarding',
-  'document-ocr-for-agents': 'docOcr',
-  'easy-ai-brand-and-workflow-setup': 'contextFolders',
-  'eu-ai-act-deadline': 'euGovernance',
-  'eval-harness-catches-regressions': 'evalCaliper',
-  'forward-deployed-ai-engineering': 'forwardSprint',
-  'gemini-4-neon-vs-deepseek-v4': 'routingDial',
-  'hire-ai-agency-vs-in-house': 'agencyCompare',
-  'instinct-ai-vs-tab-review': 'inboxPrivacy',
-  'local-vs-cloud-inference': 'localCloudCube',
-  'long-term-memory-for-agents': 'stateCatalog',
-  'mcp-101': 'mcpBus',
-  'mcp-server-audit-2026': 'mcpAuditLoupe',
-  'mixing-and-matching-open-weight-models': 'hybridBlocks',
-  'multi-agent-orchestration-frontier': 'orchestrationMetronome',
-  'solo-founder-1m-arr': 'leanStudio',
-  'the-4-legged-identity': 'fourRingsOauth',
-  'the-zero-inbox-agent': 'zeroInboxTrays',
-  'three-ways-to-run-open-weight-models': 'openWeightTiers',
   'token-budgeting-for-startups': 'tokenBudgetDial',
-  'vibe-coding-for-founders': 'founderScaleModel',
-  'why-every-agent-needs-a-simulation-sandbox': 'sandboxCube',
-  'seven-workflow-model-stress-test': 'stressTestBench',
-  'ai-dev-sf-takeaways': 'confSf',
-  'ai-agent-conf-nyc-takeaways': 'confNyc',
   'why-sap-backed-n8n-and-when-zapier-wins': 'mcpPlugs',
   'two-bugs-that-break-private-ai-workflows': 'bouncerRedirect',
   'how-ai-agents-actually-shop': 'b2aShopping',
   'what-happens-when-your-agent-has-a-credit-card': 'agentCard',
+  'ai-vendor-data-liability-and-seat-compression': 'buyVsBuild',
 }
 
-function getEditorialPlate(slug, track, plateKeyOverride) {
+function getEditorialPlate(slug, _track, plateKeyOverride) {
   if (plateKeyOverride && EDITORIAL_PLATES[plateKeyOverride]) {
     return EDITORIAL_PLATES[plateKeyOverride]
   }
@@ -299,9 +82,7 @@ function getEditorialPlate(slug, track, plateKeyOverride) {
   if (mapped && EDITORIAL_PLATES[mapped]) {
     return EDITORIAL_PLATES[mapped]
   }
-  if (track === 'models-rigs') return EDITORIAL_PLATES.hardware
-  if (track === 'small-business') return EDITORIAL_PLATES.workflow
-  return EDITORIAL_PLATES.blueprint
+  return null
 }
 
 function unquoteYamlString(s) {
@@ -647,27 +428,11 @@ function buildDispatchSignoffBlocks(canonicalUrl) {
       content: [
         {
           type: 'text',
-          text: 'Thanks for reading. If you want hands-on templates or live build practice with me, grab the ',
+          text: 'Thanks for reading Agentic Architect. Explore the ',
         },
         {
           type: 'text',
-          text: 'free Workflow Starter Kit',
-          marks: [
-            {
-              type: 'link',
-              attrs: {
-                href: `${SITE_URL}/starter-kit`,
-                target: '_blank',
-                rel: 'noopener noreferrer nofollow',
-                class: null,
-              },
-            },
-          ],
-        },
-        { type: 'text', text: ', explore the ' },
-        {
-          type: 'text',
-          text: 'free lessons and email course',
+          text: 'free lessons and templates',
           marks: [
             {
               type: 'link',
@@ -680,10 +445,10 @@ function buildDispatchSignoffBlocks(canonicalUrl) {
             },
           ],
         },
-        { type: 'text', text: ', or ' },
+        { type: 'text', text: ', review ' },
         {
           type: 'text',
-          text: 'book a team scoping call',
+          text: 'team workshops and advisory',
           marks: [
             {
               type: 'link',
@@ -698,7 +463,7 @@ function buildDispatchSignoffBlocks(canonicalUrl) {
         },
         {
           type: 'text',
-          text: '. Read the full archive in the ',
+          text: ', or read the full archive in the ',
         },
         {
           type: 'text',
@@ -756,12 +521,16 @@ export function convertCustomMarkdownToSubstackPayload({
   publishedDate = null,
 }) {
   const plate = getEditorialPlate(slug, track, plateKey)
-  const coverImageUrl = absolutizeHref(plate.src)
-  const coverBlock = imageNodeToProseMirror(
-    { url: coverImageUrl, alt: plate.caption || plate.alt, title: '' },
-    canonicalUrl,
-    '',
-  )
+  const coverImageUrl = plate ? absolutizeHref(plate.src) : null
+  const alreadyInlineInBody = Boolean(plate && String(markdown || '').includes(plate.src))
+  const coverBlock =
+    plate && !alreadyInlineInBody
+      ? imageNodeToProseMirror(
+          { url: coverImageUrl, alt: plate.caption || plate.alt, title: '' },
+          canonicalUrl,
+          '',
+        )
+      : null
   const bodyBlocks = convertMarkdownBodyToProseMirror(markdown, canonicalUrl, slug)
 
   const fullDoc = {

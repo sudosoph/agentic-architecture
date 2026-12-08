@@ -52,21 +52,36 @@ describe('MDX-to-Substack converter, Downloadable Products, and Interactive Lead
     expect(fs.statSync(substackLogoPath).size).toBeGreaterThan(2000)
 
     const cornerstone = convertCustomMarkdownToSubstackPayload({
-      slug: 'what-is-an-agentic-architect',
-      title: 'What Is an Agentic Architect? The Role, Workflow Stack, and Practical Playbook',
-      subtitle: 'Why glue-code bots break, and the four-layer stack that holds up.',
+      slug: 'ai-vendor-data-liability-and-seat-compression',
+      title: 'Before You Sign That AI Software Contract, Ask These 5 Uncomfortable Questions',
+      subtitle: 'Zero-data-retention clauses, hidden egress fees, and when to build instead of buy.',
       briefing: [
         'Point one',
         'Point two',
         'Point three',
       ],
       markdown: '## Core Definition\n\nPlain-English definition with zero vendor lock-in.',
-      canonicalUrl: 'https://agenticarchitect.ai/what-is-an-agentic-architect',
-      plateKey: 'blueprint',
+      canonicalUrl: 'https://agenticarchitect.ai/blog/ai-vendor-data-liability-and-seat-compression',
+      plateKey: 'buyVsBuild',
     })
-    expect(cornerstone.cover_image).toBe('https://agenticarchitect.ai/images/blueprint-state-grid.jpg')
+    expect(cornerstone.cover_image).toBe(
+      'https://agenticarchitect.ai/images/charts/buy-vs-build-decision-grid.png',
+    )
     expect(cornerstone.draft_body).not.toContain('30-Second Briefing')
-    expect(cornerstone.draft_body).toContain('https://agenticarchitect.ai/what-is-an-agentic-architect')
+    expect(cornerstone.draft_body).not.toContain('/starter-kit')
+    expect(cornerstone.draft_body).toContain(
+      'https://agenticarchitect.ai/blog/ai-vendor-data-liability-and-seat-compression',
+    )
+
+    const textOnly = convertCustomMarkdownToSubstackPayload({
+      slug: 'ai-agent-conf-nyc-takeaways',
+      title: 'Nobody Trusts AI Alone, Yet Everyone Wants More of It (Notes From the Room in NYC)',
+      subtitle: 'Field notes from the conference floor.',
+      markdown: 'Opening paragraph with no stock photo.',
+      canonicalUrl: 'https://agenticarchitect.ai/blog/ai-agent-conf-nyc-takeaways',
+    })
+    expect(textOnly.cover_image).toBeNull()
+    expect(JSON.parse(textOnly.draft_body).content[0].type).toBe('paragraph')
   })
 
   it('ships clean business Starter Kit & Corporate Workshop download files free of voice.md, icp.md, Brand Brain, price tags, and em-dashes', () => {
