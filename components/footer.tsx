@@ -4,6 +4,7 @@ import { SITE_CONFIG } from '@/lib/site-config'
 const WRITING_LINKS = [
   { href: '/blog', label: 'Essays & Playbooks' },
   { href: '/courses', label: 'Free Courses' },
+  { href: '/tools', label: 'AI Cost Calculator' },
 ]
 
 const PRACTICE_LINKS = [

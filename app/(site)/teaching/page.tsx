@@ -34,16 +34,25 @@ const WORKSHOPS = [
 
 const TALKS = [
   {
-    venue: 'Data & Privacy',
-    title: 'Running private, sovereign AI without leaking company data',
+    venue: 'Leadership · 45 min',
+    title: 'How to Be an AI Manager',
+    abstract:
+      'Managing people who use AI is different from prompting a chatbot yourself. Covers draft-first delegation, avoiding rubber-stamp review fatigue, and protecting junior skill growth.',
+    takeaway: 'A 10-minute AI review checklist and a clear team delegation rubric for Monday morning.',
   },
   {
-    venue: 'Leadership',
-    title: 'How to act like an AI manager: delegation, fast review, and safe boundaries',
+    venue: 'Operations · 45 min',
+    title: 'The 80% Below the Waterline: Why AI Demos Stall for Six Months',
+    abstract:
+      'Why models are only 20% of production reliability, and how scoped permissions, shadow testing, and scripts-before-agents turn fragile demos into real operational systems.',
+    takeaway: 'A 15-case rehearsal checklist and build-vs-buy framework to spot weak pilots early.',
   },
   {
-    venue: 'Operations',
-    title: 'Beyond chat tabs: building cross-domain AI systems your team actually owns',
+    venue: 'Infrastructure · 45 min',
+    title: 'Sovereign & Private AI Without the Hype',
+    abstract:
+      'Real 36-month break-even math comparing cloud subscriptions, zero-data-retention APIs, and local open-weight workstations so leaders spend on real leverage instead of hardware theater.',
+    takeaway: 'A one-page traffic-light data policy and clear cloud-vs-local decision rule.',
   },
 ]
 
@@ -113,17 +122,37 @@ export default function TeachingPage() {
       </section>
 
       <section className="space-y-5">
-        <h2 className="font-display text-2xl font-semibold tracking-[-0.025em] text-fg">
-          Selected talk topics
-        </h2>
-        <ul className="divide-y divide-border border-y border-border">
+        <div className="space-y-1">
+          <h2 className="font-display text-2xl font-semibold tracking-[-0.025em] text-fg">
+            Keynote &amp; conference talk abstracts
+          </h2>
+          <p className="text-sm text-muted max-w-2xl">
+            Vendor-neutral sessions tailored for executive summits, operator conferences, and
+            engineering leadership events.
+          </p>
+        </div>
+        <div className="divide-y divide-border border-y border-border">
           {TALKS.map(t => (
-            <li key={t.title} className="py-4 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6">
-              <span className="text-xs font-medium text-muted sm:w-40 shrink-0">{t.venue}</span>
-              <span className="font-display text-base font-semibold text-fg">{t.title}</span>
-            </li>
+            <div
+              key={t.title}
+              className="py-5 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline"
+            >
+              <span className="md:col-span-3 font-mono text-xs font-medium text-accent">
+                {t.venue}
+              </span>
+              <div className="md:col-span-9 space-y-1.5">
+                <h3 className="font-display text-lg font-semibold text-fg leading-snug">
+                  {t.title}
+                </h3>
+                <p className="text-sm text-muted leading-relaxed">{t.abstract}</p>
+                <p className="text-xs text-fg/90 pt-0.5">
+                  <span className="font-mono font-medium text-accent">Monday takeaway:</span>{' '}
+                  {t.takeaway}
+                </p>
+              </div>
+            </div>
           ))}
-        </ul>
+        </div>
       </section>
 
       <section id="university" className="space-y-5 scroll-mt-20">

@@ -87,16 +87,52 @@ export default function AboutPage() {
         </Card>
       </section>
 
-      <section className="space-y-3 pt-6 border-t border-border max-w-2xl">
-        <h2 className="font-display text-xl font-semibold tracking-[-0.024em] text-fg">
-          Editorial independence
-        </h2>
-        <p className="text-sm sm:text-base text-muted leading-relaxed">
-          Everything published on Agentic Architect is written independently. There are no paid
-          placements, hidden affiliate links, or vendor sponsorships in essays. When a simple
-          off-the-shelf tool beats custom infrastructure, the guide says so directly.
-        </p>
+      <section className="space-y-4 pt-6 border-t border-border">
+        <div className="space-y-1.5 max-w-2xl">
+          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-accent">
+            Testing &amp; Independence Standard
+          </p>
+          <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.024em] text-fg">
+            Editorial independence
+          </h2>
+          <p className="text-sm sm:text-base text-muted leading-relaxed">
+            Everything published on Agentic Architect is written independently. When a simple
+            off-the-shelf tool beats custom infrastructure, the guide says so directly.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 border border-border divide-y md:divide-y-0 md:divide-x divide-border bg-surface">
+          <div className="p-5 space-y-1.5">
+            <p className="font-mono text-[11px] font-medium text-accent">01 · Zero Pay-to-Play</p>
+            <p className="text-sm font-semibold text-fg">No sponsors or affiliate links</p>
+            <p className="text-xs text-muted leading-relaxed">
+              Zero paid tool placements, hidden referrals, or vendor-funded reviews in essays or
+              courses.
+            </p>
+          </div>
+          <div className="p-5 space-y-1.5">
+            <p className="font-mono text-[11px] font-medium text-accent">02 · Primary Sources</p>
+            <p className="text-sm font-semibold text-fg">Docs, pricing sheets, and live tests</p>
+            <p className="text-xs text-muted leading-relaxed">
+              Every claim links back to official docs, published research, or real workflow runs on
+              current models.
+            </p>
+          </div>
+          <div className="p-5 space-y-1.5">
+            <p className="font-mono text-[11px] font-medium text-accent">03 · Practical Honesty</p>
+            <p className="text-sm font-semibold text-fg">Failure modes first</p>
+            <p className="text-xs text-muted leading-relaxed">
+              Guides call out where tools break, when to skip AI completely, and how to test before
+              team rollout.
+            </p>
+          </div>
+        </div>
         <div className="flex flex-wrap items-center gap-4 pt-1 text-xs font-medium">
+          <Link
+            href="/tools"
+            className="text-fg hover:text-accent underline underline-offset-3 decoration-border"
+          >
+            AI Cost &amp; Break-Even Calculator →
+          </Link>
           <a
             href={SITE_CONFIG.substackUrl}
             target="_blank"

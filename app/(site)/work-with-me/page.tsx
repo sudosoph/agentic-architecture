@@ -70,6 +70,27 @@ const OUTCOMES = [
   },
 ]
 
+const FIELD_TEARDOWNS = [
+  {
+    sector: '40-Person Operations Team',
+    situation: 'Paying for 4 overlapping AI subscriptions with low weekly adoption.',
+    fix: 'Consolidated into 1 shared workspace, 3 real gold examples, and a 1-page data rule.',
+    result: 'Cut tool sprawl by 60% and shipped draft-first weekly ops briefs.',
+  },
+  {
+    sector: 'B2B Services Firm',
+    situation: 'Unreviewed AI drafts stalled after leadership worried about client leaks.',
+    fix: 'Added zero-retention API boundaries and a 10-second Gmail Drafts approval gate.',
+    result: 'Cut morning inbox prep in half with zero unattended external sends.',
+  },
+  {
+    sector: 'Seed-Stage Software Team',
+    situation: 'Weekend AI prototype exposed database tables and uncapped retry loops.',
+    fix: 'Enabled row-level security, moved keys server-side, and added a $0.50 per-run cap.',
+    result: 'Launched safely on Monday with 3 automated smoke tests.',
+  },
+]
+
 const STEPS = [
   {
     title: 'A 20-minute call',
@@ -208,6 +229,31 @@ export default function WorkWithMePage() {
                 <p className="font-mono text-[11px] font-medium text-accent">{item.label}</p>
                 <h3 className="text-base font-semibold text-fg leading-snug">{item.title}</h3>
                 <p className="text-sm text-muted leading-relaxed">{item.detail}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="space-y-5">
+          <div className="space-y-1">
+            <h2 className="font-display text-2xl font-semibold tracking-[-0.025em] text-fg">
+              Representative field teardowns
+            </h2>
+            <p className="text-sm text-muted">
+              Anonymized examples of typical starting bottlenecks, fixes, and outcomes.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 border border-border divide-y md:divide-y-0 md:divide-x divide-border bg-surface">
+            {FIELD_TEARDOWNS.map(item => (
+              <div key={item.sector} className="p-5 space-y-2.5 text-sm leading-relaxed">
+                <p className="font-mono text-[11px] font-medium text-accent">{item.sector}</p>
+                <p className="text-muted">
+                  <strong className="text-fg font-semibold">Before:</strong> {item.situation}
+                </p>
+                <p className="text-muted">
+                  <strong className="text-fg font-semibold">Fix:</strong> {item.fix}
+                </p>
+                <p className="text-fg font-medium">{item.result}</p>
               </div>
             ))}
           </div>

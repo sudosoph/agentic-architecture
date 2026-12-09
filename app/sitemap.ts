@@ -19,6 +19,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.95,
     },
     {
+      url: `${BASE}/tools`,
+      lastModified: LAST_CONTENT_OVERHAUL,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
       url: `${BASE}/blog`,
       lastModified: LAST_CONTENT_OVERHAUL,
       changeFrequency: 'weekly',
