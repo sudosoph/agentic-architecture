@@ -58,8 +58,63 @@ const EDITORIAL_PLATES = {
   },
   buyVsBuild: {
     src: '/images/charts/buy-vs-build-decision-grid.png',
-    alt: 'Two-axis decision matrix comparing buy, wire with MCP, build custom, and skip',
-    caption: 'Buy commodity tools, wire repeatable workflows, and reserve custom builds for work that moves revenue.',
+    alt: 'Decision grid comparing buying specialist software, configuring shared workspaces, and building lean custom flows',
+    caption: 'Buy specialist tools where data or compliance creates a real moat, and avoid paying per seat for thin wrappers.',
+  },
+  seminar: {
+    src: '/images/charts/team-workshop-retention.png',
+    alt: 'Comparison table showing why slide-deck AI trainings fade by Friday while live workflow labs stick on Monday',
+    caption: 'Slide-deck AI workshops fade by Friday, while live workflow labs built on real weekly chores stick on Monday.',
+  },
+  euGovernance: {
+    src: '/images/charts/eu-ai-act-timeline-2026.png',
+    alt: 'Updated EU AI Act enforcement timeline after the 2026 Digital Omnibus showing live Article 50 rules and December 2027 Annex III dates',
+    caption: 'Everyday office AI stays minimal risk, while disclosure rules are live now and high-risk deadlines moved to December 2027.',
+  },
+  localCloudCube: {
+    src: '/images/charts/local-vs-cloud-breakeven.png',
+    alt: '36-month cost comparison showing cloud subscriptions beat local hardware for normal use while local rigs pay back above 150 dollars a month',
+    caption: 'Cloud subscriptions beat buying hardware for most daily work, while local workstations pay back past heavy batch spend or strict privacy.',
+  },
+  founderScaleModel: {
+    src: '/images/charts/vibe-coding-monday-cliff.png',
+    alt: 'Five production security locks required after a weekend AI-coded prototype before real customers log in',
+    caption: 'Lock database rules, server-side keys, auth, smoke tests, and a short security review before opening a prototype to users.',
+  },
+  engOnboarding: {
+    src: '/images/charts/junior-hiring-gap-stanford.png',
+    alt: 'Stanford ADP payroll data showing a 19 percent hiring gap for ages 22 to 25 in AI-substitution roles plus three ways teams protect mentorship',
+    caption: 'Stanford ADP data shows an entry-level hiring squeeze where AI substitutes tasks, not mass layoffs.',
+  },
+  mcpBus: {
+    src: '/images/charts/mcp-three-primitives.png',
+    alt: 'Architecture diagram of Model Context Protocol showing Tools, Resources, and Prompts connecting AI hosts to official workspace systems',
+    caption: 'MCP gives every AI workspace one open standard exposing Tools, Resources, and Prompts under read-and-draft defaults.',
+  },
+  zeroInboxTrays: {
+    src: '/images/charts/inbox-draft-first-triage.png',
+    alt: 'Draft-first inbox triage flow sorting incoming mail into four categories and staging replies behind a 10-minute review queue',
+    caption: 'Sort mail into four deterministic categories and stage replies in Drafts with zero auto-send permission.',
+  },
+  fourRingsOauth: {
+    src: '/images/charts/four-legged-agent-identity.png',
+    alt: 'Four-actor delegated login chain showing Human User, AI Agent Runtime, Tool Connector, and Company Data compared against shared admin API keys',
+    caption: 'Scoped four-actor delegation replaces shared admin keys so every action inherits caller permissions and expires in minutes.',
+  },
+  sandboxCube: {
+    src: '/images/charts/simulation-rehearsal-loop.png',
+    alt: 'Three pre-launch rehearsal gates: read-only shadow mode, a 15-case worst-day test pack, and hard-coded deterministic caps',
+    caption: 'Shadow mode, a 15-case worst-day test pack, and deterministic code caps prevent public AI failures.',
+  },
+  confNyc: {
+    src: '/images/charts/nyc-conf-waterline.png',
+    alt: 'Production waterline diagram from AI Agent Conference NYC separating demo work above from review, permissions, workflows, and adoption below',
+    caption: 'AI Agent Conference NYC takeaways: models are 20% above the waterline while review, permissions, and workflows sit below.',
+  },
+  confSf: {
+    src: '/images/charts/sf-conf-context-rot.png',
+    alt: 'Chroma context rot accuracy curve alongside AWS Cedar, Andrew Ng Context Hub, and Docker sandbox takeaways from AI Dev SF',
+    caption: 'AI Dev SF takeaways: long prompts degrade early, defect rates beat best demos, and sandboxes act as blast walls.',
   },
 }
 
@@ -72,6 +127,17 @@ const POST_PLATE_MAP = {
   'how-ai-agents-actually-shop': 'b2aShopping',
   'what-happens-when-your-agent-has-a-credit-card': 'agentCard',
   'ai-vendor-data-liability-and-seat-compression': 'buyVsBuild',
+  'why-team-ai-trainings-fail-and-what-sticks': 'seminar',
+  'eu-ai-act-deadline': 'euGovernance',
+  'local-vs-cloud-inference': 'localCloudCube',
+  'vibe-coding-for-founders': 'founderScaleModel',
+  'death-of-the-junior-dev': 'engOnboarding',
+  'mcp-101': 'mcpBus',
+  'the-zero-inbox-agent': 'zeroInboxTrays',
+  'the-4-legged-identity': 'fourRingsOauth',
+  'why-every-agent-needs-a-simulation-sandbox': 'sandboxCube',
+  'ai-agent-conf-nyc-takeaways': 'confNyc',
+  'ai-dev-sf-takeaways': 'confSf',
 }
 
 function getEditorialPlate(slug, _track, plateKeyOverride) {

@@ -51,16 +51,18 @@ describe('Zero-Loom Linux Walkthrough Recorder, Reveal.js Decks & High-Ticket Ki
     expect(stdout).toContain('/usr/bin/ffmpeg')
   })
 
-  it('ships valid Reveal.js HTML decks and clean Corporate and Forward-Deployed kits without premature L&D letter', () => {
+  it('ships valid Reveal.js HTML decks and clean brand-only Corporate Workshop sheet without retired docs', () => {
     const files = [
       'public/slides/masterclass-2026.html',
       'public/slides/curriculum-01-models-and-landscape.html',
       'public/downloads/corporate-ai-workshop-sheet.md',
-      'public/downloads/forward-deployed-ai-scoping-guide.md',
       'docs/linux-course-recording.md',
     ]
     expect(
       fs.existsSync(path.join(process.cwd(), 'public/downloads/ld-stipend-approval-letter.md')),
+    ).toBe(false)
+    expect(
+      fs.existsSync(path.join(process.cwd(), 'public/downloads/forward-deployed-ai-scoping-guide.md')),
     ).toBe(false)
     for (const rel of files) {
       const content = fs.readFileSync(path.join(process.cwd(), rel), 'utf8')
@@ -69,6 +71,10 @@ describe('Zero-Loom Linux Walkthrough Recorder, Reveal.js Decks & High-Ticket Ki
       expect(content, `${rel} double-hyphen`).not.toContain(' -- ')
       expect(content.toLowerCase(), `${rel} voice.md`).not.toContain('voice.md')
       expect(content.toLowerCase(), `${rel} ai org chart`).not.toContain('ai org chart')
+      if (rel.startsWith('public/downloads/')) {
+        expect(content, `${rel} personal name`).not.toContain('Sophia Stein')
+        expect(content, `${rel} personal resume`).not.toContain('McKinsey')
+      }
       if (rel.endsWith('.html')) {
         expect(content, `${rel} Reveal grid display`).toContain("display: 'grid'")
       }

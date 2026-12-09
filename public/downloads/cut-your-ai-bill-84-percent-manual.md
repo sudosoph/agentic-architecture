@@ -1,6 +1,6 @@
 # Field Manual 01: Self-Hosted Ops & Workload-Based Model Routing
 
-By Sophia Stein · Agentic Architect (https://agenticarchitect.ai/sovereign-stack)
+By Agentic Architect (https://agenticarchitect.ai/blog)
 
 ## 1. Consolidating Overlapping SaaS Onto Clean Open-Source Primitives
 

@@ -1,12 +1,12 @@
 # AGENTS.md · Agentic Architect
 
-Agentic Architect (https://agenticarchitect.ai) is an independent publication, plain-English course hub, and workflow advisory covering practical AI management, cross-domain team leverage, workflow economics, security boundaries, and sovereign AI infrastructure.
+Agentic Architect (https://agenticarchitect.ai) is an independent publication, practical course hub, and workflow advisory covering AI management, cross-domain team leverage, workflow economics, security boundaries, and sovereign AI infrastructure.
 
 ## Canonical Routes
 
 - / : Homepage and featured essays
 - /blog : Curated archive of primary-sourced essays
-- /courses : Free plain-English lessons, copy-paste templates, and upcoming concept tracks
+- /courses : Free starter lessons, copy-paste templates, and upcoming concept tracks
 - /about : Editorial standards and independence statement
 - /work-with-me : Advisory, diagnostics, and team build sprints
 - /teaching : Team workshops, talk topics, and university seminars

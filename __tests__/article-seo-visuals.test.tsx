@@ -14,16 +14,20 @@ describe('Curated 19-Essay Swiss Exhibits, Primary Sourcing, Internal Link Graph
     expect(posts.length).toBe(19)
 
     let exhibitCount = 0
+    const seenSrcs = new Set<string>()
     for (const post of posts) {
       const exhibit = getExhibitForPost(post.slug)
+      expect(exhibit, `missing Swiss exhibit for ${post.slug}`).not.toBeNull()
       if (exhibit) {
         exhibitCount += 1
         expect(exhibit.src).toMatch(/^\/images\/charts\/.+\.png$/)
+        expect(seenSrcs.has(exhibit.src), `duplicate Swiss exhibit ${exhibit.src} on ${post.slug}`).toBe(false)
+        seenSrcs.add(exhibit.src)
         const diskPath = path.join(process.cwd(), 'public', exhibit.src)
         expect(fs.existsSync(diskPath), `missing Swiss exhibit on disk: ${exhibit.src}`).toBe(true)
       }
     }
-    expect(exhibitCount).toBeGreaterThanOrEqual(7)
+    expect(exhibitCount).toBe(19)
   })
 
   it('converts flagship essays into clean Substack ProseMirror JSON with branded Swiss Exhibit imagery', () => {

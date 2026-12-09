@@ -78,7 +78,7 @@ export default function OpenGraphImage() {
                 lineHeight: 1.45,
               }}
             >
-              Plain-English AI guides, model comparisons, and practical courses built for everyday
+              Independent AI guides, model comparisons, and practical courses built for everyday
               teams and engineers.
             </div>
           </div>

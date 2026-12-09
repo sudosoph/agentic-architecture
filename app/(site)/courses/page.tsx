@@ -12,7 +12,7 @@ import emailCourse from '@/content/courses/five-day-prompt-to-system.json'
 export const metadata: Metadata = {
   title: 'Courses · Practical AI Curricula, Free Lessons & Email Course',
   description:
-    'Explore upcoming live AI workflow curricula without coding, start four free plain-English lessons today, or join the four-part email course.',
+    'Explore upcoming live AI workflow curricula without coding, start four free lessons today, or join the four-part email course.',
   alternates: { canonical: '/courses' },
 }
 
@@ -29,7 +29,7 @@ const TEACHING_STANDARDS = [
   },
   {
     code: '03 · Accessible',
-    title: 'Plain English first',
+    title: 'Zero-jargon clarity',
     body: 'Zero coding required to start. Technical tracks are separated cleanly so non-technical readers never hit jargon.',
   },
 ]
@@ -42,7 +42,7 @@ export default function CoursesPage() {
       <PageHeader
         meta="Courses · Zero coding required to start"
         title="Learn practical AI workflows you can use today."
-        description="Plain-English lessons, a short four-part email course, and upcoming live curricula built for non-technical operators, managers, founders, and technical leads."
+        description="Practical starter lessons, a short four-part email course, and upcoming live curricula built for operators, managers, founders, and technical leads."
       />
 
       {/* 1. Multi-Track Demand-Testing Hub (Zero Public Pricing) */}
@@ -84,8 +84,8 @@ export default function CoursesPage() {
             Free email course
           </h2>
           <p className="text-sm text-muted leading-relaxed">
-            Four short plain-English emails, one every two days, each focused on one workflow you
-            can put to work the same day.
+            Four focused emails, one every two days, each centered on one workflow you can put to
+            work the same day.
           </p>
           <ol className="space-y-2.5">
             {emailCourse.map((lesson, i) => (

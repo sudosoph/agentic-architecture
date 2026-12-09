@@ -130,14 +130,14 @@ export function HomeWritingExplorer({ posts }: { posts: PostMeta[] }) {
                 {exhibit && (
                   <Link
                     href={`/blog/${post.slug}`}
-                    className="block overflow-hidden border border-border bg-bg aspect-[16/9]"
+                    className="block overflow-hidden border border-border bg-[#F6F7F9] aspect-[70/41]"
                   >
                     <img
                       src={exhibit.src}
                       alt={exhibit.alt}
                       loading="eager"
                       decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-300 hover:scale-[1.02]"
+                      className="h-full w-full object-contain object-center transition-transform duration-300 hover:scale-[1.015]"
                     />
                   </Link>
                 )}

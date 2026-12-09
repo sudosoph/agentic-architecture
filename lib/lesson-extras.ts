@@ -37,7 +37,7 @@ For each task I list below, return a short table with 4 columns:
 4. What real examples I should upload so the draft matches my standards
 
 Rules:
-- Keep every answer in plain English with zero developer jargon.
+- Keep every answer direct and jargon-free.
 - If a task involves confidential client, HR, or financial data, flag it as Private Only.
 - Ask me up to 3 clarifying questions if any task is too vague.
 
@@ -89,7 +89,7 @@ My 5 weekly tasks:
 1. Who We Are & What Good Looks Like
 - Role / Team: [One plain sentence]
 - Audience: [Who reads the finished output]
-- Tone: Direct, clear, plain English. Short paragraphs (2 to 4 sentences). Lead with the answer or decision.
+- Tone: Direct, clear, and concrete. Short paragraphs (2 to 4 sentences). Lead with the answer or decision.
 
 2. Hard Accuracy & Stopping Rules
 - Never invent dates, client names, metrics, or policy terms.

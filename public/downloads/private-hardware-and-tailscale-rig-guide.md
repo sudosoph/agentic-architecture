@@ -1,6 +1,6 @@
 # Field Manual 02: 512GB & 128GB Private AI Hardware + Tailscale Cheatsheet
 
-By Sophia Stein · Agentic Architect (https://agenticarchitect.ai/sovereign-stack)
+By Agentic Architect (https://agenticarchitect.ai/blog)
 
 ## 1. Vendor-Neutral Memory Bandwidth & Capacity Matrix
 

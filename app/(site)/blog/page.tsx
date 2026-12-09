@@ -8,7 +8,7 @@ import { NewsletterSignup } from '@/components/site/newsletter-signup'
 export const metadata: Metadata = {
   title: 'Writing · Essays on AI Architecture, Workflows & Strategy',
   description:
-    'Plain-English AI guides, model comparisons, workflow economics, and systems architecture essays from Agentic Architect.',
+    'Independent AI guides, model comparisons, workflow economics, and systems architecture essays from Agentic Architect.',
   alternates: {
     canonical: '/blog',
   },
@@ -335,14 +335,14 @@ export default async function BlogPage({
                       href={`/blog/${post.slug}`}
                       aria-hidden="true"
                       tabIndex={-1}
-                      className="block aspect-[16/10] w-full overflow-hidden border border-border bg-bg mb-3"
+                      className="block aspect-[70/41] w-full overflow-hidden border border-border bg-[#F6F7F9] mb-3"
                     >
                       <img
                         src={cardExhibit.src}
                         alt=""
                         loading="lazy"
                         decoding="async"
-                        className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
+                        className="h-full w-full object-contain object-center transition-transform duration-300 group-hover:scale-[1.015]"
                       />
                     </Link>
                   )}

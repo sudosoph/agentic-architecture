@@ -1,6 +1,6 @@
 # Field Manual 03: Loop Engineering Verifiers, Credential Vaults & MCP Audit
 
-By Sophia Stein · Agentic Architect (https://agenticarchitect.ai/sovereign-stack)
+By Agentic Architect (https://agenticarchitect.ai/blog)
 
 ## Part A: Closed-Loop Engineering Gate (Never Let a Model Grade Its Own Homework)
 

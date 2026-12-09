@@ -23,9 +23,7 @@ Traditional software retries are almost free. Retrying a failed database insert 
 
 AI loops behave differently because **language models re-read the entire growing conversation history on every single turn.** If a workflow reads a 10,000-token document, hits an error, appends the error trace, tries a new query, hits another error, and repeats twenty times, turn twenty is not paying for one small question. It is paying to re-read every previous attempt all over again.
 
-Multiply that compounding context growth by a flaky webhook or an automated loop running overnight, and a task budgeted for four cents quietly snowballs into a \$500 weekend bill.
-
-![Three code guards stopping overnight webhook retry token spikes at $0.50 max](/images/charts/token-budget-circuit-breaker.png)
+Multiply that compounding context growth by a flaky webhook or an automated loop running overnight, and a task budgeted for four cents quietly snowballs into a $500 weekend bill.
 
 ## The three boring controls that stop overnight spikes
 
@@ -35,7 +33,7 @@ You do not need an expensive enterprise billing platform to make surprise AI inv
 Never let an agent decide when to give up on its own. Wrap every automated loop with a strict step limit (for example, `maxSteps = 6`) and a hard retry ceiling (`maxRetries = 2` on identical errors). If a fetch returns an HTTP `401`, `403`, or HTML login screen instead of the expected file, exit immediately and ping a human instead of asking the model to "try harder."
 
 ### 2. Set a hard per-run dollar ceiling (circuit breaker)
-Before calling the model on each loop turn, add up the cumulative input and output tokens already spent in that run. The moment a single run crosses a hard threshold (for example, **\$0.50** for routine triage or **\$2.00** for a deep analysis), abort the loop cleanly and log the failure with [OpenTelemetry GenAI telemetry](https://opentelemetry.io/docs/specs/semconv/gen-ai/).
+Before calling the model on each loop turn, add up the cumulative input and output tokens already spent in that run. The moment a single run crosses a hard threshold (for example, **$0.50** for routine triage or **$2.00** for a deep analysis), abort the loop cleanly and log the failure with [OpenTelemetry GenAI telemetry](https://opentelemetry.io/docs/specs/semconv/gen-ai/).
 
 ```typescript
 if (run.steps >= 6 || run.estimatedCostUsd >= 0.50) {

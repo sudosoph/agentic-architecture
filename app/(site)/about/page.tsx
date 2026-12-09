@@ -8,7 +8,7 @@ import { SITE_CONFIG } from '@/lib/site-config'
 export const metadata: Metadata = {
   title: 'About Agentic Architect',
   description:
-    'Independent AI publication, plain-English courses, and workflow advisory built for non-technical operators, managers, founders, and engineering teams.',
+    'Independent AI publication, practical courses, and workflow advisory built for operators, managers, founders, and engineering teams.',
   alternates: {
     canonical: '/about',
   },
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 const WHERE_TO_START = [
   {
     title: 'Take the free courses',
-    detail: 'Plain-English lessons and a 4-part email course with zero coding required to start.',
+    detail: 'Practical starter lessons and a 4-part email course with zero coding required.',
     href: '/courses',
     cta: 'Start learning',
   },
@@ -41,7 +41,7 @@ export default function AboutPage() {
       <PageHeader
         meta="Independent Publication & Advisory"
         title="About Agentic Architect"
-        description="Plain-English AI guides, practical courses for non-technical teams and builders, and hands-on advisory for organizations that want AI systems they own."
+        description="Independent AI guides, practical courses for non-technical teams and builders, and hands-on advisory for organizations that want AI systems they own."
       />
 
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
@@ -53,14 +53,14 @@ export default function AboutPage() {
           </p>
           <p>
             Every issue translates live model changes, real unit economics, and security boundaries
-            into plain English. The goal is simple: help readers act like sharp AI managers, build
-            cross-domain leverage without hiring five extra layers, and keep ownership of their own
-            workflows and data.
+            into clear, usable takeaways. The goal is simple: help readers act like sharp AI
+            managers, build cross-domain leverage without hiring five extra layers, and keep
+            ownership of their own workflows and data.
           </p>
           <p>
-            Alongside the publication, Agentic Architect runs free plain-English starter lessons,
-            hands-on corporate workshops, and focused advisory engagements for teams moving from
-            scattered experiments to reliable daily systems.
+            Alongside the publication, Agentic Architect runs free starter lessons, hands-on
+            corporate workshops, and focused advisory engagements for teams moving from scattered
+            experiments to reliable daily systems.
           </p>
         </div>
 
@@ -93,9 +93,8 @@ export default function AboutPage() {
         </h2>
         <p className="text-sm sm:text-base text-muted leading-relaxed">
           Everything published on Agentic Architect is written independently. There are no paid
-          placements, hidden affiliate links, or vendor sponsorships in essays. When a free or
-          low-cost tool like Zapier or Make is the smarter choice over self-hosting, the guide says
-          so plainly.
+          placements, hidden affiliate links, or vendor sponsorships in essays. When a simple
+          off-the-shelf tool beats custom infrastructure, the guide says so directly.
         </p>
         <div className="flex flex-wrap items-center gap-4 pt-1 text-xs font-medium">
           <a

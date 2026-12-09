@@ -2,7 +2,7 @@
 title: "AI Context Rots Long Before 1 Million Tokens (Notes From the Room in SF)"
 slug: ai-dev-sf-takeaways
 publishedDate: "2026-04-30"
-subtitle: "What engineers at AWS, Chroma, Bain, Docker, and DeepMind actually shared on stage at AI Dev SF, translated into plain English."
+subtitle: "What engineers at AWS, Chroma, Bain, Docker, and DeepMind actually shared on stage at AI Dev SF, distilled for operators and builders."
 description: "Firsthand notes from AI Dev SF: Chroma's context rot reality check, Bain's 70% to 98% shadow-testing jump, AWS defect rates, Andrew Ng's Context Hub, and why AI needs sandboxes."
 briefing:
   - "Chroma's Context Rot research confirms models degrade well before advertised 1M-token windows. Feeding less, cleaner context beats stuffing whole folders."
@@ -45,7 +45,7 @@ Real-world messy emails immediately dropped accuracy to **70%**, exposing edge c
 
 AWS's Marc Brooker delivered the cleanest strategic framing of the week: over the past two years, raw model capability exploded, which means **the defect rate is now the real wall.**
 
-A model that gets 95% of answers right looks magical in a meeting room and dangerous in operations if the remaining 5% quietly invent a refund policy or delete a record. AWS highlighted policy languages like [Cedar](https://www.cedarpolicy.com/) that turn plain-English business rules into strict, verifiable guardrails outside the model. The cultural lesson applies to non-technical leaders just as much as engineers: **judge an AI tool by its worst days, not its best demo.**
+A model that gets 95% of answers right looks magical in a meeting room and dangerous in operations if the remaining 5% quietly invent a refund policy or delete a record. AWS highlighted policy languages like [Cedar](https://www.cedarpolicy.com/) that turn written business rules into strict, verifiable guardrails outside the model. The cultural lesson applies to non-technical leaders just as much as engineers: **judge an AI tool by its worst days, not its best demo.**
 
 ## Andrew Ng: clear specs beat faster typing
 
@@ -55,7 +55,7 @@ He also showcased [Context Hub (`andrewyng/context-hub`)](https://github.com/and
 
 ## Separate logins, isolated sandboxes, and rehearsal rooms
 
-Three back-to-back security talks converged on the same plain-English truth: **never rely on a polite prompt to stop a mistake.**
+Three back-to-back security talks converged on the same core truth: **never rely on a polite prompt to stop a mistake.**
 
 - **Scoped permissions:** Matthew Xu walked through why traditional OAuth was built for three actors (a user, an app, and a login server), and how adding an AI agent creates a fourth actor that needs narrow, auditable tokens instead of shared admin keys ([Your AI Agent Is Using Your Login Like an Intern With the Company Card](/blog/the-4-legged-identity)).
 - **Sandboxes as blast walls:** Docker's Tushar Jain framed isolation cleanly: a sandbox is a blast wall, not a steering wheel. If a workflow runs code or reads untrusted files, restrict which websites and folders it can touch by default ([The Hidden Email Attack and Double-Charge Bug Inside Private AI](/blog/two-bugs-that-break-private-ai-workflows)).

@@ -10,7 +10,7 @@
   - Executive / Custom Engagement: [Name + Scoping Link]
 
 ## 2. Non-Negotiable Communication & Escalation Standards
-- Write in clear, direct, plain English. Lead with the business answer, timeline, or concrete number in the first two sentences.
+- Write directly and clearly. Lead with the business answer, timeline, or concrete number in the first two sentences.
 - Keep paragraphs to 2 to 4 sentences. Use bullet lists or tables whenever comparing 3+ items.
 - Never use hype adjectives, generic AI filler openers, or unverified claims.
 - **Human-in-the-Loop Gate:** Never auto-send external client emails, pricing quotes, contracts, or financial communications without human approval.

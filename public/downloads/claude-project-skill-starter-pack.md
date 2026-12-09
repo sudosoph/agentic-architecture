@@ -1,5 +1,5 @@
 # Claude Project & SKILL.md Cowork Starter Pack (Zero Code)
-# Agentic Architect · Sophia Stein · https://agenticarchitect.ai/courses
+# Agentic Architect · https://agenticarchitect.ai/courses
 
 Use this single file to turn a standard Claude Project (or shared team folder) into a dependable workflow system without setting up n8n or writing Python.
 
@@ -46,4 +46,4 @@ At the very top of your response, output a short box titled **Reviewer Check (2 
 ## Step 3: Run a 5-Case Sanity Check Before Sharing With Your Team
 1. Run 5 real tasks from last week through the Project.
 2. Any time you edit a phrase or fix a bad assumption in the output, paste that rule into `01-operating-rules.md` so you never fix the same mistake twice.
-3. Want the full walkthrough? Read Lesson 1.1 free at https://agenticarchitect.ai/courses/1-1-2026-ai-landscape-model-matrix or book a 20-minute scoping call at https://cal.com/sophia-stein/scoping
+3. Want the full walkthrough? Read Lesson 1.1 free at https://agenticarchitect.ai/courses/1-1-2026-ai-landscape-model-matrix or reach out at https://agenticarchitect.ai/work-with-me

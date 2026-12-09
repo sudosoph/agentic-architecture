@@ -5,7 +5,7 @@ export const SITE_CONFIG = {
   location: '',
   siteUrl: 'https://agenticarchitect.ai',
   tagline:
-    'Independent AI guides, practical plain-English courses, and workflow systems your team actually owns.',
+    'Independent AI guides, practical courses, and workflow systems your team actually owns.',
   newsletterName: 'Agentic Architect',
   substackUrl: 'https://agenticarchitectai.substack.com',
   linkedinUrl: 'https://www.linkedin.com/in/sophiastein',

@@ -64,9 +64,9 @@ export const EDITORIAL_PLATES: Record<PlateKey, EditorialPlateSpec> = {
     caption: 'Four-Stage Workflow Sequence · Intake context, right-sized routing, deterministic checks, and human sign-off.',
   },
   seminar: {
-    src: '/images/seminar-room.jpg',
-    alt: 'Sunlit timber and glass workshop room with linen notebooks arranged along a long wooden table',
-    caption: 'Live Team Workshops · Hands-on workflow labs built around real Monday-morning bottlenecks.',
+    src: '/images/charts/team-workshop-retention.png',
+    alt: 'Comparison table showing why slide-deck AI trainings fade by Friday while live workflow labs stick on Monday',
+    caption: 'Slide-deck AI workshops fade by Friday; live workflow labs built on real weekly chores stick on Monday.',
   },
   hardware: {
     src: '/images/sovereign-hardware.jpg',
@@ -74,9 +74,9 @@ export const EDITORIAL_PLATES: Record<PlateKey, EditorialPlateSpec> = {
     caption: 'Private Compute & Smart Routing · Matching model size, memory bandwidth, and data boundaries.',
   },
   contracts: {
-    src: '/images/paper-contracts-ocr.jpg',
-    alt: 'Overhead architectural flat-lay of grid sheets, archival folders, brass optical loupe, and matte black pen on travertine stone',
-    caption: 'Vendor Data Governance · Contractual retention rules, source spans, and auditable policy tiers.',
+    src: '/images/charts/buy-vs-build-decision-grid.png',
+    alt: 'Decision grid comparing buying specialist software, configuring shared workspaces, and building lean custom flows',
+    caption: 'Buy specialist tools where data or compliance creates a real moat, and avoid paying per seat for thin wrappers.',
   },
   ledger: {
     src: '/images/ledger-cost-control.jpg',
@@ -129,9 +129,9 @@ export const EDITORIAL_PLATES: Record<PlateKey, EditorialPlateSpec> = {
     caption: 'Cost-Quality Pareto Routing · Reserving deep reasoning for hard planning while workhorses execute.',
   },
   engOnboarding: {
-    src: '/images/engineering-onboarding.jpg',
-    alt: 'Two sleek closed silver laptops facing each other on sunlit white oak with charcoal linen notebooks and emerald ceramic cups',
-    caption: 'Modern Engineering Mentorship · Shifting onboarding from boilerplate syntax to architecture and eval rigor.',
+    src: '/images/charts/junior-hiring-gap-stanford.png',
+    alt: 'Stanford ADP payroll data showing a 19 percent hiring gap for ages 22 to 25 in AI-substitution roles plus three ways teams protect mentorship',
+    caption: 'Stanford ADP data shows an entry-level hiring squeeze where AI substitutes tasks, not mass layoffs.',
   },
   docOcr: {
     src: '/images/document-ocr-pipeline.jpg',
@@ -144,9 +144,9 @@ export const EDITORIAL_PLATES: Record<PlateKey, EditorialPlateSpec> = {
     caption: 'Shared Context Folder · Portable Markdown operating rules, rubrics, and gold examples your firm owns.',
   },
   euGovernance: {
-    src: '/images/eu-privacy-governance.jpg',
-    alt: 'Minimalist honed limestone still life with a dark charcoal clothbound ledger, brass seal stamp, and cream portfolio folder',
-    caption: 'Regulatory & Privacy Readiness · Practical risk classification, provenance logs, and vendor data controls.',
+    src: '/images/charts/eu-ai-act-timeline-2026.png',
+    alt: 'Updated EU AI Act enforcement timeline after the 2026 Digital Omnibus showing live Article 50 rules and December 2027 Annex III dates',
+    caption: 'Everyday office AI stays minimal risk, while disclosure rules are live now and high-risk deadlines moved to December 2027.',
   },
   evalCaliper: {
     src: '/images/eval-regression-gates.jpg',
@@ -174,19 +174,19 @@ export const EDITORIAL_PLATES: Record<PlateKey, EditorialPlateSpec> = {
     caption: 'Inbox Permission Boundaries · Protecting OAuth tokens and historical mail threads from broad consumer bots.',
   },
   localCloudCube: {
-    src: '/images/local-cloud-breakeven.jpg',
-    alt: 'Compact brushed-aluminum desktop workstation cube on a sunlit white-oak credenza beside a window overlooking crisp sky',
-    caption: 'Inference Break-Even Economics · Knowing exactly when sustained token volume justifies dedicated hardware.',
+    src: '/images/charts/local-vs-cloud-breakeven.png',
+    alt: '36-month cost comparison showing cloud subscriptions beat local hardware for normal use while local rigs pay back above 150 dollars a month',
+    caption: 'Cloud subscriptions beat buying hardware for most daily work; local workstations pay back past heavy batch spend or strict privacy.',
   },
   confSf: {
-    src: "/images/conf-sf-production-ai.jpg",
-    alt: "Overhead travertine flat-lay with a blank conference badge on a charcoal lanyard, sketched box-and-arrow index cards, an emerald-capped pen, and a blank ticket stub",
-    caption: "AI Dev SF · Notes on reliability, context quality, and agent security from the conference floor.",
+    src: '/images/charts/sf-conf-context-rot.png',
+    alt: 'Chroma context rot accuracy curve alongside AWS Cedar, Andrew Ng Context Hub, and Docker sandbox takeaways from AI Dev SF',
+    caption: 'AI Dev SF takeaways: long prompts degrade early, defect rates beat best demos, and sandboxes act as blast walls.',
   },
   confNyc: {
-    src: "/images/conf-nyc-agents.jpg",
-    alt: "Window-lit walnut cafe table with an open charcoal notebook of geometric sketches, an emerald ribbon bookmark, a blank badge on a black lanyard, and an espresso",
-    caption: "AI Agent Conference NYC · Notes on trust, review, and the work below the waterline.",
+    src: '/images/charts/nyc-conf-waterline.png',
+    alt: 'Production waterline diagram from AI Agent Conference NYC separating demo work above from review, permissions, workflows, and adoption below',
+    caption: 'AI Agent Conference NYC takeaways: models are 20% above the waterline while review, permissions, and workflows sit below.',
   },
   stressTestBench: {
     src: '/images/charts/seven-workflows-benchmark.png',
@@ -199,9 +199,9 @@ export const EDITORIAL_PLATES: Record<PlateKey, EditorialPlateSpec> = {
     caption: 'Auditable Agent Memory · Separating durable facts, episodic run logs, and versioned workspace state.',
   },
   mcpBus: {
-    src: '/images/mcp-connector-bus.jpg',
-    alt: 'Two ivory and one forest-green braided USB-C cables plugged neatly into a milled anodized aluminum hub on dark wool felt',
-    caption: 'Model Context Protocol In Production · Standardized tool schemas, narrow scopes, and clean error boundaries.',
+    src: '/images/charts/mcp-three-primitives.png',
+    alt: 'Architecture diagram of Model Context Protocol showing Tools, Resources, and Prompts connecting AI hosts to official workspace systems',
+    caption: 'MCP gives every AI workspace one open standard exposing Tools, Resources, and Prompts under read-and-draft defaults.',
   },
   mcpAuditLoupe: {
     src: '/images/mcp-security-audit.jpg',
@@ -224,14 +224,14 @@ export const EDITORIAL_PLATES: Record<PlateKey, EditorialPlateSpec> = {
     caption: 'High-Leverage Lean Operations · Automating repeatable prep while humans own trust, taste, and strategy.',
   },
   fourRingsOauth: {
-    src: '/images/four-legged-oauth.jpg',
-    alt: 'Four interlocking precision-machined brass and brushed-steel rings arranged on dark slate and cream vellum',
-    caption: 'Four-Actor Agent Identity · Scoped delegation across user, client app, agent runtime, and resource API.',
+    src: '/images/charts/four-legged-agent-identity.png',
+    alt: 'Four-actor delegated login chain showing Human User, AI Agent Runtime, Tool Connector, and Company Data compared against shared admin API keys',
+    caption: 'Scoped four-actor delegation replaces shared admin keys so every action inherits the caller permissions and expires in minutes.',
   },
   zeroInboxTrays: {
-    src: '/images/zero-inbox-buckets.jpg',
-    alt: 'Four walnut and matte-aluminum desk sorting trays aligned on sunlit white oak, three clear and one holding two cream cards',
-    caption: 'Draft-First Inbox Triage · Turning inbox overload into a ten-minute morning approval queue.',
+    src: '/images/charts/inbox-draft-first-triage.png',
+    alt: 'Draft-first inbox triage flow sorting incoming mail into four categories and staging replies behind a 10-minute review queue',
+    caption: 'Sort mail into four deterministic categories and stage replies in Drafts with zero auto-send permission.',
   },
   openWeightTiers: {
     src: '/images/open-weight-hosting.jpg',
@@ -244,14 +244,14 @@ export const EDITORIAL_PLATES: Record<PlateKey, EditorialPlateSpec> = {
     caption: 'Hard per-run dollar caps, prompt caching, and right-sized routing stop surprise overnight bills.',
   },
   founderScaleModel: {
-    src: '/images/founder-prototype-studio.jpg',
-    alt: 'White architectural foam-core scale building model and steel set-square beside a closed silver laptop on sunlit oak',
-    caption: 'Safe Founder Prototyping · Validating workflows fast while enforcing schema, auth, and billing guardrails.',
+    src: '/images/charts/vibe-coding-monday-cliff.png',
+    alt: 'Five production security locks required after a weekend AI-coded prototype before real customers log in',
+    caption: 'Lock database rules, server-side keys, auth, smoke tests, and a short security review before opening a prototype to users.',
   },
   sandboxCube: {
-    src: '/images/simulation-sandbox.jpg',
-    alt: 'Clear acrylic museum cube protecting a minimalist white-oak, brass, and forest-emerald geometric structure on travertine',
-    caption: 'Pre-Production Simulation Sandboxes · Stress-testing tool calls against synthetic fixtures before live rollout.',
+    src: '/images/charts/simulation-rehearsal-loop.png',
+    alt: 'Three pre-launch rehearsal gates: read-only shadow mode, a 15-case worst-day test pack, and hard-coded deterministic caps',
+    caption: 'Shadow mode, a 15-case worst-day test pack, and deterministic code caps prevent public AI failures.',
   },
   mcpPlugs: {
     src: '/images/charts/sap-n8n-mcp-shift.png',
@@ -347,7 +347,7 @@ export function EditorialPlate({
   src,
   alt,
   caption,
-  aspectClass = 'aspect-[16/8]',
+  aspectClass = 'aspect-[70/41]',
   priority = false,
 }: {
   src: string
@@ -356,19 +356,24 @@ export function EditorialPlate({
   aspectClass?: string
   priority?: boolean
 }) {
+  const isChart = src.startsWith('/images/charts/')
   return (
-    <figure className="m-0 overflow-hidden rounded-md border border-border bg-bg">
-      <div className={`w-full overflow-hidden bg-surface-elevated ${aspectClass}`}>
+    <figure className="m-0 overflow-hidden rounded-md border border-border bg-[#F6F7F9]">
+      <div className={`w-full overflow-hidden bg-[#F6F7F9] ${aspectClass}`}>
         <img
           src={src}
           alt={alt}
           loading={priority ? 'eager' : 'lazy'}
           decoding="async"
-          className="h-full w-full object-cover object-center"
+          className={
+            isChart
+              ? 'h-full w-full object-contain object-center'
+              : 'h-full w-full object-cover object-center'
+          }
         />
       </div>
       {caption && (
-        <figcaption className="px-4 py-2.5 border-t border-border font-mono text-[11px] text-muted leading-relaxed">
+        <figcaption className="px-4 py-2.5 border-t border-border bg-bg font-mono text-[11px] text-muted leading-relaxed">
           {caption}
         </figcaption>
       )}

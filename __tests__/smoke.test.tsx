@@ -32,9 +32,12 @@ describe('HomePage & AboutPage (Brand-First Publication & Courses Standard)', ()
     expect(startLinks).toEqual([
       '/courses',
       '/blog/which-ai-to-use-right-now',
-      '/blog/why-sap-backed-n8n-and-when-zapier-wins',
+      '/blog/death-of-the-junior-dev',
       '/blog/how-ai-agents-actually-shop',
     ])
+
+    expect(text).not.toContain('Zapier')
+    expect(text).not.toMatch(/plain[- ]English/i)
 
     expect(text).not.toContain('Skool Lab')
     expect(text).toContain('Substack')

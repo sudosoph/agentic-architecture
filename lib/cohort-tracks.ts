@@ -66,13 +66,13 @@ export const COHORT_TRACKS: CohortTrack[] = [
     level: 'Leadership',
     format: '2-week executive and manager sprint · Case clinics and playbooks',
     summary:
-      'Cut overlapping AI subscriptions, decide what software to buy versus build, and roll out plain-English team safety rules that people actually follow.',
+      'Cut overlapping AI subscriptions, decide what software to buy versus build, and roll out practical team safety rules that people actually follow.',
     outcome:
       'A vendor build-vs-buy scorecard, a one-page team AI policy, and a practical 90-day rollout plan.',
     syllabus: [
       'Session 1: Audit current AI spend and separate real tools from thin wrappers',
       'Session 2: Build vs. buy decisions across operations, sales, finance, and support',
-      'Session 3: Plain-English data safety boundaries for public, internal, and client files',
+      'Session 3: Practical data safety boundaries for public, internal, and client files',
       'Session 4: Run internal workshops that stick instead of one-off slide decks',
     ],
     previewLessonHref: '/courses/2-1-vertical-ai-build-vs-buy-framework',

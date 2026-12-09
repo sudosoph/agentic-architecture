@@ -73,12 +73,23 @@ describe('MDX-to-Substack converter, Downloadable Products, and Interactive Lead
       'https://agenticarchitect.ai/blog/ai-vendor-data-liability-and-seat-compression',
     )
 
-    const textOnly = convertCustomMarkdownToSubstackPayload({
+    const nycIllustrated = convertCustomMarkdownToSubstackPayload({
       slug: 'ai-agent-conf-nyc-takeaways',
       title: 'Nobody Trusts AI Alone, Yet Everyone Wants More of It (Notes From the Room in NYC)',
       subtitle: 'Field notes from the conference floor.',
-      markdown: 'Opening paragraph with no stock photo.',
+      markdown: 'Opening paragraph with a branded Swiss exhibit.',
       canonicalUrl: 'https://agenticarchitect.ai/blog/ai-agent-conf-nyc-takeaways',
+    })
+    expect(nycIllustrated.cover_image).toBe(
+      'https://agenticarchitect.ai/images/charts/nyc-conf-waterline.png',
+    )
+
+    const textOnly = convertCustomMarkdownToSubstackPayload({
+      slug: 'unmapped-text-only-dispatch',
+      title: 'Unmapped Dispatch',
+      subtitle: 'Text-only fallback.',
+      markdown: 'Opening paragraph with no exhibit.',
+      canonicalUrl: 'https://agenticarchitect.ai/blog/unmapped-text-only-dispatch',
     })
     expect(textOnly.cover_image).toBeNull()
     expect(JSON.parse(textOnly.draft_body).content[0].type).toBe('paragraph')

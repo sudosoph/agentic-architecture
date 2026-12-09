@@ -1,6 +1,6 @@
 # AI Workflow Audit Checklist (1-Page Executive Rubric)
 Agentic Architect · https://agenticarchitect.ai/work-with-me
-Book a 20-minute scoping call: https://cal.com/sophia-stein/scoping
+Advisory & diagnostics: https://agenticarchitect.ai/work-with-me
 
 Use this scorecard before renewing AI seats or starting a new automation build. Any workflow that fails two or more checks below is a strong candidate for a focused Two-Week AI Diagnostic.
 
@@ -20,7 +20,7 @@ Use this scorecard before renewing AI seats or starting a new automation build. 
 ## 3. Reliability & Team Ownership
 - [ ] **Golden test set:** Do you have at least 10 to 20 real historical inputs with expected pass/fail outputs you can re-run whenever a model or prompt changes?
 - [ ] **Human-in-the-loop gate:** Do external-facing outputs (emails, tickets, PRs, payments) land in a review queue or draft state before firing?
-- [ ] **Plain-English handoff:** Could a teammate who did not build the workflow debug a failure and update a prompt in under 15 minutes using your written runbook?
+- [ ] **Clear handoff:** Could a teammate who did not build the workflow debug a failure and update a prompt in under 15 minutes using your written runbook?
 - [ ] **Account ownership:** Does every prompt, script, eval test, and workflow definition live in your own Git repo and cloud accounts?
 
 ---
@@ -31,4 +31,4 @@ Use this scorecard before renewing AI seats or starting a new automation build. 
 - **0 to 4 checked:** Pause new vendor purchases. Start with a fixed-scope **Two-Week AI Diagnostic** to map your stack, cut redundant spend, and ship one tested reference workflow your team owns.
 
 Questions or want a second pair of eyes on your score?
-Schedule a 20-minute call: https://cal.com/sophia-stein/scoping
+Start a conversation: https://agenticarchitect.ai/work-with-me

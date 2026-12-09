@@ -54,7 +54,7 @@ const OUTCOMES = [
     label: 'Deliverable 01 · Stack & Cost Clarity',
     title: 'A written 90-day build-vs-buy and tool consolidation plan',
     detail:
-      'A clear audit of which subscriptions to keep, cut, or consolidate, plus plain-English privacy and data-retention rules your team can actually follow.',
+      'A clear audit of which subscriptions to keep, cut, or consolidate, plus clear privacy and data-retention rules your team can actually follow.',
   },
   {
     label: 'Deliverable 02 · Working System',
@@ -64,7 +64,7 @@ const OUTCOMES = [
   },
   {
     label: 'Deliverable 03 · Team Ownership',
-    title: 'Plain-English runbooks and live handoff training',
+    title: 'Clear runbooks and live handoff training',
     detail:
       'Clear documentation, simple pass/fail checks, and live walkthroughs so your own staff can run, adapt, and extend the system without vendor lock-in.',
   },

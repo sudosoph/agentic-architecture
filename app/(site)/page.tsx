@@ -51,7 +51,7 @@ const START_HERE_ESSAYS = [
     code: 'Free Courses',
     question: 'Learn AI workflows step by step (no coding)',
     detail:
-      'Four plain-English lessons and a short email course built for managers, operators, and builders.',
+      'Four practical lessons and a short email course built for managers, operators, and builders.',
     href: '/courses',
     cta: 'Start free courses →',
   },
@@ -64,11 +64,11 @@ const START_HERE_ESSAYS = [
     cta: 'Read guide →',
   },
   {
-    code: 'Workflows',
-    question: 'Why SAP just backed n8n at $5.2B',
+    code: 'AI & Teams',
+    question: 'Where do tomorrow’s seniors come from?',
     detail:
-      'What Zapier and Make still nail for $0 to $20, and where per-step AI billing breaks.',
-    href: '/blog/why-sap-backed-n8n-and-when-zapier-wins',
+      'Stanford ADP payroll data shows a 19% hiring gap for ages 22 to 25, and how smart teams adapt.',
+    href: '/blog/death-of-the-junior-dev',
     cta: 'Read essay →',
   },
   {
@@ -105,7 +105,7 @@ export default function HomePage() {
             </p>
 
             <h1 className="font-display text-3xl sm:text-5xl font-semibold tracking-[-0.032em] text-fg leading-[1.06]">
-              Practical AI workflows, plain-English guides, and courses you can use today.
+              Practical AI workflows, sharp guides, and courses you can use today.
             </h1>
 
             <p className="text-base sm:text-[17px] text-muted leading-relaxed max-w-2xl">

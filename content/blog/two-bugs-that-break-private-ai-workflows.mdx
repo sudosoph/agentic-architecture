@@ -63,7 +63,7 @@ VALUES ($1, 'started')
 ON CONFLICT (event_id) DO NOTHING
 ```
 
-If an upstream tool fires the exact same event three times in ten seconds, attempts two and three hit that database rule and exit in two milliseconds for \$0.00. The model never even wakes up.
+If an upstream tool fires the exact same event three times in ten seconds, attempts two and three hit that database rule and exit in two milliseconds for $0.00. The model never even wakes up.
 
 | Production Risk | What Breaks Without a Guardrail | Deterministic Fix |
 | :--- | :--- | :--- |

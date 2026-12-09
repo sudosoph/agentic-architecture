@@ -231,7 +231,7 @@ export default async function BlogPostPage({ params }: Props) {
               <EditorialPlate
                 src={exhibit.src}
                 alt={exhibit.alt}
-                aspectClass="aspect-[16/9]"
+                aspectClass="aspect-[70/41]"
                 priority
               />
             </div>
@@ -289,7 +289,7 @@ export default async function BlogPostPage({ params }: Props) {
               <Link href="/about" className="font-medium text-fg hover:text-accent underline underline-offset-3 decoration-border">
                 {SITE_CONFIG.siteName}
               </Link>
-              . Want plain-English guides or hands-on help for your team? Explore the{' '}
+              . Want practical guides or hands-on help for your team? Explore the{' '}
               <Link href="/courses" className="font-medium text-fg hover:text-accent underline underline-offset-3 decoration-border">
                 free no-code courses &amp; upcoming tracks
               </Link>

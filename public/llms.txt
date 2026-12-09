@@ -1,6 +1,6 @@
 # Agentic Architect
 
-> Independent AI publication, plain-English courses, and practical workflow advisory at https://agenticarchitect.ai.
+> Independent AI publication, practical courses, and workflow advisory at https://agenticarchitect.ai.
 
 Agentic Architect publishes vendor-neutral guides on model selection, AI management, cross-domain AI-led teams, workflow unit economics, security boundaries, and sovereign/private AI systems. Zero paid placements, zero sponsorships, and zero affiliate links.
 
@@ -8,7 +8,7 @@ Agentic Architect publishes vendor-neutral guides on model selection, AI managem
 
 - / : Publication homepage, featured Swiss Editorial Exhibits, and curated essays
 - /blog : Full curated archive of 19 primary-sourced essays across Strategy & Operations, Models & Infrastructure, and Systems Architecture
-- /courses : Four free plain-English lessons with copy-paste templates, a 4-part free email course, and upcoming concept tracks
+- /courses : Four free starter lessons with copy-paste templates, a 4-part free email course, and upcoming concept tracks
 - /about : Editorial mission, independence standards, and core focus areas
 - /work-with-me : Fractional AI leadership, two-week stack diagnostics, and hands-on build sprints
 - /teaching : Corporate AI workshops, talk topics, and university guest seminars

@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_CONFIG.siteName}`,
   },
   description:
-    'Plain-English AI guides, model comparisons, free no-code courses, and systems advisory from Agentic Architect.',
+    'Independent AI guides, model comparisons, free no-code courses, and systems advisory from Agentic Architect.',
   metadataBase: new URL(SITE_CONFIG.siteUrl),
   alternates: {
     types: {

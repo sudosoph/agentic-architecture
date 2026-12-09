@@ -76,7 +76,7 @@ export const SKOOL_LAB_TRACKS: SkoolTrack[] = [
       'Spot high-return bottlenecks, decide what software to buy vs. build in-house, and ship tested workflows your team can maintain.',
     outcomes: [
       'Score team bottlenecks and buy-vs-build trade-offs',
-      'Wire pass/fail test checks and plain-English handoff docs',
+      'Wire pass/fail test checks and clear handoff docs',
     ],
     freeModuleHref: '/courses/2-1-vertical-ai-build-vs-buy-framework',
     freeModuleLabel: 'Read Sample Lesson',

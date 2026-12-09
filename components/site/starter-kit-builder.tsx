@@ -8,7 +8,7 @@ import { NewsletterSignup } from '@/components/site/newsletter-signup'
 const SOP_TEMPLATE = `# Company Operating & Communication Rules
 
 ## Who We Serve & Core Bottleneck Solved
-- Company / Practice: [One plain-English sentence]
+- Company / Practice: [One clear sentence]
 - Ideal Buyer & Urgency Trigger: [Who buys and what prompts action]
 - Escalation Rule: [What always requires immediate human review]
 
