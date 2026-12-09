@@ -120,7 +120,7 @@ describe('Debloated Core Pages, Multi-Track Courses Hub, and Pruned Legacy Redir
     }
 
     // Switching tabs shows the selected track's syllabus outline
-    fireEvent.click(screen.getByRole('tab', { name: /No-Code Workflow Automation/i }))
+    fireEvent.click(screen.getByRole('tab', { name: /Building an AI-Led Company/i }))
     expect(coursesContainer.textContent).toContain('Notify me about Track 02')
 
     for (const lesson of lessons) {
@@ -136,15 +136,14 @@ describe('Debloated Core Pages, Multi-Track Courses Hub, and Pruned Legacy Redir
     expect(courseLinks).toContain('/courses/4-1-open-weights-vs-frontier-economics')
   })
 
-  it('renders WorkWithMePage with 20-min scoping flow, verified Cal.com slugs, and zero public price menus', () => {
+  it('renders WorkWithMePage with brand-only /contact scoping flow and zero public price menus or personal Cal.com links', () => {
     const { container } = render(<WorkWithMePage />)
     const links = Array.from(container.querySelectorAll('a')).map(a => a.getAttribute('href'))
     expect(links).toContain('/courses')
     expect(links).toContain('/teaching')
     expect(links).toContain('#how-it-works')
-    expect(links).toContain('https://cal.com/sophia-stein/scoping')
-    expect(links).not.toContain('https://cal.com/sophia-stein/audit')
-    expect(links).not.toContain('https://cal.com/sophia-stein/office-hours')
+    expect(links).toContain('/contact?topic=scoping')
+    expect(links.some(href => href?.includes('sophia-stein'))).toBe(false)
     expect(container.textContent).not.toContain('$750')
     expect(container.textContent).not.toContain('$2,500')
     expect(container.textContent).toMatch(/Fractional Chief AI Officer/i)

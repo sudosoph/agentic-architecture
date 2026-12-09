@@ -327,13 +327,13 @@ export default async function BlogPostPage({ params }: Props) {
                       >
                         <div className="space-y-3">
                           {relExhibit && (
-                            <div className="aspect-[16/9] w-full overflow-hidden border-b border-border bg-bg">
+                            <div className="aspect-[70/41] w-full overflow-hidden border-b border-border bg-[#F6F7F9]">
                               <img
                                 src={relExhibit.src}
                                 alt={relExhibit.alt}
                                 loading="lazy"
                                 decoding="async"
-                                className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
+                                className="h-full w-full object-contain object-center transition-transform duration-300 group-hover:scale-[1.015]"
                               />
                             </div>
                           )}

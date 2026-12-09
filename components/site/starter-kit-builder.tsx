@@ -284,7 +284,7 @@ export function StarterKitBuilder() {
               />
               <div className="flex flex-wrap gap-2.5 pt-1">
                 <a
-                  href="https://cal.com/sophia-stein/scoping"
+                  href="/contact?topic=scoping"
                   className="rounded-md bg-fg px-3.5 py-2 text-xs font-medium text-bg hover:opacity-90"
                 >
                   Scope This Workflow (20-Min Call)

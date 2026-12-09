@@ -11,11 +11,11 @@ export const SITE_CONFIG = {
   linkedinUrl: 'https://www.linkedin.com/in/sophiastein',
   email: 'hello@agenticarchitect.ai',
   cal: {
-    hub: 'https://cal.com/sophia-stein',
-    masterclass: 'https://cal.com/sophia-stein/masterclass',
-    audit: 'https://cal.com/sophia-stein/scoping',
-    speaking: 'https://cal.com/sophia-stein/speaking',
-    scoping: 'https://cal.com/sophia-stein/scoping',
+    hub: '/contact',
+    masterclass: '/contact?topic=masterclass',
+    audit: '/contact?topic=scoping',
+    speaking: '/contact?topic=speaking',
+    scoping: '/contact?topic=scoping',
   },
   offers: {
     coursesUrl: '/courses',

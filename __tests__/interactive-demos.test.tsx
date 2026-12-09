@@ -21,7 +21,7 @@ describe('Interactive Architecture Selector & Curriculum Interest Hub', () => {
     expect(container.textContent).toContain('Everyday AI Workflows')
     expect(container.textContent).not.toMatch(/\$\d+/)
 
-    fireEvent.click(screen.getByRole('tab', { name: /Private & Open-Weight AI Stacks/i }))
+    fireEvent.click(screen.getByRole('tab', { name: /Everyday AI Workflows That Stick/i }))
     expect(container.textContent).toContain('Notify me about Track 04')
     expect(container.textContent).toContain('/courses/4-1-open-weights-vs-frontier-economics'.replace('/courses/', '').slice(0, 0) || 'Read free preview lesson')
   })

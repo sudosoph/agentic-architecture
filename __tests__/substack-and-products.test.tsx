@@ -181,7 +181,7 @@ describe('MDX-to-Substack converter, Downloadable Products, and Interactive Lead
     expect(container.textContent).not.toMatch(/\$\d+/)
     expect(container.textContent).not.toContain('\u2014')
 
-    fireEvent.click(screen.getByRole('tab', { name: /AI Strategy & Safe Rollout/i }))
+    fireEvent.click(screen.getByRole('tab', { name: /Sovereign & Private AI Stacks/i }))
     fireEvent.change(screen.getByLabelText(/Email address/i), {
       target: { value: 'lead@company.com' },
     })
@@ -198,7 +198,7 @@ describe('MDX-to-Substack converter, Downloadable Products, and Interactive Lead
       '/api/subscribe',
       expect.objectContaining({
         method: 'POST',
-        body: expect.stringContaining('"source":"track:team-ai-strategy"'),
+        body: expect.stringContaining('"source":"track:sovereign-ai"'),
       }),
     )
     fetchSpy.mockRestore()
