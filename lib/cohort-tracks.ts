@@ -84,7 +84,7 @@ export const COHORT_TRACKS: CohortTrack[] = [
     title: 'Everyday AI Workflows That Stick',
     audience: 'Non-technical professionals, solo operators, and knowledge workers',
     level: 'Zero coding',
-    format: '2-week hands-on starter cohort · Clear recipes you run on Monday morning',
+    format: '2-week hands-on starter cohort · Practical setups you actually use every week',
     summary:
       'Stop paying for four overlapping AI subscriptions and staring at blank chat boxes. Pick the right tool for each task, build reusable context folders, and automate inbox and meeting prep safely.',
     outcome:

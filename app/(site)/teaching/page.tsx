@@ -38,7 +38,7 @@ const TALKS = [
     title: 'How to Be an AI Manager',
     abstract:
       'Managing people who use AI is different from prompting a chatbot yourself. Covers draft-first delegation, avoiding rubber-stamp review fatigue, and protecting junior skill growth.',
-    takeaway: 'A 10-minute AI review checklist and a clear team delegation rubric for Monday morning.',
+    takeaway: 'A 10-minute AI review checklist and a clear team delegation rubric you can put into use immediately.',
   },
   {
     venue: 'Operations · 45 min',
@@ -146,7 +146,7 @@ export default function TeachingPage() {
                 </h3>
                 <p className="text-sm text-muted leading-relaxed">{t.abstract}</p>
                 <p className="text-xs text-fg/90 pt-0.5">
-                  <span className="font-mono font-medium text-accent">Monday takeaway:</span>{' '}
+                  <span className="font-mono font-medium text-accent">Takeaway:</span>{' '}
                   {t.takeaway}
                 </p>
               </div>
