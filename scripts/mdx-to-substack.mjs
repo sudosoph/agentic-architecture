@@ -486,59 +486,102 @@ function buildBriefingBlocks(briefing = []) {
   ]
 }
 
+function buildFooterLink(text, href) {
+  return {
+    type: 'text',
+    text,
+    marks: [
+      { type: 'strong' },
+      {
+        type: 'link',
+        attrs: {
+          href,
+          target: '_blank',
+          rel: 'noopener noreferrer nofollow',
+          class: null,
+        },
+      },
+    ],
+  }
+}
+
 function buildDispatchSignoffBlocks(canonicalUrl) {
+  const utm = 'utm_source=substack&utm_medium=email&utm_campaign=footer'
+  const canonicalWithUtm = `${canonicalUrl}${canonicalUrl.includes('?') ? '&' : '?'}${utm}`
   return [
     { type: 'horizontal_rule' },
+    {
+      type: 'heading',
+      attrs: { level: 3 },
+      content: [{ type: 'text', text: 'When you are ready to go deeper with Agentic Architect' }],
+    },
+    {
+      type: 'bullet_list',
+      content: [
+        {
+          type: 'list_item',
+          content: [
+            {
+              type: 'paragraph',
+              content: [
+                buildFooterLink('Free Lessons & Upcoming Course Tracks', `${SITE_URL}/courses?${utm}`),
+                {
+                  type: 'text',
+                  text: ': Take the free starter lessons or vote on which live track opens first (AI Manager, AI-Led Company, Sovereign AI, or Everyday Workflows).',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          type: 'list_item',
+          content: [
+            {
+              type: 'paragraph',
+              content: [
+                buildFooterLink('Team Workshops & Speaking', `${SITE_URL}/teaching?${utm}`),
+                {
+                  type: 'text',
+                  text: ': Hands-on workflow sessions built around your team’s real weekly bottlenecks.',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          type: 'list_item',
+          content: [
+            {
+              type: 'paragraph',
+              content: [
+                buildFooterLink('Advisory & Architecture Sprints', `${SITE_URL}/work-with-me?${utm}`),
+                {
+                  type: 'text',
+                  text: ': Vendor-neutral stack audits, build-vs-buy strategy, and production workflow handoffs.',
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    },
     {
       type: 'paragraph',
       content: [
         {
           type: 'text',
-          text: 'Thanks for reading Agentic Architect. Explore the ',
-        },
-        {
-          type: 'text',
-          text: 'free lessons and templates',
-          marks: [
-            {
-              type: 'link',
-              attrs: {
-                href: `${SITE_URL}/courses`,
-                target: '_blank',
-                rel: 'noopener noreferrer nofollow',
-                class: null,
-              },
-            },
-          ],
-        },
-        { type: 'text', text: ', review ' },
-        {
-          type: 'text',
-          text: 'team workshops and advisory',
-          marks: [
-            {
-              type: 'link',
-              attrs: {
-                href: `${SITE_URL}/work-with-me`,
-                target: '_blank',
-                rel: 'noopener noreferrer nofollow',
-                class: null,
-              },
-            },
-          ],
-        },
-        {
-          type: 'text',
-          text: ', or read the full archive in the ',
+          text: 'Hit reply and tell us what AI workflow, tool decision, or management challenge you want unpacked next. Every reply gets read. Or read the ',
+          marks: [{ type: 'em' }],
         },
         {
           type: 'text',
           text: 'web edition on agenticarchitect.ai',
           marks: [
+            { type: 'em' },
             {
               type: 'link',
               attrs: {
-                href: canonicalUrl,
+                href: canonicalWithUtm,
                 target: '_blank',
                 rel: 'noopener noreferrer nofollow',
                 class: null,
@@ -546,7 +589,7 @@ function buildDispatchSignoffBlocks(canonicalUrl) {
             },
           ],
         },
-        { type: 'text', text: '.' },
+        { type: 'text', text: '.', marks: [{ type: 'em' }] },
       ],
     },
   ]

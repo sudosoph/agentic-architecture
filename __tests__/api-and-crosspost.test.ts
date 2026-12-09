@@ -73,19 +73,20 @@ describe('Contact, Subscribe, Healthcheck, Studio Cross-Post API, and Zero-Ban S
     expect(payload.reply_to).toBe('jordan@company.com')
   })
 
-  it('routes general newsletter signups to subscriber.joined (single Start-Here welcome, zero multi-day drip) and course signups to builder_course.enrolled', async () => {
+  it('saves every signup to Resend first (even if Substack throttles), avoids double welcomes, and enrolls course leads into builder_course.enrolled', async () => {
     process.env.RESEND_API_KEY = 're_test_key'
     const fetchSpy = vi
       .spyOn(globalThis, 'fetch')
-      // 1. Editorial signup
+      // 1. Editorial signup where Substack succeeds (no duplicate Resend welcome event)
       .mockResolvedValueOnce(new Response(JSON.stringify({ didSignup: true }), { status: 200 }))
       .mockResolvedValueOnce(new Response(JSON.stringify({ id: 'contact_1' }), { status: 200 }))
       .mockResolvedValueOnce(new Response(JSON.stringify({ id: 'alert_1' }), { status: 200 }))
-      .mockResolvedValueOnce(new Response(JSON.stringify({ event: 'subscriber.joined' }), { status: 200 }))
-      // 2. Course waitlist signup
-      .mockResolvedValueOnce(new Response(JSON.stringify({ didSignup: true }), { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ id: 'seg_1' }), { status: 200 }))
+      // 2. Course waitlist signup where Substack fails (429) -> still succeeds via Resend + enrolls course
+      .mockResolvedValueOnce(new Response('rate limited', { status: 429 }))
       .mockResolvedValueOnce(new Response(JSON.stringify({ id: 'contact_2' }), { status: 200 }))
       .mockResolvedValueOnce(new Response(JSON.stringify({ id: 'alert_2' }), { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ id: 'seg_2' }), { status: 200 }))
       .mockResolvedValueOnce(new Response(JSON.stringify({ event: 'builder_course.enrolled' }), { status: 200 }))
 
     const editorialRes = await postSubscribe(
@@ -98,6 +99,7 @@ describe('Contact, Subscribe, Healthcheck, Studio Cross-Post API, and Zero-Ban S
     expect(editorialRes.status).toBe(200)
     const editorialJson = await editorialRes.json()
     expect(editorialJson.segment).toBe('editorial')
+    expect(editorialJson.substackSynced).toBe(true)
 
     const contactPayload = JSON.parse(String(fetchSpy.mock.calls[1][1]?.body))
     expect(contactPayload.properties).toEqual({
@@ -105,28 +107,29 @@ describe('Contact, Subscribe, Healthcheck, Studio Cross-Post API, and Zero-Ban S
       entry_source: 'blog-index',
       builder_drip_started: 'false',
     })
-    const editorialEvent = JSON.parse(String(fetchSpy.mock.calls[3][1]?.body))
-    expect(editorialEvent).toEqual({
-      event: 'subscriber.joined',
-      email: 'ceo@firm.com',
-      payload: { source: 'blog-index', offer_segment: 'editorial' },
-    })
+    // Editorial signup synced to Substack should NOT fire a duplicate Resend welcome
+    expect(fetchSpy).toHaveBeenCalledTimes(4)
 
     const courseRes = await postSubscribe(
       new Request('https://agenticarchitect.ai/api/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: 'builder@firm.com', source: 'skool-waitlist' }),
+        body: JSON.stringify({
+          email: 'builder@firm.com',
+          source: 'track:ai-manager',
+          trackTitle: 'How to Be an AI Manager',
+        }),
       }),
     )
     expect(courseRes.status).toBe(200)
     const courseJson = await courseRes.json()
     expect(courseJson.segment).toBe('courses')
-    const courseEvent = JSON.parse(String(fetchSpy.mock.calls[7][1]?.body))
+    expect(courseJson.substackSynced).toBe(false)
+    const courseEvent = JSON.parse(String(fetchSpy.mock.calls[8][1]?.body))
     expect(courseEvent).toEqual({
       event: 'builder_course.enrolled',
       email: 'builder@firm.com',
-      payload: { source: 'skool-waitlist', offer_segment: 'courses' },
+      payload: { source: 'track:ai-manager', offer_segment: 'courses' },
     })
   })
 

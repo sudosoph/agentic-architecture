@@ -1,5 +1,9 @@
 import { getWorkerEnv, runInBackground } from '@/lib/cloudflare-env'
-import { inferSegmentFromSource, SEGMENT_LABELS } from '@/lib/subscriber-segments'
+import {
+  inferSegmentFromSource,
+  RESEND_SEGMENTS,
+  SEGMENT_LABELS,
+} from '@/lib/subscriber-segments'
 
 const SUBSTACK_PUBLICATION = 'agenticarchitectai'
 const SUBSTACK_SIGNUP_URL = `https://${SUBSTACK_PUBLICATION}.substack.com/api/v1/free`
@@ -43,47 +47,57 @@ export async function POST(request: Request) {
   const referer = request.headers.get('referer') ?? 'https://agenticarchitect.ai'
   const entryHint = cleanAttrField(body.attribution?.lastTouch?.entryPath, referer)
   const segment = inferSegmentFromSource(source, entryHint)
+  const resendKey = getWorkerEnv('RESEND_API_KEY')
 
-  const substackRes = await fetch(SUBSTACK_SIGNUP_URL, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Accept: 'application/json, text/plain, */*',
-      'User-Agent':
-        'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-      Origin: SUBSTACK_PUBLICATION_HOME.replace(/\/$/, ''),
-      Referer: SUBSTACK_PUBLICATION_HOME,
-    },
-    body: JSON.stringify({
-      email,
-      first_url: referer,
-      first_referrer: referer,
-      current_url: referer,
-      current_referrer: referer,
-      referral_code: '',
-      source: 'embed',
-    }),
-  })
+  // Best-effort sync to Substack: never drop a site or course-waitlist lead if Substack rate-limits
+  let substackSynced = false
+  try {
+    const substackRes = await fetch(SUBSTACK_SIGNUP_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json, text/plain, */*',
+        'User-Agent':
+          'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        Origin: SUBSTACK_PUBLICATION_HOME.replace(/\/$/, ''),
+        Referer: SUBSTACK_PUBLICATION_HOME,
+      },
+      body: JSON.stringify({
+        email,
+        first_url: referer,
+        first_referrer: referer,
+        current_url: referer,
+        current_referrer: referer,
+        referral_code: '',
+        source: 'embed',
+      }),
+    })
+    substackSynced = substackRes.ok
+    if (!substackRes.ok) {
+      const detail = await substackRes.text().catch(() => '')
+      console.warn('[subscribe] substack sync skipped', substackRes.status, detail.slice(0, 200))
+    }
+  } catch (err) {
+    console.warn('[subscribe] substack fetch failed', err instanceof Error ? err.message : err)
+  }
 
-  if (!substackRes.ok) {
-    const detail = await substackRes.text().catch(() => '')
-    console.error('[subscribe] substack rejected', substackRes.status, detail.slice(0, 200))
+  if (!substackSynced && !resendKey) {
     return Response.json(
       {
         error:
-          'Could not subscribe. Try again, or visit agenticarchitectai.substack.com directly.',
+          'Could not subscribe right now. Try again, or visit agenticarchitectai.substack.com directly.',
       },
       { status: 502 },
     )
   }
 
-  const resendKey = getWorkerEnv('RESEND_API_KEY')
   if (resendKey) {
     const now = Date.now()
     const headers = {
       Authorization: `Bearer ${resendKey}`,
       'Content-Type': 'application/json',
     }
+    const encodedEmail = encodeURIComponent(email)
 
     const alertEmail = {
       from: NOTIFY_FROM,
@@ -91,10 +105,11 @@ export async function POST(request: Request) {
       reply_to: email,
       subject: `New subscriber [${segment}] (${source}): ${email}`,
       text: [
-        `New Agentic Architect subscriber segmented cleanly.`,
+        `New Agentic Architect subscriber saved cleanly.`,
         ``,
         `Email: ${email}`,
         `Offer Segment: ${SEGMENT_LABELS[segment]}`,
+        `Substack Sync: ${substackSynced ? 'synced' : 'fallback (saved in Resend only, import on next sync)'}`,
         `Source: ${source}`,
         ...(trackTitle ? [`Curriculum Track: ${trackTitle}`] : []),
         ...(note ? [`Requested Topic / Note: ${note}`] : []),
@@ -113,7 +128,13 @@ export async function POST(request: Request) {
       ].join('\n'),
     }
 
-    const eventName = segment === 'courses' ? BUILDER_COURSE_EVENT : SUBSCRIBER_WELCOME_EVENT
+    // Course signups always start the 4-part course; general signups only fire Resend welcome if Substack did not send its own
+    const eventName =
+      segment === 'courses'
+        ? BUILDER_COURSE_EVENT
+        : !substackSynced
+          ? SUBSCRIBER_WELCOME_EVENT
+          : null
 
     const fulfillmentPromise = (async () => {
       await Promise.allSettled([
@@ -138,22 +159,32 @@ export async function POST(request: Request) {
         }),
       ])
 
-      await fetch('https://api.resend.com/events/send', {
-        method: 'POST',
-        headers,
-        body: JSON.stringify({
-          event: eventName,
-          email,
-          payload: {
-            source,
-            offer_segment: segment,
-          },
-        }),
-      }).catch(() => null)
+      await fetch(
+        `https://api.resend.com/contacts/${encodedEmail}/segments/${RESEND_SEGMENTS[segment]}`,
+        {
+          method: 'POST',
+          headers,
+        },
+      ).catch(() => null)
+
+      if (eventName) {
+        await fetch('https://api.resend.com/events/send', {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({
+            event: eventName,
+            email,
+            payload: {
+              source,
+              offer_segment: segment,
+            },
+          }),
+        }).catch(() => null)
+      }
     })()
 
     await runInBackground(fulfillmentPromise)
   }
 
-  return Response.json({ ok: true, segment })
+  return Response.json({ ok: true, segment, substackSynced })
 }
