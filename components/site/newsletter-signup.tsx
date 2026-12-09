@@ -7,6 +7,7 @@ import type { OfferSegment } from '@/lib/subscriber-segments'
 
 interface Props {
   source?: string
+  badge?: string
   headline?: string
   sub?: string
   buttonLabel?: string
@@ -14,6 +15,10 @@ interface Props {
   successMessage?: string
   variant?: 'card' | 'stacked' | 'inline'
   buttonVariant?: 'primary' | 'accent'
+  kitId?: string
+  kitTitle?: string
+  kitDownloadUrl?: string
+  kitHighlights?: string[]
 }
 
 const SELF_SEGMENT_OPTIONS: Array<{
@@ -41,6 +46,7 @@ const SELF_SEGMENT_OPTIONS: Array<{
 
 export function NewsletterSignup({
   source = 'site',
+  badge,
   headline = 'Weekly field notes on what new AI makes possible',
   sub = 'Two independent dispatches a week bridging frontier AI capabilities, business trade-offs, and workflows you can actually run.',
   buttonLabel = 'Subscribe',
@@ -48,6 +54,10 @@ export function NewsletterSignup({
   successMessage = `Check your inbox for the Start-Here Field Guide and confirm your subscription to ${SITE_CONFIG.newsletterName}.`,
   variant = 'card',
   buttonVariant = 'accent',
+  kitId,
+  kitTitle,
+  kitDownloadUrl,
+  kitHighlights,
 }: Props) {
   const [email, setEmail] = useState('')
   const [subscribedEmail, setSubscribedEmail] = useState('')
@@ -67,7 +77,14 @@ export function NewsletterSignup({
       const res = await fetch('/api/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: clean, source, attribution }),
+        body: JSON.stringify({
+          email: clean,
+          source,
+          attribution,
+          ...(kitId ? { kitId } : {}),
+          ...(kitTitle ? { kitTitle } : {}),
+          ...(kitDownloadUrl ? { kitDownloadUrl } : {}),
+        }),
       })
       if (res.ok) {
         const data = (await res.json().catch(() => ({}))) as { segment?: OfferSegment }
@@ -113,6 +130,17 @@ export function NewsletterSignup({
     state === 'subscribed' ? (
       <div className="rounded-md border border-border bg-surface-elevated px-3.5 py-3 text-xs text-fg space-y-2.5">
         <p className="font-medium">{successMessage}</p>
+        {kitDownloadUrl && (
+          <div>
+            <a
+              href={kitDownloadUrl}
+              download
+              className="inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-xs font-semibold text-white hover:opacity-95"
+            >
+              Download {kitTitle ?? 'free kit'} →
+            </a>
+          </div>
+        )}
         {selectedMeta ? (
           <p className="text-muted font-medium">{selectedMeta.confirmCopy}</p>
         ) : inferredSegment !== 'courses' ? (
@@ -176,18 +204,43 @@ export function NewsletterSignup({
     return <div className="pt-1">{formNode}</div>
   }
 
+  const headerBlock = (
+    <div className="space-y-2 max-w-xl">
+      {badge && (
+        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-accent">
+          {badge}
+        </p>
+      )}
+      <h3
+        className={
+          variant === 'stacked'
+            ? 'font-display text-xl font-semibold tracking-[-0.024em] text-fg'
+            : 'font-display text-xl sm:text-2xl font-semibold tracking-[-0.024em] text-fg'
+        }
+      >
+        {headline}
+      </h3>
+      <p className="text-sm text-muted leading-relaxed">{sub}</p>
+      {kitHighlights && kitHighlights.length > 0 && (
+        <ul className="pt-1 space-y-1 text-xs text-fg/85">
+          {kitHighlights.map(item => (
+            <li key={item} className="flex items-start gap-2">
+              <span className="text-accent font-semibold select-none">·</span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+
   if (variant === 'stacked') {
     return (
       <section
         aria-label="Newsletter signup"
         className="rounded-md border border-border bg-surface p-6 flex flex-col gap-4"
       >
-        <div className="space-y-1.5">
-          <h3 className="font-display text-xl font-semibold tracking-[-0.024em] text-fg">
-            {headline}
-          </h3>
-          <p className="text-sm text-muted leading-relaxed">{sub}</p>
-        </div>
+        {headerBlock}
         <div className="w-full min-w-0">{formNode}</div>
       </section>
     )
@@ -198,12 +251,7 @@ export function NewsletterSignup({
       aria-label="Newsletter signup"
       className="rounded-md border border-border bg-surface p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6"
     >
-      <div className="space-y-1.5 max-w-xl">
-        <h3 className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.024em] text-fg">
-          {headline}
-        </h3>
-        <p className="text-sm text-muted leading-relaxed">{sub}</p>
-      </div>
+      {headerBlock}
       <div className="w-full md:w-auto md:min-w-[340px]">{formNode}</div>
     </section>
   )

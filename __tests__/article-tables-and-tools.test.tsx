@@ -9,7 +9,7 @@ import BlogPostPage from '@/app/(site)/blog/[slug]/page'
 describe('Article Table Formatting, Code Copy Button & Pure Reading Layout', () => {
   it('formats Substack tables as mobile-readable bullet lists instead of cramped PNGs', () => {
     const posts = getAllPosts()
-    expect(posts.length).toBe(19)
+    expect(posts.length).toBe(21)
 
     const payload = convertMdxToSubstackPayload('why-sap-backed-n8n-and-when-zapier-wins')
     const doc = JSON.parse(payload.draft_body)

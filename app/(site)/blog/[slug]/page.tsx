@@ -9,6 +9,7 @@ import { ArticleShareBar } from '@/components/site/article-share-bar'
 import { ArticleProseEnhancer } from '@/components/site/article-prose-enhancer'
 import { ReadingProgress } from '@/components/site/reading-progress'
 import { SITE_CONFIG } from '@/lib/site-config'
+import { getFreeKitForPost } from '@/lib/free-kits'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -90,6 +91,7 @@ export default async function BlogPostPage({ params }: Props) {
     .map(entry => entry.candidate)
 
   const exhibit = getExhibitForPost(slug)
+  const freeKit = getFreeKitForPost(slug, trackKey, post.frontmatter.tags ?? [])
   const canonicalUrl = `${SITE_CONFIG.siteUrl}/blog/${slug}`
   const ogImageUrl = `${SITE_CONFIG.siteUrl}/blog/${slug}/opengraph-image`
   const heroImageUrl = exhibit ? `${SITE_CONFIG.siteUrl}${exhibit.src}` : ogImageUrl
@@ -281,9 +283,21 @@ export default async function BlogPostPage({ params }: Props) {
             <ArticleShareBar slug={slug} title={post.frontmatter.title} />
           </div>
 
-          {/* 2. Single Unified Subscribe & Next-Step Card (Replaces 3 Separate Funnel Boxes) */}
-          <div className="mt-8 pt-8 border-t border-border space-y-4">
-            <NewsletterSignup source={`post:${slug}`} />
+          {/* 2. Single Unified Contextual Free-Kit Subscribe Card */}
+          <div id="free-kit" className="mt-8 pt-8 border-t border-border space-y-4 scroll-mt-24">
+            <NewsletterSignup
+              source={`post:${slug}`}
+              variant="stacked"
+              badge={freeKit.badge}
+              headline={freeKit.headline}
+              sub={freeKit.sub}
+              buttonLabel={freeKit.buttonLabel}
+              kitId={freeKit.id}
+              kitTitle={freeKit.title}
+              kitDownloadUrl={freeKit.downloadUrl}
+              kitHighlights={freeKit.highlights}
+              successMessage={`Sent to your inbox. You can also download ${freeKit.title} immediately below.`}
+            />
             <p className="text-xs text-muted leading-relaxed px-1">
               Published by{' '}
               <Link href="/about" className="font-medium text-fg hover:text-accent underline underline-offset-3 decoration-border">

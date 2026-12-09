@@ -40,10 +40,10 @@ const KNOWN_STATIC_PATHS = new Set([
   '/rss.xml',
 ])
 
-describe('Curated 19-Essay Flagship Archive & SEO / GEO Assets', () => {
-  it('ships 19 researched flagship essays including agent commerce, private workflow security, conferences, and practical guides', () => {
+describe('Curated 21-Essay Flagship Archive & SEO / GEO Assets', () => {
+  it('ships 21 researched flagship essays including agent commerce, private workflow security, conferences, and practical guides', () => {
     const posts = getAllPosts()
-    expect(posts).toHaveLength(19)
+    expect(posts).toHaveLength(21)
     const activeSlugs = new Set(posts.map(p => p.slug))
     for (const slug of [
       'what-happens-when-your-agent-has-a-credit-card',
@@ -118,7 +118,7 @@ describe('Curated 19-Essay Flagship Archive & SEO / GEO Assets', () => {
     expect(llms).not.toMatch(/Listmonk/i)
   })
 
-  it('generates pruned sitemap with core routes, 4 unlocked lessons, and 19 blog post URLs (zero legacy bloat)', () => {
+  it('generates pruned sitemap with core routes, 4 unlocked lessons, and 21 blog post URLs (zero legacy bloat)', () => {
     const entries = sitemap()
     const urls = new Set(entries.map(e => e.url))
 
@@ -168,14 +168,14 @@ describe('Curated 19-Essay Flagship Archive & SEO / GEO Assets', () => {
     expect(indexNowUrls.has('https://agenticarchitect.ai/boulder')).toBe(false)
   })
 
-  it('serves updated Atom feed at /rss.xml with Agentic Architect branding and 19 entries', async () => {
+  it('serves updated Atom feed at /rss.xml with Agentic Architect branding and 21 entries', async () => {
     const res = await getRss()
     const xml = await res.text()
     expect(xml).toContain('<title>Agentic Architect</title>')
     expect(xml).not.toContain('Sophia Stein')
     expect(xml).not.toContain('Local-First AI')
     expect(xml).not.toContain('\u2014')
-    expect((xml.match(/<entry>/g) ?? []).length).toBe(19)
+    expect((xml.match(/<entry>/g) ?? []).length).toBe(21)
   })
 
   it('keeps all guides free of retired localfirstai Substack branding', () => {

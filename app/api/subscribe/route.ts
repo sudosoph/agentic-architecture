@@ -24,6 +24,9 @@ export async function POST(request: Request) {
     source?: string
     trackTitle?: string
     note?: string
+    kitId?: string
+    kitTitle?: string
+    kitDownloadUrl?: string
     attribution?: {
       firstTouch?: { source?: string; medium?: string; campaign?: string; entryPath?: string } | null
       lastTouch?: { source?: string; medium?: string; campaign?: string; entryPath?: string } | null
@@ -39,6 +42,12 @@ export async function POST(request: Request) {
   const source = (body.source ?? 'site').trim().slice(0, 60)
   const trackTitle = cleanAttrField(body.trackTitle, '')
   const note = cleanAttrField(body.note, '')
+  const kitId = cleanAttrField(body.kitId, '')
+  const kitTitle = cleanAttrField(body.kitTitle, '')
+  const rawKitUrl = cleanAttrField(body.kitDownloadUrl, '')
+  const safeKitUrl = /^\/downloads\/[a-z0-9-]+\.md$/i.test(rawKitUrl)
+    ? `https://agenticarchitect.ai${rawKitUrl}`
+    : ''
 
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return Response.json({ error: 'Valid email required' }, { status: 400 })
@@ -111,6 +120,7 @@ export async function POST(request: Request) {
         `Offer Segment: ${SEGMENT_LABELS[segment]}`,
         `Substack Sync: ${substackSynced ? 'synced' : 'fallback (saved in Resend only, import on next sync)'}`,
         `Source: ${source}`,
+        ...(kitTitle ? [`Free Kit Requested: ${kitTitle} (${kitId || 'custom'})`] : []),
         ...(trackTitle ? [`Curriculum Track: ${trackTitle}`] : []),
         ...(note ? [`Requested Topic / Note: ${note}`] : []),
         `Referer: ${referer}`,
@@ -128,11 +138,33 @@ export async function POST(request: Request) {
       ].join('\n'),
     }
 
-    // Course signups always start the 4-part course; general signups only fire Resend welcome if Substack did not send its own
+    const kitDeliveryEmail =
+      safeKitUrl && kitTitle
+        ? {
+            from: NOTIFY_FROM,
+            to: [email],
+            reply_to: 'hello@agenticarchitect.ai',
+            subject: `Your free copy: ${kitTitle}`,
+            text: [
+              `Here is your copy of ${kitTitle} from Agentic Architect:`,
+              ``,
+              safeKitUrl,
+              ``,
+              `Quick note: you can open it directly in your browser, paste it into Notion or Google Docs, or share it with your team.`,
+              ``,
+              `Hit reply anytime if there is an AI workflow, security question, or real setup you want us to dissect next.`,
+              ``,
+              `Agentic Architect`,
+              `https://agenticarchitect.ai`,
+            ].join('\n'),
+          }
+        : null
+
+    // Course signups always start the 4-part course; general signups only fire Resend welcome if neither Substack nor a kit delivery email was sent
     const eventName =
       segment === 'courses'
         ? BUILDER_COURSE_EVENT
-        : !substackSynced
+        : !substackSynced && !kitDeliveryEmail
           ? SUBSCRIBER_WELCOME_EVENT
           : null
 
@@ -149,6 +181,7 @@ export async function POST(request: Request) {
               entry_source: source,
               builder_drip_started: segment === 'courses' ? 'true' : 'false',
               ...(trackTitle ? { interested_track: trackTitle } : {}),
+              ...(kitId ? { requested_kit: kitId } : {}),
             },
           }),
         }),
@@ -157,6 +190,15 @@ export async function POST(request: Request) {
           headers,
           body: JSON.stringify(alertEmail),
         }),
+        ...(kitDeliveryEmail
+          ? [
+              fetch('https://api.resend.com/emails', {
+                method: 'POST',
+                headers,
+                body: JSON.stringify(kitDeliveryEmail),
+              }),
+            ]
+          : []),
       ])
 
       await fetch(

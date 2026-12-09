@@ -42,10 +42,10 @@ const TALKS = [
   },
   {
     venue: 'Operations · 45 min',
-    title: 'The 80% Below the Waterline: Why AI Demos Stall for Six Months',
+    title: 'Building an AI-Led Company Across Domains',
     abstract:
-      'Why models are only 20% of production reliability, and how scoped permissions, shadow testing, and scripts-before-agents turn fragile demos into real operational systems.',
-    takeaway: 'A 15-case rehearsal checklist and build-vs-buy framework to spot weak pilots early.',
+      'What separates real production agent rigs from six-month demo purgatory, drawing on live setups across engineering, ops, and go-to-market teams.',
+    takeaway: 'A scoped-permission architecture pattern and a practical pre-flight checklist to ship reliable workflows fast.',
   },
   {
     venue: 'Infrastructure · 45 min',

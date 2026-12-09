@@ -51,6 +51,8 @@ export type PlateKey =
   | 'bouncerRedirect'
   | 'b2aShopping'
   | 'agentCard'
+  | 'agentBreaches'
+  | 'insideTheRig'
 
 export const EDITORIAL_PLATES: Record<PlateKey, EditorialPlateSpec> = {
   desk: {
@@ -273,6 +275,16 @@ export const EDITORIAL_PLATES: Record<PlateKey, EditorialPlateSpec> = {
     alt: 'Four-step single-use agent payment flow capping spend and merchant scope outside the model',
     caption: 'Scoped single-use payment tokens enforce hard dollar caps and merchant locks outside the model.',
   },
+  agentBreaches: {
+    src: '/images/charts/agent-security-breaches-trifecta.png',
+    alt: 'Three conditions behind four real AI agent breaches: private data, untrusted input, and an outbound write tool in one session',
+    caption: 'When one agent holds private data, untrusted input, and a write tool at once, prompts cannot stop a leak.',
+  },
+  insideTheRig: {
+    src: '/images/charts/inside-the-rig-production-setups.png',
+    alt: 'Comparison of Stripe Minions, Ramp Inspect, and OpenClaw parallel coding agents showing shared production guardrails',
+    caption: 'Stripe, Ramp, and OpenClaw run on wildly different budgets, yet rely on the exact same four production guardrails.',
+  },
 }
 
 // 100% 1:1 unique mapping across all 37 active blog essays (zero shared hero images)
@@ -321,6 +333,8 @@ const POST_PLATE_MAP: Record<string, PlateKey> = {
   'two-bugs-that-break-private-ai-workflows': 'bouncerRedirect',
   'how-ai-agents-actually-shop': 'b2aShopping',
   'what-happens-when-your-agent-has-a-credit-card': 'agentCard',
+  'four-real-ai-agent-breaches': 'agentBreaches',
+  'inside-the-rig-production-agent-setups': 'insideTheRig',
 }
 
 export function isSwissExhibit(plate: EditorialPlateSpec | null | undefined): boolean {

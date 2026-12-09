@@ -3,13 +3,13 @@ import { getAllPosts, getPost, getPostsByTrack } from '@/lib/mdx'
 
 const VALID_TRACKS = new Set(['small-business', 'models-rigs', 'engineering'])
 
-describe('Curated 19-Essay Flagship Archive, 3-Track Taxonomy & Staggered Dates', () => {
-  it('returns 19 sorted non-draft essays with unique staggered dates, readingMinutes >= 1, and valid 3-track assignment', () => {
+describe('Curated 21-Essay Flagship Archive, 3-Track Taxonomy & Staggered Dates', () => {
+  it('returns 21 sorted non-draft essays with unique staggered dates, readingMinutes >= 1, and valid 3-track assignment', () => {
     const posts = getAllPosts()
-    expect(posts).toHaveLength(19)
+    expect(posts).toHaveLength(21)
 
     const uniqueDates = new Set(posts.map(p => p.publishedDate))
-    expect(uniqueDates.size).toBe(19)
+    expect(uniqueDates.size).toBe(21)
 
     for (let i = 0; i < posts.length; i++) {
       const p = posts[i]

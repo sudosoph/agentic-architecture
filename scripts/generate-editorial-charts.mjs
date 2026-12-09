@@ -755,7 +755,7 @@ const CHARTS = [
     }),
   },
 
-  // 23. The 80% Below the Waterline (NYC Conf)
+  // 23. Why AI Demos Stall (NYC Conf)
   {
     file: 'nyc-conf-waterline.png',
     html: cardShell({
@@ -765,7 +765,7 @@ const CHARTS = [
         <div style="display:flex; flex-direction:column; gap:20px;">
           <div class="row-card hi" style="padding:26px 32px;">
             <div>
-              <div style="font-size:17px; font-weight:700; color:#0D6E52;">ABOVE THE WATERLINE · 20%</div>
+              <div style="font-size:17px; font-weight:700; color:#0D6E52;">VISIBLE DEMO LAYER · 20%</div>
               <div style="font-size:25px; font-weight:800; margin-top:4px;">Model choice, prompts, and a shiny demo chat</div>
             </div>
             <div style="font-size:20px; font-weight:700; color:#0D6E52;">Easy in a weekend</div>
@@ -784,6 +784,73 @@ const CHARTS = [
               <div style="font-size:20px; font-weight:800;">Scripts first</div>
               <div style="font-size:17px; color:#CBD5E1; margin-top:8px;">Use plain code or workflows before full agents.</div>
             </div>
+          </div>
+        </div>
+      `,
+    }),
+  },
+
+  // 24. Four Real AI Breaches (Lethal Trifecta)
+  {
+    file: 'agent-security-breaches-trifecta.png',
+    html: cardShell({
+      title: 'Why 4 real AI breaches all happened',
+      subtitle: 'Give one agent all three below and prompts cannot stop a leak.',
+      source: 'EchoLeak · GitHub MCP · Replit DB · Slack AI',
+      bodyHtml: `
+        <div style="display:flex; flex-direction:column; gap:22px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px;">
+            <div style="background:#FFFFFF; border:1.8px solid #C7382A; padding:28px 24px;">
+              <div style="font-size:17px; font-weight:700; color:#C7382A;">1. Private data</div>
+              <div style="font-size:22px; font-weight:800; margin-top:10px; line-height:1.25;">Internal docs, repos, or live DBs</div>
+            </div>
+            <div style="background:#FFFFFF; border:1.8px solid #C7382A; padding:28px 24px;">
+              <div style="font-size:17px; font-weight:700; color:#C7382A;">2. Untrusted input</div>
+              <div style="font-size:22px; font-weight:800; margin-top:10px; line-height:1.25;">Emails, public issues, or web text</div>
+            </div>
+            <div style="background:#FFFFFF; border:1.8px solid #C7382A; padding:28px 24px;">
+              <div style="font-size:17px; font-weight:700; color:#C7382A;">3. Write or send tool</div>
+              <div style="font-size:22px; font-weight:800; margin-top:10px; line-height:1.25;">Send mail, open PRs, or drop tables</div>
+            </div>
+          </div>
+          <div class="row-card hi" style="padding:24px 30px;">
+            <div style="font-size:22px; font-weight:800; color:#0D6E52;">Fix in code, not prompts</div>
+            <div style="font-size:19px; color:#1E293B; font-weight:600;">Split untrusted reads from write keys and default to draft-only.</div>
+          </div>
+        </div>
+      `,
+    }),
+  },
+
+  // 25. Inside the Rig #1 (Production Multi-Agent Setups)
+  {
+    file: 'inside-the-rig-production-setups.png',
+    html: cardShell({
+      title: 'Inside 3 real production agent rigs',
+      subtitle: 'Wildly different budgets. The exact same four guardrails.',
+      source: 'Sources: Stripe, Ramp, and OpenClaw public engineering notes',
+      bodyHtml: `
+        <div style="display:flex; flex-direction:column; gap:18px;">
+          <div class="row-card hi">
+            <div>
+              <div style="font-size:24px; font-weight:800;">Stripe Minions</div>
+              <div style="font-size:18px; color:#5C6470; margin-top:4px;">10-sec devboxes + 500 scoped tools + hard CI checks</div>
+            </div>
+            <div style="font-size:24px; font-weight:800; color:#0D6E52;">1,000+ PRs / wk</div>
+          </div>
+          <div class="row-card">
+            <div>
+              <div style="font-size:24px; font-weight:800;">Ramp Inspect</div>
+              <div style="font-size:18px; color:#5C6470; margin-top:4px;">Background runners triggered from Slack + live telemetry</div>
+            </div>
+            <div style="font-size:24px; font-weight:800;">30-50% of PRs</div>
+          </div>
+          <div class="row-card">
+            <div>
+              <div style="font-size:24px; font-weight:800;">OpenClaw 3-person swarm</div>
+              <div style="font-size:18px; color:#5C6470; margin-top:4px;">~100 parallel coding agents reporting into Discord</div>
+            </div>
+            <div style="font-size:23px; font-weight:800; color:#C7382A;">~$1.3M / mo burn</div>
           </div>
         </div>
       `,

@@ -116,6 +116,16 @@ const EDITORIAL_PLATES = {
     alt: 'Chroma context rot accuracy curve alongside AWS Cedar, Andrew Ng Context Hub, and Docker sandbox takeaways from AI Dev SF',
     caption: 'AI Dev SF takeaways: long prompts degrade early, defect rates beat best demos, and sandboxes act as blast walls.',
   },
+  agentBreaches: {
+    src: '/images/charts/agent-security-breaches-trifecta.png',
+    alt: 'Three conditions behind four real AI agent breaches: private data, untrusted input, and an outbound write tool in one session',
+    caption: 'When one agent holds private data, untrusted input, and a write tool at once, prompts cannot stop a leak.',
+  },
+  insideTheRig: {
+    src: '/images/charts/inside-the-rig-production-setups.png',
+    alt: 'Comparison of Stripe Minions, Ramp Inspect, and OpenClaw parallel coding agents showing shared production guardrails',
+    caption: 'Stripe, Ramp, and OpenClaw run on wildly different budgets, yet rely on the exact same four production guardrails.',
+  },
 }
 
 const POST_PLATE_MAP = {
@@ -138,6 +148,8 @@ const POST_PLATE_MAP = {
   'why-every-agent-needs-a-simulation-sandbox': 'sandboxCube',
   'ai-agent-conf-nyc-takeaways': 'confNyc',
   'ai-dev-sf-takeaways': 'confSf',
+  'four-real-ai-agent-breaches': 'agentBreaches',
+  'inside-the-rig-production-agent-setups': 'insideTheRig',
 }
 
 function getEditorialPlate(slug, _track, plateKeyOverride) {

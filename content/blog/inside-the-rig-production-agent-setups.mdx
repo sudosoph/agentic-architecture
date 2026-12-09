@@ -1,0 +1,59 @@
+---
+title: "Inside the Rig: How Real Teams Run 100+ AI Agents in Production"
+subtitle: "Skip toy benchmarks. Here is how Stripe, Ramp, and a 3-person swarm wire production agents, and what small teams can steal for $150/month."
+description: "An architectural teardown of three real production multi-agent setups at Stripe, Ramp, and OpenClaw, plus a lean starter blueprint for small teams."
+publishedDate: "2026-12-08"
+track: "models-rigs"
+tags: ["agents", "architecture", "engineering", "workflows"]
+readingMinutes: 6
+briefing:
+  - "Toy LLM leaderboards rarely predict what survives daily team use. Three real production rigs (Stripe Minions, Ramp Inspect, and OpenClaw's 3-person swarm) show what actually scales."
+  - "Despite wildly different token budgets, all three setups converged on four identical rules: isolated workspaces, a curated tool shelf, deterministic code plumbing, and automated checks before human eyes."
+  - "A 1-to-10 person team does not need a million-dollar token bill. You can copy 80% of the same harness for $150 to $500 a month."
+---
+
+Model benchmarks are getting boring fast. Two frontier models trading a 1.4% lead on a math quiz tells you almost nothing about how to run real AI work inside a company without waking up to broken pull requests or a blown API bill.
+
+The far more interesting question is what actual operators are running in production right now.
+
+For the first installment of **Inside the Rig**, we looked past vendor demos and dissected three public, battle-tested multi-agent setups operating at completely different ends of the budget spectrum: **Stripe's Minions**, **Ramp's Inspect**, and **Peter Steinberger's 3-person OpenClaw swarm**.
+
+On paper they look nothing alike. Under the hood, they all converged on the exact same four rules.
+
+## Three real production rigs, side by side
+
+| Setup | Scale | How it runs | The honest friction |
+|---|---|---|---|
+| **Stripe Minions** | 1,000+ merged agent PRs per week across a 30M-line codebase | 10-second isolated devboxes + an internal `Toolshed` of 500+ scoped tools + mandatory CI checks | Heavy upfront platform investment to keep environments fast and clean |
+| **Ramp Inspect** | 30% to 50% of all code PRs written by background agents | Custom background runners triggered from Slack and issue trackers with deep live company telemetry | Review volume rises quickly, and token tracking across thousands of runs took extra plumbing |
+| **OpenClaw 3-person swarm** | ~100 parallel coding agents running continuously | Long-horizon runs (10 to 60 minutes) triaging PRs, hunting security bugs, and reporting directly into Discord | Roughly $1.3M/month in frontier token spend, used intentionally as an extreme research stress test |
+
+**1. Stripe Minions (industrial guardrails at massive scale):** As documented across [Stripe's engineering disclosures and production background-agent analyses](https://background-agents.com/), Stripe did not get to 1,000+ merged agent pull requests per week by giving a chatbot access to laptops. Every Minion boots into an isolated devbox in roughly ten seconds, pulls only from a curated internal `Toolshed` of scoped company tools, and has to clear deterministic tests and lint checks before a human engineer ever sees the diff.
+
+**2. Ramp Inspect (meeting teams where they already work):** [Ramp built its own background-agent harness](https://ona.com/) wired directly into Slack, issue trackers, and real company telemetry so agents could execute asynchronous tasks off developers' local machines. Once agents started authoring 30% to 50% of all pull requests, the bottleneck stopped being code generation and became fast, clean human review.
+
+**3. The OpenClaw 3-person swarm (what happens when you remove the token brake):** At the opposite extreme, [OpenClaw creator Peter Steinberger's tiny team](https://the-decoder.com/) ran roughly 100 parallel coding agents continuously, burning around $1.3 million per month in cloud tokens to see where autonomous software loops break when you let them cook for 10 to 60 minutes at a stretch. The agents reviewed PRs, hunted vulnerabilities, watched benchmarks, and posted regression alerts straight into Discord.
+
+## The four rules every serious rig converged on
+
+You do not have to run a 30-million-line payments platform or spend seven figures a month on tokens to see the common spine holding all three setups together:
+
+1. **One isolated workspace per run:** Research agents never share live folders or context windows with builder agents. A clean Git worktree or throwaway container stops one messy task from poisoning the next.
+2. **A small, curated tool shelf:** None of these teams hand an agent fifty unvetted plugins and open internet write keys. They expose the exact handful of scoped tools needed for that job behind one gateway, avoiding the failures we broke down in [Four Real AI Breaches That Prove Prompts Are Not Security](/blog/four-real-ai-agent-breaches).
+3. **Plain code handles the plumbing:** Loops, retries, triggers, webhooks, and state tracking stay in boring deterministic scripts or CI pipelines. The model only handles reasoning, synthesis, or writing the diff.
+4. **Automated checks filter noise before a human gets pinged:** If an agent writes ten drafts or pull requests and dumps all ten raw into Slack, your team will turn the bot off by Thursday. Automated unit tests, schema validators, and clean one-paragraph summaries ensure humans only review runs that already passed the basics.
+
+## How a small team steals this pattern for $150 to $500 a month
+
+To be clear, if you only need an assistant to draft emails or summarize a meeting once a day, a single $20 workspace subscription is still the right call. Do not over-engineer a multi-agent rig before you have repetitive volume.
+
+Once your team is running recurring daily tasks (support triage, weekly research diffs, QA checks, or routine repo maintenance), you can replicate the Stripe and Ramp architecture on a tiny budget:
+
+* **Triggers ($0):** A GitHub issue label, a Slack command, or a scheduled cron job kicks off the run.
+* **Isolation ($0):** Local Git worktrees or lightweight Docker containers give each run a clean sandbox.
+* **Smart model tiering ($100 to $350/month):** Route cheap intake classification, log parsing, and summaries to fast workhorse models or local open weights on your own machine (run the exact cloud-vs-local math in [Should You Buy an AI Workstation or Just Pay for the Cloud?](/blog/local-vs-cloud-inference)), and save flagship reasoning models strictly for final plans and code edits.
+* **Hard brakes ($0):** Enforce a strict turn cap (for example, 8 steps max) and a hard per-run dollar ceiling in code so two agents never ping-pong an API key dry overnight. See the exact guardrails in [How One Stuck AI Loop Burns $500 While You Sleep](/blog/token-budgeting-for-startups).
+
+The punchline from looking inside real rigs is encouraging: managing a fleet of AI agents is less about secret prompts and much more about classic management discipline. Give each worker a clean desk, narrow permissions, clear acceptance criteria, and a fast review loop.
+
+Grab the 1-page [Inside the Rig Blueprint #01](/blog/inside-the-rig-production-agent-setups#free-kit) below to keep the comparison table and starter stack handy, or explore how to lead a team running these workflows in [How to Be an AI Manager](/courses).
