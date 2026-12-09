@@ -231,7 +231,7 @@ export default async function BlogPostPage({ params }: Props) {
               <EditorialPlate
                 src={exhibit.src}
                 alt={exhibit.alt}
-                aspectClass="aspect-[70/41]"
+                aspectClass="aspect-[8/5]"
                 priority
               />
             </div>
@@ -327,7 +327,7 @@ export default async function BlogPostPage({ params }: Props) {
                       >
                         <div className="space-y-3">
                           {relExhibit && (
-                            <div className="aspect-[70/41] w-full overflow-hidden border-b border-border bg-[#F6F7F9]">
+                            <div className="aspect-[8/5] w-full overflow-hidden border-b border-border bg-[#FAFAF8]">
                               <img
                                 src={relExhibit.src}
                                 alt={relExhibit.alt}

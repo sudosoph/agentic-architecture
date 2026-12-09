@@ -14,13 +14,11 @@ Every session, subagent, and automated cron job in this workspace MUST follow th
 - **Real Human Voice (Zero AI Slop / Corporate Clichés):** Write like a sharp peer talking over coffee or in Slack (calibrated against Sebastian Raschka, Simon Willison, Ethan Mollick, and Gergely Orosz). **BANNED permanently:** `"sticks on Monday morning"`, `"Monday morning"`, `"Monday takeaway"`, `"plain-English"` filler repetition, `"You do not have an X problem, you have a Y problem"` negation formulas, `"Tool adoption is an operating habit, not a presentation"` LinkedIn-bro aphorisms, and forced engagement-bait closing questions. Let the Swiss Exhibit carry the structure and keep Notes short, blunt, and conversational with natural contractions (`don't`, `won't`, `it's`).
 
 ## 1. Visual & Diagram Standard (Substack, Blog & Socials)
-- **Banned permanently:** Cartoon AI art (`editorial-*.jpg` smiling laptops, scared robots, talking paper), decorative 3D objects on stone (`studio-*.jpg` inserted into Substack bodies), boring 4-box PowerPoint flowcharts, and **generic Claude/AI rounded pastel SaaS cards with pill badges, drop shadows, or `✓`/`✕` bullet lists**.
-- **Approved format:** Branded **Agentic Architect Swiss Editorial Exhibits** rendered programmatically at 2x Retina (`scripts/generate-editorial-charts.mjs`), directly matching `app/globals.css` and `components/nav.tsx`:
-  - **Signature brand masthead:** Geometric `AA` monogram logo + top emerald notch (`#0D6E52`) + `1px` Swiss hairline rules + `EXHIBIT XX` monospace index + `agenticarchitect.ai` footer.
-  - **Max 2 fonts only:** `Plus Jakarta Sans` (display/body) + `JetBrains Mono` (numbers, code, axes, exhibit indices). Never mix cursive/handwriting/serif font soup.
-  - **Real data plots & sharp `0px` orthogonal blueprints:** Plotted curves, horizontal Economist-style bar charts, sharp right-angle architectural schematics with trust boundaries, and crisp hairline tables. Zero rounded pastel cards, zero pill badges, zero drop shadows.
-  - **Big, mobile-readable text:** Headlines `40px`, labels/numbers `18px` to `26px`, concise copy with zero overlapping text.
-  - **Clean visible captions:** Never dump robotic alt-text (`"Illustration comparing..."`, `"Architectural Diagram: Figure 1:"`) into visible Substack captions. Use a crisp 1-line human takeaway or omit the caption when the exhibit title is self-explanatory.
+- **Banned permanently:** Cartoon AI art, decorative 3D objects on stone, busy corporate multi-box slides, mixed monospace/sans font soup, `EXHIBIT XX · FIELD NOTES · SF` metadata headers, outdated conference tags, and rounded pastel SaaS cards with pill badges or drop shadows.
+- **Approved format:** Calm, **single-font (`Plus Jakarta Sans` ONLY)** editorial visuals rendered at 2x Retina (`1200x750` = `8:5` via `scripts/generate-editorial-charts.mjs`):
+  - **One idea per visual (<= 35 words total):** Soft warm paper background (`#FAFAF8`), big generous whitespace, 2-second phone scanability (clean bar charts, 2-column before/after comparisons, 3-step cards, or 1 clean curve).
+  - **Quiet branding only:** Minimal bottom hairline with short source on left and quiet `AA Agentic Architect` mark on bottom right. Zero `EXHIBIT` numbers or noisy top mastheads.
+  - **Clean visible captions:** Never dump robotic alt-text (`"Illustration comparing..."`, `"Architectural Diagram: Figure 1:"`) into visible Substack captions. Use a crisp 1-line human takeaway or omit the caption when the title is self-explanatory.
 
 ## 2. Real-Tool Video Standard (Zero Mocks, \$0 OSS Stack)
 - **Banned permanently:** Coded fake/mock HTML UIs (`demo-apps/*.html`) pretending to run AI or MCP tools, slow 3-second blank intro slates, and single static bottom caption bars.

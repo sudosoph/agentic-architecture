@@ -335,7 +335,7 @@ export default async function BlogPage({
                       href={`/blog/${post.slug}`}
                       aria-hidden="true"
                       tabIndex={-1}
-                      className="block aspect-[70/41] w-full overflow-hidden border border-border bg-[#F6F7F9] mb-3"
+                      className="block aspect-[8/5] w-full overflow-hidden border border-border bg-[#FAFAF8] mb-3"
                     >
                       <img
                         src={cardExhibit.src}

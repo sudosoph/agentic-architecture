@@ -347,7 +347,7 @@ export function EditorialPlate({
   src,
   alt,
   caption,
-  aspectClass = 'aspect-[70/41]',
+  aspectClass = 'aspect-[8/5]',
   priority = false,
 }: {
   src: string
@@ -358,8 +358,8 @@ export function EditorialPlate({
 }) {
   const isChart = src.startsWith('/images/charts/')
   return (
-    <figure className="m-0 overflow-hidden rounded-md border border-border bg-[#F6F7F9]">
-      <div className={`w-full overflow-hidden bg-[#F6F7F9] ${aspectClass}`}>
+    <figure className="m-0 overflow-hidden rounded-md border border-border bg-[#FAFAF8]">
+      <div className={`w-full overflow-hidden bg-[#FAFAF8] ${aspectClass}`}>
         <img
           src={src}
           alt={alt}
