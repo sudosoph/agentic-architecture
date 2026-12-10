@@ -26,7 +26,7 @@ Never pre-schedule more than **2 weeks ahead** so breaking AI news is never bloc
 | **Reserve Bench** | Unscheduled Drafts | Substack Drafts | Ready evergreen gems | Used only during travel or holiday weeks. Never blocks timely news. |
 
 ### Standing Draft-Only Automation Checkpoints (Mandatory Gmail Alert Before Anything Drops)
-Every automated job below MUST write its draft/scorecard into Notion Hub (`4243ce0092f28126affef0289784d0f8`) AND send an email notification via Resend (`send-email`) to `sophiasteinco@gmail.com` with the direct Notion URL before anything is ever published or scheduled:
+Every automated job below MUST write its draft/scorecard into Notion Hub (`4243ce0092f28126affef0289784d0f8`) AND send an email notification via the connected `gmail` CLI (NEVER Resend MCP `send-email`, whose global sender defaults to `hello@natalwealth.app`) to `sophiasteinco@gmail.com` with the direct Notion URL before anything is ever published or scheduled:
 - **Weekdays 8:30 AM MT:** Daily Socials & Peer Reply Queue -> Notion + Gmail alert.
 - **Mondays 9:00 AM MT:** Gmail Substack Stats + PostHog Scorecard -> Notion + Gmail alert.
 - **Thursday 9:00 AM MT:** Runs `node scripts/weekly-research-radar.mjs` + 72-hour web search, drafts Friday's *The Signal*, runs `editorial-scorecard.mjs` + blind critic pass, drops into Notion + sends Gmail alert for approval.

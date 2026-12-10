@@ -28,5 +28,5 @@ Every session, subagent, and automated cron job in this workspace MUST follow th
 ## 3. Pre-Ship Verification & Proactive Cross-Checking
 - **Eyes-on inspection required:** Always visually inspect every rendered PNG diagram, Substack draft, or video frame with `read_file` or browser view before claiming it is ready. Never trust exit code `0` alone.
 - **Medium-specific peer research first:** Before designing any new channel format (YouTube, Skool, LinkedIn video), research top live creators in that exact medium first.
-- **Zero auto-publishing:** Every recurring job is strictly draft-only + Gmail notification to `sophiasteinco@gmail.com` with the direct Notion URL before anything drops.
+- **Zero auto-publishing & clean alert sender:** Every recurring job is strictly draft-only + Gmail notification to `sophiasteinco@gmail.com` with the direct Notion URL before anything drops. **NEVER** use the Resend MCP `send-email` tool for internal alerts (its global MCP default sender is `hello@natalwealth.app`, an unrelated project). Send internal alerts via the connected `gmail` CLI (`sophiasteinco@gmail.com`) instead, while site API routes (`app/api/subscribe/route.ts`, `app/api/contact/route.ts`) always send explicitly from `Agentic Architect <hello@agenticarchitect.ai>`.
 
