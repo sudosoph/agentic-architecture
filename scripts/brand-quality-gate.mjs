@@ -207,7 +207,9 @@ export function runBrandQualityGate(rootDir = DEFAULT_ROOT) {
       rel.endsWith('.webp') ||
       rel.endsWith('.pdf') ||
       rel.endsWith('.ico') ||
-      rel.endsWith('.woff2')
+      rel.endsWith('.woff2') ||
+      rel.endsWith('.mp4') ||
+      rel.endsWith('.webm')
     ) {
       continue
     }
@@ -418,7 +420,8 @@ export function runBrandQualityGate(rootDir = DEFAULT_ROOT) {
         } else if (
           clean.startsWith('/downloads/') ||
           clean.startsWith('/slides/') ||
-          clean.startsWith('/images/')
+          clean.startsWith('/images/') ||
+          clean.startsWith('/videos/')
         ) {
           const diskTarget = path.join(rootDir, 'public', clean)
           if (!fs.existsSync(diskTarget)) {

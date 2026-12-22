@@ -43,7 +43,7 @@ const KNOWN_STATIC_PATHS = new Set([
 describe('Curated 21-Essay Flagship Archive & SEO / GEO Assets', () => {
   it('ships 21 researched flagship essays including agent commerce, private workflow security, conferences, and practical guides', () => {
     const posts = getAllPosts()
-    expect(posts).toHaveLength(21)
+    expect(posts).toHaveLength(22)
     const activeSlugs = new Set(posts.map(p => p.slug))
     for (const slug of [
       'what-happens-when-your-agent-has-a-credit-card',
@@ -84,6 +84,12 @@ describe('Curated 21-Essay Flagship Archive & SEO / GEO Assets', () => {
           expect(
             validSlugs.has(targetSlug),
             `${meta.slug} links to missing post ${cleanHref}`,
+          ).toBe(true)
+        } else if (cleanHref.startsWith('/videos/')) {
+          const diskTarget = path.join(process.cwd(), 'public', cleanHref)
+          expect(
+            fs.existsSync(diskTarget),
+            `${meta.slug} links to missing video asset ${cleanHref}`,
           ).toBe(true)
         } else {
           expect(
@@ -175,7 +181,7 @@ describe('Curated 21-Essay Flagship Archive & SEO / GEO Assets', () => {
     expect(xml).not.toContain('Sophia Stein')
     expect(xml).not.toContain('Local-First AI')
     expect(xml).not.toContain('\u2014')
-    expect((xml.match(/<entry>/g) ?? []).length).toBe(21)
+    expect((xml.match(/<entry>/g) ?? []).length).toBe(22)
   })
 
   it('keeps all guides free of retired localfirstai Substack branding', () => {

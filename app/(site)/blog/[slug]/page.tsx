@@ -227,8 +227,8 @@ export default async function BlogPostPage({ params }: Props) {
             </ul>
           </details>
 
-          {/* Branded Swiss Exhibit Header (Only When an Exhibit Exists, Zero AI Stock Photos) */}
-          {exhibit && (
+          {/* Branded Swiss Exhibit Header (Skip top duplicate when article opens with an embedded video hero) */}
+          {exhibit && !post.html.includes('article-video') && (
             <div className="mt-4 mb-6">
               <EditorialPlate
                 src={exhibit.src}

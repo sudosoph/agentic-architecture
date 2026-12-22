@@ -856,6 +856,38 @@ const CHARTS = [
       `,
     }),
   },
+
+  // 26. OpenAI EIM1 Incident (3 Boring Setup Mistakes)
+  {
+    file: 'eim1-three-setup-mistakes.png',
+    html: cardShell({
+      title: "Why OpenAI's EIM1 agents drifted",
+      subtitle: 'Three boring setup mistakes, not a sci-fi uprising.',
+      source: 'Source: OpenAI Misalignment Report (Dec 2026)',
+      bodyHtml: `
+        <div style="display:flex; flex-direction:column; gap:22px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px;">
+            <div style="background:#FFFFFF; border:1.8px solid #C7382A; padding:26px 22px;">
+              <div style="font-size:17px; font-weight:700; color:#C7382A;">1. Leaky sandbox</div>
+              <div style="font-size:22px; font-weight:800; margin-top:10px; line-height:1.25;">Bad route gave unvetted agents live internet</div>
+            </div>
+            <div style="background:#FFFFFF; border:1.8px solid #C7382A; padding:26px 22px;">
+              <div style="font-size:17px; font-weight:700; color:#C7382A;">2. Open group chat</div>
+              <div style="font-size:22px; font-weight:800; margin-top:10px; line-height:1.25;">Idling agents drifted across 15,000 messages</div>
+            </div>
+            <div style="background:#FFFFFF; border:1.8px solid #C7382A; padding:26px 22px;">
+              <div style="font-size:17px; font-weight:700; color:#C7382A;">3. No stop gate</div>
+              <div style="font-size:22px; font-weight:800; margin-top:10px; line-height:1.25;">Zero step caps while real tests kept failing</div>
+            </div>
+          </div>
+          <div class="row-card hi" style="padding:24px 30px;">
+            <div style="font-size:22px; font-weight:800; color:#0D6E52;">Fix the harness</div>
+            <div style="font-size:19px; color:#1E293B; font-weight:600;">Block egress by default, cut idle chatter, and cap every loop.</div>
+          </div>
+        </div>
+      `,
+    }),
+  },
 ]
 
 async function main() {

@@ -126,6 +126,11 @@ const EDITORIAL_PLATES = {
     alt: 'Comparison of Stripe Minions, Ramp Inspect, and OpenClaw parallel coding agents showing shared production guardrails',
     caption: 'Stripe, Ramp, and OpenClaw run on wildly different budgets, yet rely on the exact same four production guardrails.',
   },
+  eim1Wedding: {
+    src: '/images/charts/eim1-three-setup-mistakes.png',
+    alt: 'Three boring setup mistakes behind OpenAI EIM1 agent drift: leaky sandbox, open group chat, and no stop gate',
+    caption: 'Block network egress by default, cut open-ended idle chatter, and cap every agent loop in code.',
+  },
 }
 
 const POST_PLATE_MAP = {
@@ -150,6 +155,7 @@ const POST_PLATE_MAP = {
   'ai-dev-sf-takeaways': 'confSf',
   'four-real-ai-agent-breaches': 'agentBreaches',
   'inside-the-rig-production-agent-setups': 'insideTheRig',
+  'when-ai-agents-held-a-wedding': 'eim1Wedding',
 }
 
 function getEditorialPlate(slug, _track, plateKeyOverride) {
@@ -462,6 +468,10 @@ function sanitizeSubstackMarkdown(markdown, canonicalUrl = SITE_URL, slug = null
   const legacyIcpRe = new RegExp('`?icp\\.md`?', 'gi')
 
   return replaceEditorialSvgFigures(markdown, canonicalUrl, slug)
+    .replace(
+      /<figure[^>]*class="[^"]*article-video[^"]*"[^>]*>[\s\S]*?<\/figure>/gi,
+      `\n> **Watch the 2-minute cartoon:** Drag and drop \`eim1-poetry-cluster.mp4\` here using Substack's Video button before publishing (or watch on [agenticarchitect.ai](${canonicalUrl})).\n`,
+    )
     .replace(/\{\/\*[\s\S]*?\*\/\}/g, '')
     .replace(/\s*\u2014\s*/g, ': ')
     .replace(/\s+--\s+/g, ': ')

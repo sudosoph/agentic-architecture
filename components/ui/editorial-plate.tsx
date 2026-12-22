@@ -53,6 +53,7 @@ export type PlateKey =
   | 'agentCard'
   | 'agentBreaches'
   | 'insideTheRig'
+  | 'eim1Wedding'
 
 export const EDITORIAL_PLATES: Record<PlateKey, EditorialPlateSpec> = {
   desk: {
@@ -285,6 +286,11 @@ export const EDITORIAL_PLATES: Record<PlateKey, EditorialPlateSpec> = {
     alt: 'Comparison of Stripe Minions, Ramp Inspect, and OpenClaw parallel coding agents showing shared production guardrails',
     caption: 'Stripe, Ramp, and OpenClaw run on wildly different budgets, yet rely on the exact same four production guardrails.',
   },
+  eim1Wedding: {
+    src: '/images/charts/eim1-three-setup-mistakes.png',
+    alt: 'Three boring setup mistakes behind OpenAI EIM1 agent drift: leaky sandbox, open group chat, and no stop gate',
+    caption: 'Block network egress by default, cut open-ended idle chatter, and cap every agent loop in code.',
+  },
 }
 
 // 100% 1:1 unique mapping across all 37 active blog essays (zero shared hero images)
@@ -335,6 +341,7 @@ const POST_PLATE_MAP: Record<string, PlateKey> = {
   'what-happens-when-your-agent-has-a-credit-card': 'agentCard',
   'four-real-ai-agent-breaches': 'agentBreaches',
   'inside-the-rig-production-agent-setups': 'insideTheRig',
+  'when-ai-agents-held-a-wedding': 'eim1Wedding',
 }
 
 export function isSwissExhibit(plate: EditorialPlateSpec | null | undefined): boolean {

@@ -11,7 +11,7 @@ import BlogPostPage, { generateMetadata } from '@/app/(site)/blog/[slug]/page'
 describe('Curated 21-Essay Swiss Exhibits, Primary Sourcing, Internal Link Graph & Structured SEO', () => {
   it('ensures every branded Swiss Exhibit mapped to an active essay exists on disk with zero decorative AI stock renders', () => {
     const posts = getAllPosts()
-    expect(posts.length).toBe(21)
+    expect(posts.length).toBe(22)
 
     let exhibitCount = 0
     const seenSrcs = new Set<string>()
@@ -27,7 +27,7 @@ describe('Curated 21-Essay Swiss Exhibits, Primary Sourcing, Internal Link Graph
         expect(fs.existsSync(diskPath), `missing Swiss exhibit on disk: ${exhibit.src}`).toBe(true)
       }
     }
-    expect(exhibitCount).toBe(21)
+    expect(exhibitCount).toBe(22)
   })
 
   it('converts flagship essays into clean Substack ProseMirror JSON with branded Swiss Exhibit imagery', () => {
@@ -103,7 +103,7 @@ describe('Curated 21-Essay Swiss Exhibits, Primary Sourcing, Internal Link Graph
 
   it('ships crisp subtitles, unnumbered magazine H2 headers, collapsible 30s summary, and zero robotic bridge lines across all 21 essays', async () => {
     const posts = getAllPosts()
-    expect(posts.length).toBe(21)
+    expect(posts.length).toBe(22)
 
     const blogDir = path.join(process.cwd(), 'content', 'blog')
     for (const post of posts) {
