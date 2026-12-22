@@ -141,6 +141,10 @@ export function CurriculumInterestHub() {
             </h3>
             <p className="text-xs font-medium text-muted">{activeTrack.format}</p>
             <p className="text-sm text-fg/90 leading-relaxed pt-1">{activeTrack.summary}</p>
+            <div className="mt-3 rounded border border-border bg-bg px-3.5 py-2.5 text-xs text-muted leading-relaxed">
+              <strong className="text-fg font-semibold">Shared case study:</strong>{' '}
+              {activeTrack.sharedCase}
+            </div>
           </div>
 
           <div className="space-y-2.5 border-t border-border pt-5">

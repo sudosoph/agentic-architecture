@@ -19,10 +19,10 @@ describe('Interactive Architecture Selector & Curriculum Interest Hub', () => {
 
   it('switches curriculum tracks cleanly in CurriculumInterestHub without public prices', () => {
     const { container } = render(<CurriculumInterestHub />)
-    expect(container.textContent).toContain('Everyday AI Workflows')
+    expect(container.textContent).toContain('Zero-Code AI Workflows')
     expect(container.textContent).not.toMatch(/\$\d+/)
 
-    fireEvent.click(screen.getByRole('tab', { name: /Everyday AI Workflows That Stick/i }))
+    fireEvent.click(screen.getByRole('tab', { name: /Zero-Code AI Workflows/i }))
     expect(container.textContent).toContain('Notify me about Track 04')
     expect(container.textContent).toContain('/courses/4-1-open-weights-vs-frontier-economics'.replace('/courses/', '').slice(0, 0) || 'Read free preview lesson')
   })

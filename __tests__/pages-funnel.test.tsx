@@ -120,7 +120,7 @@ describe('Debloated Core Pages, Multi-Track Courses Hub, and Pruned Legacy Redir
     }
 
     // Switching tabs shows the selected track's syllabus outline
-    fireEvent.click(screen.getByRole('tab', { name: /Building an AI-Led Company/i }))
+    fireEvent.click(screen.getByRole('tab', { name: /The Full-Stack AI Operator/i }))
     expect(coursesContainer.textContent).toContain('Notify me about Track 02')
 
     for (const lesson of lessons) {

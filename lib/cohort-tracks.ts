@@ -5,6 +5,7 @@ export interface CohortTrack {
   audience: string
   level: 'Zero coding' | 'No-code visual' | 'Leadership' | 'Technical'
   format: string
+  sharedCase: string
   summary: string
   outcome: string
   syllabus: string[]
@@ -13,9 +14,10 @@ export interface CohortTrack {
 }
 
 /**
- * Editable multi-track curriculum catalog used to test live reader demand
- * without public pricing before committing to full cohort production.
- * Add, reorder, or edit tracks here; each track tags /api/subscribe as `track:<id>`.
+ * Editable multi-track curriculum catalog modeled on top Maven cohorts and Every.to
+ * 1-day build-camps (shared messy case study first, then clone onto your own work
+ * in office hours). Zero public pricing while validating reader demand.
+ * Each track tags /api/subscribe as `track:<id>`.
  */
 export const COHORT_TRACKS: CohortTrack[] = [
   {
@@ -24,16 +26,17 @@ export const COHORT_TRACKS: CohortTrack[] = [
     title: 'How to Be an AI Manager',
     audience: 'Managers, team leads, and founders directing AI-assisted work across real teams',
     level: 'Zero coding',
-    format: '3-week live small-group cohort · Practical management labs, zero coding required',
+    format: '3-week Maven-style live cohort · Shared case study first, personal team rollout in office hours',
+    sharedCase: 'Shared messy 15-person company packet (AI-bloated specs, rubber-stamped decks, and a struggling junior hire)',
     summary:
-      'Managing people who use AI is a different skill than prompting a chatbot yourself. Learn how to scope tasks, review AI-drafted work fast without rubber-stamping, and keep junior staff actually learning.',
+      'Managing people who use AI is a different skill than prompting a chatbot yourself. Every student starts on the exact same messy team case study so nobody stalls, then clones the rubrics onto their own team in Week 3.',
     outcome:
-      'A team delegation rubric, a 10-minute AI review checklist, and a clear onboarding playbook for junior and mid-level staff.',
+      'A team delegation map, a 10-minute AI quality-review checklist, and a 30-day junior onboarding plan.',
     syllabus: [
-      'Module 1: What to delegate to AI prep vs. what stays strictly human-owned',
-      'Module 2: Reviewing AI drafts fast without falling into rubber-stamp approval fatigue',
-      'Module 3: Redesigning entry-level work so new hires still build real judgment',
-      'Module 4: Shared team work folders, quality bars, and simple data-safety rules',
+      'Week 1 (Shared Case): Tear down real AI-assisted deliverables to spot hidden rework vs. real leverage',
+      'Week 2 (Shared Case): Build a shared team context folder and quality bar so drafts stop coming back generic',
+      'Week 3 (Clone to Your Team + Office Hours): Wire privacy rules, approval gates, and junior skill-building plans',
+      'Demo Day: 3-minute live rollout critique with peer feedback and lifetime access to future cohort updates',
     ],
     previewLessonHref: '/courses/1-1-2026-ai-landscape-model-matrix',
     previewLessonLabel: 'Read free preview lesson',
@@ -41,19 +44,20 @@ export const COHORT_TRACKS: CohortTrack[] = [
   {
     id: 'ai-led-company',
     code: 'Track 02',
-    title: 'Building an AI-Led Company Across Domains',
-    audience: 'Founders, operators, and cross-functional leads scaling output without bloated headcount',
+    title: 'The Full-Stack AI Operator',
+    audience: 'Founders, operators, and leads covering marketing, ops, product, and research without bloated headcount',
     level: 'Leadership',
-    format: '3-week executive & operator sprint · Cross-domain playbooks and live teardowns',
+    format: '1-day live build-camp (with day-before setup check) or 3-week cohort · Ship one working system live',
+    sharedCase: 'Pre-built cross-department starter folder covering research synthesis, ops triage, and a live interactive tool',
     summary:
-      'Use AI to build real operating breadth across strategy, marketing, product prototyping, customer ops, and finance so small teams punch far above their weight while avoiding fragile vendor sprawl.',
+      'Operate across domains you used to hire specialists for without falling into fragile SaaS sprawl. Start with a 30-minute setup check the afternoon before, build on one shared starter kit in the morning, and swap in your own work by afternoon.',
     outcome:
-      'A cross-domain operating map, a build-vs-buy scorecard, and three repeatable department workflows you own.',
+      'One working cross-department workflow or prototype shipped live, a build-vs-buy cut list, and three reusable templates.',
     syllabus: [
-      'Module 1: Map where cross-domain AI leverage beats hiring specialized point-tool admins',
-      'Module 2: Build-vs-buy math: separate real software moats from thin per-seat wrappers',
-      'Module 3: Weekend prototyping to Monday production: the 5 locks before real customers log in',
-      'Module 4: Shadow testing, spending caps, and rolling out habits that survive past Friday',
+      'Day Before (30 min): Live laptop, tool, and workspace setup check so zero class time is wasted on logins',
+      'Block 1 (Shared Starter Build): Ship a working workflow and interactive prototype outside your core day-job lane',
+      'Block 2 (Build vs. Buy & Safety): Audit overlapping per-seat software and wire draft-first safety gates + spend caps',
+      'Block 3 (Clone & Demo Day): Swap in your own real docs/workflows with live debugging and 2-minute live demos',
     ],
     previewLessonHref: '/courses/2-1-vertical-ai-build-vs-buy-framework',
     previewLessonLabel: 'Read free preview lesson',
@@ -62,18 +66,19 @@ export const COHORT_TRACKS: CohortTrack[] = [
     id: 'sovereign-ai',
     code: 'Track 03',
     title: 'Sovereign & Private AI Stacks',
-    audience: 'Technical leads, founders, and privacy-sensitive teams owning their models and data',
+    audience: 'Technical leads, founders, and privacy-sensitive teams owning their models, evals, and data boundaries',
     level: 'Technical',
-    format: '3-week applied architecture workshop · Break-even math, routing, and private hosting',
+    format: '4-week Maven-style technical cohort · Shared broken agent repo first, plus weekly debugging office hours',
+    sharedCase: 'Deliberately leaky starter agent repo with prompt injection, an unbounded retry loop, and runaway API costs',
     summary:
-      'Know exactly when local workstations and open-weight models beat renting cloud APIs, wire hybrid model routing across sensitive and public tasks, and enforce strict security boundaries.',
+      'Know when local hardware and open-weight models beat renting cloud APIs, and lock down real agent failures in code. Everyone debugs the same broken starter repo in Weeks 1 and 2 before porting the guardrails to their own stack.',
     outcome:
-      'A cloud-vs-local break-even model, a hybrid routing blueprint, and a scoped-permissions security checklist.',
+      'A 36-month cloud-vs-local break-even model, a locked-down hybrid routing blueprint, and a pass/fail regression test suite.',
     syllabus: [
-      'Module 1: Real 36-month economics: cloud subscriptions vs. zero-retention APIs vs. local hardware',
-      'Module 2: Running open-weight models privately on unified-memory rigs and isolated VPCs',
-      'Module 3: Scoped tool access, prompt-injection isolation, and automated cost circuit breakers',
-      'Module 4: Pass/fail test suites and shadow runs to catch silent model drift before rollout',
+      'Week 1 (Shared Repo): Measure real 36-month economics across cloud subscriptions, zero-retention APIs, and local rigs',
+      'Week 2 (Shared Repo): Patch prompt injection, isolate network egress, and wire automatic per-run dollar circuit breakers',
+      'Week 3 (Clone to Your Stack + Office Hours): Deploy hybrid cloud + local routing with scoped tool permissions',
+      'Week 4 (Evals & Architecture Review): Build a golden regression test suite and defend your production blueprint live',
     ],
     previewLessonHref: '/courses/4-1-open-weights-vs-frontier-economics',
     previewLessonLabel: 'Read free preview lesson',
@@ -81,19 +86,20 @@ export const COHORT_TRACKS: CohortTrack[] = [
   {
     id: 'everyday-ai',
     code: 'Track 04',
-    title: 'Everyday AI Workflows That Stick',
-    audience: 'Non-technical professionals, solo operators, and knowledge workers',
+    title: 'Zero-Code AI Workflows (1-Day Build-Camp)',
+    audience: 'Non-technical professionals, solo operators, and knowledge workers who want practical daily leverage',
     level: 'Zero coding',
-    format: '2-week hands-on starter cohort · Practical setups you actually use every week',
+    format: '1-day live build-camp (with day-before setup check) · Leave by 5 PM with two working workflows',
+    sharedCase: 'Shared messy inbox, meeting notes, and research packet so every beginner gets a fast morning win',
     summary:
-      'Stop paying for four overlapping AI subscriptions and staring at blank chat boxes. Pick the right tool for each task, build reusable context folders, and automate inbox and meeting prep safely.',
+      'Stop paying for four overlapping AI subscriptions and staring at blank chat boxes. Get set up the day before, master the exact workflow on a shared practice folder in the morning, and leave with two reliable daily routines running on your own work.',
     outcome:
-      'A trimmed monthly tool stack, one reusable workspace folder, and two reliable daily workflows with human sign-off.',
+      'A trimmed monthly subscription stack, one reusable workspace folder, and two draft-first daily workflows.',
     syllabus: [
-      'Module 1: Match ChatGPT, Claude, Gemini, Perplexity, and NotebookLM to real weekly jobs',
-      'Module 2: Stop repeating yourself with reusable project folders and 3 real finished examples',
-      'Module 3: Draft-first routines for inbox triage, meeting prep, and research briefs',
-      'Module 4: One-page privacy rules and quick verification habits to catch hallucinations fast',
+      'Day Before (30 min): Guided account and workspace check so nobody stalls during the live workshop',
+      'Morning (Shared Practice Folder): Match the right model to each job and build a reusable context folder with 3 gold examples',
+      'Midday (Draft-First Workflows): Wire safe routines for inbox triage, meeting prep, and fast research synthesis',
+      'Afternoon (Swap in Your Work + Q&A): Clone the setup onto your own real weekly chores and test edge cases live',
     ],
     previewLessonHref: '/courses/3-1-production-harnesses-multi-model-routing',
     previewLessonLabel: 'Read free preview lesson',
