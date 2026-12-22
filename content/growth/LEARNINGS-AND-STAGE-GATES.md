@@ -22,11 +22,13 @@
 - When an experiment beats baseline for **2 consecutive weeks**, promote the rule into `AGENTS.md` and mark it `PROMOTED`.
 - When a format gets zero replies, low scroll depth, or high unsubscribes 2 weeks running, move it to `KILLED` and stop repeating it.
 
-### Active Rules (Seeded 2026-12-09)
+### Active Rules (Seeded 2026-12-09, Upgraded 2026-12-21)
 - **KEEP:** Strict publication brand (`Agentic Architect`) on all public pages, emails, and visuals; private institutional pitches live strictly in private Notion / Gmail drafts, never in the public repo.
 - **KEEP:** Calm single-font `Plus Jakarta Sans` `8:5` (`#FAFAF8`) visuals with <= 35 words.
 - **KEEP:** Falsifiable Toby-Mather / Simon-Willison voice + real operator teardowns (*Inside the Rig*) + real security post-mortems paired directly with contextual free kits.
-- **KILL:** Daily noisy social alerts; Resend MCP `send-email` for internal alerts (leaked `hello@natalwealth.app`); `"waterline"`, `"Monday morning"`, `"plain-English"` filler, and vague "real-world benchmark" framing.
+- **KEEP (Peer-Derived 2026-12-21):** LinkedIn uses a **Lab Notebook** style (first-person, raw workstation/workflow screenshots or 45-sec screen clips, blunt field observations, zero external links in body or comments, and **zero CTA pitch** on most posts so Profile/Featured converts silently).
+- **KEEP (Peer-Derived 2026-12-21):** **Borrow Bigger Rooms** (live classrooms, founder/VC rooms, builder co-authoring, screen-share podcast guesting, and open-source GitHub proof repos) takes top priority over publishing extra unpromoted essays into an empty feed.
+- **KILL:** Daily noisy social alerts; Resend MCP `send-email` for internal alerts (leaked `hello@natalwealth.app`); `"waterline"`, `"Monday morning"`, `"plain-English"` filler, vague "real-world benchmark" framing, and recycled LinkedIn summary/checklist-CTA templates.
 - **TEST NEXT:**
   1. Which free kit converts highest on blog traffic (`ai-manager-kit` vs. `security-checklist` vs. `rig-blueprint-01`)?
   2. Do *Inside the Rig* teardowns + tagging/DMing profiled operators drive measurable Substack referral spikes?
