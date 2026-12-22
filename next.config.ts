@@ -66,7 +66,7 @@ const RENAMED_SLUGS: Array<[string, string]> = [
   ['mac-studio-512gb-vs-dgx-spark', 'local-vs-cloud-inference'],
   ['mcp-server-audit-2026', 'mcp-101'],
   ['mixing-and-matching-open-weight-models', 'local-vs-cloud-inference'],
-  ['multi-agent-orchestration-frontier', 'ai-agent-conf-nyc-takeaways'],
+  ['multi-agent-orchestration-frontier', 'inside-the-rig-production-agent-setups'],
   ['seven-workflow-model-stress-test', 'which-ai-to-use-right-now'],
   ['solo-founder-1m-arr', 'which-ai-to-use-right-now'],
   ['three-ways-to-run-open-weight-models', 'local-vs-cloud-inference'],
