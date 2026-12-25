@@ -22,13 +22,19 @@ export function AiBreakEvenCalculator() {
   useEffect(() => {
     if (typeof window === 'undefined') return
     const params = new URLSearchParams(window.location.search)
-    const seats = Number(params.get('seats'))
-    const subs = Number(params.get('subs'))
-    const api = Number(params.get('api'))
+    if (params.has('seats')) {
+      const seats = Number(params.get('seats'))
+      if (Number.isFinite(seats) && seats >= 1 && seats <= 50) setTeamSeats(seats)
+    }
+    if (params.has('subs')) {
+      const subs = Number(params.get('subs'))
+      if (Number.isFinite(subs) && subs >= 1 && subs <= 5) setSubsPerSeat(subs)
+    }
+    if (params.has('api')) {
+      const api = Number(params.get('api'))
+      if (Number.isFinite(api) && api >= 0 && api <= 500) setMonthlyApiSpend(api)
+    }
     const priv = params.get('privacy')
-    if (Number.isFinite(seats) && seats >= 1 && seats <= 50) setTeamSeats(seats)
-    if (Number.isFinite(subs) && subs >= 1 && subs <= 5) setSubsPerSeat(subs)
-    if (Number.isFinite(api) && api >= 0 && api <= 500) setMonthlyApiSpend(api)
     if (priv === 'strict' || priv === 'standard') setPrivacyMode(priv)
   }, [])
 

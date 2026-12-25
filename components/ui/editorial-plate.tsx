@@ -177,9 +177,9 @@ export const EDITORIAL_PLATES: Record<PlateKey, EditorialPlateSpec> = {
     caption: 'Inbox Permission Boundaries · Protecting OAuth tokens and historical mail threads from broad consumer bots.',
   },
   localCloudCube: {
-    src: '/images/charts/local-vs-cloud-breakeven.png',
-    alt: '36-month cost comparison showing cloud subscriptions beat local hardware for normal use while local rigs pay back above 150 dollars a month',
-    caption: 'Cloud subscriptions beat buying hardware for most daily work; local workstations pay back past heavy batch spend or strict privacy.',
+    src: '/images/charts/local-rig-gpu-cliff.png',
+    alt: 'The 10x CPU spill cliff measured live via Ollama on 91 GB RAM across GLM-Logic, Qwen 3.8 27B, and Gemma 4 31B',
+    caption: 'Live Ollama runs on 91 GB RAM: crossing the GPU carveout drops speed 10x from 36.9 tok/s to 3.7 tok/s.',
   },
   confSf: {
     src: '/images/charts/sf-conf-context-rot.png',
