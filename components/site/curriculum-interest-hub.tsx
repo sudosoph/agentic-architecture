@@ -72,15 +72,42 @@ export function CurriculumInterestHub() {
     <section id="tracks" className="space-y-6 scroll-mt-20">
       <div className="space-y-2 max-w-2xl">
         <p className="font-mono text-xs text-accent font-medium">
-          Upcoming Live Tracks · Help Pick What Launches First
+          Flagship Live Pilot First · Plus Vote on What Opens Next
         </p>
         <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-fg">
-          Inspect the draft curricula and join the interest list
+          One flagship pilot opening first. Inspect all four syllabi below.
         </h2>
         <p className="text-sm text-muted leading-relaxed">
-          Select a track below to inspect the full outline and register early interest. Reader
-          demand decides which live cohort opens first.
+          Every live cohort starts with a 30-minute day-before tech check and one shared messy case
+          study so nobody stalls on setup. Pick a track to inspect the full outline and lock in
+          early notice.
         </p>
+      </div>
+
+      {/* Law of Sacrifice: Flagship Pilot Callout + Fit Guarantee */}
+      <div className="grid grid-cols-1 md:grid-cols-12 border border-accent/45 bg-bg divide-y md:divide-y-0 md:divide-x divide-border">
+        <div className="md:col-span-8 p-5 sm:p-6 space-y-2">
+          <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">
+            <span className="text-accent font-semibold">NEXT PILOT OPENING</span>
+            <span className="text-muted">·</span>
+            <span className="text-muted">Capped at 20 builders · Shared case study first</span>
+          </div>
+          <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-fg">
+            How to Be an AI Manager &amp; The Full-Stack AI Operator
+          </h3>
+          <p className="text-xs sm:text-sm text-muted leading-relaxed">
+            Built for managers, founders, and team leads shipping real workflows, not passive slide
+            watchers. Leave with one working, guarded system running on your own work or attend the
+            next run free.
+          </p>
+        </div>
+        <div className="md:col-span-4 p-5 sm:p-6 flex flex-col justify-center gap-2 bg-surface">
+          <p className="font-mono text-[11px] text-muted">Not built for</p>
+          <p className="text-xs text-muted leading-relaxed">
+            Get-rich-quick AI agency hype or theory-only lectures. Every session ships a concrete
+            rubric, cut list, or guarded workflow.
+          </p>
+        </div>
       </div>
 
       {/* 4-Track Swiss Selector Strip */}

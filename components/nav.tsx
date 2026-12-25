@@ -107,7 +107,7 @@ export function Nav() {
         {/* Desktop Right CTA */}
         <div className="hidden lg:flex items-center justify-end shrink-0">
           <Button variant="primary" size="sm" href="/work-with-me">
-            Work With Me
+            Advisory &amp; Labs
           </Button>
         </div>
 
@@ -174,7 +174,7 @@ export function Nav() {
                   className="w-full"
                   onClick={() => setDrawerOpen(false)}
                 >
-                  Work With Me
+                  Advisory &amp; Labs
                 </Button>
               </div>
             </div>

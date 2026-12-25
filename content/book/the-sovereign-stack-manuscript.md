@@ -169,7 +169,7 @@ When people try to fix inbox overload with AI, they usually try one of two extre
 
 ## The sweet spot: draft-first inbox triage
 
-The pattern that actually survives Monday morning is **draft-first triage**. Instead of summarizing your inbox or firing off automatic replies, your workflow sorts incoming messages into three plain buckets and stages ready-to-edit drafts inside your Drafts folder:
+The pattern that actually holds up during a busy week is **draft-first triage**. Instead of summarizing your inbox or firing off automatic replies, your workflow sorts incoming messages into three plain buckets and stages ready-to-edit drafts inside your Drafts folder:
 
 1. **Archive or snooze (noise):** Newsletters, automated receipts, and calendar notifications never need a draft.
 2. **Stage a draft reply (routine):** Scheduling requests, status updates, intro replies, and standard questions get a clean draft written in your own voice waiting inside Drafts.
@@ -463,7 +463,7 @@ Fix four-actor agent permissions, understand how AI agents shop and pay, and lea
 
 *Canonical web edition: https://agenticarchitect.ai/blog/the-4-legged-identity*
 
-Imagine hiring a smart summer intern on Monday morning and, instead of setting up an intern account with limited access, you hand them your personal laptop login, your corporate credit card, and your email password so they can "get stuff done faster."
+Picture hiring a smart summer intern on day one and, instead of setting up an intern account with limited access, handing them your personal laptop login, your corporate credit card, and your email password so they can "get stuff done faster."
 
 Nobody would run a real office that way. Yet that is **exactly** how thousands of teams are connecting AI agents to Gmail, Slack, Google Drive, and CRMs right now.
 

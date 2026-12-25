@@ -164,9 +164,9 @@ describe('Debloated Core Pages, Multi-Track Courses Hub, and Pruned Legacy Redir
     expect(container.textContent).not.toMatch(/fee-credit|money-back/i)
     const offerHeadings = Array.from(offersSection!.querySelectorAll('h3')).map(h => h.textContent)
     expect(offerHeadings).toEqual([
-      'Fractional AI Leadership',
       'Two-Week AI Diagnostic',
       'Build Sprint',
+      'Fractional AI Leadership',
     ])
     expect(offersSection!.textContent).not.toContain('Free Starter Kit')
 

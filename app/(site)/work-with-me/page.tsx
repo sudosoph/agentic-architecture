@@ -7,29 +7,18 @@ import { Badge } from '@/components/ui/badge'
 import { SITE_CONFIG } from '@/lib/site-config'
 
 export const metadata: Metadata = {
-  title: 'Advisory & Team Builds · Fractional AI Leadership, Diagnostics & Build Sprints',
+  title: 'Advisory & Labs · Two-Week AI Diagnostics, Build Sprints & Fractional AI Leadership',
   description:
-    'Fractional Chief AI Officer and Fractional AI CTO support, two-week AI diagnostics, and embedded build sprints for companies that want AI systems their teams own.',
+    'Two-week AI stack diagnostics, embedded build sprints, and Fractional Chief AI Officer / AI CTO advisory for companies that want guarded AI systems their teams own.',
   alternates: { canonical: '/work-with-me' },
 }
 
 const OFFERS = [
   {
-    tag: 'Ongoing · Part-time',
-    title: 'Fractional AI Leadership',
-    detail:
-      'A part-time AI lead for your leadership team. We decide where AI should change the business, which tools to keep or cut, and how to roll changes out safely. Available as Fractional Chief AI Officer or Fractional AI CTO.',
-    href: SITE_CONFIG.cal.scoping,
-    cta: 'Discuss fractional fit',
-    secondaryHref: '#how-it-works',
-    secondaryCta: 'How it works',
-    download: false,
-  },
-  {
-    tag: 'Fixed scope · 2 weeks',
+    tag: 'Recommended First Step · 2 Weeks · 2 Slots/Mo',
     title: 'Two-Week AI Diagnostic',
     detail:
-      'A focused review of your tools, data risks, and highest-value workflows. You get a written plan and one working workflow inside your own accounts.',
+      'Audit overlapping AI seats, close data and permission leaks, and ship one working workflow inside your own accounts with draft-first review gates and spend caps.',
     href: SITE_CONFIG.cal.scoping,
     cta: 'Book a diagnostic call',
     secondaryHref: '/downloads/ai-workflow-audit-checklist.md',
@@ -37,87 +26,98 @@ const OFFERS = [
     download: true,
   },
   {
-    tag: 'Hands-on · 2 to 4 weeks',
+    tag: 'Hands-on · 2 to 4 Weeks',
     title: 'Build Sprint',
     detail:
-      'We work inside your team to ship one production workflow with tests, documentation, and a clean handoff, so your people can run and change it.',
+      'Embedded delivery alongside your team to ship a core production workflow with regression checks, runbooks, and a clean handoff your staff owns.',
     href: SITE_CONFIG.cal.scoping,
     cta: 'Scope a sprint',
-    secondaryHref: '/blog/why-team-ai-trainings-fail-and-what-sticks',
-    secondaryCta: 'Read the approach',
+    secondaryHref: '/teaching',
+    secondaryCta: 'See team build labs',
+    download: false,
+  },
+  {
+    tag: 'Ongoing · Post-Diagnostic Fit',
+    title: 'Fractional AI Leadership',
+    detail:
+      'Part-time AI direction for leadership teams deciding what to build vs. buy, which subscriptions to cut, and how to roll changes out safely as Fractional Chief AI Officer or Fractional AI CTO.',
+    href: SITE_CONFIG.cal.scoping,
+    cta: 'Discuss fractional fit',
+    secondaryHref: '#how-it-works',
+    secondaryCta: 'How it works',
     download: false,
   },
 ]
 
 const OUTCOMES = [
   {
-    label: 'Deliverable 01 · Stack & Cost Clarity',
-    title: 'A written 90-day build-vs-buy and tool consolidation plan',
+    label: 'Deliverable 01 · Stack & Cost Cut List',
+    title: 'A 90-day build-vs-buy and tool consolidation plan',
     detail:
-      'A clear audit of which subscriptions to keep, cut, or consolidate, plus clear privacy and data-retention rules your team can actually follow.',
+      'Exact clarity on which per-seat wrappers to cancel, which models to route where, and what privacy rules your team can actually follow.',
   },
   {
     label: 'Deliverable 02 · Working System',
     title: 'One tested workflow running inside your own accounts',
     detail:
-      'A real workflow wired into your existing tools with draft-first human review gates, prompt-injection boundaries, and hard spending caps.',
+      'Wired into the tools you already pay for with draft-first human approval gates, scoped permissions, and hard per-run spending limits.',
   },
   {
     label: 'Deliverable 03 · Team Ownership',
-    title: 'Clear runbooks and live handoff training',
+    title: 'Clear runbooks and live handoff walkthrough',
     detail:
-      'Clear documentation, simple pass/fail checks, and live walkthroughs so your own staff can run, adapt, and extend the system without vendor lock-in.',
+      'Plain documentation and pass/fail checks so your staff can run, debug, and extend the workflow without vendor lock-in.',
   },
 ]
 
-const FIELD_TEARDOWNS = [
+const LAB_PATTERNS = [
   {
-    sector: '40-Person Operations Team',
-    situation: 'Paying for 4 overlapping AI subscriptions with low weekly adoption.',
-    fix: 'Consolidated into 1 shared workspace, 3 real gold examples, and a 1-page data rule.',
-    result: 'Cut tool sprawl by 60% and shipped draft-first weekly ops briefs.',
+    pattern: 'Subscription Sprawl & Routing Math',
+    problem: 'Teams paying for 4+ overlapping AI seats while routing simple chores to top-tier models.',
+    artifactHref: '/tools',
+    artifactLabel: 'Inspect the live 36-Month Cost Calculator →',
   },
   {
-    sector: 'B2B Services Firm',
-    situation: 'Unreviewed AI drafts stalled after leadership worried about client leaks.',
-    fix: 'Added zero-retention API boundaries and a 10-second Gmail Drafts approval gate.',
-    result: 'Cut morning inbox prep in half with zero unattended external sends.',
+    pattern: 'Permission & Egress Lockdowns',
+    problem: 'Shared admin keys, wide-open outbound network access, and zero step caps on agent loops.',
+    artifactHref: '/blog/four-real-ai-agent-breaches',
+    artifactLabel: 'Read the 4 real breach postmortems →',
   },
   {
-    sector: 'Seed-Stage Software Team',
-    situation: 'Weekend AI prototype exposed database tables and uncapped retry loops.',
-    fix: 'Enabled row-level security, moved keys server-side, and added a $0.50 per-run cap.',
-    result: 'Launched safely on Monday with 3 automated smoke tests.',
+    pattern: 'Draft-First Review & Guardrails',
+    problem: 'Unreviewed agent outputs eroding trust or flooding managers with rubber-stamp rework.',
+    artifactHref: '/blog/when-ai-agents-held-a-wedding',
+    artifactLabel: 'See the 3 setup mistakes breakdown →',
   },
 ]
 
 const STEPS = [
   {
-    title: 'A 20-minute call',
-    body: 'You describe the goal and constraints. We decide together whether this is the right fit.',
+    title: 'A 20-minute scoping call',
+    body: 'Walk through the exact workflow bottleneck and constraints. We confirm fit before writing a single proposal.',
   },
   {
-    title: 'A clear starting scope',
-    body: 'Most work starts with the diagnostic, so there is a written plan before larger commitments.',
+    title: 'Start with a fixed-scope diagnostic',
+    body: 'Most teams start with the two-week diagnostic so you get working proof and a clear cut list before any ongoing commitment.',
   },
   {
-    title: 'Everything stays yours',
-    body: 'Code, prompts, tests, and documentation live in your accounts from day one.',
+    title: 'Everything lives in your accounts',
+    body: 'Prompts, code, eval checks, and runbooks stay in your own workspace from day one.',
   },
 ]
 
 const WORK_FAQS = [
   {
-    q: 'How do I choose between fractional leadership and a diagnostic?',
-    a: 'If you need someone accountable for AI direction over several months, start with fractional leadership. If you want a defined answer and a working example first, start with the two-week diagnostic.',
+    q: 'Why start with the Two-Week AI Diagnostic instead of fractional leadership?',
+    a: 'It removes risk on both sides. In two weeks you get a concrete tool cut list, a clear permission model, and one working workflow running in your own accounts before deciding if you want a sprint or ongoing Fractional Chief AI Officer support.',
   },
   {
-    q: 'Do we need AI engineers on staff to maintain what gets built?',
-    a: 'No. Everything ships with plain-language documentation and simple tests, and we train the people who will own it.',
+    q: 'Do we need dedicated AI engineers on staff to maintain what ships?',
+    a: 'No. Everything ships with clear runbooks, simple pass/fail checks, and a live walkthrough for the operators or engineers who will own it.',
   },
   {
-    q: 'Can we try the approach before talking?',
-    a: 'Yes. The free courses and guides on this site use the exact same methods used with advisory teams.',
+    q: 'Can we test your approach before booking a call?',
+    a: 'Yes. Start with the free courses, the live cost calculator, and the downloadable audit checklist on this site.',
   },
 ]
 
@@ -128,7 +128,7 @@ export default function WorkWithMePage() {
       {
         '@type': 'Service',
         '@id': `${SITE_CONFIG.siteUrl}/work-with-me#service`,
-        name: 'Fractional AI Leadership, Two-Week AI Diagnostics & Build Sprints',
+        name: 'Two-Week AI Diagnostics, Build Sprints & Fractional AI Leadership',
         provider: {
           '@type': 'Organization',
           '@id': `${SITE_CONFIG.siteUrl}/#organization`,
@@ -155,11 +155,11 @@ export default function WorkWithMePage() {
           __html: JSON.stringify(workLd).replace(/</g, '\\u003c'),
         }}
       />
-      <div className="space-y-14">
+      <div className="space-y-12">
         <PageHeader
-          meta="Advisory · Diagnostics · Team Builds"
-          title="Work with Agentic Architect"
-          description="We partner with a small number of companies as a part-time AI lead, through focused diagnostics, and on hands-on build sprints."
+          meta="Advisory & Labs · Capped at 2 Client Slots per Month"
+          title="Advisory & Labs"
+          description="Fixed-scope AI stack diagnostics, embedded build sprints, and fractional AI leadership for teams that want guarded systems they own outright."
         />
 
         <section id="offers" className="grid grid-cols-1 lg:grid-cols-3 gap-5 scroll-mt-20">
@@ -204,10 +204,31 @@ export default function WorkWithMePage() {
           ))}
         </section>
 
-        <p className="text-sm text-muted -mt-6">
-          Looking for a team workshop or a talk instead?{' '}
+        {/* Fit Filter + Zero-Slide-Deck Guarantee */}
+        <section className="grid grid-cols-1 md:grid-cols-2 border border-border divide-y md:divide-y-0 md:divide-x divide-border bg-bg">
+          <div className="p-5 sm:p-6 space-y-2">
+            <p className="font-mono text-[11px] font-medium text-accent">Built For</p>
+            <p className="text-sm text-fg leading-relaxed">
+              Founders, VPs, and engineering or ops leads with recurring workflows who want working
+              systems inside their own accounts and zero vendor lock-in.
+            </p>
+          </div>
+          <div className="p-5 sm:p-6 space-y-2">
+            <p className="font-mono text-[11px] font-medium text-muted">
+              Not a Fit · Zero-Slide-Deck Guarantee
+            </p>
+            <p className="text-sm text-muted leading-relaxed">
+              Not built for 60-slide trend keynotes or hype demos. If a diagnostic doesn&apos;t
+              deliver a concrete cut list and one live workflow in your accounts, we keep working at
+              no extra charge until it ships.
+            </p>
+          </div>
+        </section>
+
+        <p className="text-sm text-muted -mt-4">
+          Want a hands-on 1-day workshop or portfolio build lab instead?{' '}
           <Link href="/teaching" className="text-fg font-medium underline underline-offset-3">
-            See speaking and teaching
+            See workshops &amp; build labs
           </Link>
           . Want to learn on your own?{' '}
           <Link href="/courses" className="text-fg font-medium underline underline-offset-3">
@@ -237,23 +258,29 @@ export default function WorkWithMePage() {
         <section className="space-y-5">
           <div className="space-y-1">
             <h2 className="font-display text-2xl font-semibold tracking-[-0.025em] text-fg">
-              Representative field teardowns
+              Public lab proof behind every audit
             </h2>
             <p className="text-sm text-muted">
-              Anonymized examples of typical starting bottlenecks, fixes, and outcomes.
+              Inspect the exact public models, security postmortems, and calculators we use inside
+              client diagnostics.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 border border-border divide-y md:divide-y-0 md:divide-x divide-border bg-surface">
-            {FIELD_TEARDOWNS.map(item => (
-              <div key={item.sector} className="p-5 space-y-2.5 text-sm leading-relaxed">
-                <p className="font-mono text-[11px] font-medium text-accent">{item.sector}</p>
-                <p className="text-muted">
-                  <strong className="text-fg font-semibold">Before:</strong> {item.situation}
-                </p>
-                <p className="text-muted">
-                  <strong className="text-fg font-semibold">Fix:</strong> {item.fix}
-                </p>
-                <p className="text-fg font-medium">{item.result}</p>
+            {LAB_PATTERNS.map(item => (
+              <div
+                key={item.pattern}
+                className="p-5 flex flex-col justify-between gap-3 text-sm leading-relaxed"
+              >
+                <div className="space-y-2">
+                  <p className="font-mono text-[11px] font-medium text-accent">{item.pattern}</p>
+                  <p className="text-muted">{item.problem}</p>
+                </div>
+                <Link
+                  href={item.artifactHref}
+                  className="text-xs font-semibold text-fg hover:text-accent underline underline-offset-3"
+                >
+                  {item.artifactLabel}
+                </Link>
               </div>
             ))}
           </div>

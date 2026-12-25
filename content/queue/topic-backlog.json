@@ -248,14 +248,14 @@
     "id": "topic-08",
     "pillar": "blueprints",
     "pillarLabel": "Steal My Workflow",
-    "title": "The 15-Minute Monday Morning Executive Briefing Workflow (Zero SaaS Bloat)",
+    "title": "The 15-Minute Weekly Executive Briefing Workflow (Zero SaaS Bloat)",
     "slug": "monday-morning-executive-briefing-workflow",
     "track": "small-business",
     "targetSurface": "/starter-kit",
     "brewScore": 9,
     "discoverable": {
       "searchKeyword": "automated Monday executive briefing workflow AI",
-      "attentionHook": "Instead of opening 9 tabs every Monday morning, one scheduled workflow lands a 1-page priority brief in my inbox at 7:15 AM.",
+      "attentionHook": "Instead of opening 9 tabs at the start of every week, one scheduled workflow lands a 1-page priority brief in my inbox at 7:15 AM.",
       "slackShareAngle": "4-node Monday Briefing architecture diagram founders and COOs copy straight into n8n."
     },
     "benchmark": {
@@ -267,9 +267,9 @@
       "surpriseNote": "Capping the output at 5 bullets plus 2 flagged decisions made the brief 100% read every week, whereas 2-page AI summaries got ignored."
     },
     "reroute": {
-      "before": "Spending Monday morning stitching together calendar meetings, stalled proposals, and unanswered threads by hand.",
+      "before": "Spending the start of the week stitching together calendar meetings, stalled proposals, and unanswered threads by hand.",
       "after": "7:00 AM cron pulls Calendar + open pipeline + flagged threads -> workhorse LLM formats a strict 1-page brief -> lands in Drafts/Inbox.",
-      "impact": "45 minutes back every Monday morning for under $0.15/month in API tokens.",
+      "impact": "45 minutes back every week for under $0.15/month in API tokens.",
       "howItWorksForYou": [
         "Connect read-only scopes for Calendar and your open-deal sheet or CRM view.",
         "Enforce a hard 250-word output cap: top 3 meetings, stalled follow-ups, and 2 risks.",

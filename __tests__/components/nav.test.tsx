@@ -15,13 +15,13 @@ describe('Nav (Logo 1 Mitered Architectural AA + Coherent Hierarchy)', () => {
     expect(container.textContent).not.toContain('\u2014')
   })
 
-  it('orders desktop navigation as About, Writing, Courses, Speaking & Teaching + single Work With Me CTA', () => {
+  it('orders desktop navigation as About, Writing, Courses, Speaking & Teaching + single Advisory & Labs CTA', () => {
     const { container } = render(<Nav />)
     const navLinks = Array.from(container.querySelectorAll('header a')).map(a => ({
       text: a.textContent?.trim(),
       href: a.getAttribute('href'),
     }))
-    // Brand first, then About, Writing, Courses, Speaking & Teaching, then Work With Me
+    // Brand first, then About, Writing, Courses, Speaking & Teaching, then Advisory & Labs
     expect(navLinks.map(l => l.href)).toEqual([
       '/',
       '/about',
@@ -30,6 +30,7 @@ describe('Nav (Logo 1 Mitered Architectural AA + Coherent Hierarchy)', () => {
       '/teaching',
       '/work-with-me',
     ])
+    expect(navLinks[navLinks.length - 1]?.text).toBe('Advisory & Labs')
   })
 
   it('opens and closes mobile drawer cleanly', () => {

@@ -100,6 +100,9 @@ const FORBIDDEN_SUBSTRINGS = [
   { token: 'unlock the power', reason: 'AI slop cliché' },
   { token: 'game-changer', reason: 'AI slop cliché' },
   { token: 'delve', reason: 'AI slop cliché' },
+  { token: 'monday morning', reason: 'Banned AI cliché (Monday morning)' },
+  { token: 'below the waterline', reason: 'Banned cliché (below the waterline)' },
+  { token: 'tool adoption is an operating habit', reason: 'Banned LinkedIn-bro aphorism' },
   { token: 'lesbians who tech', reason: 'Unverified credential claim' },
   { token: 'cu boulder', reason: 'Private personal plan (do not call out CU Boulder on public site)' },
   { token: 'university of colorado', reason: 'Private personal plan (do not call out University of Colorado)' },
@@ -148,6 +151,7 @@ const VALID_STATIC_ROUTES = new Set([
   '/now',
   '/sponsor',
   '/contact',
+  '/tools',
   '/rss.xml',
 ])
 
@@ -314,8 +318,8 @@ export function runBrandQualityGate(rootDir = DEFAULT_ROOT) {
         `components/nav.tsx: expected NAV_LINKS ${JSON.stringify(expectedNav)}, got ${JSON.stringify(labels)}`,
       )
     }
-    if (!navSrc.includes('Work With Me')) {
-      violations.push('components/nav.tsx: missing primary "Work With Me" CTA')
+    if (!navSrc.includes('Advisory &amp; Labs')) {
+      violations.push('components/nav.tsx: missing primary "Advisory & Labs" CTA')
     }
   }
 
@@ -394,10 +398,54 @@ export function runBrandQualityGate(rootDir = DEFAULT_ROOT) {
         .split(/\s+/)
         .filter(Boolean).length
 
-      if (plainWords < 520 || plainWords > 1850) {
+      const isShortDispatch =
+        data.kind === 'dispatch' || data.kind === 'video-dispatch' || /<video[\s>]/i.test(body)
+      const minWords = isShortDispatch ? 180 : 520
+      if (plainWords < minWords || plainWords > 1850) {
         violations.push(
-          `content/blog/${file}: word count ${plainWords} outside crisp 520..1850 editorial window`,
+          `content/blog/${file}: word count ${plainWords} outside crisp ${minWords}..1850 editorial window`,
         )
+      }
+
+      // 5b. Anti-Pangram Human-Voice Gate (strictly enforced on all essays published >= 2026-12-20)
+      if (pubDate >= '2026-12-20') {
+        const bodyNoCode = body
+          .replace(/```[\s\S]*?```/g, ' ')
+          .replace(/<[^>]+>/g, ' ')
+          .trim()
+        const firstLine = bodyNoCode.split(/\r?\n/).find(l => l.trim().length > 0)?.trim() || ''
+        if (
+          /^(?:Every week|Almost every|Every manager|Open a typical|In today['’]s|Imagine\s)/i.test(
+            firstLine,
+          )
+        ) {
+          violations.push(
+            `content/blog/${file}: AI template opener detected ("${firstLine.slice(0, 48)}...")`,
+          )
+        }
+        if (/\b(?:to be fair|to be clear|crucially|totally reasonable)\b/i.test(bodyNoCode)) {
+          violations.push(
+            `content/blog/${file}: polite AI hedge cliché detected (cut "To be fair / To be clear / Crucially / totally reasonable")`,
+          )
+        }
+        if (plainWords > 350) {
+          const contractions =
+            bodyNoCode.match(
+              /\b(?:don['’]t|isn['’]t|won['’]t|can['’]t|it['’]s|you['’]re|you['’]ll|you['’]ve|we['’]re|we['’]ve|we['’]ll|doesn['’]t|didn['’]t|haven['’]t|hasn['’]t|that['’]s|they['’]re|they['’]ll|they['’]ve|aren['’]t|wasn['’]t|weren['’]t|wouldn['’]t|shouldn['’]t|couldn['’]t|there['’]s|here['’]s|what['’]s|i['’]m|i['’]ve|i['’]d)\b/gi,
+            ) || []
+          if (contractions.length < 2) {
+            violations.push(
+              `content/blog/${file}: Anti-Pangram gate failed (found ${contractions.length} natural contractions in ${plainWords}-word essay; need >= 2)`,
+            )
+          }
+        }
+        const boldColonBullets =
+          body.match(/^\s*[-*]\s+\*\*[^*]{2,80}:\*\*/gm) || []
+        if (boldColonBullets.length > 4) {
+          violations.push(
+            `content/blog/${file}: Anti-Pangram gate failed (${boldColonBullets.length} bold-lead-in colon bullets; cap is 4)`,
+          )
+        }
       }
 
       const mdLinks = [...body.matchAll(/\]\((\/[^)#?\s]*)/g)].map(m => m[1])

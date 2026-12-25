@@ -188,8 +188,8 @@ export const EDITORIAL_PLATES: Record<PlateKey, EditorialPlateSpec> = {
   },
   confNyc: {
     src: '/images/charts/nyc-conf-waterline.png',
-    alt: 'Production waterline diagram from AI Agent Conference NYC separating demo work above from review, permissions, workflows, and adoption below',
-    caption: 'AI Agent Conference NYC takeaways: models are 20% above the waterline while review, permissions, and workflows sit below.',
+    alt: 'Production reliability diagram from AI Agent Conference NYC separating demo prompts from review, permissions, workflows, and adoption',
+    caption: 'AI Agent Conference NYC takeaways: prompts and models are 20% of the job while review, permissions, and workflows are the other 80%.',
   },
   stressTestBench: {
     src: '/images/charts/seven-workflows-benchmark.png',

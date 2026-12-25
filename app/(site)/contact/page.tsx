@@ -6,7 +6,7 @@ import { ContactForm } from '@/components/site/contact-form'
 export const metadata: Metadata = {
   title: 'Contact',
   description:
-    'Send a written inquiry regarding advisory, corporate workshops, speaking, sponsorships, or courses.',
+    'Send a written inquiry regarding advisory, corporate build labs, speaking, or courses.',
   alternates: { canonical: '/contact' },
 }
 
@@ -16,7 +16,7 @@ export default function ContactPage() {
       <PageHeader
         meta="Direct Inbox · Agentic Architect"
         title="Contact"
-        description="Advisory inquiries, speaking and workshop invitations, sponsorship questions, or general notes all land directly in the same inbox. Replies typically go out within one business day."
+        description="Advisory inquiries, private team build labs, speaking invitations, or general notes all land directly in the same inbox. Replies typically go out within one business day."
       />
       <Suspense fallback={null}>
         <ContactForm />

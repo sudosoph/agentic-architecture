@@ -134,7 +134,7 @@ export function ContactForm() {
           type="text"
           value={subject}
           onChange={e => setSubject(e.target.value)}
-          placeholder="Advisory, corporate workshop, university lecture, or sponsorship"
+          placeholder="Advisory, team build lab, portfolio workshop, or university lecture"
           className="rounded-md bg-bg border border-border px-3.5 py-2.5 text-sm text-fg placeholder:text-muted/70 focus:outline-none focus:border-fg"
         />
       </div>

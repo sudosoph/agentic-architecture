@@ -9,7 +9,7 @@ const WRITING_LINKS = [
 
 const PRACTICE_LINKS = [
   { href: '/about', label: 'About' },
-  { href: '/work-with-me', label: 'Work With Me' },
+  { href: '/work-with-me', label: 'Advisory & Labs' },
   { href: '/teaching', label: 'Speaking & Teaching' },
 ]
 

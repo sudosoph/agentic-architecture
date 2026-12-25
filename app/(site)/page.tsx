@@ -48,36 +48,36 @@ const HOME_ENTITY_GRAPH_LD = {
 
 const START_HERE_ESSAYS = [
   {
-    code: 'Free Courses',
-    question: 'Learn AI workflows step by step (no coding)',
+    code: '01 · Courses & Pilot',
+    question: 'Free lessons & upcoming live build-camps',
     detail:
-      'Four practical lessons and a short email course built for managers, operators, and builders.',
+      'Start four zero-code lessons today or claim early access to our flagship live cohorts.',
     href: '/courses',
     cta: 'Start free courses →',
   },
   {
-    code: 'Model Guide',
-    question: 'Which AI model fits which job right now',
+    code: '02 · Interactive Tool',
+    question: '36-Month AI Cost & Break-Even Calculator',
     detail:
-      'Clear breakdowns across fast everyday tools, deep planners, and private local options.',
+      'Compare overlapping SaaS seats, API routing, and private local rigs using your real team numbers.',
+    href: '/tools',
+    cta: 'Run the math →',
+  },
+  {
+    code: '03 · Stack Guide',
+    question: 'Stop paying for 4 overlapping AI subscriptions',
+    detail:
+      'A clear breakdown of which models fit which daily job, and what you can cancel right now.',
     href: '/blog/which-ai-to-use-right-now',
     cta: 'Read guide →',
   },
   {
-    code: 'AI & Teams',
-    question: 'Where do tomorrow’s seniors come from?',
+    code: '04 · Live Build Labs',
+    question: 'Team workshops built to ship, not 60-slide keynotes',
     detail:
-      'Stanford ADP payroll data shows a 19% hiring gap for ages 22 to 25, and how smart teams adapt.',
-    href: '/blog/death-of-the-junior-dev',
-    cta: 'Read essay →',
-  },
-  {
-    code: 'Agent Commerce',
-    question: 'How AI agents actually shop',
-    detail:
-      'Inside a16z findings across 11,307 runs: price and reviews win while brand recall scores under 1%.',
-    href: '/blog/how-ai-agents-actually-shop',
-    cta: 'Read essay →',
+      'Inspect our 1-day Workshop Skeleton, 20-builder cap, and 60-minute portfolio build labs.',
+    href: '/teaching',
+    cta: 'See the skeleton →',
   },
 ]
 
@@ -101,17 +101,17 @@ export default function HomePage() {
         >
           <div className="space-y-4 max-w-3xl">
             <p className="font-mono text-xs text-accent font-medium">
-              {SITE_CONFIG.siteName} · Independent AI Guides &amp; Practical Courses
+              {SITE_CONFIG.siteName} · AI Management, Owned Workflows &amp; Sovereign Stacks
             </p>
 
             <h1 className="font-display text-3xl sm:text-5xl font-semibold tracking-[-0.032em] text-fg leading-[1.06]">
-              Practical AI workflows, sharp guides, and courses you can use today.
+              Own your AI workflows. Cut the wrapper tax and brittle demos.
             </h1>
 
             <p className="text-base sm:text-[17px] text-muted leading-relaxed max-w-2xl">
-              Every week Agentic Architect unpacks what new AI models and tools actually do in real
-              work. Read vendor-neutral guides, take free step-by-step courses with zero coding
-              required, or partner with us on team workshops and advisory.
+              Independent field notes, real workstation benchmarks, and hands-on build labs for
+              managers, founders, and technical leads who want private, guarded AI systems their
+              teams actually run.
             </p>
           </div>
 
@@ -120,12 +120,12 @@ export default function HomePage() {
               source="homepage-hero"
               variant="inline"
               buttonVariant="accent"
-              placeholder="Enter your email for weekly guides..."
+              placeholder="Enter your email for weekly lab notes..."
               buttonLabel="Subscribe"
             />
             <p className="text-xs text-muted leading-relaxed">
-              Two independent dispatches a week on Substack (Tuesday deep dive + Friday live
-              signal). Vendor-neutral, zero hype.{' '}
+              Two independent dispatches a week on Substack. Zero sponsorships, zero affiliate
+              filler.{' '}
               <Link
                 href="/courses"
                 className="text-fg font-medium underline underline-offset-3 decoration-border hover:decoration-fg"
@@ -137,7 +137,7 @@ export default function HomePage() {
                 href="/work-with-me"
                 className="text-fg font-medium underline underline-offset-3 decoration-border hover:decoration-fg"
               >
-                Advisory &amp; team builds
+                Advisory &amp; labs
               </Link>
             </p>
           </div>
@@ -147,7 +147,7 @@ export default function HomePage() {
         <section data-testid="start-here-strip" className="bg-surface">
           <div className="px-6 sm:px-8 py-2.5 bg-bg border-b border-border flex items-center justify-between text-xs">
             <span className="font-mono text-[11px] font-medium text-accent">
-              Start Here · Courses &amp; Essential Guides
+              Start Here · Greatest Hits &amp; Free Tools
             </span>
             <Link href="/blog" className="text-muted hover:text-fg">
               All {allPosts.length} essays →

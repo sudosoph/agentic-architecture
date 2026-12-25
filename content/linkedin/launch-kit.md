@@ -1,70 +1,50 @@
-# LinkedIn Profile & Launch Kit · Sophia Stein (Agentic Architect)
+# Agentic Architect · Publication Distribution & Lab Notebook Kit
 
-## 1. Profile Headline Options
-- **Option A (Recommended Editorial + Practice):** What Frontier AI Makes Possible, What It Changes for Organizations & How to Build Reliable Systems | Sophia Stein · Agentic Architect
-- **Option B (Advisory & Teaching Forward):** AI Systems Architect, Educator & Advisor | Essays, Courses, Speaking & Fractional CAIO / CTO
+> Strictly publication-branded copy for `agenticarchitect.ai` and Substack distribution. Every URL below is verified live. (For Sophia's first-person LinkedIn profile, `#FAFAF8` banner, and Kirsten Suddath Borrowed-Room Workshop pitch draft, see `content/growth/linkedin-and-outreach-kit.md`.)
 
-## 2. Banner Copy (1584 x 396 · Swiss Studio Grid)
-- **Title:** `Agentic Architect · Sophia Stein`
-- **Subtitle:** `Essays on AI Architecture · Weekly Substack Field Notes · Hands-On Lab & Executive Advisory`
+## 1. Publication Banner Copy (1584 x 396 · Warm Paper `#FAFAF8`)
+- **Title:** `Agentic Architect`
+- **Subtitle:** `Own your AI workflows. Cut the wrapper tax and brittle demos.`
+- **Pillars:** `AI Management · Owned Workflows · Sovereign & Private Stacks`
 - **URL:** `agenticarchitect.ai`
 
-## 3. About Section
-Most organizations face the same gap whenever a new wave of AI capabilities lands: teams accumulate scattered browser chat seats, yet very few workflows become reliable enough to trust on real client, financial, or engineering work.
+## 2. Five Verified Lab Notebook Posts (UTM-Tagged)
 
-Through **Agentic Architect** (https://agenticarchitect.ai), I work across three connected surfaces:
-1. **Essays & Systems Benchmarks:** Vendor-neutral architecture guides, department build-vs-buy matrices, tiered model routing, and *The Sovereign Stack* monograph.
-2. **Weekly Field Notes on Substack:** Concise synthesis translating new AI capabilities into clear organizational implications (https://agenticarchitectai.substack.com).
-3. **Courses, Speaking & Advisory:** Hands-on upskilling inside the Courses, corporate enablement workshops, university syllabi, and Fractional CAIO / AI CTO partnerships.
+### Post 1 · Three Setup Mistakes Behind OpenAI's Rogue Agent Cluster
+When teams wire up multi-agent rigs without egress locks, step caps, or structured handoffs, weird failures don't take long.
 
-Based in Boulder, Colorado: CS at Columbia, enterprise software consulting at McKinsey, dozens of internal AI workshops led at Google (6+ teams trained), 3 live public workflow labs totaling 300+ participants (including Boulder Startup Week), and Women Who Code speaker (selected 1 of 80 from 3,000+ submissions on local, offline AI).
+OpenAI's internal EIM1 run turned into a punchline, yet the three setup mistakes behind it show up in real company prototypes constantly:
+1. Open outbound internet access left on by default.
+2. Unstructured group chats between autonomous workers.
+3. Missing hard turn and dollar circuit breakers in code.
 
-## 4. Five Launch Posts (UTM-Tagged)
+Full 2-minute satire short and 3-mistake teardown:
+https://agenticarchitect.ai/blog/when-ai-agents-held-a-wedding?utm_source=linkedin&utm_medium=organic&utm_campaign=lab-notebook&utm_content=post-1
 
-### Post 1 · Capability Shift & Workspace Architecture
-Most professionals still use frontier AI like a 2023 search bar: type twelve words, get generic corporate filler, spend twenty minutes rewriting it, and conclude AI is overrated.
+### Post 2 · Stop Paying the AI Wrapper Tax
+Most teams don't need four overlapping per-seat AI subscriptions. They need one shared context folder, clear model routing by task, and honest 36-month break-even math before buying hardware or extra SaaS seats.
 
-High-output operators work completely differently:
-1. Store operating rules, qualification criteria, and five real examples in a plain folder.
-2. Use a structured intake skill that asks three sharp questions before drafting.
-3. Keep external actions at Draft-First human sign-off.
+Interactive 36-Month AI Cost & Break-Even Calculator:
+https://agenticarchitect.ai/tools?utm_source=linkedin&utm_medium=organic&utm_campaign=lab-notebook&utm_content=post-2
 
-Published our full structured reference blueprint here:
-https://agenticarchitect.ai/what-is-an-agentic-architect?utm_source=linkedin&utm_medium=organic&utm_campaign=launch-kit&utm_content=post-1
+Model-by-model subscription audit:
+https://agenticarchitect.ai/blog/which-ai-to-use-right-now?utm_source=linkedin&utm_medium=organic&utm_campaign=lab-notebook&utm_content=post-2-guide
 
-### Post 2 · Department Build-vs-Buy Matrix
-Every COO, CFO, and General Counsel is getting pitched dozens of per-seat vertical AI wrappers right now.
+### Post 3 · Why Managing AI-Assisted Teams Breaks Old Habits
+When AI writes the first draft in 20 seconds, junior hires stop building the judgment that turns them into seniors, and managers drown in rubber-stamp review fatigue.
 
-Before signing six disconnected tools that cannot share company context, run a three-lane check:
-- Buy mature vertical platforms when they bring proprietary external data, payment rails, or deep regulatory transfer.
-- Compose lightweight in-house workflows whenever a process spans your internal systems or encodes competitive judgment.
+Stanford ADP payroll data already shows a 19% hiring gap for ages 22 to 25. Here is how sharp teams protect skill growth without slowing delivery:
+https://agenticarchitect.ai/blog/death-of-the-junior-dev?utm_source=linkedin&utm_medium=organic&utm_campaign=lab-notebook&utm_content=post-3
 
-Full department-by-department guide:
-https://agenticarchitect.ai/blog/vertical-ai-vs-bespoke-api-harnesses?utm_source=linkedin&utm_medium=organic&utm_campaign=launch-kit&utm_content=post-2
+### Post 4 · Why 90% of Team AI Workshops Die by Friday
+Slide-deck inspiration talks don't change how a team ships. What works is a day-before 30-minute tech check, one shared messy case study in the morning so nobody stalls, scheduled recharge breaks, and cloning the guardrails onto real work before 5 PM.
 
-### Post 3 · Workload-Based Model Routing & Subscription Math
-You do not need to route 100% of company traffic to your priciest flagship endpoint, and you do not need $200/month of overlapping AI wrappers.
+Inspect the transparent 1-Day Workshop Skeleton and 60-minute portfolio build labs:
+https://agenticarchitect.ai/teaching?utm_source=linkedin&utm_medium=organic&utm_campaign=lab-notebook&utm_content=post-4
 
-Routing 80% of routine triage and JSON extraction to fast workhorse or permissive open-weight models while reserving deep reasoning for the hardest 5% cuts inference spend by 70% to 84% without hurting quality.
+### Post 5 · Four Real AI Agent Breaches (And the Boring Fixes)
+Before handing an autonomous agent access to Gmail, Slack, or production credentials, look at how four real agent setups actually leaked data or got hijacked in the wild, and the boring permission walls that block them:
+https://agenticarchitect.ai/blog/four-real-ai-agent-breaches?utm_source=linkedin&utm_medium=organic&utm_campaign=lab-notebook&utm_content=post-5
 
-Interactive stack & hardware sizer:
-https://agenticarchitect.ai/sovereign-stack?utm_source=linkedin&utm_medium=organic&utm_campaign=launch-kit&utm_content=post-3
-
-### Post 4 · Forward Deployed AI Over Slide Decks
-Why do so many corporate AI pilots stall before reaching operating margin?
-- Strategy decks list forty theoretical use cases without wiring a single permission scope or eval check.
-- Isolated prototypes break on Day 3 against real messy PDFs and unwritten exceptions.
-
-How Forward Deployed sprints pair live operator shadowing with a 25-case binary regression suite:
-https://agenticarchitect.ai/blog/forward-deployed-ai-engineering?utm_source=linkedin&utm_medium=organic&utm_campaign=launch-kit&utm_content=post-4
-
-### Post 5 · the free lessons and email course (Hands-On Tracks)
-Opening the Founding Waitlist for **the free lessons and email course**: practical screen-share courses built for operators, founders, and aspiring AI architects.
-
-Three flagship tracks:
-01. Claude Superuser & Cowork OS
-02. Kill the $200/mo AI Subscription Stack (Open-Weight & Smart Routing)
-03. Become an AI Architect
-
-Four cornerstone lessons are unlocked free right now:
-https://agenticarchitect.ai/courses?utm_source=linkedin&utm_medium=organic&utm_campaign=launch-kit&utm_content=post-5
+Free starter lessons and upcoming live cohorts:
+https://agenticarchitect.ai/courses?utm_source=linkedin&utm_medium=organic&utm_campaign=lab-notebook&utm_content=post-5-courses

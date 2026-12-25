@@ -31,9 +31,9 @@ describe('HomePage & AboutPage (Brand-First Publication & Courses Standard)', ()
     )
     expect(startLinks).toEqual([
       '/courses',
+      '/tools',
       '/blog/which-ai-to-use-right-now',
-      '/blog/death-of-the-junior-dev',
-      '/blog/how-ai-agents-actually-shop',
+      '/teaching',
     ])
 
     expect(text).not.toContain('Zapier')
