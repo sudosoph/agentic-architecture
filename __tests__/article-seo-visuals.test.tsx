@@ -120,9 +120,9 @@ describe('Curated 21-Essay Swiss Exhibits, Primary Sourcing, Internal Link Graph
 
     const ui = await BlogPostPage({ params: Promise.resolve({ slug: 'which-ai-to-use-right-now' }) })
     const { container } = render(ui)
-    const summaryDetails = container.querySelector('details.briefing-box')
-    expect(summaryDetails).not.toBeNull()
-    expect(summaryDetails!.hasAttribute('open')).toBe(false)
+    expect(container.querySelector('details.briefing-box')).toBeNull()
+    expect(container.textContent).toContain('Discuss on Substack')
+    expect(container.textContent).toContain('Weekly Lab Notes')
     expect(container.textContent).not.toContain('Covers:')
     expect(container.textContent).not.toContain('About the 3 surfaces')
   })

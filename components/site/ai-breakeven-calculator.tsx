@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { trackFunnelEvent } from '@/lib/attribution'
 
@@ -17,6 +17,20 @@ export function AiBreakEvenCalculator() {
   const [monthlyApiSpend, setMonthlyApiSpend] = useState(80)
   const [privacyMode, setPrivacyMode] = useState<PrivacyMode>('standard')
   const [copied, setCopied] = useState(false)
+  const [copiedLink, setCopiedLink] = useState(false)
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const params = new URLSearchParams(window.location.search)
+    const seats = Number(params.get('seats'))
+    const subs = Number(params.get('subs'))
+    const api = Number(params.get('api'))
+    const priv = params.get('privacy')
+    if (Number.isFinite(seats) && seats >= 1 && seats <= 50) setTeamSeats(seats)
+    if (Number.isFinite(subs) && subs >= 1 && subs <= 5) setSubsPerSeat(subs)
+    if (Number.isFinite(api) && api >= 0 && api <= 500) setMonthlyApiSpend(api)
+    if (priv === 'strict' || priv === 'standard') setPrivacyMode(priv)
+  }, [])
 
   const currentMonthlySeats = teamSeats * subsPerSeat * AVG_SUB_COST
   const trimmedMonthlySeats = teamSeats * CORE_WORKSPACE_COST
@@ -49,6 +63,7 @@ export function AiBreakEvenCalculator() {
   }
 
   async function handleCopySummary() {
+    const shareUrl = `https://agenticarchitect.ai/tools?seats=${teamSeats}&subs=${subsPerSeat}&api=${monthlyApiSpend}&privacy=${privacyMode}`
     const lines = [
       'Agentic Architect · AI Subscription & Local Break-Even Summary',
       `Team size: ${teamSeats} seat(s) · Current overlapping subscriptions: ${subsPerSeat}/person (~$${currentMonthlySeats.toLocaleString()}/mo)`,
@@ -56,7 +71,7 @@ export function AiBreakEvenCalculator() {
       `Monthly API / batch spend: $${monthlyApiSpend}/mo · Privacy rule: ${privacyMode === 'strict' ? 'Strict Zero-Cloud' : 'Business ZDR Cloud'}`,
       `Verdict: ${verdictTitle}`,
       `36-month cloud total (trimmed seats + API): $${cloud36MoTotal.toLocaleString()} · Local 128GB rig 36-mo cost: $${local36MoApiOffset.toLocaleString()}`,
-      'Run your own numbers: https://agenticarchitect.ai/tools',
+      `Open this exact scenario: ${shareUrl}`,
     ].join('\n')
 
     try {
@@ -67,6 +82,21 @@ export function AiBreakEvenCalculator() {
         control: 'copy-summary',
       })
       setTimeout(() => setCopied(false), 2200)
+    } catch {
+      // Ignore clipboard restriction
+    }
+  }
+
+  async function handleCopyShareLink() {
+    const shareUrl = `https://agenticarchitect.ai/tools?seats=${teamSeats}&subs=${subsPerSeat}&api=${monthlyApiSpend}&privacy=${privacyMode}`
+    try {
+      await navigator.clipboard.writeText(shareUrl)
+      setCopiedLink(true)
+      trackFunnelEvent('demo_interacted', {
+        slug: 'tools-breakeven',
+        control: 'copy-share-link',
+      })
+      setTimeout(() => setCopiedLink(false), 2200)
     } catch {
       // Ignore clipboard restriction
     }
@@ -237,13 +267,22 @@ export function AiBreakEvenCalculator() {
           </div>
 
           <div className="pt-4 border-t border-border flex flex-wrap items-center justify-between gap-3">
-            <button
-              type="button"
-              onClick={handleCopySummary}
-              className="press-scale rounded bg-fg text-bg px-4 py-2 text-xs font-semibold hover:opacity-90 cursor-pointer"
-            >
-              {copied ? 'Copied summary to clipboard' : 'Copy summary for your team'}
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={handleCopySummary}
+                className="press-scale rounded bg-fg text-bg px-4 py-2 text-xs font-semibold hover:opacity-90 cursor-pointer"
+              >
+                {copied ? 'Copied CFO cut-list' : 'Copy 5-line CFO summary'}
+              </button>
+              <button
+                type="button"
+                onClick={handleCopyShareLink}
+                className="press-scale rounded border border-border bg-surface text-fg px-3 py-2 text-xs font-medium hover:border-fg/50 cursor-pointer"
+              >
+                {copiedLink ? 'Link copied' : 'Copy shareable link'}
+              </button>
+            </div>
             <div className="flex flex-wrap items-center gap-4 text-xs">
               <Link
                 href="/blog/which-ai-to-use-right-now"

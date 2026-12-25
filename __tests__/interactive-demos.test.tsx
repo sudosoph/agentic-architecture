@@ -3,6 +3,7 @@ import { render, screen, fireEvent } from '@testing-library/react'
 import { BespokeStackSelector } from '@/components/site/bespoke-stack-selector'
 import { CurriculumInterestHub } from '@/components/site/curriculum-interest-hub'
 import { AiBreakEvenCalculator } from '@/components/site/ai-breakeven-calculator'
+import { AgentBlastRadiusGrader } from '@/components/site/agent-blast-radius-grader'
 
 describe('Interactive Architecture Selector & Curriculum Interest Hub', () => {
   it('updates BespokeStackSelector across departments and privacy tiers with API + Vertical AI vs In-House guidance', () => {
@@ -39,5 +40,18 @@ describe('Interactive Architecture Selector & Curriculum Interest Hub', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /Strict Zero-Cloud/i }))
     expect(container.textContent).toContain('PRIVACY OVERRIDE')
+  })
+
+  it('grades AI agent sandbox blast radius dynamically from D to A as locks are toggled', () => {
+    const { container } = render(<AgentBlastRadiusGrader />)
+    expect(container.textContent).toContain('Grade D')
+    expect(container.textContent).toContain('Copy Markdown PR checklist')
+
+    const checkboxes = screen.getAllByRole('checkbox')
+    for (const box of checkboxes) {
+      if (!(box as HTMLInputElement).checked) fireEvent.click(box)
+    }
+    expect(container.textContent).toContain('Grade A')
+    expect(container.textContent).toContain('100/100')
   })
 })

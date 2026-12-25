@@ -27,6 +27,12 @@ function formatUtcDate(dateStr: string): string {
   })
 }
 
+const FEATURED_INVESTIGATION_SLUGS = [
+  'local-vs-cloud-inference',
+  'which-ai-to-use-right-now',
+  'when-ai-agents-held-a-wedding',
+]
+
 export function HomeWritingExplorer({ posts }: { posts: PostMeta[] }) {
   const [activeTrack, setActiveTrack] = useState<'all' | BlogTrack>('all')
 
@@ -37,8 +43,16 @@ export function HomeWritingExplorer({ posts }: { posts: PostMeta[] }) {
   const filtered =
     activeTrack === 'all' ? posts : posts.filter(p => (p.track ?? 'engineering') === activeTrack)
 
-  const featuredPosts = filtered.slice(0, 3)
-  const indexPosts = filtered.slice(3, 9)
+  const pinnedFeatured =
+    activeTrack === 'all'
+      ? FEATURED_INVESTIGATION_SLUGS.map(slug => filtered.find(p => p.slug === slug)).filter(
+          (p): p is PostMeta => Boolean(p),
+        )
+      : []
+
+  const featuredPosts = pinnedFeatured.length === 3 ? pinnedFeatured : filtered.slice(0, 3)
+  const featuredSet = new Set(featuredPosts.map(p => p.slug))
+  const indexPosts = filtered.filter(p => !featuredSet.has(p.slug)).slice(0, 6)
 
   const activeCategoryLabel =
     activeTrack === 'all' ? 'All Writing' : TRACK_LABELS[activeTrack]

@@ -8,7 +8,7 @@ import { SITE_CONFIG } from '@/lib/site-config'
 export const metadata: Metadata = {
   title: 'About Agentic Architect',
   description:
-    'Independent AI publication, practical courses, and workflow advisory built for operators, managers, founders, and engineering teams.',
+    'Independent AI architecture lab, public test bench, and hands-on build studio built for managers, founders, and technical leads who want owned AI workflows.',
   alternates: {
     canonical: '/about',
   },
@@ -16,20 +16,20 @@ export const metadata: Metadata = {
 
 const WHERE_TO_START = [
   {
-    title: 'Take the free courses',
-    detail: 'Practical starter lessons and a 4-part email course with zero coding required.',
+    title: 'Free interactive tools',
+    detail: 'Run the 36-month AI cost calculator or grade your agent sandbox blast radius in 60 seconds.',
+    href: '/tools',
+    cta: 'Open tools',
+  },
+  {
+    title: 'Free courses & pilot cohorts',
+    detail: 'Four zero-code starter lessons plus upcoming live build-camps built on shared messy case studies.',
     href: '/courses',
     cta: 'Start learning',
   },
   {
-    title: 'Read the guides',
-    detail: 'Independent breakdowns on choosing models, workflow economics, and safe AI adoption.',
-    href: '/blog',
-    cta: 'Browse guides',
-  },
-  {
-    title: 'Advisory & team builds',
-    detail: 'Fractional AI leadership, two-week stack diagnostics, and hands-on team workshops.',
+    title: 'Advisory & team build labs',
+    detail: 'Two-week AI stack diagnostics, 1-day hands-on team labs, and fractional AI leadership.',
     href: '/work-with-me',
     cta: 'Explore advisory',
   },
@@ -39,49 +39,48 @@ export default function AboutPage() {
   return (
     <div className="space-y-12">
       <PageHeader
-        meta="Independent Publication & Advisory"
+        meta="Independent AI Lab & Build Studio"
         title="About Agentic Architect"
-        description="Independent AI guides, practical courses for non-technical teams and builders, and hands-on advisory for organizations that want AI systems they own."
+        description="Real workstation tests, honest build-vs-buy math, and hands-on labs for teams that want guarded AI workflows they actually own."
       />
 
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         <div className="lg:col-span-7 space-y-4 text-base text-muted leading-relaxed text-pretty">
           <p className="text-fg">
-            Agentic Architect focuses on the gap between what new AI can actually do and what teams
-            use day to day. Capabilities shift every few weeks, yet most people either stay stuck in
-            one-off chat tabs or buy expensive wrappers that barely change their week.
+            Most AI content falls into two useless buckets: breathless launch recaps written by
+            people who haven&apos;t shipped a workflow, or vendor-sponsored comparisons that never
+            show what broke.
           </p>
           <p>
-            Every issue translates live model changes, real unit economics, and security boundaries
-            into clear, usable takeaways. The goal is simple: help readers act like sharp AI
-            managers, build cross-domain leverage without hiring five extra layers, and keep
-            ownership of their own workflows and data.
+            Agentic Architect does the opposite: real tasks run on real hardware, real security
+            breaches and billing traps pulled apart line by line, and the exact setup diffs,
+            guardrails, and break-even math teams need before spending money on software or
+            training.
           </p>
           <p>
-            Alongside the publication, Agentic Architect runs free starter lessons, hands-on
-            corporate workshops, and focused advisory engagements for teams moving from scattered
-            experiments to reliable daily systems.
+            What never makes the cut here: paid tool placements, affiliate listicles, hustle-bro AI
+            agency scripts, or 60-slide corporate keynotes nobody uses by Friday.
           </p>
         </div>
 
         <Card className="lg:col-span-5 p-6 space-y-4 bg-bg">
-          <p className="text-xs font-semibold text-fg">Editorial Standards</p>
+          <p className="text-xs font-semibold text-fg">Editorial Standards &amp; Open Test Bench</p>
           <dl className="space-y-2.5 text-sm leading-relaxed">
             <div className="flex justify-between gap-4 border-b border-border pb-2">
               <dt className="text-muted">Independence</dt>
               <dd className="font-medium text-fg text-right">Zero sponsorships or affiliate links</dd>
             </div>
             <div className="flex justify-between gap-4 border-b border-border pb-2">
-              <dt className="text-muted">Sources</dt>
-              <dd className="font-medium text-fg text-right">Primary docs, filings, and real tests</dd>
+              <dt className="text-muted">Local Rig</dt>
+              <dd className="font-medium text-fg text-right">91 GB RAM Linux (Ryzen AI 9 HX 370)</dd>
             </div>
             <div className="flex justify-between gap-4 border-b border-border pb-2">
-              <dt className="text-muted">Audience</dt>
-              <dd className="font-medium text-fg text-right">Operators, managers, founders, builders</dd>
+              <dt className="text-muted">Local Stack</dt>
+              <dd className="font-medium text-fg text-right">Ollama 27B-31B, Docker n8n, MCP Inspector</dd>
             </div>
             <div className="flex justify-between gap-4">
               <dt className="text-muted">Core Focus</dt>
-              <dd className="font-medium text-fg text-right">AI management, breadth &amp; sovereign AI</dd>
+              <dd className="font-medium text-fg text-right">AI management, owned workflows &amp; privacy</dd>
             </div>
           </dl>
         </Card>
@@ -96,8 +95,8 @@ export default function AboutPage() {
             Editorial independence
           </h2>
           <p className="text-sm sm:text-base text-muted leading-relaxed">
-            Everything published on Agentic Architect is written independently. When a simple
-            off-the-shelf tool beats custom infrastructure, the guide says so directly.
+            When a boring $20 tool beats custom infrastructure, or a local model chokes on a real
+            task, the guide shows the exact trace and says so directly.
           </p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 border border-border divide-y md:divide-y-0 md:divide-x divide-border bg-surface">
@@ -105,24 +104,24 @@ export default function AboutPage() {
             <p className="font-mono text-[11px] font-medium text-accent">01 · Zero Pay-to-Play</p>
             <p className="text-sm font-semibold text-fg">No sponsors or affiliate links</p>
             <p className="text-xs text-muted leading-relaxed">
-              Zero paid tool placements, hidden referrals, or vendor-funded reviews in essays or
-              courses.
+              Zero paid placements, hidden referral codes, or vendor-funded reviews in any essay or
+              course.
             </p>
           </div>
           <div className="p-5 space-y-1.5">
-            <p className="font-mono text-[11px] font-medium text-accent">02 · Primary Sources</p>
-            <p className="text-sm font-semibold text-fg">Docs, pricing sheets, and live tests</p>
+            <p className="font-mono text-[11px] font-medium text-accent">02 · Primary Receipts</p>
+            <p className="text-sm font-semibold text-fg">Real traces, logs, and docs</p>
             <p className="text-xs text-muted leading-relaxed">
-              Every claim links back to official docs, published research, or real workflow runs on
-              current models.
+              Every flagship links back to primary research, official pricing docs, or real runs on
+              the local and cloud test bench.
             </p>
           </div>
           <div className="p-5 space-y-1.5">
-            <p className="font-mono text-[11px] font-medium text-accent">03 · Practical Honesty</p>
-            <p className="text-sm font-semibold text-fg">Failure modes first</p>
+            <p className="font-mono text-[11px] font-medium text-accent">03 · Failure Modes First</p>
+            <p className="text-sm font-semibold text-fg">Show where setups break</p>
             <p className="text-xs text-muted leading-relaxed">
-              Guides call out where tools break, when to skip AI completely, and how to test before
-              team rollout.
+              Guides call out latency cliffs, egress leaks, and review traps before your team hits
+              them in production.
             </p>
           </div>
         </div>
@@ -131,7 +130,7 @@ export default function AboutPage() {
             href="/tools"
             className="text-fg hover:text-accent underline underline-offset-3 decoration-border"
           >
-            AI Cost &amp; Break-Even Calculator →
+            Interactive AI Tools →
           </Link>
           <a
             href={SITE_CONFIG.substackUrl}

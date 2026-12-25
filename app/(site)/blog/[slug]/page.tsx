@@ -159,10 +159,6 @@ export default async function BlogPostPage({ params }: Props) {
   }
 
   const showToc = post.toc.length >= 2
-  const briefingBullets =
-    Array.isArray(post.frontmatter.briefing) && post.frontmatter.briefing.length > 0
-      ? post.frontmatter.briefing
-      : [post.frontmatter.description]
   const displaySubtitle = post.frontmatter.subtitle ?? post.frontmatter.description
 
   return (
@@ -180,8 +176,8 @@ export default async function BlogPostPage({ params }: Props) {
         className="lg:grid lg:grid-cols-[minmax(0,680px)_220px] lg:justify-between lg:gap-12"
       >
         <div className="min-w-0">
-          {/* Compact Editorial Header: Story Starts Above the Fold */}
-          <header className="pb-4 space-y-2.5">
+          {/* Editorial Header: Story Starts Immediately Above the Fold (Peer Standard) */}
+          <header className="pb-6 border-b border-border/70 space-y-2.5">
             <div className="flex flex-wrap items-center gap-2 text-xs text-muted tabular-nums">
               <Link
                 href={`/blog?track=${trackKey}`}
@@ -209,39 +205,23 @@ export default async function BlogPostPage({ params }: Props) {
             </p>
           </header>
 
-          {/* Compact Collapsible 30-Second Summary (Zero Duplicate TOC Clutter) */}
-          <details className="briefing-box group mt-2">
-            <summary className="flex items-center justify-between gap-2 text-xs font-semibold text-fg cursor-pointer list-none select-none">
-              <span>30-second summary · {briefingBullets.length} key takeaways</span>
-              <span className="font-mono text-[11px] text-muted group-open:rotate-180 transition-transform">
-                ▾
-              </span>
-            </summary>
-            <ul className="mt-3 pt-2.5 border-t border-border space-y-1.5 text-sm text-fg/90 leading-relaxed">
-              {briefingBullets.map((item, idx) => (
-                <li key={idx} className="flex items-start gap-2.5">
-                  <span className="text-accent font-semibold select-none">·</span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </details>
-
-          {/* Branded Swiss Exhibit Header (Skip top duplicate when article opens with an embedded video hero) */}
-          {exhibit && !post.html.includes('article-video') && (
-            <div className="mt-4 mb-6">
-              <EditorialPlate
-                src={exhibit.src}
-                alt={exhibit.alt}
-                aspectClass="aspect-[8/5]"
-                priority
-              />
-            </div>
-          )}
+          {/* Branded Swiss Visual Header (Skip top duplicate when article opens with embedded video or inline lab screenshots) */}
+          {exhibit &&
+            !post.html.includes('article-video') &&
+            !post.html.includes('<img') && (
+              <div className="mt-6 mb-6">
+                <EditorialPlate
+                  src={exhibit.src}
+                  alt={exhibit.alt}
+                  aspectClass="aspect-[8/5]"
+                  priority
+                />
+              </div>
+            )}
 
           {/* Mobile TOC */}
           {showToc && (
-            <details className="lg:hidden mb-6 rounded-md border border-border bg-surface px-4 py-3">
+            <details className="lg:hidden mt-5 mb-6 rounded-md border border-border bg-surface px-4 py-3">
               <summary className="text-xs font-semibold text-fg cursor-pointer">
                 Jump to section ({post.toc.length})
               </summary>
@@ -261,7 +241,39 @@ export default async function BlogPostPage({ params }: Props) {
           )}
 
           {/* Calm 65ch Prose Body */}
-          <ArticleProseEnhancer slug={slug} title={post.frontmatter.title} html={post.html} />
+          <div className="mt-6">
+            <ArticleProseEnhancer slug={slug} title={post.frontmatter.title} html={post.html} />
+          </div>
+
+          {/* Reader Conversation & Lab Receipts Prompt */}
+          <div className="mt-10 rounded-md border border-border bg-bg p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <p className="font-mono text-[11px] font-medium text-accent">
+                Field Notes &amp; Reader Replies
+              </p>
+              <p className="text-sm text-fg leading-relaxed">
+                Hit a weirder failure mode or have numbers from your own setup? Join the thread on
+                Substack or send a note. Best field stories get featured (anonymously if preferred)
+                in future deep dives.
+              </p>
+            </div>
+            <div className="flex items-center gap-3 shrink-0 text-xs font-semibold">
+              <a
+                href={SITE_CONFIG.substackUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded border border-fg bg-fg text-bg px-3.5 py-2 hover:opacity-90 transition-opacity"
+              >
+                Discuss on Substack →
+              </a>
+              <Link
+                href="/contact"
+                className="text-muted hover:text-fg underline underline-offset-3"
+              >
+                Send a receipt
+              </Link>
+            </div>
+          </div>
 
           {/* Quiet Tags & Share Utility Row */}
           <div className="mt-8 space-y-3">
@@ -378,10 +390,10 @@ export default async function BlogPostPage({ params }: Props) {
           </div>
         </div>
 
-        {/* Desktop Sticky Rail */}
-        {showToc && (
-          <aside className="hidden lg:block">
-            <div className="sticky top-24 space-y-6">
+        {/* Desktop Sticky Rail: TOC + Quiet Lab Notes Conversion Card */}
+        <aside className="hidden lg:block">
+          <div className="sticky top-24 space-y-6">
+            {showToc && (
               <div>
                 <p className="text-xs font-semibold text-fg mb-3">On this page</p>
                 <ul className="space-y-2 border-l border-border">
@@ -397,9 +409,32 @@ export default async function BlogPostPage({ params }: Props) {
                   ))}
                 </ul>
               </div>
+            )}
+
+            <div className="border border-border bg-bg p-4 space-y-3">
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-accent">
+                Weekly Lab Notes
+              </p>
+              <p className="text-xs text-fg font-medium leading-snug">
+                Real rig benchmarks, honest model verdicts, and zero-hype workflows.
+              </p>
+              <div className="space-y-2 pt-0.5">
+                <a
+                  href="#free-kit"
+                  className="block w-full text-center rounded bg-accent text-white px-3 py-2 text-xs font-semibold hover:opacity-92 transition-opacity"
+                >
+                  Get free kit &amp; subscribe
+                </a>
+                <Link
+                  href="/tools"
+                  className="block text-center text-[11px] font-medium text-muted hover:text-fg underline underline-offset-3"
+                >
+                  Try the AI Cost &amp; Safety Tools →
+                </Link>
+              </div>
             </div>
-          </aside>
-        )}
+          </div>
+        </aside>
       </article>
     </>
   )

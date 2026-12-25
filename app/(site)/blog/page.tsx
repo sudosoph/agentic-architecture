@@ -122,8 +122,6 @@ const LEGACY_THEMES: Theme[] = [
       'vibe-coding',
       'claude-code',
       'community',
-      'startup-week',
-      'boulder',
       'seo',
       'ai-agents',
       'economics',
