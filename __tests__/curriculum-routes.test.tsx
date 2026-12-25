@@ -28,7 +28,7 @@ describe('Public /courses/[slug] Reader & Pruned Stub Redirects', () => {
     expect(openDom.querySelector('.prose')).not.toBeNull()
     expect(openDom.textContent).toContain('Copy template')
     expect(openDom.textContent).not.toContain('400 vendor invoices')
-    expect(openDom.querySelector('img[src="/images/charts/which-ai-model-map.png"]')).not.toBeNull()
+    expect(openDom.querySelector('img[src="/images/art/which-ai-to-use-right-now.jpg"]')).not.toBeNull()
     const slideAnchor = openDom.querySelector(
       'a[href="/slides/curriculum-01-models-and-landscape"]',
     )

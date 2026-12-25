@@ -23,7 +23,7 @@ describe('MDX-to-Substack converter, Downloadable Products, and Interactive Lead
     expect(payload.draft_title.length).toBeGreaterThan(15)
     expect(payload.draft_subtitle.length).toBeGreaterThanOrEqual(35)
     expect(payload.draft_subtitle.length).toBeLessThanOrEqual(140)
-    expect(payload.cover_image).toBe('https://agenticarchitect.ai/images/charts/sap-n8n-mcp-shift.png')
+    expect(payload.cover_image).toBe('https://agenticarchitect.ai/images/art/why-sap-backed-n8n-and-when-zapier-wins.jpg')
     expect(payload.draft_body).not.toContain('\u2014')
     expect(payload.draft_body.toLowerCase()).not.toContain('voice.md')
     expect(payload.draft_body.toLowerCase()).not.toContain('company context vault')
@@ -38,7 +38,7 @@ describe('MDX-to-Substack converter, Downloadable Products, and Interactive Lead
     expect(Array.isArray(doc.content)).toBe(true)
     expect(doc.content[0].type).toBe('captionedImage')
     expect(doc.content[0].content[0].attrs.src).toBe(
-      'https://agenticarchitect.ai/images/charts/sap-n8n-mcp-shift.png',
+      'https://agenticarchitect.ai/images/art/why-sap-backed-n8n-and-when-zapier-wins.jpg',
     )
     // Story paragraph immediately follows cover image (no H3 briefing wall)
     expect(doc.content[1].type).toBe('paragraph')
@@ -65,7 +65,7 @@ describe('MDX-to-Substack converter, Downloadable Products, and Interactive Lead
       plateKey: 'buyVsBuild',
     })
     expect(cornerstone.cover_image).toBe(
-      'https://agenticarchitect.ai/images/charts/buy-vs-build-decision-grid.png',
+      'https://agenticarchitect.ai/images/art/ai-vendor-data-liability-and-seat-compression.jpg',
     )
     expect(cornerstone.draft_body).not.toContain('30-Second Briefing')
     expect(cornerstone.draft_body).not.toContain('/starter-kit')
@@ -81,7 +81,7 @@ describe('MDX-to-Substack converter, Downloadable Products, and Interactive Lead
       canonicalUrl: 'https://agenticarchitect.ai/blog/ai-agent-conf-nyc-takeaways',
     })
     expect(nycIllustrated.cover_image).toBe(
-      'https://agenticarchitect.ai/images/charts/nyc-conf-waterline.png',
+      'https://agenticarchitect.ai/images/art/ai-agent-conf-nyc-takeaways.jpg',
     )
 
     const textOnly = convertCustomMarkdownToSubstackPayload({

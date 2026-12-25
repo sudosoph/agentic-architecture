@@ -33,7 +33,7 @@ gemma4:31b        21.0 GB   72%/28% CPU/GPU    4096 ctx   ->   3.7 tok/s avg
 
 Look at that drop. Because default Linux integrated-GPU memory allocation only exposes a modest VRAM slice unless you reconfigure kernel carveouts, `glm-logic` stayed 100% on GPU and flew at **36.9 tokens per second**. The second I stepped up to `qwen3.8:27b` (18 GB resident), Ollama spilled 69% of the model onto CPU cores and speed fell to **5.5 to 10.4 tok/s** with a 6.8-second cold load. On `gemma4:31b` (21 GB resident, 72% CPU), cold load jumped to **16.8 seconds** and steady generation crawled at **3.7 tok/s**.
 
-![The 10x CPU spill cliff measured live via Ollama on 91 GB RAM](/images/charts/local-rig-gpu-cliff.png)
+![Live Ollama throughput drops 10x once local model weights spill past GPU memory onto CPU cores](/images/charts/local-rig-speed-ft.png)
 
 At 3.7 tokens per second, a short 70-token JSON object takes about twenty seconds. That's completely fine for an overnight invoice queue or a background email classifier running while you're in meetings. It feels painfully sluggish if you're sitting there waiting for an interactive chat reply.
 
@@ -70,8 +70,6 @@ It nailed $792, confused the $480 combined bill with the seat bill, invented $60
 Then `gemma4:31b` (`think: false`, 27.28 seconds) took a swing and missed in a completely different direction:
 
 > They save $6,336 per year on seat costs. Their 36-month total expenditure is $15,480.
-
-![Same 2-sentence math test across local models vs deterministic code](/images/charts/local-rig-overthinking-trap.png)
 
 Off by $432 a year on seats and 1,800 dollars on the 36-month total. If you wire either of those raw outputs into a client proposal or an executive budget brief, you look sloppy immediately. Don't ask a fast non-thinking local model (or frankly any LLM without a calculator tool) to do multi-step dollar arithmetic in its head. Let ten lines of deterministic code handle math, and test your own team's actual break-even numbers in our [36-Month AI Cost & Break-Even Calculator](/tools).
 
@@ -111,7 +109,7 @@ Here's `qwen3.8:27b` in **9.55 seconds** (43 words, zero buzzwords):
 
 `gemma4:31b` matched that quality word-for-word in **18.4 seconds**. If you're paying a $39/mo SaaS writing wrapper to clean up internal status notes, a local 27B model running offline on your own laptop already beat it.
 
-![Four-task local workstation scorecard across JSON, security, rewriting, and math](/images/charts/local-rig-task-scorecard.png)
+![Live lab terminal showing ollama ps processor splits and verbatim 3-model prompt-injection outputs](/images/charts/local-rig-terminal-receipt.png)
 
 ## Checking the actual privacy claim with one command
 

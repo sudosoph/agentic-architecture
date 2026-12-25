@@ -144,14 +144,18 @@ export function HomeWritingExplorer({ posts }: { posts: PostMeta[] }) {
                 {exhibit && (
                   <Link
                     href={`/blog/${post.slug}`}
-                    className="block overflow-hidden border border-border bg-[#FAFAF8] aspect-[8/5]"
+                    className={`block overflow-hidden border border-border bg-[#F5F1E8] ${
+                      exhibit.src.startsWith('/images/art/') ? 'aspect-[16/9]' : 'aspect-[8/5]'
+                    }`}
                   >
                     <img
                       src={exhibit.src}
                       alt={exhibit.alt}
                       loading="eager"
                       decoding="async"
-                      className="h-full w-full object-contain object-center transition-transform duration-300 hover:scale-[1.015]"
+                      className={`h-full w-full object-center transition-transform duration-300 hover:scale-[1.015] ${
+                        exhibit.src.startsWith('/images/art/') ? 'object-cover' : 'object-contain'
+                      }`}
                     />
                   </Link>
                 )}

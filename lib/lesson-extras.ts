@@ -17,8 +17,8 @@ export interface LessonExtra {
 export const LESSON_EXTRAS: Record<string, LessonExtra> = {
   '1-1-2026-ai-landscape-model-matrix': {
     exhibit: {
-      src: '/images/charts/which-ai-model-map.png',
-      alt: 'Three clear model lanes covering fast daily work, deep planning, and private local open weights',
+      src: '/images/art/which-ai-to-use-right-now.jpg',
+      alt: 'Vintage halftone print of a mechanical switchboard routing three clean instruments while redundant wind-up keys drift away',
       caption:
         'Match recurring tasks to the right lane instead of paying for overlapping tools or waiting on slow reasoning models for quick edits.',
     },
@@ -51,8 +51,8 @@ My 5 weekly tasks:
   },
   '2-1-vertical-ai-build-vs-buy-framework': {
     exhibit: {
-      src: '/images/charts/buy-vs-build-decision-grid.png',
-      alt: 'Decision matrix comparing buying a specialist product, configuring a shared workspace, and building a lean workflow',
+      src: '/images/art/ai-vendor-data-liability-and-seat-compression.jpg',
+      alt: 'Vintage halftone print of an antique brass magnifying glass revealing hidden trapdoors inside a sealed contract',
       caption:
         'Buy for licensed data and compliance, configure shared workspaces for 80% of team knowledge work, and build lean flows for cross-system volume.',
     },
@@ -73,8 +73,8 @@ My 5 weekly tasks:
   },
   '3-1-production-harnesses-multi-model-routing': {
     exhibit: {
-      src: '/images/charts/hitl-draft-gate.png',
-      alt: 'Workflow boundary showing automated reversible prep and a 10-second human approval gate before external actions',
+      src: '/images/art/the-hitl-standard.jpg',
+      alt: 'Vintage halftone print of an automated brass dossier conveyor pausing before a vermilion manual telegraph approval lever',
       caption:
         'Let AI prepare research and stage drafts freely, while holding external messages, money, and live changes behind a 10-second human check.',
     },
@@ -106,8 +106,8 @@ My 5 weekly tasks:
   },
   '4-1-open-weights-vs-frontier-economics': {
     exhibit: {
-      src: '/images/charts/seven-workflows-benchmark.png',
-      alt: 'Recommended workload allocation across frontier cloud models, fast workhorses, and private open-weight models',
+      src: '/images/art/local-vs-cloud-inference.jpg',
+      alt: 'Vintage halftone print contrasting a grounded brass local workstation against drifting hot-air balloons shedding gold coins',
       caption:
         'Keep frontier cloud models for hard ambiguous work and move steady, high-volume, or confidential jobs to private open-weight setups.',
     },

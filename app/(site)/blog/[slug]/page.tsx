@@ -213,7 +213,9 @@ export default async function BlogPostPage({ params }: Props) {
                 <EditorialPlate
                   src={exhibit.src}
                   alt={exhibit.alt}
-                  aspectClass="aspect-[8/5]"
+                  aspectClass={
+                    exhibit.src.startsWith('/images/art/') ? 'aspect-[16/9]' : 'aspect-[8/5]'
+                  }
                   priority
                 />
               </div>
@@ -353,13 +355,23 @@ export default async function BlogPostPage({ params }: Props) {
                       >
                         <div className="space-y-3">
                           {relExhibit && (
-                            <div className="aspect-[8/5] w-full overflow-hidden border-b border-border bg-[#FAFAF8]">
+                            <div
+                              className={`w-full overflow-hidden border-b border-border bg-[#F5F1E8] ${
+                                relExhibit.src.startsWith('/images/art/')
+                                  ? 'aspect-[16/9]'
+                                  : 'aspect-[8/5]'
+                              }`}
+                            >
                               <img
                                 src={relExhibit.src}
                                 alt={relExhibit.alt}
                                 loading="lazy"
                                 decoding="async"
-                                className="h-full w-full object-contain object-center transition-transform duration-300 group-hover:scale-[1.015]"
+                                className={`h-full w-full object-center transition-transform duration-300 group-hover:scale-[1.015] ${
+                                  relExhibit.src.startsWith('/images/art/')
+                                    ? 'object-cover'
+                                    : 'object-contain'
+                                }`}
                               />
                             </div>
                           )}

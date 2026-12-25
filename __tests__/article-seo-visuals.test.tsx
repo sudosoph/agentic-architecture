@@ -20,7 +20,7 @@ describe('Curated 21-Essay Swiss Exhibits, Primary Sourcing, Internal Link Graph
       expect(exhibit, `missing Swiss exhibit for ${post.slug}`).not.toBeNull()
       if (exhibit) {
         exhibitCount += 1
-        expect(exhibit.src).toMatch(/^\/images\/charts\/.+\.png$/)
+        expect(exhibit.src).toMatch(/^\/images\/art\/.+\.jpg$/)
         expect(seenSrcs.has(exhibit.src), `duplicate Swiss exhibit ${exhibit.src} on ${post.slug}`).toBe(false)
         seenSrcs.add(exhibit.src)
         const diskPath = path.join(process.cwd(), 'public', exhibit.src)
@@ -36,7 +36,7 @@ describe('Curated 21-Essay Swiss Exhibits, Primary Sourcing, Internal Link Graph
     const imageNodes = doc.content.filter((n: { type: string }) => n.type === 'captionedImage')
     expect(imageNodes.length).toBeGreaterThanOrEqual(2)
     const srcs = imageNodes.map((n: { content: Array<{ attrs?: { src?: string } }> }) => n.content[0]?.attrs?.src)
-    expect(srcs.some((s?: string) => s?.includes('/images/charts/'))).toBe(true)
+    expect(srcs.some((s?: string) => s?.includes('/images/art/'))).toBe(true)
     expect(payload.draft_body).not.toContain('Architectural Diagram:')
   })
 
@@ -90,7 +90,7 @@ describe('Curated 21-Essay Swiss Exhibits, Primary Sourcing, Internal Link Graph
     expect(articleNode).toBeDefined()
     expect(Array.isArray(articleNode.image)).toBe(true)
     expect(articleNode.image).toContain(
-      'https://agenticarchitect.ai/images/charts/which-ai-model-map.png',
+      'https://agenticarchitect.ai/images/art/which-ai-to-use-right-now.jpg',
     )
     expect(breadcrumbNode).toBeDefined()
     expect(breadcrumbNode.itemListElement.length).toBe(3)

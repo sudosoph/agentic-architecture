@@ -333,14 +333,18 @@ export default async function BlogPage({
                       href={`/blog/${post.slug}`}
                       aria-hidden="true"
                       tabIndex={-1}
-                      className="block aspect-[8/5] w-full overflow-hidden border border-border bg-[#FAFAF8] mb-3"
+                      className={`block w-full overflow-hidden border border-border bg-[#F5F1E8] mb-3 ${
+                        cardExhibit.src.startsWith('/images/art/') ? 'aspect-[16/9]' : 'aspect-[8/5]'
+                      }`}
                     >
                       <img
                         src={cardExhibit.src}
                         alt=""
                         loading="lazy"
                         decoding="async"
-                        className="h-full w-full object-contain object-center transition-transform duration-300 group-hover:scale-[1.015]"
+                        className={`h-full w-full object-center transition-transform duration-300 group-hover:scale-[1.015] ${
+                          cardExhibit.src.startsWith('/images/art/') ? 'object-cover' : 'object-contain'
+                        }`}
                       />
                     </Link>
                   )}
