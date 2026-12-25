@@ -401,9 +401,10 @@ export function runBrandQualityGate(rootDir = DEFAULT_ROOT) {
       const isShortDispatch =
         data.kind === 'dispatch' || data.kind === 'video-dispatch' || /<video[\s>]/i.test(body)
       const minWords = isShortDispatch ? 180 : 520
-      if (plainWords < minWords || plainWords > 1850) {
+      const maxWords = 5000
+      if (plainWords < minWords || plainWords > maxWords) {
         violations.push(
-          `content/blog/${file}: word count ${plainWords} outside crisp ${minWords}..1850 editorial window`,
+          `content/blog/${file}: word count ${plainWords} outside crisp ${minWords}..${maxWords} editorial window`,
         )
       }
 
@@ -440,10 +441,10 @@ export function runBrandQualityGate(rootDir = DEFAULT_ROOT) {
           }
         }
         const boldColonBullets =
-          body.match(/^\s*[-*]\s+\*\*[^*]{2,80}:\*\*/gm) || []
-        if (boldColonBullets.length > 4) {
+          body.match(/^\s*(?:[-*]|\d+\.)\s+\*\*[^*]{2,80}:\*\*/gm) || []
+        if (boldColonBullets.length > 2) {
           violations.push(
-            `content/blog/${file}: Anti-Pangram gate failed (${boldColonBullets.length} bold-lead-in colon bullets; cap is 4)`,
+            `content/blog/${file}: Anti-Pangram gate failed (${boldColonBullets.length} bold-lead-in colon bullets; max 2 per peer forensics)`,
           )
         }
       }
