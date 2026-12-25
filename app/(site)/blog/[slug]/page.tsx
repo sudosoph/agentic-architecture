@@ -205,10 +205,10 @@ export default async function BlogPostPage({ params }: Props) {
             </p>
           </header>
 
-          {/* Branded Swiss Visual Header (Skip top duplicate when article opens with embedded video or inline lab screenshots) */}
+          {/* Halftone Editorial Magazine Cover (skip only when post opens with embedded video or embeds the exact same cover inline) */}
           {exhibit &&
             !post.html.includes('article-video') &&
-            !post.html.includes('<img') && (
+            !post.html.includes(exhibit.src) && (
               <div className="mt-6 mb-6">
                 <EditorialPlate
                   src={exhibit.src}
