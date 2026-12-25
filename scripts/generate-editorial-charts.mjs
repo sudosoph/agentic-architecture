@@ -123,7 +123,7 @@ function cardShell({ title, subtitle = '', source = 'agenticarchitect.ai', bodyH
   <div class="main">${bodyHtml}</div>
   <div class="footer">
     <span>${source}</span>
-    <span class="brand"><span class="aa">AA</span> Agentic Architect</span>
+    <span class="brand"><svg width="26" height="26" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="10" fill="#15181E"/><rect x="3" y="3" width="58" height="58" rx="8" stroke="#F7F8FA" stroke-opacity="0.18" stroke-width="1.5"/><path d="M14 47L25.5 17L37 47" stroke="#F7F8FA" stroke-width="4.2" stroke-linejoin="miter"/><path d="M27 47L38.5 17L50 47" stroke="#106952" stroke-width="4.2" stroke-linejoin="miter"/><line x1="18.5" y1="37" x2="45.5" y2="37" stroke="#F7F8FA" stroke-width="3.4"/></svg> Agentic Architect</span>
   </div>
 </body>
 </html>`

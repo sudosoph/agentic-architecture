@@ -41,43 +41,37 @@ export function Nav() {
         <div className="flex items-center shrink-0">
           <Link href="/" className="inline-flex items-center gap-2.5 text-fg group press-scale">
             <svg
-              width="22"
-              height="22"
-              viewBox="0 0 32 32"
+              width="24"
+              height="24"
+              viewBox="0 0 64 64"
               fill="none"
               aria-hidden="true"
-              className="text-fg shrink-0"
+              className="shrink-0"
             >
+              <rect width="64" height="64" rx="10" fill="#15181E" />
               <rect
-                x="1.5"
-                y="1.5"
-                width="29"
-                height="29"
-                rx="5"
-                stroke="currentColor"
-                strokeWidth="2"
+                x="3"
+                y="3"
+                width="58"
+                height="58"
+                rx="8"
+                stroke="#F7F8FA"
+                strokeOpacity="0.18"
+                strokeWidth="1.5"
               />
               <path
-                d="M7.5 23.5L13 8.5L18.5 23.5"
-                stroke="currentColor"
-                strokeWidth="2.2"
+                d="M14 47L25.5 17L37 47"
+                stroke="#F7F8FA"
+                strokeWidth="4.2"
                 strokeLinejoin="miter"
               />
               <path
-                d="M14.5 23.5L20 8.5L25.5 23.5"
-                stroke="currentColor"
-                strokeWidth="2.2"
+                d="M27 47L38.5 17L50 47"
+                stroke="#106952"
+                strokeWidth="4.2"
                 strokeLinejoin="miter"
-                opacity="0.52"
               />
-              <line
-                x1="9.8"
-                y1="18.5"
-                x2="23.2"
-                y2="18.5"
-                stroke="currentColor"
-                strokeWidth="1.9"
-              />
+              <line x1="18.5" y1="37" x2="45.5" y2="37" stroke="#F7F8FA" strokeWidth="3.4" />
             </svg>
             <span className="font-display text-[15px] font-semibold tracking-[-0.025em] text-fg">
               {SITE_CONFIG.siteName}

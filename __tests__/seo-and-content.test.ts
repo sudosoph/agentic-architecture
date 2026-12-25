@@ -37,6 +37,7 @@ const KNOWN_STATIC_PATHS = new Set([
   '/guides/booking-agent',
   '/now',
   '/sponsor',
+  '/tools',
   '/rss.xml',
 ])
 
